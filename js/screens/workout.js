@@ -1,0 +1,227 @@
+// Free workout: one page with a box per exercise. Progress is saved after every change to a set.
+import * as data from '../data.js';
+import * as db from '../db.js';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ACTIVE = 'activeWorkout';
+let timer = null, wakeLock = null;
+
+/* ---------- storage helpers ---------- */
+export async function getActive() {
+  const id = await db.getSetting(ACTIVE, null);
+  if (!id) return null;
+  const w = await db.get('workouts', id);
+  return w && !w.finishedAt ? w : null;
+}
+export async function startFree() {
+  const existing = await getActive();
+  if (existing) return existing;
+  const now = Date.now();
+  const w = { id: db.uid(), type: 'free', name: 'Free workout', startedAt: now, finishedAt: null, lastSetAt: null, items: [] };
+  await db.put('workouts', w);
+  await db.setSetting(ACTIVE, w.id);
+  return w;
+}
+export const doneCount = it => it.sets.filter(s => s.done).length;
+export const itemDone = it => it.sets.length > 0 && doneCount(it) === it.sets.length;
+export function summary(w) {
+  const sets = w.items.reduce((n, it) => n + doneCount(it), 0);
+  return { sets, exercises: w.items.filter(itemDone).length, total: w.items.length };
+}
+const fmtTime = ms => {
+  const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0');
+};
+export const elapsed = w => fmtTime(Date.now() - w.startedAt);
+
+// last finished workout that has done sets for this exercise
+async function lastSets(exerciseId, exceptId) {
+  const all = await db.getAll('workouts');
+  const rows = all.filter(w => w.id !== exceptId && w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
+  for (const w of rows) {
+    const it = w.items.find(i => i.exerciseId === exerciseId);
+    const sets = it && it.sets.filter(s => s.done);
+    if (sets && sets.length) return sets;
+  }
+  return null;
+}
+const lastLine = (sets, log) => sets.map(s => log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? s.kg + ' × ' : '') + (s.reps ?? '')).join(', ');
+
+/* ---------- page ---------- */
+export async function render(view, nav) {
+  clearInterval(timer);
+  const w = await getActive();
+  if (!w) { location.hash = '#/today'; return; }
+  const d = await data.load();
+  let openIdx = w.items.findIndex(it => !itemDone(it));
+  const lastCache = new Map();
+  for (const it of w.items) lastCache.set(it.exerciseId, await lastSets(it.exerciseId, w.id));
+
+  const save = () => db.put('workouts', w).catch(e => console.warn('save failed', e));
+
+  view.innerHTML = `<div class="wk">
+    <div class="wk-top"><div><h1>${esc(w.name)}</h1><span class="muted" id="wk-time"></span> · <span class="muted" id="wk-done"></span></div></div>
+    <div id="boxes"></div>
+    <button class="btn ghost full" id="add">+ Add exercise</button>
+    <button class="btn full" id="finish">Finish workout</button>
+    <p class="muted small center">Your sets are saved as you tick them. You can leave and come back any time.</p>
+  </div>`;
+  const $ = s => view.querySelector(s);
+
+  const tick = () => {
+    if (!document.body.contains($('#wk-time') || document.body)) { clearInterval(timer); return; }
+    const t = $('#wk-time'); if (!t) { clearInterval(timer); return; }
+    t.textContent = elapsed(w);
+    const s = summary(w); $('#wk-done').textContent = s.exercises + ' of ' + s.total + ' done';
+  };
+  timer = setInterval(tick, 1000); tick();
+  keepAwake();
+
+  function rowHTML(it, x, s, i) {
+    const log = x.log || 'wr';
+    const done = s.done ? ' done' : '';
+    const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${s[f] ?? ''}" ${s.done ? '' : ''}>`;
+    return `<div class="set${done}"><span class="n">${i + 1}</span>
+      ${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : ''}
+      ${log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
+      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button></div>`;
+  }
+
+  function boxesHTML() {
+    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>+ Add exercise</b> to start.</div>';
+    return w.items.map((it, idx) => {
+      const x = d.byId.get(it.exerciseId); if (!x) return '';
+      const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
+      const status = itemDone(it) ? '<span class="chk" aria-label="Done">✓</span>' : `<span class="muted small">${dn ? dn + ' of ' + it.sets.length + ' sets' : it.sets.length + ' sets'}</span>`;
+      let body = '';
+      if (open) {
+        const last = lastCache.get(it.exerciseId);
+        const first = !last && dn === 0 && !it.sets.some(s => s.kg || s.reps || s.sec);
+        body = `<div class="box-body">
+          <div class="box-photo"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" width="96" height="96"><div>
+            <div class="small muted">${last ? 'Last: ' + esc(lastLine(last, log)) : 'No history yet'}</div>
+            <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a></div></div>
+          ${first ? `<p class="first">First time? Start light – stop with 3–4 reps still in the tank. <button class="link" data-what>What?</button></p><p class="first-what" hidden>"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start.</p>` : ''}
+          <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
+          <div class="box-actions"><button class="btn ghost" data-addset>+ Add set</button><button class="btn ghost" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}>Remove last set</button><button class="btn ghost" data-rmex>Remove exercise</button></div>
+        </div>`;
+      }
+      return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}" data-idx="${idx}">
+        <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${idx + 1}</span><span class="nm">${esc(x.name)}</span>${status}</button>${body}</section>`;
+    }).join('');
+  }
+  function paint() { $('#boxes').innerHTML = boxesHTML(); tick(); }
+  paint();
+
+  const itemOf = el => w.items[+el.closest('.box').dataset.idx];
+
+  $('#boxes').addEventListener('click', async e => {
+    const t = e.target;
+    const op = t.closest('[data-open]');
+    if (op) { const i = +op.dataset.open; openIdx = openIdx === i ? -1 : i; return paint(); }
+    if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
+    const tk = t.closest('[data-tick]');
+    if (tk) {
+      const it = itemOf(tk), s = it.sets[+tk.dataset.tick];
+      s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
+      if (s.done) w.lastSetAt = Date.now();
+      await save();
+      if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
+      return paint();
+    }
+    if (t.closest('[data-addset]')) {
+      const it = itemOf(t), prev = it.sets[it.sets.length - 1];
+      it.sets.push(prev ? { kg: prev.kg ?? '', reps: prev.reps ?? '', sec: prev.sec ?? '', done: false } : { kg: '', reps: '', sec: '', done: false });
+      await save(); return paint();
+    }
+    if (t.closest('[data-rmset]')) { const it = itemOf(t); if (it.sets.length > 1) it.sets.pop(); await save(); return paint(); }
+    const rm = t.closest('[data-rmex]');
+    if (rm) {
+      if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Tap again to remove'; return; }
+      w.items.splice(+rm.closest('.box').dataset.idx, 1); openIdx = w.items.findIndex(x => !itemDone(x)); await save(); return paint();
+    }
+  });
+  // typing saves too (so a half-filled set is never lost)
+  $('#boxes').addEventListener('input', e => {
+    const el = e.target.closest('.in'); if (!el) return;
+    const it = itemOf(el); it.sets[+el.dataset.i][el.dataset.f] = el.value.replace(',', '.');
+    clearTimeout(render._t); render._t = setTimeout(save, 400);
+  });
+  addEventListener('pagehide', save, { once: true });
+
+  $('#add').addEventListener('click', () => openPicker(d, async x => {
+    const last = await lastSets(x.id, w.id);
+    lastCache.set(x.id, last);
+    const blank = () => ({ kg: '', reps: '', sec: '', done: false });
+    const sets = last ? last.map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', done: false })) : [blank(), blank(), blank()];
+    w.items.push({ exerciseId: x.id, sets });
+    openIdx = w.items.length - 1;
+    await save(); paint();
+    setTimeout(() => $('#boxes .box.open')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }));
+
+  $('#finish').addEventListener('click', () => finishScreen(view, w, save, d));
+}
+
+/* ---------- finish ---------- */
+function finishScreen(view, w, save, d) {
+  clearInterval(timer);
+  const s = summary(w);
+  const skipped = w.items.filter(it => doneCount(it) === 0).map(it => d.byId.get(it.exerciseId)?.name).filter(Boolean);
+  const dur = fmtTime((w.lastSetAt || Date.now()) - w.startedAt);
+  let feel = w.feel || '';
+  view.innerHTML = `<h1>${s.sets ? 'Nice work' : 'Finish workout'}</h1>
+    <div class="card"><div class="stats"><div><b>${dur}</b><span class="muted small">time</span></div><div><b>${s.sets}</b><span class="muted small">sets</span></div><div><b>${s.exercises}</b><span class="muted small">exercises done</span></div></div>
+      ${skipped.length ? `<p class="muted small">Not started: ${skipped.map(esc).join(', ')}</p>` : ''}
+      ${s.sets ? '' : '<p class="muted">No sets were ticked. You can still save, or discard this workout.</p>'}</div>
+    <p class="muted small">How did it feel? (optional)</p>
+    <div class="chips" id="feel">${['Easy', 'Good', 'Hard'].map(f => `<button class="chip${feel === f ? ' on' : ''}" data-f="${f}">${f}</button>`).join('')}</div>
+    <button class="btn full" id="save">Save workout</button>
+    <button class="btn ghost full" id="back">Back to workout</button>
+    <button class="btn ghost full" id="discard">Discard workout</button>`;
+  view.querySelector('#feel').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; feel = feel === b.dataset.f ? '' : b.dataset.f; view.querySelectorAll('#feel .chip').forEach(c => c.classList.toggle('on', c.dataset.f === feel)); });
+  view.querySelector('#back').onclick = () => render(view);
+  view.querySelector('#save').onclick = async () => {
+    w.finishedAt = w.lastSetAt || Date.now(); w.feel = feel;
+    await db.put('workouts', w); await db.setSetting(ACTIVE, null);
+    sessionStorageFlash('Workout saved');
+    releaseWake(); location.hash = '#/today';
+  };
+  let sure = false;
+  view.querySelector('#discard').onclick = async ev => {
+    if (!sure) { sure = true; ev.target.textContent = 'Tap again to discard for good'; return; }
+    await db.remove('workouts', w.id); await db.setSetting(ACTIVE, null); releaseWake(); location.hash = '#/today';
+  };
+}
+let flash = '';
+function sessionStorageFlash(t) { flash = t; }
+export function takeFlash() { const f = flash; flash = ''; return f; }
+
+/* ---------- exercise picker ---------- */
+function openPicker(d, onPick) {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div class="scrim" style="z-index:40"></div>
+    <section class="sheet picker" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Add exercise">
+      <div class="sheet-head"><h2>Add exercise</h2><button class="btn ghost" id="pk-close">Close</button></div>
+      <input class="search" id="pk-q" type="search" placeholder="Search, e.g. chest, squat, butt" autocomplete="off">
+      <ul class="exlist pk-list" id="pk-list"></ul></section>`;
+  document.body.appendChild(wrap);
+  const close = () => wrap.remove();
+  const q = wrap.querySelector('#pk-q'), list = wrap.querySelector('#pk-list');
+  const paint = () => {
+    const r = data.search(d, { q: q.value }).list.slice(0, 40);
+    list.innerHTML = r.map(x => `<li><button class="exrow pick" data-id="${esc(x.id)}"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" loading="lazy" width="64" height="64"><span class="t"><b>${esc(x.name)}</b><small>${esc(data.mainLine(x))}</small></span></button></li>`).join('') || '<li class="empty muted">Nothing found.</li>';
+  };
+  q.addEventListener('input', paint); paint();
+  wrap.querySelector('.scrim').onclick = close; wrap.querySelector('#pk-close').onclick = close;
+  list.addEventListener('click', e => { const b = e.target.closest('.pick'); if (!b) return; close(); onPick(d.byId.get(b.dataset.id)); });
+  setTimeout(() => q.focus(), 50);
+}
+
+/* ---------- screen stays on ---------- */
+async function keepAwake() {
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {}
+}
+function releaseWake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && timer) keepAwake(); });
+export function leave() { clearInterval(timer); timer = null; releaseWake(); }
