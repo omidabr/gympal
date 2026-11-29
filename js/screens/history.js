@@ -1,0 +1,96 @@
+// History: finished workouts and timers, newest first. Tap one to look at it or fix it. "+ Log past workout" adds one by hand.
+import * as data from '../data.js';
+import * as db from '../db.js';
+import * as workout from './workout.js';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+const mins = w => Math.max(1, Math.round(((w.finishedAt || w.startedAt) - w.startedAt) / 60000));
+const dateVal = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => s.done).length, 0);
+
+export async function render(view, id) {
+  if (id) return detail(view, id);
+  const all = (await db.getAll('workouts')).filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
+  let month = '';
+  const rows = all.map(w => {
+    const m = new Date(w.startedAt).toLocaleDateString([], { month: 'long', year: 'numeric' });
+    const head = m !== month ? `<h2 class="label">${esc(m)}</h2>` : ''; month = m;
+    const info = w.type === 'timer' ? `${Math.round((w.timer?.seconds || 0) / 60) || '<1'} min timer${w.timer?.rounds != null ? ' · ' + w.timer.rounds + ' rounds' : ''}`
+      : `${mins(w)} min · ${setsDone(w)} sets`;
+    return head + `<a class="card hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
+  }).join('');
+  view.innerHTML = `<h1>History</h1><button class="btn ghost full" id="log-past">+ Log past workout</button>
+    ${rows || '<div class="empty"><p class="muted">Finished workouts will show up here.</p></div>'}`;
+  view.querySelector('#log-past').onclick = async () => {
+    const now = Date.now();
+    const w = { id: db.uid(), type: 'free', name: 'Workout', startedAt: now - 3600e3, finishedAt: now, lastSetAt: now, items: [] };
+    await db.put('workouts', w); location.hash = '#/history/' + w.id;
+  };
+}
+
+async function detail(view, id) {
+  const [d, w] = await Promise.all([data.load(), db.get('workouts', id)]);
+  if (!w || !w.finishedAt) { view.innerHTML = '<a href="#/history" class="back">‹ History</a><h1>Not found</h1><p class="muted">This workout may have been deleted.</p>'; return; }
+  const save = () => db.put('workouts', w);
+  let delArm = 0;
+  const isTimer = w.type === 'timer';
+
+  function setRow(it, x, s, i) {
+    const log = x.log || 'wr';
+    const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(s[f] ?? '')}">`;
+    return `<div class="set${s.done ? ' done' : ''}"><span class="n">${i + 1}</span>${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : ''}${log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
+      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Counted: set ' : 'Not counted: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button></div>`;
+  }
+  function draw() {
+    const t = w.timer;
+    view.innerHTML = `<div id="hd"><a href="#/history" class="back">‹ History</a>
+      <input class="search pe-name" id="h-name" value="${esc(w.name)}" aria-label="Workout name" maxlength="60">
+      <div class="hmeta"><label>Date <input class="search" type="date" id="h-date" value="${dateVal(w.startedAt)}" max="${dateVal(Date.now())}"></label>
+        <label>Minutes <input class="search" id="h-min" inputmode="numeric" value="${mins(w)}" aria-label="Minutes"></label></div>
+      ${isTimer ? `<div class="card"><b>${esc(w.name)}</b><p class="muted">Time ${Math.floor((t?.seconds || 0) / 60)}:${String((t?.seconds || 0) % 60).padStart(2, '0')}${t?.rounds != null ? ' · ' + t.rounds + ' rounds' : ''}${t && !t.completed ? ' · stopped early' : ''}</p></div>` : `
+      ${w.items.map((it, idx) => { const x = d.byId.get(it.exerciseId); if (!x) return '';
+        return `<section class="card hx" data-idx="${idx}"><div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>
+          <div class="sets">${it.sets.map((s, i) => setRow(it, x, s, i)).join('')}</div>
+          <div class="box-actions"><button class="btn ghost" data-addset>+ Add set</button><button class="btn ghost" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}>Remove last set</button><button class="btn ghost" data-rmex>Remove exercise</button></div></section>`; }).join('')}
+      ${w.items.length ? '' : '<p class="muted">No exercises yet.</p>'}
+      <button class="btn ghost full" id="h-add">+ Add exercise</button>
+      <p class="muted small">How did it feel?</p><div class="chips" id="h-feel">${['Easy', 'Good', 'Hard'].map(f => `<button class="chip${w.feel === f ? ' on' : ''}" data-f="${f}">${f}</button>`).join('')}</div>`}
+      <button class="linkbtn danger" id="h-del">Delete this workout</button></div>`;
+    wire();
+  }
+  function wire() {
+    const $ = s => view.querySelector(s);
+    $('#h-name').oninput = e => { w.name = e.target.value.trim() || 'Workout'; save(); };
+    $('#h-date').onchange = e => {
+      if (!e.target.value) return;
+      const old = new Date(w.startedAt), [y, m, dd] = e.target.value.split('-').map(Number);
+      const len = w.finishedAt - w.startedAt;
+      const nd = new Date(y, m - 1, dd, old.getHours(), old.getMinutes());
+      w.startedAt = nd.getTime(); w.finishedAt = w.startedAt + len; if (w.lastSetAt) w.lastSetAt = w.finishedAt; save();
+    };
+    $('#h-min').oninput = e => { const v = Math.max(1, Math.min(600, parseInt(e.target.value, 10) || 0)); if (!v) return; w.finishedAt = w.startedAt + v * 60000; if (w.lastSetAt) w.lastSetAt = w.finishedAt; save(); };
+    $('#h-del').onclick = async e => {
+      if (Date.now() < delArm) { await db.remove('workouts', w.id); location.hash = '#/history'; return; }
+      delArm = Date.now() + 3000; e.target.textContent = 'Tap again to delete for good';
+    };
+    if (isTimer) return;
+    view.querySelectorAll('.hx').forEach(box => {
+      const it = w.items[+box.dataset.idx];
+      box.addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; it.sets[+e.target.dataset.i][f] = e.target.value; save(); });
+      box.addEventListener('click', async e => {
+        const tk = e.target.closest('[data-tick]');
+        if (tk) { const s = it.sets[+tk.dataset.tick]; s.done = !s.done; await save(); return draw(); }
+        if (e.target.closest('[data-addset]')) { const p = it.sets[it.sets.length - 1] || {}; it.sets.push({ kg: p.kg ?? '', reps: p.reps ?? '', sec: p.sec ?? '', done: true }); await save(); return draw(); }
+        if (e.target.closest('[data-rmset]')) { if (it.sets.length > 1) it.sets.pop(); await save(); return draw(); }
+        if (e.target.closest('[data-rmex]')) { w.items.splice(+box.dataset.idx, 1); await save(); return draw(); }
+      });
+    });
+    $('#h-add').onclick = () => workout.openPicker(d, async x => {
+      w.items.push({ exerciseId: x.id, sets: [1, 2, 3].map(() => ({ kg: '', reps: '', sec: '', done: true })) });
+      await save(); draw();
+    });
+    $('#h-feel').onclick = async e => { const b = e.target.closest('.chip'); if (!b) return; w.feel = w.feel === b.dataset.f ? '' : b.dataset.f; await save(); draw(); };
+  }
+  draw();
+}

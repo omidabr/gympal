@@ -267,3 +267,12 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .ie-l .search{margin-top:4px;color:var(--text)}
 .ie-acts{display:flex;gap:8px;margin-top:16px}
 .ie-acts .btn{flex:1;padding:0 8px;font-size:14px}
+/* history */
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:8px 0}
+.hrow div{display:flex;flex-direction:column}
+.hrow .chev{font-size:26px;color:var(--muted);font-style:normal}
+.hmeta{display:flex;gap:10px;margin:4px 0 8px}
+.hmeta label{flex:1;color:var(--muted);font-size:14px}
+.hmeta .search{margin-top:4px;color:var(--text)}
+.hx-head{margin-bottom:6px}
+.hx-head a{text-decoration:none}

@@ -8,24 +8,24 @@ import * as today from './screens/today.js';
 import * as timer from './screens/timer.js';
 import * as interval from './screens/interval.js';
 import * as planedit from './screens/planedit.js';
+import * as history from './screens/history.js';
 import * as rest from './ui/rest.js';
 import * as data from './data.js';
 
 const view = document.getElementById('view');
 const tabs = [...document.querySelectorAll('.tabbar a')];
 
-/* ---------- screens (the real ones arrive in the next steps) ---------- */
-const screens = {
-  history() { return soon('History', 'Your finished workouts will show up here.'); },
-};
-function soon(title, text) {
-  return `<h1>${title}</h1><div class="empty"><div class="big">🚧</div><p class="muted">${text}</p></div>`;
-}
-
+// Routes run one at a time and the newest request always wins, so a slow screen can never draw over a newer one.
+let routing = false, again = false;
 async function route() {
+  if (routing) { again = true; return; }
+  routing = true;
+  try { do { again = false; await draw(); } while (again); } finally { routing = false; }
+}
+async function draw() {
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (screens[name] || name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan'].includes(name)) ? name : 'today';
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history'].includes(name)) ? name : 'today';
   const tab = page === 'ex' ? 'exercises' : page === 'plan' ? 'plans' : (page === 'settings' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   if (page !== 'workout') workout.leave();
   if (page !== 'timer') timer.leave();
@@ -38,8 +38,8 @@ async function route() {
   else if (page === 'timer') await timer.render(view);
   else if (page === 'interval') await interval.render(view, parts[1]);
   else if (page === 'plan') await planedit.render(view, decodeURIComponent(parts[1] || ''));
+  else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'today') await today.render(view);
-  else view.innerHTML = await screens[page]();
   const fin = document.getElementById('fin-at');
   if (fin) fin.onclick = async () => { const a = await workout.getActive(); if (a && a.lastSetAt) { await workout.finishAt(a, a.lastSetAt); route(); } };
   document.title = (page === 'today') ? 'GymPal' : 'GymPal · ' + page[0].toUpperCase() + page.slice(1);
