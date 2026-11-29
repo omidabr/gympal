@@ -69,7 +69,8 @@ const fmtTime = ms => {
   const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0');
 };
-export const elapsed = w => fmtTime(Date.now() - w.startedAt);
+// the clock waits until there is at least one exercise
+export const elapsed = w => w.items.length ? fmtTime(Date.now() - w.startedAt) : '0:00';
 
 // last finished workout that has done sets for this exercise
 async function lastSets(exerciseId, exceptId) {
@@ -126,7 +127,7 @@ export async function render(view, nav) {
   }
 
   function boxesHTML() {
-    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>+ Add exercise</b> to start.</div>';
+    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>+ Add exercise</b>. The timer starts when you add your first one.</div>';
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
       const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
@@ -194,6 +195,7 @@ export async function render(view, nav) {
     lastCache.set(x.id, last);
     const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
     const sets = last ? last.map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false })) : [blank(), blank(), blank()];
+    if (!w.items.length && !w.lastSetAt) w.startedAt = Date.now();
     w.items.push({ exerciseId: x.id, sets });
     openIdx = w.items.length - 1;
     await save(); paint();
