@@ -58,9 +58,9 @@ export async function render(view, keep) {
       const lastIdx = lastDone ? plan.days.findIndex(x => x.name === lastDone.name) : -1;
       const sel = Number.isInteger(+view.dataset.day) && view.dataset.day !== '' ? +view.dataset.day : (lastIdx + 1) % plan.days.length;
       const day = plan.days[sel] || plan.days[0];
-      main = `<div class="card next" id="next"><span class="muted small">Up next · ${esc(plan.name)}</span>
-        <b class="big-name">${esc(day.name)}</b>
-        <span class="muted">${day.items.length} exercises · about ${minutes(day)} min</span>
+      main = `<div class="card next" id="next"><a class="next-link" href="#/plans/${esc(plan.id)}/${plan.days.indexOf(day)}"><span class="muted small">Up next · ${esc(plan.name)}</span>
+          <b class="big-name">${esc(day.name)}</b>
+          <span class="muted">${day.items.length} exercises · about ${minutes(day)} min</span><i class="chev" aria-hidden="true">›</i></a>
         <button class="btn full" id="go" data-day="${plan.days.indexOf(day)}">Start workout</button>
         ${plan.days.length > 1 ? `<div class="chips">${plan.days.map((x, i) => `<button class="chip${x === day ? ' on' : ''}" data-pick="${i}">${esc(x.name.split('·')[0].trim())}</button>`).join('')}</div>` : ''}
         <a class="small" href="#/plans">Change plan</a></div>`;

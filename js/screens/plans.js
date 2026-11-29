@@ -18,7 +18,13 @@ export async function render(view) {
         : `<button class="btn full" data-start="${esc(p.id)}:${di}">Start this day</button>`}</div></details>`;
   view.innerHTML = `<div id="plans"><h1>Plans</h1>
     <p class="muted">Example plans to look at and start. Making and editing your own plans comes next.</p>
-    ${plans.map(p => `<section class="card"><b>${esc(p.name)}</b><p class="muted small">${esc(p.note)}</p><button class="chip${mine === p.id ? ' on' : ''}" data-mine="${esc(p.id)}">${mine === p.id ? 'My plan ✓' : 'Use as my plan'}</button>${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</section>`).join('')}</div>`;
+    ${plans.map(p => `<section class="card" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b><p class="muted small">${esc(p.note)}</p><button class="chip${mine === p.id ? ' on' : ''}" data-mine="${esc(p.id)}">${mine === p.id ? 'My plan ✓' : 'Use as my plan'}</button>${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</section>`).join('')}</div>`;
+  const [, hp, hd] = location.hash.replace(/^#\//, '').split('/');
+  if (hp) {
+    const sec = [...view.querySelectorAll('[data-plan]')].find(x => x.dataset.plan === hp);
+    const det = sec && sec.querySelectorAll('details')[+hd || 0];
+    if (det) { det.open = true; sec.scrollIntoView(); }
+  }
   view.querySelector('#plans').addEventListener('click', async e => {
     const m = e.target.closest('[data-mine]');
     if (m) { await db.setSetting('myPlan', m.dataset.mine === mine ? null : m.dataset.mine); return render(view); }
