@@ -58,7 +58,7 @@ export function search(data, opts) {
       }
     }
     if (opts.group && x.groupsMain.has(opts.group)) score += 2;
-    if (x.curated) score += 4;
+    if (x.curated) score += 10;
     out.push({ x, score });
   }
   out.sort((a, b) => b.score - a.score || a.x.name.localeCompare(b.x.name));

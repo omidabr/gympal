@@ -2,6 +2,7 @@ import * as db from './db.js';
 import * as library from './screens/library.js';
 import * as settings from './screens/settings.js';
 import * as exercise from './screens/exercise.js';
+import * as workout from './screens/workout.js';
 import * as data from './data.js';
 
 const view = document.getElementById('view');
@@ -9,10 +10,16 @@ const tabs = [...document.querySelectorAll('.tabbar a')];
 
 /* ---------- screens (the real ones arrive in the next steps) ---------- */
 const screens = {
-  today() {
+  async today() {
+    const w = await workout.getActive();
+    const flash = workout.takeFlash();
+    const sm = w ? workout.summary(w) : null;
+    const card = w
+      ? `<a class="card cont" href="#/workout"><b>Continue workout</b><span class="muted">${workout.elapsed(w)} · ${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}</span><span class="btn full">Continue</span></a>`
+      : `<p class="muted">What are you doing today? Tap the <b>+</b> to start.</p>
+         <div class="card"><b>Welcome to GymPal</b><p class="muted">A free gym guide. No ads, no account, your data stays on your phone.</p></div>`;
     return `<a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a><h1>Today</h1>
-      <p class="muted">What are you doing today? Tap the <b>+</b> to start.</p>
-      <div class="card"><b>Welcome to GymPal</b><p class="muted">A free gym guide. No ads, no account, your data stays on your phone.</p></div>`;
+      ${flash ? `<p class="toast" role="status">${flash} ✓</p>` : ''}${card}`;
   },
   plans() { return soon('Plans', 'Plans are coming in a later step.'); },
   history() { return soon('History', 'Your finished workouts will show up here.'); },
@@ -24,12 +31,14 @@ function soon(title, text) {
 async function route() {
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (screens[name] || ['exercises', 'ex', 'settings'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : page === 'settings' ? 'today' : page;
+  const page = (screens[name] || ['exercises', 'ex', 'settings', 'workout'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' ? 'exercises' : (page === 'settings' || page === 'workout') ? 'today' : page;
+  if (page !== 'workout') workout.leave();
   if (page === 'exercises') await library.render(view);
   else if (page === 'settings') await settings.render(view);
   else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''));
-  else view.innerHTML = screens[page]();
+  else if (page === 'workout') await workout.render(view);
+  else view.innerHTML = await screens[page]();
   document.title = (page === 'today') ? 'GymPal' : 'GymPal · ' + page[0].toUpperCase() + page.slice(1);
   tabs.forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closeSheet();
@@ -41,10 +50,15 @@ addEventListener('hashchange', route);
 const plus = document.getElementById('plus');
 const sheet = document.getElementById('sheet');
 const scrim = document.getElementById('scrim');
-function openSheet() { sheet.hidden = scrim.hidden = false; plus.setAttribute('aria-expanded', 'true'); }
+async function openSheet() {
+  const a = await workout.getActive();
+  document.getElementById('free-label').textContent = a ? 'Continue workout' : 'Free workout';
+  sheet.hidden = scrim.hidden = false; plus.setAttribute('aria-expanded', 'true');
+}
 function closeSheet() { sheet.hidden = scrim.hidden = true; plus.setAttribute('aria-expanded', 'false'); }
 plus.addEventListener('click', () => sheet.hidden ? openSheet() : closeSheet());
 scrim.addEventListener('click', closeSheet);
+document.getElementById('free-start').addEventListener('click', async () => { await workout.startFree(); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 /* ---------- storage + iPhone banner ---------- */
