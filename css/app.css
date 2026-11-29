@@ -276,3 +276,8 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .hmeta .search{margin-top:4px;color:var(--text)}
 .hx-head{margin-bottom:6px}
 .hx-head a{text-decoration:none}
+/* backup + share */
+.pi{display:flex;flex-direction:column;min-height:56px;justify-content:center;padding-left:30px;position:relative}
+.pi::before{content:counter(pi);position:absolute;left:0;color:var(--muted)}
+.pi small{color:var(--muted)}
+#pe-share-msg .search{margin-top:6px}
