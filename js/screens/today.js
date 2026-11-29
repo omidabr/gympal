@@ -32,7 +32,7 @@ export async function render(view, keep) {
   if (!keep) view.dataset.day = '';
   const [w, flash, plans, myPlan, all, d] = await Promise.all([
     workout.getActive(), Promise.resolve(workout.takeFlash()),
-    fetch('./data/example-plans.json').then(r => r.json()), db.getSetting('myPlan', null),
+    fetch('./data/example-plans.json').then(r => r.json()), db.getSetting('myPlan', undefined),
     db.getAll('workouts'), data.load(),
   ]);
   const fin = all.filter(x => x.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
@@ -52,17 +52,15 @@ export async function render(view, keep) {
            <a class="btn ghost full" href="#/workout">Continue workout</a></div>`
       : `<a class="card cont" href="#/workout"><b>Continue workout</b><span class="muted">${workout.elapsed(w)} · ${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}</span><span class="btn full">Continue</span></a>`;
   } else {
-    const plan = plans.find(p => p.id === myPlan);
+    const plan = plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan));
     if (plan) {
       const lastDone = fin.find(x => x.planId === plan.id);
       const lastIdx = lastDone ? plan.days.findIndex(x => x.name === lastDone.name) : -1;
       const sel = Number.isInteger(+view.dataset.day) && view.dataset.day !== '' ? +view.dataset.day : (lastIdx + 1) % plan.days.length;
       const day = plan.days[sel] || plan.days[0];
-      const names = day.items.map(it => d.byId.get(it.id)).filter(Boolean).map(x => x.name);
-      main = `<div class="card next" id="next"><span class="muted small">Up next · ${esc(plan.name)}</span>
-        <b class="big-name">${esc(day.name)}</b>
-        <span class="muted">${day.items.length} exercises · about ${minutes(day)} min</span>
-        <p class="small next-list">${names.slice(0, 3).map(esc).join(', ')}${names.length > 3 ? ' and ' + (names.length - 3) + ' more' : ''}</p>
+      main = `<div class="card next" id="next"><a class="next-link" href="#/plans/${esc(plan.id)}/${plan.days.indexOf(day)}"><span class="muted small">Up next · ${esc(plan.name)}</span>
+          <b class="big-name">${esc(day.name)}</b>
+          <span class="muted">${day.items.length} exercises · about ${minutes(day)} min</span><i class="chev" aria-hidden="true">›</i></a>
         <button class="btn full" id="go" data-day="${plan.days.indexOf(day)}">Start workout</button>
         ${plan.days.length > 1 ? `<div class="chips">${plan.days.map((x, i) => `<button class="chip${x === day ? ' on' : ''}" data-pick="${i}">${esc(x.name.split('·')[0].trim())}</button>`).join('')}</div>` : ''}
         <a class="small" href="#/plans">Change plan</a></div>`;
@@ -84,12 +82,12 @@ export async function render(view, keep) {
 
   view.innerHTML = `<a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
     <h1>${hello}</h1><p class="muted today-date">${esc(date)}</p>
-    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${main}${w || !(plans.find(p => p.id === myPlan)) ? '' : lastLine}`;
+    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${main}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}`;
 
   const go = async fn => { rest.unlock(); await fn(); location.hash = '#/workout'; };
   view.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { view.dataset.day = b.dataset.pick; render(view, true); });
   const goBtn = view.querySelector('#go');
-  if (goBtn) goBtn.onclick = () => { const plan = plans.find(p => p.id === myPlan); go(() => workout.startFromPlan(plan, plan.days[+goBtn.dataset.day])); view.dataset.day = ''; };
+  if (goBtn) goBtn.onclick = () => { const plan = plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan)); go(() => workout.startFromPlan(plan, plan.days[+goBtn.dataset.day])); view.dataset.day = ''; };
   const free = view.querySelector('#free');
   if (free) free.onclick = () => go(() => workout.startFree());
   view.querySelectorAll('[data-repeat]').forEach(b => b.onclick = () => go(() => workout.startFromWorkout(all.find(x => x.id === b.dataset.repeat))));
