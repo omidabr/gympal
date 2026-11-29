@@ -23,6 +23,18 @@
     "chest machine": ["Machine_Bench_Press", "Butterfly"],
     "row machine": ["Seated_Cable_Rows"],
     "leg machine": ["Leg_Press", "Leg_Extensions", "Seated_Leg_Curl"],
-    "ab machine": ["Ab_Crunch_Machine"]
+    "ab machine": ["Ab_Crunch_Machine"],
+    "donkey kick": ["Glute_Kickback"],
+    "diamond push": ["Push-Ups_-_Close_Triceps_Position"],
+    "ab wheel": ["Ab_Roller"],
+    "battle rope": ["Battling_Ropes"],
+    "battling rope": ["Battling_Ropes"],
+    "woodchop": ["Standing_Cable_Wood_Chop"],
+    "wood chop": ["Standing_Cable_Wood_Chop"],
+    "air squat": ["Bodyweight_Squat"],
+    "bodyweight squat": ["Bodyweight_Squat"],
+    "pull up": ["Pullups"],
+    "pullup": ["Pullups"],
+    "hip flexor stretch": ["Kneeling_Hip_Flexor"]
   }
 }

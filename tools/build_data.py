@@ -9,11 +9,15 @@ The app itself never needs this script.
 """
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from curated_src import C, PLANS
+from curated_src import C, PLANS, EXTRA
 
 src = sys.argv[1] if len(sys.argv) > 1 else 'free-exercise-db'
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 db = json.load(open(os.path.join(src, 'dist', 'exercises.json')))
+# exercises that are not in free-exercise-db (written by hand, no photos yet)
+for i, k in EXTRA.items():
+    db.append({'id': i, 'name': k['n'], 'equipment': k['eq'], 'level': k['level'], 'category': k['cat'], 'mechanic': k['mech'],
+               'force': None, 'primaryMuscles': [], 'secondaryMuscles': [], 'instructions': k['steps'], 'images': []})
 byid = {e['id']: e for e in db}
 
 EQ = {'barbell': 'Barbell', 'dumbbell': 'Dumbbell', 'cable': 'Cable', 'machine': 'Machine',

@@ -10,6 +10,15 @@ import * as interval from './screens/interval.js';
 import * as planedit from './screens/planedit.js';
 import * as history from './screens/history.js';
 import * as importplan from './screens/importplan.js';
+
+// Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
+document.addEventListener('error', e => {
+  const im = e.target;
+  if (im && im.tagName === 'IMG' && im.src.includes('/img/ex/') && !im.dataset.nophoto) {
+    im.dataset.nophoto = '1';
+    im.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  }
+}, true);
 import * as rest from './ui/rest.js';
 import * as data from './data.js';
 
