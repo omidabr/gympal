@@ -216,3 +216,32 @@ h2.small{font-size:14px;margin:18px 0 0}
 .laps{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .laps li{display:flex;align-items:baseline;gap:12px;min-height:48px;align-items:center;border-bottom:1px solid var(--line)}
 .laps li span{color:var(--muted);flex:1}
+/* interval timers */
+a.tile{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.stp{display:flex;align-items:center;gap:10px;min-height:64px;border-bottom:1px solid var(--line)}
+.stp span{flex:1}
+.stp b{min-width:76px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
+.stp-b{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:26px;cursor:pointer}
+.itotal{text-align:center;font-weight:600;margin:16px 0 6px}
+.voice{display:flex;gap:10px;align-items:center;min-height:48px;margin:6px 0}
+.voice input{width:22px;height:22px}
+.btn.big{min-height:60px;font-size:20px}
+.irun{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 16px calc(var(--safe-b) + 20px);text-align:center}
+.irun.work{background:#000;color:#fff}
+.irun.rest{background:#fff;color:#000}
+.irun.prep{background:#333;color:#fff}
+.i-top{display:flex;flex-direction:column;gap:2px;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.i-top #i-sub{font-size:16px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.8;min-height:22px}
+.i-time{font-size:min(36vw,170px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.i-next{font-size:18px;opacity:.8;min-height:26px}
+.i-count{display:flex;align-items:center;gap:16px;margin:10px 0}
+.i-count div{display:flex;flex-direction:column;min-width:90px}
+.i-count b{font-size:56px;line-height:1}
+.i-btn{min-height:56px;min-width:96px;padding:0 20px;border-radius:14px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.i-btn.pri{background:currentColor}
+.irun.work .i-btn.pri{background:#fff;color:#000}
+.irun.prep .i-btn.pri{background:#fff;color:#000}
+.irun.rest .i-btn.pri{background:#000;color:#fff}
+.i-finish{width:100%;max-width:360px;min-height:72px;font-size:24px}
+.i-bar{display:flex;gap:12px;margin-top:12px}
+.i-foot{font-size:14px;opacity:.7;min-height:18px}
