@@ -1,0 +1,139 @@
+# GymPal — design and decisions
+
+Copied from the claude.ai "Exercise" project doc (`claude/app-for-friends.md`, Nov 29, 2026). **From now on this file in the repo is the master copy.** Decisions made elsewhere get pasted in here.
+
+## Build setup (decided Nov 29)
+- App name on the Home Screen: **GymPal**
+- New repo **`omidabr/gympal`**, GitHub Pages → https://omidabr.github.io/gympal/
+- Omid's old app `omidabr/gym-plan` stays untouched and in use until GymPal v1 works
+- Plain HTML/JS/CSS files, no build step (Omid edits on the GitHub website)
+- Data in IndexedDB named `gympal`; never touch gym-plan's `omid…` localStorage keys (same origin); later read them once to import Omid's plan and logs
+- First push = preview for Omid only: build steps 1–3; then a version for friends
+- Rules for working in the repo: see `CLAUDE.md`
+
+## Purpose
+Not a suggestion/coach app. A gym companion that works two ways, equally well:
+1. For people who have a plan: build it in the app and follow it in the gym.
+2. For people who decide on the spot: open the app, pick what to do right now (free workout or a timer like Tabata), add exercises, start. No plan needed.
+Mostly for beginners. Every exercise comes with a guide, muscles worked, alternatives, safety notes and other useful info.
+
+## Visual style (chosen Nov 29)
+Black and white, minimal — like the sketches: white surfaces, thin grey borders, black text and black primary button, grey for secondary text. Colour only where it carries meaning (green check for done sets, amber for safety warnings). Must work in dark mode too (inverted).
+
+## Navigation (Nov 29)
+Bottom bar for everyone: Today · Exercises · ( + ) · Plans · History.
+- The "+" is a round black button in the middle, slightly bigger and raised; it's the main action and reachable from every screen. It rotates to "×" while the sheet is open.
+- Tap "+" → "Start now" sheet slides up. Header: "Start now" title on the left, a big black "Timer" button (alarm icon) on the right — opens the general timer in one tap. Below: Today's plan (only if the user has a plan) · Free workout · Interval timers grid (Tabata, AMRAP, EMOM, For time, Mix, Saved).
+- No separate Timers tab and no Quick start button on Home (replaced by the "+").
+
+## Design principle
+Clean, not messy, and never restrictive (nothing blocks the user from seeing or doing anything). On each screen only the most important things are visible; everything else is one tap away (collapsible sections, sheets) or further down the page.
+- Home, first time (proposed): short welcome line + choices (Start a workout now / Create your plan / Import a friend's plan) + small "Just browse exercises" link.
+- Home with a plan: date + greeting; week strip; "Today" card (day name, items + estimated time, first 3 names "+N more", Start workout, small "Short version" link); one muted line with the last workout. Rest day → card shows next training day. Unfinished workout → "Continue workout".
+- Home without a plan: greeting + "What are you doing today?" pointing to the "+"; "Recent" list of the last few quick workouts/timers (tap to repeat); small "Make a plan" link.
+- Exercise page (example built: Romanian deadlift, Nov 29): top bar (back · "1 of 4" · bookmark); start/end photos; dots; name; main muscles line; grey line with equipment · level · type; 3 key cues in a grey box; my note. Collapsed: Steps, Common mistakes, Safety (amber icon), Setup tips, Muscles worked (levels + body map), My history.
+- Alternatives (corrected Nov 29): NO list of alternatives. The whole exercise page swipes sideways: swipe right → the full page of a similar exercise (e.g. Dumbbell lateral raise → Cable lateral raise → Machine lateral raise → Lean-away lateral raise). About 3 alternatives per exercise, ordered most similar first. Only small dots show that more pages exist.
+- Plan editor: one line per item; "+ Add" offers Exercise / Timer / Warm-up item; tap a line to edit details; weekly sets panel collapsed.
+- Library: search + a few filter chips; result = thumbnail, name, main muscle.
+- Advanced fields hidden unless advanced mode is on.
+
+## Muscle involvement (decided Nov 29)
+- NO percentages. The % shares in Omid's old app were Claude's estimates, not measured values; there's no scientific way to split an exercise into exact muscle percentages (EMG measures electrical activity, not work or growth, and varies by study, technique, load, person).
+- Instead 3 levels: Main (●●●, darkest on body map), Secondary (●●, medium), Minor (●, light). Example RDL: Main = Hamstrings, Glutes (max); Secondary = Back (lower); Minor = Forearms (grip).
+- Body map: proper front + back outline, muscles shaded by level.
+- Weekly sets per muscle (plan editor): Main = 1 set, Secondary = ½ set, Minor = not counted; labelled as an estimate.
+
+## Start now sheet (from the "+")
+- Header button "Timer" (next to the title) — general timer, not tied to any exercise: Countdown (set min:sec, ±30 s, beeps at zero) and Stopwatch (counts up, Lap button), switched with a toggle at the top. No setup, no logging.
+- Today's plan — opens today's planned workout (only shown if a plan exists)
+- Free workout — empty workout page; add exercises from the library as you go (same boxes, sets, alternatives, rest timer)
+- Interval timers: Tabata / AMRAP / EMOM / For time / Mix — setup screen, add exercises from the library (optional), Start
+- Saved — favourite setups, one tap to start
+After finishing (workouts and interval timers): saved to History; option "Save as favourite"; option "Add to a plan" later.
+
+## Workout page (revised Nov 29 — replaces the step-by-step flow)
+One page showing the whole day, nothing blocked:
+- Top: day name, elapsed timer, "X of 8 done".
+- Warm-up box first, marked "optional", collapsed; tap to open the checklist and tick items. Skipping it blocks nothing.
+- Then one box per exercise, in plan order. Closed box = number, exercise name, target (sets × reps · rest) or "2 of 3 sets" while in progress; done = green check.
+- Supersets: two separate boxes joined by a small bracket on the left (A1/A2 labels); after ticking a set in one, the other opens so the user alternates; rest timer runs after the pair.
+- Tap a box → it opens in place (accordion, one open at a time). Open box: photo area that swipes sideways to alternatives (dots show position; the box title changes to the chosen alternative, for today only), "Last" line + Guide link, warm-up sets row (first exercise per muscle group), set rows pre-filled with last time's weight/reps, tick each set.
+- Timed sets (e.g. plank): the set row has its own countdown (tap start, beeps at the end).
+- Ticking a set starts a rest timer bar (Skip); when all sets of an exercise are ticked, the box closes and the next box opens automatically.
+- Timer boxes (e.g. "Core finisher · Tabata 8 × 20/10") can sit between exercise boxes; open → shows the exercises inside + Start timer.
+- Quiet "+ Add" line at the bottom: add an exercise or a timer for today only (plan unchanged).
+- Any box can be opened in any order. Finish workout button at the bottom → finish screen (time, sets, records, improvements vs last time, skipped exercises, optional "How did it feel?", Save).
+- Screen stays on; progress saved after every set; closing the app = "Continue workout" on Home.
+
+## Interval timers (requested Nov 29, inspired by the smartwod Timer app)
+- Types: AMRAP (minutes; optional multiple AMRAPs with rest between; tap counter for rounds), For time (count up, optional time cap, tap to finish), EMOM (every X min for N rounds), Tabata/intervals (rounds, work, rest, sets, rest between sets; total time shown), Mix (combine timers in a row). All free, no ads.
+- The general Timer (countdown + stopwatch) is separate: its own button in the Start now sheet header.
+- Extras over smartwod: timers can be blocks inside a plan day; optional exercises inside a timer (from the library) — running screen shows current exercise + "Next: …".
+- Presets: save favourite timers; notes.
+- Running screen: huge countdown; Work = black screen with white text, Rest = white screen (phase visible without colour); round/set counter; 3-2-1 beeps + vibration on Android (iPhone has no vibration — see "Timers on iPhone" below); Pause/End; screen stays on.
+- Black-and-white style, not smartwod's colours.
+- Where they live: the "+" button (spontaneous use, everyone); "+ Add → Timer" in the plan editor; "+ Add" at the bottom of any workout.
+
+## Additions from the app review (decided Nov 29)
+Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
+1. Offline photos (light version): the app, exercise data and photos of exercises in the user's plans + recently used are saved on the phone so guides work with weak gym signal. Invisible; only a grey "Saved for offline" line in Settings. Ask the browser for persistent storage; on iPhone show a gentle one-line banner if the app is opened in a Safari tab instead of from the Home Screen (Home Screen apps escape Safari's 7-day data deletion).
+2. Timers on iPhone (corrects the old "beeps + vibration" line): iPhone web apps can't vibrate and lose sound when locked or in the background. All timers (rest bar, interval, general) run on end times so they're correct after unlocking; on iPhone each phase change = full-screen flash (black/white invert) + beep; sound is unlocked by the first tap on Start; on iPhone one quiet line "Keep this screen open for beeps". Screen-on needs iOS 18.4+. No locked-phone "rest finished" alert (would need a push server).
+3. "First time?" line: when an exercise has no history, the open workout box shows one grey line — "First time? Start light – stop with 3–4 reps still in the tank." — with a "What?" link explaining reps in reserve in plain words. No weight number given (stays a guide, not a coach). Disappears after the first logged set.
+4. Easier/Harder tags: each alternative page shows a one-word tag beside the dots — Similar / Easier to learn / Harder / Machine (e.g. "EASIER TO LEARN · same main muscles"). Written for the ~150 curated exercises; auto-generated alternatives show no tag.
+5. Forgotten-workout guard + editing history: after 45 min with no ticked set, Home's card becomes "Still training? · Finish at <last set time>" (a suggestion, never an auto-close). Any workout in History can be edited (··· → Edit); "+ Log past workout" in History.
+6. Plate helper: under barbell weights a grey line "bar 20 + 10 each side"; tap to set bar weight (20/15/10 kg, EZ bar) and the plates the gym has. Barbell exercises only.
+7. Beginner example plans: next to Omid's plan, two labelled examples to copy and edit — "Full body A/B · 2–3 days · ~45 min" and "Machines only · 2 days". Reached via first-time Home → Create your plan → Start from an example.
+8. Beginner-word search: Library search understands everyday names ("pull-down thing", "pec machine", "butt", "abs"); one filter chip opens the body outline — tap a muscle to filter.
+9. "My gym" equipment: optional list of the gym's equipment in Settings + a "My gym" chip in the Library. Available equipment is sorted first in alternatives and Library; the rest stays under "Show all" (never hidden for good).
+10. Spoken cues: optional voice ("10 seconds", "Rest", "Next: jump squats") using the phone's built-in speech (works offline). ON by default for interval timers only; speaker toggle on the timer setup screen, choice remembered. The general Timer and the rest bar stay beeps only. Same iPhone background limits as point 2.
+
+## Deliberately not doing (decided Nov 29)
+- No social feed or public profiles (Hevy) — sharing stays plans-by-link with friends.
+- No recovery percentages or "strength scores" (Fitbod, Boostcamp Pro) — false precision, same reason as no muscle percentages.
+- No automatic weights or AI-built plans (Fitbod, Hevy Trainer) — the app is a guide, not a coach.
+- No large program library or tab-heavy navigation (JEFIT, Boostcamp) — a few trusted examples only.
+- No caps, ads or upsell prompts (Strong, Hevy, JEFIT, smartwod) — never limit the number of plans; never show any prompt (not even "rate us") during a workout.
+
+## Decisions
+- English only for now
+- Data: local-first (stored on each phone), built so sync can be added later
+- Users: mostly beginners; guided by default, "advanced" switch hides hints
+- Phones: Android + iPhone (iPhone users told to Add to Home Screen)
+- Start: the "+" button, blank plan, or edit an example plan (Omid's plan becomes the first one; plus two beginner examples, see Additions 7); no onboarding questionnaire
+- Exercise library: as many exercises as possible, with full details; photos are the hard part, so find a token-efficient source
+- Plan entry: simple sets (sets x rep range, rest, RIR, notes) + supersets in v1; per-set variations later
+- Warm-up: both a general checklist (optional) and auto-calculated warm-up sets (first exercise per muscle group; ticked, not logged)
+- Progression: show last time's numbers only (no weight suggestions)
+- Sharing: link/QR, shared as a copy, plans only
+- Backup: one-tap backup/restore file + reminder every 2 weeks
+- Omid's current app stays until v1 works; then import his plan and logs
+- Logging per set: 4 types — weight x reps, reps only (bodyweight), assisted weight x reps, time (+ cardio: minutes, distance/level); optional RIR and note, hidden by default
+- Muscles shown as group with the exact part in parentheses, e.g. "Shoulders (side delt)", "Chest (upper)"; involvement shown as 3 levels (see above), never percentages
+- Exercise page content: photos, muscle map, steps, 3 key form cues, common mistakes, safety notes (how it can cause harm / what to avoid), setup tips, level, equipment
+- Personal notes per exercise (e.g. machine settings): yes
+- Custom exercises: yes, kept simple for now (no own photos yet)
+
+## Exercise data source found
+- free-exercise-db (github.com/yuhonas/free-exercise-db): 876 exercises, JSON with instructions, primary/secondary muscles, equipment, level, mechanic, force; 873 have start + end photos (850x567). Downloadable straight from GitHub into the workspace (tested Nov 29). Photos also load via cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/<id>/0.jpg and 1.jpg.
+- Text data is Unlicense (public domain). Image origin is unknown per the maintainer — "use at your own risk". OK-ish for a small private group of friends; replace before any public/commercial release.
+- The database's primary/secondary muscle tags map to Main/Secondary; Minor and exact parts added by hand for the ~150 common exercises.
+- Muscle maps: generate from muscle tags with one body SVG (no per-exercise images).
+- Extra content (cues, mistakes, safety, setup, exact muscle parts, muscle levels, alternative order, Easier/Harder tags, search synonyms) written for the ~150 most common gym exercises in batches; the rest keep the database instructions and auto-generated alternatives.
+- Omid's old app (omidabr/gym-plan, read only) already has ~50 exercises with photos (`img/`), `exercise-library.js` and `ALTERNATIVES.md` — start the curated content from these.
+
+## Build order (v1)
+(Numbers in brackets = items from "Additions from the app review".)
+1. Exercise data pipeline + curated content
+   - incl. Easier/Harder tags on alternatives [4], search synonyms [8], equipment tags tidied for "My gym" [9], the two beginner example plans written as data [7]
+2. App shell (incl. bottom bar with "+") + Library + Exercise page
+   - incl. offline saving of app, data and plan/recent photos + persistent storage + iPhone Safari-tab banner [1]
+   - incl. beginner-word search + tap-a-muscle filter [8], "My gym" setting and Library chip [9], Easier/Harder tag shown beside the dots [4]
+3. Workout page + logging (works for planned days and Free workout)
+   - incl. rest bar on end times with iPhone flash + beep [2], "First time?" line [3], plate helper [6], forgotten-workout card on Home [5]
+   - **→ first push (preview for Omid) after steps 1–3**
+4. Start now sheet (incl. Timer button) + interval timers + general Timer
+   - incl. end-time timers, iPhone flash, sound unlock and "Keep this screen open" line [2]; spoken cues, on by default for interval timers [10]
+5. Plan editor
+   - incl. "Start from an example" with Omid's plan + the two beginner plans [7]
+6. History, backup, sharing; import Omid's plan and logs
+   - incl. edit past workouts and "+ Log past workout" [5]
