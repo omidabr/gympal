@@ -1,6 +1,8 @@
 // Free workout: one page with a box per exercise. Progress is saved after every change to a set.
 import * as data from '../data.js';
 import * as db from '../db.js';
+import * as rest from '../ui/rest.js';
+import * as plates from '../ui/plates.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -21,6 +23,11 @@ export async function startFree() {
   await db.put('workouts', w);
   await db.setSetting(ACTIVE, w.id);
   return w;
+}
+const hasBar = x => x.bar || x.eq === 'Barbell';
+
+export async function finishAt(w, ts) {
+  w.finishedAt = ts; await db.put('workouts', w); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
 }
 export const doneCount = it => it.sets.filter(s => s.done).length;
 export const itemDone = it => it.sets.length > 0 && doneCount(it) === it.sets.length;
@@ -54,6 +61,7 @@ export async function render(view, nav) {
   if (!w) { location.hash = '#/today'; return; }
   const d = await data.load();
   let openIdx = w.items.findIndex(it => !itemDone(it));
+  let plateCfg = await plates.load();
   const lastCache = new Map();
   for (const it of w.items) lastCache.set(it.exerciseId, await lastSets(it.exerciseId, w.id));
 
@@ -84,7 +92,7 @@ export async function render(view, nav) {
     return `<div class="set${done}"><span class="n">${i + 1}</span>
       ${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : ''}
       ${log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
-      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button></div>`;
+      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>${log === 'wr' && hasBar(x) ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(plates.line(s.kg, plateCfg) || (i === 0 ? 'bar and plates' : ''))}</button>` : ''}</div>`;
   }
 
   function boxesHTML() {
@@ -119,12 +127,13 @@ export async function render(view, nav) {
     const t = e.target;
     const op = t.closest('[data-open]');
     if (op) { const i = +op.dataset.open; openIdx = openIdx === i ? -1 : i; return paint(); }
+    if (t.closest('[data-pl]')) { return plates.openSheet(async () => { plateCfg = await plates.load(); paint(); }); }
     if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
     const tk = t.closest('[data-tick]');
     if (tk) {
       const it = itemOf(tk), s = it.sets[+tk.dataset.tick];
       s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
-      if (s.done) w.lastSetAt = Date.now();
+      if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(); }
       await save();
       if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
       return paint();
@@ -145,6 +154,7 @@ export async function render(view, nav) {
   $('#boxes').addEventListener('input', e => {
     const el = e.target.closest('.in'); if (!el) return;
     const it = itemOf(el); it.sets[+el.dataset.i][el.dataset.f] = el.value.replace(',', '.');
+    if (el.dataset.f === 'kg') { const pl = el.closest('.set').querySelector('.plates'); if (pl) pl.textContent = plates.line(el.value.replace(',', '.'), plateCfg) || (el.dataset.i === '0' ? 'bar and plates' : ''); }
     clearTimeout(render._t); render._t = setTimeout(save, 400);
   });
   addEventListener('pagehide', save, { once: true });
@@ -182,15 +192,14 @@ function finishScreen(view, w, save, d) {
   view.querySelector('#feel').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; feel = feel === b.dataset.f ? '' : b.dataset.f; view.querySelectorAll('#feel .chip').forEach(c => c.classList.toggle('on', c.dataset.f === feel)); });
   view.querySelector('#back').onclick = () => render(view);
   view.querySelector('#save').onclick = async () => {
-    w.finishedAt = w.lastSetAt || Date.now(); w.feel = feel;
-    await db.put('workouts', w); await db.setSetting(ACTIVE, null);
+    w.feel = feel; await finishAt(w, w.lastSetAt || Date.now());
     sessionStorageFlash('Workout saved');
-    releaseWake(); location.hash = '#/today';
+    location.hash = '#/today';
   };
   let sure = false;
   view.querySelector('#discard').onclick = async ev => {
     if (!sure) { sure = true; ev.target.textContent = 'Tap again to discard for good'; return; }
-    await db.remove('workouts', w.id); await db.setSetting(ACTIVE, null); releaseWake(); location.hash = '#/today';
+    await db.remove('workouts', w.id); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake(); location.hash = '#/today';
   };
 }
 let flash = '';

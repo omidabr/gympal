@@ -156,3 +156,23 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .stats b{font-size:26px}
 .picker{max-height:85vh;overflow:auto}
 .pk-list .pick{width:100%;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+
+/* rest bar, flash, plates */
+.restbar{position:fixed;left:0;right:0;bottom:calc(var(--tab-h) + var(--safe-b));z-index:34;max-width:640px;margin:0 auto;background:var(--primary);color:var(--on-primary);padding:8px 14px 10px;border-radius:14px 14px 0 0}
+.restbar[hidden]{display:none}
+.rb-main{display:flex;align-items:center;gap:10px}
+.rb-label{opacity:.7}
+.rb-time{font-size:26px;font-variant-numeric:tabular-nums;flex:1}
+.rb-btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.rb-btn.pri{background:var(--on-primary);color:var(--primary);border-color:var(--on-primary)}
+.rb-track{height:4px;background:rgba(128,128,128,.4);border-radius:2px;margin-top:6px;overflow:hidden}
+.rb-track i{display:block;height:100%;width:0;background:var(--on-primary)}
+.rb-note{font-size:12px;opacity:.7;margin-top:4px}
+.restbar.over{background:var(--ok);color:#fff}
+body.has-rest main{padding-bottom:calc(var(--tab-h) + var(--safe-b) + 110px)}
+.flash{position:fixed;inset:0;z-index:100;background:var(--text);opacity:0;pointer-events:none}
+.flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+.plates{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:0 0 0 38px;min-height:28px;text-align:left;cursor:pointer}
+.in-mini{width:52px;min-height:28px;margin-left:6px;border:0;border-bottom:1px solid var(--muted);background:transparent;color:inherit;font:inherit;text-align:center}
+.plates:empty{display:none}
