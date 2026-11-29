@@ -1,0 +1,67 @@
+// Backup and restore: one JSON file with your workouts, plans, notes and settings. Plain, readable, yours.
+import * as db from './db.js';
+
+const SKIP = new Set(['activeWorkout', 'restTimer', 'intervalRun', 'generalTimer', 'hideSafariBanner', 'lastBackup', 'backupSnooze']);
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+export async function exportData() {
+  const [workouts, plans, notes, settings] = await Promise.all(['workouts', 'plans', 'notes', 'settings'].map(s => db.getAll(s)));
+  return {
+    app: 'gympal', version: 1, exportedAt: Date.now(),
+    workouts: workouts.filter(w => w.finishedAt), plans, notes,
+    settings: settings.filter(s => !SKIP.has(s.id)),
+  };
+}
+
+// returns true if a file was saved or shared
+export async function download() {
+  const data = await exportData();
+  const name = 'gympal-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  const file = new File([JSON.stringify(data, null, 1)], name, { type: 'application/json' });
+  let done = false;
+  if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'GymPal backup' }); done = true; } catch (e) { if (e && e.name === 'AbortError') return false; }
+  }
+  if (!done) {
+    const url = URL.createObjectURL(file), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  await db.setSetting('lastBackup', Date.now());
+  return true;
+}
+
+// merge a backup file into this phone. Newer records win; nothing is deleted.
+export async function restore(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch (e) { throw new Error('This file is not a GymPal backup.'); }
+  if (!data || data.app !== 'gympal' || !Array.isArray(data.workouts)) throw new Error('This file is not a GymPal backup.');
+  const out = { workouts: 0, plans: 0, notes: 0, settings: 0, skipped: 0 };
+  for (const [store, key] of [['workouts', 'workouts'], ['plans', 'plans'], ['notes', 'notes']]) {
+    const have = new Map((await db.getAll(store)).map(r => [r.id, r]));
+    for (const r of data[key] || []) {
+      if (!r || typeof r.id !== 'string') continue;
+      if (store === 'workouts' && (!r.finishedAt || !Array.isArray(r.items))) continue;
+      if (store === 'plans' && !Array.isArray(r.days)) continue;
+      const mine = have.get(r.id);
+      if (mine && (mine.updatedAt || 0) >= (r.updatedAt || 0)) { out.skipped++; continue; }
+      await db.putRaw(store, r); out[store]++;
+    }
+  }
+  for (const s of data.settings || []) {
+    if (!s || typeof s.id !== 'string' || SKIP.has(s.id)) continue;
+    await db.putRaw('settings', s); out.settings++;
+  }
+  return out;
+}
+
+export const DAY = 24 * 3600 * 1000;
+// true when a reminder makes sense: some history, and no backup for 2 weeks
+export async function due() {
+  const [last, snooze, ws] = await Promise.all([db.getSetting('lastBackup', 0), db.getSetting('backupSnooze', 0), db.getAll('workouts')]);
+  const fin = ws.filter(w => w.finishedAt);
+  if (fin.length < 3 || Date.now() < snooze) return false;
+  const since = last || Math.min(...fin.map(w => w.startedAt));
+  return Date.now() - since > 14 * DAY;
+}
+export const snooze = () => db.setSetting('backupSnooze', Date.now() + 7 * DAY);

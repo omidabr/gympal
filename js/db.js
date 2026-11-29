@@ -35,6 +35,8 @@ export function put(store, obj) {
   obj.updatedAt = Date.now();
   return run(store, 'readwrite', s => s.put(obj)).then(() => obj);
 }
+// keeps the record exactly as given (used by Restore, so a restored record keeps its own updatedAt)
+export const putRaw = (store, obj) => run(store, 'readwrite', s => s.put(obj));
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 // settings are stored as {id:'key', value}

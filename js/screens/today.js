@@ -5,6 +5,7 @@ import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
 import * as interval from './interval.js';
 import * as pd from '../plans-data.js';
+import * as backup from '../backup.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -37,6 +38,7 @@ export async function render(view, keep) {
     pd.loadAll().then(x => x.all), db.getSetting('myPlan', undefined),
     db.getAll('workouts'), data.load(), interval.getRun(),
   ]);
+  const bk = await backup.due();
   const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -84,8 +86,10 @@ export async function render(view, keep) {
 
   view.innerHTML = `<a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
     <h1>${hello}</h1><p class="muted today-date">${esc(date)}</p>
-    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${irun && interval.TYPES[irun.type] ? `<a class="card cont" href="#/interval/${esc(irun.type)}"><b>${esc(interval.TYPES[irun.type].name)} timer is running</b><span class="btn full">Open timer</span></a>` : ''}${main}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}`;
+    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${irun && interval.TYPES[irun.type] ? `<a class="card cont" href="#/interval/${esc(irun.type)}"><b>${esc(interval.TYPES[irun.type].name)} timer is running</b><span class="btn full">Open timer</span></a>` : ''}${main}${bk ? '<div class="card" id="bk-card"><b>Back up your workouts</b><p class="muted small">It has been a while. A backup file keeps your history safe if you lose or change your phone.</p><button class="btn full" id="bk-go">Back up now</button><button class="linkbtn" id="bk-later">Not now</button></div>' : ''}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}`;
 
+  const bgo = view.querySelector('#bk-go');
+  if (bgo) { bgo.onclick = async () => { try { if (await backup.download()) render(view, true); } catch (e) {} }; view.querySelector('#bk-later').onclick = async () => { await backup.snooze(); render(view, true); }; }
   const go = async fn => { rest.unlock(); await fn(); location.hash = '#/workout'; };
   view.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { view.dataset.day = b.dataset.pick; render(view, true); });
   const goBtn = view.querySelector('#go');

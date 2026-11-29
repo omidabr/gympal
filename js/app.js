@@ -9,6 +9,7 @@ import * as timer from './screens/timer.js';
 import * as interval from './screens/interval.js';
 import * as planedit from './screens/planedit.js';
 import * as history from './screens/history.js';
+import * as importplan from './screens/importplan.js';
 import * as rest from './ui/rest.js';
 import * as data from './data.js';
 
@@ -25,8 +26,8 @@ async function route() {
 async function draw() {
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : page === 'plan' ? 'plans' : (page === 'settings' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : (page === 'settings' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   if (page !== 'workout') workout.leave();
   if (page !== 'timer') timer.leave();
   if (page !== 'interval') interval.leave();
@@ -38,6 +39,7 @@ async function draw() {
   else if (page === 'timer') await timer.render(view);
   else if (page === 'interval') await interval.render(view, parts[1]);
   else if (page === 'plan') await planedit.render(view, decodeURIComponent(parts[1] || ''));
+  else if (page === 'import') await importplan.render(view, parts[1] || '');
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'today') await today.render(view);
   const fin = document.getElementById('fin-at');

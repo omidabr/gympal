@@ -3,6 +3,7 @@ import * as data from '../data.js';
 import * as db from '../db.js';
 import * as pd from '../plans-data.js';
 import * as workout from './workout.js';
+import * as share from '../share.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const move = (arr, i, dir) => { const j = i + dir; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; };
@@ -28,6 +29,7 @@ export async function render(view, id) {
         <button class="btn ghost full" data-add="${di}">+ Add exercise</button>
         ${plan.days.length > 1 ? `<button class="linkbtn" data-ddel="${di}">Remove this day</button>` : ''}</section>`).join('')}
       <button class="btn ghost full" id="pe-addday">+ Add day</button>
+      <button class="btn ghost full" id="pe-share">Share this plan</button><p class="muted small" id="pe-share-msg" role="status"></p>
       <button class="btn full" id="pe-use">${chosen === plan.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
       <details class="sec"><summary>Sets per muscle each week</summary><div>${wk.length ? `<ul class="wk-list">${wk.map(([n, v]) => `<li><span>${esc(n)}</span><b>${Math.round(v * 10) / 10}</b></li>`).join('')}</ul>
         <p class="muted small">A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week.</p>` : '<p class="muted small">Add exercises to see this.</p>'}</div></details>
@@ -50,6 +52,12 @@ export async function render(view, id) {
     }));
     all$('[data-edit]').forEach(b => b.onclick = () => { const [di, ii] = b.dataset.edit.split(':').map(Number); editItem(di, ii); });
     $('#pe-addday').onclick = () => { plan.days.push({ name: 'Day ' + (plan.days.length + 1), items: [] }); save(); draw(); };
+    $('#pe-share').onclick = async () => {
+      const link = share.makeLink(plan), msg = $('#pe-share-msg');
+      try { if (navigator.share) { await navigator.share({ title: plan.name, text: 'My plan in GymPal: ' + plan.name, url: link }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(link); msg.textContent = 'Link copied. Send it to your friend: they get their own copy.'; }
+      catch (e) { msg.innerHTML = 'Copy this link and send it to your friend:<br><input class="search" readonly value="' + esc(link) + '" onfocus="this.select()">'; }
+    };
     $('#pe-use').onclick = async () => { await db.setSetting('myPlan', plan.id); render(view, id); };
     $('#pe-del').onclick = async e => {
       if (Date.now() < delArm) { await pd.remove(plan.id); location.hash = '#/plans'; return; }
