@@ -17,7 +17,7 @@ export function unlock() {
     if (ctx.state === 'suspended') ctx.resume();
   } catch (e) {}
 }
-function beep() {
+export function beep() {
   try {
     unlock(); if (!ctx) return;
     [0, 0.28].forEach(off => {
@@ -28,7 +28,7 @@ function beep() {
     });
   } catch (e) {}
 }
-function flash() {
+export function flash() {
   if (!flashEl) return;
   flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go');
 }
@@ -70,6 +70,13 @@ async function finish(left) {
     bar.classList.add('over'); bar.querySelector('#rb-time').textContent = 'Go';
     hideT = setTimeout(hide, 2500);
   } else hide();
+}
+
+// beep + vibrate (Android) or full-screen flash (iPhone); used by the timers
+export function signal(sound = true) {
+  els();
+  if (sound) beep();
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]); else flash();
 }
 
 export async function start(seconds) {
