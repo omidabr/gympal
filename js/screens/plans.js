@@ -1,0 +1,29 @@
+// Plans: for now a read-only list of example plans (yours first). The plan editor comes in a later step.
+import * as data from '../data.js';
+import * as workout from './workout.js';
+import * as rest from '../ui/rest.js';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export async function render(view) {
+  const [d, plans, active] = await Promise.all([data.load(), fetch('./data/example-plans.json').then(r => r.json()), workout.getActive()]);
+  const dayHTML = (p, day, di) => `<details class="sec day">
+      <summary>${esc(day.name)} <span class="muted small">· ${day.items.length} exercises</span></summary>
+      <div><ol class="plan-items">${day.items.map(it => {
+        const x = d.byId.get(it.id); if (!x) return '';
+        return `<li><a href="#/ex/${encodeURIComponent(it.id)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(it.reps.replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></a></li>`;
+      }).join('')}</ol>
+      ${active ? '<p class="muted small">You already have a workout open. Finish it first, then start this day.</p><a class="btn ghost full" href="#/workout">Continue workout</a>'
+        : `<button class="btn full" data-start="${esc(p.id)}:${di}">Start this day</button>`}</div></details>`;
+  view.innerHTML = `<div id="plans"><h1>Plans</h1>
+    <p class="muted">Example plans to look at and start. Making and editing your own plans comes next.</p>
+    ${plans.map(p => `<section class="card"><b>${esc(p.name)}</b><p class="muted small">${esc(p.note)}</p>${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</section>`).join('')}</div>`;
+  view.querySelector('#plans').addEventListener('click', async e => {
+    const b = e.target.closest('[data-start]'); if (!b) return;
+    const [pid, di] = b.dataset.start.split(':');
+    const plan = plans.find(p => p.id === pid);
+    rest.unlock();
+    await workout.startFromPlan(plan, plan.days[+di]);
+    location.hash = '#/workout';
+  });
+}

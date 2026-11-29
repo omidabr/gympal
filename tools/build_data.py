@@ -108,9 +108,13 @@ for p in PLANS:
     q = dict(id=p['id'], name=p['name'], note=p['note'], days=[])
     for d in p['days']:
         items = []
-        for i, s, r in d['items']:
+        for t in d['items']:
+            i, s, r = t[:3]
             if i not in ids_ok: raise SystemExit('bad plan id ' + i)
-            items.append({'id': i, 'sets': s, 'reps': r})
+            it = {'id': i, 'sets': s, 'reps': r}
+            if len(t) > 3 and t[3]: it['rest'] = t[3]
+            if len(t) > 4 and t[4]: it['note'] = t[4]
+            items.append(it)
         q['days'].append({'name': d['name'], 'items': items})
     plans.append(q)
 json.dump(plans, open(os.path.join(root, 'data', 'example-plans.json'), 'w'), indent=1)

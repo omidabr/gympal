@@ -1,5 +1,176 @@
 [
  {
+  "id": "omid-3day",
+  "name": "Omid's 3-day plan",
+  "note": "Monday upper, Wednesday lower, Friday upper-focused. Copied from the old gym-plan app (sets, reps and rest only; no weights).",
+  "days": [
+   {
+    "name": "Day 1 \u00b7 Monday \u00b7 Upper",
+    "items": [
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": 90
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 75
+     },
+     {
+      "id": "Seated_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 75
+     },
+     {
+      "id": "One-Arm_Dumbbell_Row",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 75,
+      "note": "per arm"
+     },
+     {
+      "id": "Butterfly",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": 60,
+      "note": "dumbbell fly or pec machine"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "Standing_Dumbbell_Triceps_Extension",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60,
+      "note": "overhead"
+     },
+     {
+      "id": "Hammer_Curls",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Day 2 \u00b7 Wednesday \u00b7 Lower",
+    "items": [
+     {
+      "id": "Stiff-Legged_Dumbbell_Deadlift",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": 90,
+      "note": "Romanian deadlift"
+     },
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": 90
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "Barbell_Hip_Thrust",
+      "sets": 2,
+      "reps": "8-12",
+      "rest": 75
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": 60,
+      "note": "light"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 4,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "Thigh_Abductor",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": 45,
+      "note": "machine or side-lying"
+     },
+     {
+      "id": "Thigh_Adductor",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": 45
+     }
+    ]
+   },
+   {
+    "name": "Day 3 \u00b7 Friday \u00b7 Upper focus",
+    "items": [
+     {
+      "id": "Dumbbell_Rear_Lunge",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": 90,
+      "note": "per leg"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 75
+     },
+     {
+      "id": "Chin-Up",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": 90,
+      "note": "assisted"
+     },
+     {
+      "id": "Lying_Dumbbell_Tricep_Extension",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60,
+      "note": "skull crusher"
+     },
+     {
+      "id": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": 60,
+      "note": "chest-supported rear delt fly"
+     },
+     {
+      "id": "Incline_Dumbbell_Curl",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60
+     },
+     {
+      "id": "Dead_Bug",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": 45,
+      "note": "core finisher"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "example-full-body",
   "name": "Full body A/B",
   "note": "2-3 days a week, about 45 minutes. Do A, then B, then A again next week.",
@@ -10,27 +181,32 @@
      {
       "id": "Leg_Press",
       "sets": 3,
-      "reps": "8-12"
+      "reps": "8-12",
+      "rest": 90
      },
      {
       "id": "Machine_Bench_Press",
       "sets": 3,
-      "reps": "8-12"
+      "reps": "8-12",
+      "rest": 90
      },
      {
       "id": "Wide-Grip_Lat_Pulldown",
       "sets": 3,
-      "reps": "8-12"
+      "reps": "8-12",
+      "rest": 90
      },
      {
       "id": "Machine_Shoulder_Military_Press",
       "sets": 2,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 75
      },
      {
       "id": "Plank",
       "sets": 2,
-      "reps": "20-40 s"
+      "reps": "20-40 s",
+      "rest": 45
      }
     ]
    },
@@ -40,27 +216,32 @@
      {
       "id": "Dumbbell_Squat_To_A_Bench",
       "sets": 3,
-      "reps": "8-12"
+      "reps": "8-12",
+      "rest": 90
      },
      {
       "id": "Dumbbell_Bench_Press",
       "sets": 3,
-      "reps": "8-12"
+      "reps": "8-12",
+      "rest": 90
      },
      {
       "id": "Seated_Cable_Rows",
       "sets": 3,
-      "reps": "8-12"
+      "reps": "8-12",
+      "rest": 90
      },
      {
       "id": "Stiff-Legged_Dumbbell_Deadlift",
       "sets": 2,
-      "reps": "8-12"
+      "reps": "8-12",
+      "rest": 90
      },
      {
       "id": "Side_Bridge",
       "sets": 2,
-      "reps": "15-30 s"
+      "reps": "15-30 s",
+      "rest": 45
      }
     ]
    }
@@ -77,27 +258,32 @@
      {
       "id": "Leg_Press",
       "sets": 3,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 90
      },
      {
       "id": "Machine_Bench_Press",
       "sets": 3,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 90
      },
      {
       "id": "Seated_Cable_Rows",
       "sets": 3,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 90
      },
      {
       "id": "Seated_Leg_Curl",
       "sets": 2,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 75
      },
      {
       "id": "Ab_Crunch_Machine",
       "sets": 2,
-      "reps": "12-15"
+      "reps": "12-15",
+      "rest": 60
      }
     ]
    },
@@ -107,27 +293,32 @@
      {
       "id": "Leg_Extensions",
       "sets": 3,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 75
      },
      {
       "id": "Machine_Shoulder_Military_Press",
       "sets": 3,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 75
      },
      {
       "id": "Wide-Grip_Lat_Pulldown",
       "sets": 3,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 90
      },
      {
       "id": "Seated_Calf_Raise",
       "sets": 2,
-      "reps": "12-15"
+      "reps": "12-15",
+      "rest": 60
      },
      {
       "id": "Triceps_Pushdown_-_Rope_Attachment",
       "sets": 2,
-      "reps": "10-12"
+      "reps": "10-12",
+      "rest": 60
      }
     ]
    }

@@ -176,3 +176,11 @@ body.has-rest main{padding-bottom:calc(var(--tab-h) + var(--safe-b) + 110px)}
 .plates{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:0 0 0 38px;min-height:28px;text-align:left;cursor:pointer}
 .in-mini{width:52px;min-height:28px;margin-left:6px;border:0;border-bottom:1px solid var(--muted);background:transparent;color:inherit;font:inherit;text-align:center}
 .plates:empty{display:none}
+
+/* plans */
+.day{border-top:1px solid var(--line)}
+.plan-items{list-style:none;margin:0 0 12px;padding:0;counter-reset:pi}
+.plan-items li{counter-increment:pi;border-bottom:1px solid var(--line)}
+.plan-items a{display:flex;flex-direction:column;min-height:56px;justify-content:center;text-decoration:none;color:inherit;padding-left:30px;position:relative}
+.plan-items a::before{content:counter(pi);position:absolute;left:0;color:var(--muted)}
+.plan-items small{color:var(--muted)}
