@@ -1,17 +1,17 @@
 // GymPal service worker: app files + data are saved for offline; photos are saved as you view them (light offline version).
 // Bump CACHE on every release that changes a cached file.
-const CACHE = 'gympal-v2';
+const CACHE = 'gympal-v4';
 const PHOTOS = 'gympal-photos-v1';
 const MAX_PHOTOS = 400;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
-  './js/app.js', './js/db.js', './js/data.js', './js/screens/library.js', './js/screens/settings.js', './js/ui/bodymap.js',
+  './js/app.js', './js/db.js', './js/data.js', './js/screens/library.js', './js/screens/settings.js', './js/screens/exercise.js', './js/ui/bodymap.js',
   './data/exercises.json', './data/synonyms.json', './data/example-plans.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== PHOTOS && k.startsWith('gympal')).map(k => caches.delete(k))))
@@ -38,11 +38,13 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  // app files: cache first, refresh in the background
+  // app files: network first, so an update shows up straight away.
+  // Saved copy if offline, or if the network takes more than 3 seconds.
   e.respondWith(caches.open(CACHE).then(async c => {
-    const hit = await c.match(req, { ignoreSearch: true });
-    const net = fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => null);
-    if (hit) { net.catch(() => {}); return hit; }
-    return (await net) || (req.mode === 'navigate' ? c.match('./index.html') : Response.error());
+    const fromCache = () => c.match(req, { ignoreSearch: true }).then(h => h || (req.mode === 'navigate' ? c.match('./index.html') : undefined));
+    const net = fetch(req, { cache: 'no-cache' }).then(res => { if (res.ok) c.put(req, res.clone()); return res; });
+    const slow = new Promise(r => setTimeout(r, 3000)).then(async () => (await fromCache()) || net);
+    try { return await Promise.race([net, slow]); }
+    catch (err) { return (await fromCache()) || Response.error(); }
   }));
 });

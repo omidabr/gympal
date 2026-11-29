@@ -4,13 +4,14 @@ import { bodyMapHTML } from '../ui/bodymap.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PAGE = 60;
-const state = { q: '', group: '', eq: '', mine: false, shown: PAGE, showAll: false };
+const state = { q: '', group: '', eq: '', mine: false, saved: false, shown: PAGE, showAll: false };
 let mineSet = null; // equipment the user has, or null = not set up yet
 
 export async function render(view) {
   const d = await data.load();
   const saved = await db.getSetting('myGym', null);
   mineSet = saved && saved.length ? new Set(saved) : null;
+  const bookmarks = new Set((await db.getSetting('bookmarks', [])) || []);
   view.innerHTML = `
     <div class="lib-head">
       <h1>Exercises</h1>
@@ -27,6 +28,7 @@ export async function render(view) {
   function chips() {
     const c = [];
     c.push(chip('mine', 'My gym', state.mine));
+    if (bookmarks.size) c.push(chip('saved', 'Saved', state.saved));
     c.push(chip('muscle', state.group ? data.GROUPS[state.group] + ' ✕' : 'Muscle', !!state.group));
     for (const e of ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']) c.push(chip('eq:' + e, e, state.eq === e));
     $('chips').innerHTML = c.join('');
@@ -39,6 +41,8 @@ export async function render(view) {
     if (k === 'mine') {
       if (!mineSet) { location.hash = '#/settings'; return; }
       state.mine = !state.mine;
+    } else if (k === 'saved') {
+      state.saved = !state.saved;
     } else if (k === 'muscle') {
       if (state.group) state.group = ''; else return openMuscleSheet();
     } else if (k.startsWith('eq:')) {
@@ -71,8 +75,9 @@ export async function render(view) {
   function update() {
     chips();
     const res = data.search(d, { q: state.q, group: state.group, eq: state.eq ? [state.eq] : null, mine: state.mine && mineSet ? mineSet : null });
+    if (state.saved) { res.list = res.list.filter(x => bookmarks.has(x.id)); res.rest = res.rest.filter(x => bookmarks.has(x.id)); }
     const shownList = state.showAll ? res.list.concat(res.rest) : res.list;
-    $('count').textContent = state.q || state.group || state.eq || state.mine ? shownList.length + ' found' : 'Common exercises first · ' + d.list.length + ' in total';
+    $('count').textContent = state.q || state.group || state.eq || state.mine || state.saved ? shownList.length + ' found' : 'Common exercises first · ' + d.list.length + ' in total';
     $('list').innerHTML = shownList.slice(0, state.shown).map(row).join('') || '<li class="empty muted">Nothing found. Try another word, or clear a filter.</li>';
     let more = '';
     if (shownList.length > state.shown) more += `<button class="btn ghost full" id="more-btn">Show more</button>`;

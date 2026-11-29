@@ -1,6 +1,7 @@
 import * as db from './db.js';
 import * as library from './screens/library.js';
 import * as settings from './screens/settings.js';
+import * as exercise from './screens/exercise.js';
 import * as data from './data.js';
 
 const view = document.getElementById('view');
@@ -27,18 +28,12 @@ async function route() {
   const tab = page === 'ex' ? 'exercises' : page === 'settings' ? 'today' : page;
   if (page === 'exercises') await library.render(view);
   else if (page === 'settings') await settings.render(view);
-  else if (page === 'ex') await exercisePlaceholder(decodeURIComponent(parts[1] || ''));
+  else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''));
   else view.innerHTML = screens[page]();
-  document.title = (page === 'today' || page === 'ex') ? 'GymPal' : 'GymPal · ' + page[0].toUpperCase() + page.slice(1);
+  document.title = (page === 'today') ? 'GymPal' : 'GymPal · ' + page[0].toUpperCase() + page.slice(1);
   tabs.forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closeSheet();
   window.scrollTo(0, 0);
-}
-async function exercisePlaceholder(id) {
-  const d = await data.load(); const x = d.byId.get(id);
-  view.innerHTML = x
-    ? `<p><a href="#/exercises" class="muted">‹ Exercises</a></p><h1>${x.name}</h1><p class="muted">${data.mainLine(x)} · ${x.eq}</p><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" style="width:100%;border-radius:12px"><div class="card muted">The full exercise page (cues, safety, alternatives) is the next step.</div>`
-    : '<p><a href="#/exercises">‹ Exercises</a></p><p>Exercise not found.</p>';
 }
 addEventListener('hashchange', route);
 
