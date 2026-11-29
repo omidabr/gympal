@@ -19,7 +19,7 @@ export async function startFree() {
   const existing = await getActive();
   if (existing) return existing;
   const now = Date.now();
-  const w = { id: db.uid(), type: 'free', name: 'Free workout', startedAt: now, finishedAt: null, lastSetAt: null, items: [] };
+  const w = { id: db.uid(), type: 'free', name: 'Free workout', startedAt: now, finishedAt: null, lastSetAt: null, items: [], waiting: true };
   await db.put('workouts', w);
   await db.setSetting(ACTIVE, w.id);
   return w;
@@ -69,7 +69,9 @@ const fmtTime = ms => {
   const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0');
 };
-export const elapsed = w => fmtTime(Date.now() - w.startedAt);
+// a free workout's clock waits until the person taps Start (or ticks a first set)
+export const elapsed = w => w.waiting ? '0:00' : fmtTime(Date.now() - w.startedAt);
+const begin = w => { if (w.waiting) { w.waiting = false; w.startedAt = Date.now(); } };
 
 // last finished workout that has done sets for this exercise
 async function lastSets(exerciseId, exceptId) {
@@ -101,6 +103,7 @@ export async function render(view, nav) {
     <div class="wk-top"><div><h1>${esc(w.name)}</h1><span class="muted" id="wk-time"></span> · <span class="muted" id="wk-done"></span></div></div>
     <div id="boxes"></div>
     <button class="btn ghost full" id="add">+ Add exercise</button>
+    <button class="btn full" id="begin" hidden>Start timer</button>
     <button class="btn full" id="finish">Finish workout</button>
     <p class="muted small center">Your sets are saved as you tick them. You can leave and come back any time.</p>
   </div>`;
@@ -126,7 +129,7 @@ export async function render(view, nav) {
   }
 
   function boxesHTML() {
-    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>+ Add exercise</b> to start.</div>';
+    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>+ Add exercise</b> and add all your exercises. Then start the timer.</div>';
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
       const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
@@ -148,7 +151,7 @@ export async function render(view, nav) {
         <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${idx + 1}</span><span class="nm">${esc(x.name)}</span>${status}</button>${body}</section>`;
     }).join('');
   }
-  function paint() { $('#boxes').innerHTML = boxesHTML(); tick(); }
+  function paint() { $('#boxes').innerHTML = boxesHTML(); $('#begin').hidden = !(w.waiting && w.items.length); tick(); }
   paint();
 
   const itemOf = el => w.items[+el.closest('.box').dataset.idx];
@@ -163,6 +166,7 @@ export async function render(view, nav) {
     if (tk) {
       const it = itemOf(tk), s = it.sets[+tk.dataset.tick];
       s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
+      if (s.done) begin(w);
       if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(it.rest || undefined); }
       await save();
       if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
@@ -200,7 +204,8 @@ export async function render(view, nav) {
     setTimeout(() => $('#boxes .box.open')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   }));
 
-  $('#finish').addEventListener('click', () => finishScreen(view, w, save, d));
+  $('#begin').addEventListener('click', async () => { begin(w); await save(); paint(); });
+  $('#finish').addEventListener('click', () => { begin(w); finishScreen(view, w, save, d); });
 }
 
 /* ---------- finish ---------- */

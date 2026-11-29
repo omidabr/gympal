@@ -159,7 +159,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 
 /* rest bar, flash, plates */
 .restbar{position:fixed;left:0;right:0;bottom:calc(var(--tab-h) + var(--safe-b));z-index:34;max-width:640px;margin:0 auto;background:var(--primary);color:var(--on-primary);padding:8px 14px 10px;border-radius:14px 14px 0 0}
-.restbar[hidden]{display:none}
+.restbar[hidden],.btn[hidden]{display:none}
 .rb-main{display:flex;align-items:center;gap:10px}
 .rb-label{opacity:.7}
 .rb-time{font-size:26px;font-variant-numeric:tabular-nums;flex:1}

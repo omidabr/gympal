@@ -24,6 +24,8 @@
     "row machine": ["Seated_Cable_Rows"],
     "leg machine": ["Leg_Press", "Leg_Extensions", "Seated_Leg_Curl"],
     "ab machine": ["Ab_Crunch_Machine"],
+    "hip hinge": ["Romanian_Deadlift", "Stiff-Legged_Dumbbell_Deadlift", "Pull_Through", "Good_Morning", "Hyperextensions_Back_Extensions", "Barbell_Hip_Thrust"],
+    "hinge": ["Romanian_Deadlift", "Stiff-Legged_Dumbbell_Deadlift", "Pull_Through", "Good_Morning", "Hyperextensions_Back_Extensions", "Barbell_Hip_Thrust"],
     "donkey kick": ["Glute_Kickback"],
     "diamond push": ["Push-Ups_-_Close_Triceps_Position"],
     "ab wheel": ["Ab_Roller"],
