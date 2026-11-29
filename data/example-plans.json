@@ -1,0 +1,136 @@
+[
+ {
+  "id": "example-full-body",
+  "name": "Full body A/B",
+  "note": "2-3 days a week, about 45 minutes. Do A, then B, then A again next week.",
+  "days": [
+   {
+    "name": "Day A",
+    "items": [
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "8-12"
+     },
+     {
+      "id": "Machine_Bench_Press",
+      "sets": 3,
+      "reps": "8-12"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "8-12"
+     },
+     {
+      "id": "Machine_Shoulder_Military_Press",
+      "sets": 2,
+      "reps": "10-12"
+     },
+     {
+      "id": "Plank",
+      "sets": 2,
+      "reps": "20-40 s"
+     }
+    ]
+   },
+   {
+    "name": "Day B",
+    "items": [
+     {
+      "id": "Dumbbell_Squat_To_A_Bench",
+      "sets": 3,
+      "reps": "8-12"
+     },
+     {
+      "id": "Dumbbell_Bench_Press",
+      "sets": 3,
+      "reps": "8-12"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 3,
+      "reps": "8-12"
+     },
+     {
+      "id": "Stiff-Legged_Dumbbell_Deadlift",
+      "sets": 2,
+      "reps": "8-12"
+     },
+     {
+      "id": "Side_Bridge",
+      "sets": 2,
+      "reps": "15-30 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "example-machines",
+  "name": "Machines only",
+  "note": "2 days a week, machines and cables only.",
+  "days": [
+   {
+    "name": "Day 1",
+    "items": [
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "10-12"
+     },
+     {
+      "id": "Machine_Bench_Press",
+      "sets": 3,
+      "reps": "10-12"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 3,
+      "reps": "10-12"
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 2,
+      "reps": "10-12"
+     },
+     {
+      "id": "Ab_Crunch_Machine",
+      "sets": 2,
+      "reps": "12-15"
+     }
+    ]
+   },
+   {
+    "name": "Day 2",
+    "items": [
+     {
+      "id": "Leg_Extensions",
+      "sets": 3,
+      "reps": "10-12"
+     },
+     {
+      "id": "Machine_Shoulder_Military_Press",
+      "sets": 3,
+      "reps": "10-12"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "10-12"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 2,
+      "reps": "12-15"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 2,
+      "reps": "10-12"
+     }
+    ]
+   }
+  ]
+ }
+]

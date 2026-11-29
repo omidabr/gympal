@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Build GymPal's data files and photos. Run once from the repo root:
+
+    python3 tools/build_data.py /path/to/free-exercise-db
+
+(clone it first: git clone --depth 1 https://github.com/yuhonas/free-exercise-db)
+Writes data/exercises.json, data/example-plans.json, img/ex/<id>/0.jpg and 1.jpg (400 px wide).
+The app itself never needs this script.
+"""
+import json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from curated_src import C, PLANS
+
+src = sys.argv[1] if len(sys.argv) > 1 else 'free-exercise-db'
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+db = json.load(open(os.path.join(src, 'dist', 'exercises.json')))
+byid = {e['id']: e for e in db}
+
+EQ = {'barbell': 'Barbell', 'dumbbell': 'Dumbbell', 'cable': 'Cable', 'machine': 'Machine',
+      'body only': 'Bodyweight', None: 'Bodyweight', 'e-z curl bar': 'Barbell'}
+LEVEL = {'beginner': 'Beginner', 'intermediate': 'Intermediate', 'expert': 'Expert'}
+MUSCLE = {  # database tag -> (label, group)
+    'shoulders': ('Shoulders', 'shoulders'), 'lats': ('Back (lats)', 'back'),
+    'middle back': ('Back (mid back)', 'back'), 'lower back': ('Back (lower)', 'back'),
+    'traps': ('Back (traps)', 'back'), 'quadriceps': ('Quads', 'quads'),
+    'hamstrings': ('Hamstrings', 'hamstrings'), 'glutes': ('Glutes', 'glutes'),
+    'calves': ('Calves', 'calves'), 'abdominals': ('Abs', 'abs'), 'chest': ('Chest', 'chest'),
+    'biceps': ('Biceps', 'biceps'), 'triceps': ('Triceps', 'triceps'), 'forearms': ('Forearms', 'forearms'),
+    'adductors': ('Inner thigh (adductors)', 'inner'), 'abductors': ('Hips (outer)', 'hips'),
+    'neck': ('Neck', 'neck')}
+GROUP_BY_WORD = {'Chest': 'chest', 'Shoulders': 'shoulders', 'Back': 'back', 'Biceps': 'biceps',
+    'Triceps': 'triceps', 'Forearms': 'forearms', 'Abs': 'abs', 'Obliques': 'abs', 'Hip flexors': 'hips',
+    'Glutes': 'glutes', 'Quads': 'quads', 'Hamstrings': 'hamstrings', 'Calves': 'calves',
+    'Inner thigh': 'inner', 'Hips': 'hips', 'Neck': 'neck'}
+LVL = {'M': 'Main', 'S': 'Secondary', 'm': 'Minor'}
+
+def clean_name(n):
+    return re.sub(r'\s+', ' ', n).strip()
+
+def parse_mu(s):
+    out = []
+    for part in s.split(';'):
+        label, lvl = part.strip().rsplit(':', 1)
+        word = re.split(r' \(', label)[0]
+        if word not in GROUP_BY_WORD:
+            raise SystemExit('unknown muscle word: ' + label)
+        out.append([label, lvl, GROUP_BY_WORD[word]])
+    return out
+
+def db_muscles(e):
+    out = []
+    for lvl, tags in (('M', e['primaryMuscles']), ('S', e['secondaryMuscles'])):
+        for t in tags:
+            label, g = MUSCLE[t]
+            out.append([label, lvl, g])
+    return out
+
+exercises = []
+for e in db:
+    c = C.get(e['id'])
+    x = {
+        'id': e['id'],
+        'name': (c or {}).get('n') or clean_name(e['name']),
+        'eq': EQ.get(e['equipment'], 'Other'),
+        'level': LEVEL.get(e['level'], 'Beginner'),
+        'cat': e['category'],
+        'mech': e['mechanic'],
+        'muscles': parse_mu(c['mu']) if c else db_muscles(e),
+        'steps': e['instructions'],
+        'photos': len(e.get('images', [])),
+    }
+    if e['equipment'] == 'machine' and 'machine' not in x['name'].lower():
+        pass
+    gear = []
+    if c and c.get('bench'): gear.append('Bench')
+    if gear: x['gear'] = gear
+    if c:
+        x['curated'] = 1
+        x['log'] = c.get('log', 'wr')
+        if c.get('bar'): x['bar'] = 1
+        x['cues'] = c['cues']; x['mistakes'] = c['mist']; x['safety'] = c['safe']; x['setup'] = c['setup']
+        x['syn'] = c.get('syn', [])
+        x['alt'] = [[a, t] for a, t in c['alt']]
+        if c.get('rv'): x['review'] = c['rv']
+    else:
+        x['log'] = 'time' if e['category'] == 'stretching' and False else 'wr'
+    exercises.append(x)
+
+# auto alternatives for the rest: same main muscle, same movement type, other equipment first
+ids_ok = {x['id'] for x in exercises}
+for x in exercises:
+    if x.get('curated'):
+        for a, _ in x['alt']:
+            if a not in ids_ok: raise SystemExit('bad alt id %s in %s' % (a, x['id']))
+        continue
+    e = byid[x['id']]
+    if not e['primaryMuscles']: x['alt'] = []; continue
+    cand = [y for y in db if y['id'] != x['id'] and y['primaryMuscles'][:1] == e['primaryMuscles'][:1]
+            and y['mechanic'] == e['mechanic'] and y['force'] == e['force'] and y['category'] == e['category']
+            and y['level'] == 'beginner']
+    cand.sort(key=lambda y: (y['equipment'] == e['equipment'], y['id']))
+    x['alt'] = [[y['id'], ''] for y in cand[:3]]
+
+json.dump(exercises, open(os.path.join(root, 'data', 'exercises.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+
+plans = []
+for p in PLANS:
+    q = dict(id=p['id'], name=p['name'], note=p['note'], days=[])
+    for d in p['days']:
+        items = []
+        for i, s, r in d['items']:
+            if i not in ids_ok: raise SystemExit('bad plan id ' + i)
+            items.append({'id': i, 'sets': s, 'reps': r})
+        q['days'].append({'name': d['name'], 'items': items})
+    plans.append(q)
+json.dump(plans, open(os.path.join(root, 'data', 'example-plans.json'), 'w'), indent=1)
+
+# photos: 400 px wide, stripped, progressive
+n = 0
+for e in db:
+    for i, rel in enumerate(e.get('images', [])):
+        out = os.path.join(root, 'img', 'ex', e['id'], '%d.jpg' % i)
+        if os.path.exists(out): continue
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        subprocess.run(['convert', os.path.join(src, 'exercises', rel), '-resize', '400x', '-strip',
+                        '-quality', '70', '-interlace', 'Plane', out], check=True)
+        n += 1
+print('exercises', len(exercises), 'curated', sum(1 for x in exercises if x.get('curated')), 'photos written', n)
