@@ -2,6 +2,7 @@ import * as db from '../db.js';
 import { EQUIPMENT } from '../data.js';
 import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
+import * as old from '../oldimport.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -23,6 +24,12 @@ export async function render(view) {
       <button class="btn ghost full" id="bk-restore">Restore from a backup file</button>
       <input type="file" id="bk-file" accept=".json,application/json" hidden>
       <p class="small" id="bk-msg" role="status"></p></div>
+    <div class="card"><b>Import from the old gym-plan app</b>
+      <p class="muted">Bring your old logs into History. The old app is only read, never changed. You can run this again safely: days you already imported are skipped.</p>
+      <div id="old-found"></div>
+      <label class="btn ghost full" for="old-file" id="old-file-label">Choose an old backup file</label>
+      <input type="file" id="old-file" accept=".json,application/json" hidden>
+      <p class="small" id="old-msg" role="status"></p></div>
     <p class="muted small" id="off"></p>`;
   plates.mount(view.querySelector('#pl'));
   view.querySelector('#rest').addEventListener('click', async e => {
@@ -45,6 +52,25 @@ export async function render(view) {
     const f = file.files[0]; file.value = ''; if (!f) return;
     try { const r = await backup.restore(f); msg.textContent = 'Restored: ' + r.workouts + ' workouts, ' + r.plans + ' plans, ' + r.notes + ' notes' + (r.skipped ? ' (' + r.skipped + ' already here and newer, left as they are)' : '') + '. Close and reopen the app to see everything.'; }
     catch (e) { msg.textContent = e.message; }
+  };
+  const oldFound = view.querySelector('#old-found'), oldMsg = view.querySelector('#old-msg');
+  const showOld = async (input, where) => {
+    const { workouts, stats } = await old.build(input);
+    if (!workouts.length) { oldFound.innerHTML = `<p class="muted small">No old logs found ${where}.</p>`; return; }
+    oldFound.innerHTML = `<p>Found <b>${stats.workouts} workouts</b> (${stats.sets} sets) from ${stats.first} to ${stats.last} ${where}.</p>
+      ${stats.fallback ? `<p class="muted small">${stats.fallback} set${stats.fallback === 1 ? '' : 's'} used an alternative exercise GymPal does not have. They are saved under the main exercise of that line; you can fix them in History.</p>` : ''}
+      <button class="btn full" id="old-go">Import ${stats.workouts} workouts</button>`;
+    oldFound.querySelector('#old-go').onclick = async () => {
+      const r = await old.save(workouts);
+      oldFound.innerHTML = '';
+      oldMsg.textContent = 'Imported ' + r.added + ' workouts' + (r.already ? ' (' + r.already + ' were already imported and left as they are)' : '') + '. Open History to see them.';
+    };
+  };
+  showOld(old.readLocal(), 'in this browser').catch(() => {});
+  const oldFile = view.querySelector('#old-file');
+  oldFile.onchange = async () => {
+    const f = oldFile.files[0]; oldFile.value = ''; if (!f) return; oldMsg.textContent = '';
+    try { await showOld(await old.readFile(f), 'in that file'); } catch (e) { oldFound.innerHTML = ''; oldMsg.textContent = e.message; }
   };
   try {
     const n = (await (await caches.open('gympal-photos-v1')).keys()).length;
