@@ -26,6 +26,24 @@ function weekStrip(done) {
     return `<div class="wd${did ? ' did' : ''}${t === today ? ' now' : ''}"><span>${n}</span><i>${did ? '✓' : ''}</i></div>`;
   }).join('')}</div>`;
 }
+function stats(all) {
+  const fin = all.filter(x => x.finishedAt);
+  const today = startOfDay(Date.now()), monday = today - ((new Date().getDay() + 6) % 7) * DAY;
+  const weeks = new Set(fin.map(x => { const s = startOfDay(x.startedAt); return s - ((new Date(s).getDay() + 6) % 7) * DAY; }));
+  let streak = 0, w = weeks.has(monday) ? monday : monday - 7 * DAY;
+  while (weeks.has(w)) { streak++; w -= 7 * DAY; }
+  const thisWeek = fin.filter(x => x.startedAt >= monday).length;
+  return `<div class="tiles" aria-label="Your numbers"><div><b>${thisWeek}</b><span>This week</span></div><div><b>${streak}</b><span>${streak === 1 ? 'Week' : 'Weeks'} in a row</span></div><div><b>${fin.length}</b><span>Total</span></div></div>`;
+}
+function saved(mine, favs, d) {
+  const ex = favs.map(id => d.byId.get(id)).filter(Boolean);
+  const plans = mine.length ? mine.slice(0, 3).map(p => `<a class="card hrow" href="#/plan/${esc(p.id)}"><div><b>${esc(p.name)}</b><span class="muted small">${p.days.length} day${p.days.length === 1 ? '' : 's'}</span></div><i class="chev" aria-hidden="true">›</i></a>`).join('')
+    : '<p class="muted small">Plans you make or copy show up here.</p>';
+  const exs = ex.length ? ex.slice(0, 5).map(x => `<a class="card hrow" href="#/ex/${encodeURIComponent(x.id)}"><div><b>${esc(x.name)}</b><span class="muted small">${esc(data.mainLine(x))}</span></div><i class="chev" aria-hidden="true">›</i></a>`).join('')
+    : '<p class="muted small">Tap the bookmark on an exercise to save it here.</p>';
+  return `<h2 class="label">My plans</h2>${plans}<p class="center"><a class="small" href="#/plans">${mine.length > 3 ? 'See all plans' : 'Plans'}</a></p>
+    <h2 class="label">Saved exercises</h2>${exs}<p class="center"><a class="small" href="#/exercises">${ex.length > 5 ? 'See all exercises' : 'Browse exercises'}</a></p>`;
+}
 function minutes(day) {
   const secs = day.items.reduce((n, it) => n + it.sets * (40 + (it.rest || 90)), 0);
   return Math.max(5, Math.round(secs / 300) * 5);
@@ -33,11 +51,12 @@ function minutes(day) {
 
 export async function render(view, keep) {
   if (!keep) view.dataset.day = '';
-  const [w, flash, plans, myPlan, all, d, irun] = await Promise.all([
+  const [w, flash, pl, myPlan, all, d, irun, favs] = await Promise.all([
     workout.getActive(), Promise.resolve(workout.takeFlash()),
-    pd.loadAll().then(x => x.all), db.getSetting('myPlan', undefined),
-    db.getAll('workouts'), data.load(), interval.getRun(),
+    pd.loadAll(), db.getSetting('myPlan', undefined),
+    db.getAll('workouts'), data.load(), interval.getRun(), db.getSetting('bookmarks', []),
   ]);
+  const plans = pl.all;
   const bk = await backup.due();
   const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
   const hour = new Date().getHours();
@@ -86,7 +105,7 @@ export async function render(view, keep) {
 
   view.innerHTML = `<a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
     <h1>${hello}</h1><p class="muted today-date">${esc(date)}</p>
-    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${irun && interval.TYPES[irun.type] ? `<a class="card cont" href="#/interval/${esc(irun.type)}"><b>${esc(interval.TYPES[irun.type].name)} timer is running</b><span class="btn full">Open timer</span></a>` : ''}${main}${bk ? '<div class="card" id="bk-card"><b>Back up your workouts</b><p class="muted small">It has been a while. A backup file keeps your history safe if you lose or change your phone.</p><button class="btn full" id="bk-go">Back up now</button><button class="linkbtn" id="bk-later">Not now</button></div>' : ''}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}`;
+    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${stats(all)}${irun && interval.TYPES[irun.type] ? `<a class="card cont" href="#/interval/${esc(irun.type)}"><b>${esc(interval.TYPES[irun.type].name)} timer is running</b><span class="btn full">Open timer</span></a>` : ''}${main}${bk ? '<div class="card" id="bk-card"><b>Back up your workouts</b><p class="muted small">It has been a while. A backup file keeps your history safe if you lose or change your phone.</p><button class="btn full" id="bk-go">Back up now</button><button class="linkbtn" id="bk-later">Not now</button></div>' : ''}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}${saved(pl.mine, favs || [], d)}`;
 
   const bgo = view.querySelector('#bk-go');
   if (bgo) { bgo.onclick = async () => { try { if (await backup.download()) render(view, true); } catch (e) {} }; view.querySelector('#bk-later').onclick = async () => { await backup.snooze(); render(view, true); }; }
