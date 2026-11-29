@@ -46,7 +46,20 @@ export async function startFromPlan(plan, day) {
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
-export const doneCount = it => it.sets.filter(s => s.done).length;
+// repeat a finished workout: same exercises and set count, numbers pre-filled from it
+export async function startFromWorkout(src) {
+  const existing = await getActive();
+  if (existing || !src) return null;
+  const items = src.items.map(it => {
+    const ss = it.sets.filter(s => s.done);
+    const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', done: false }));
+    return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}) };
+  });
+  const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items };
+  await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
+  return w;
+}
+export const doneCount =it => it.sets.filter(s => s.done).length;
 export const itemDone = it => it.sets.length > 0 && doneCount(it) === it.sets.length;
 export function summary(w) {
   const sets = w.items.reduce((n, it) => n + doneCount(it), 0);

@@ -2,11 +2,12 @@
 import * as data from '../data.js';
 import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
+import * as db from '../db.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export async function render(view) {
-  const [d, plans, active] = await Promise.all([data.load(), fetch('./data/example-plans.json').then(r => r.json()), workout.getActive()]);
+  const [d, plans, active, mine] = await Promise.all([data.load(), fetch('./data/example-plans.json').then(r => r.json()), workout.getActive(), db.getSetting('myPlan', null)]);
   const dayHTML = (p, day, di) => `<details class="sec day">
       <summary>${esc(day.name)} <span class="muted small">· ${day.items.length} exercises</span></summary>
       <div><ol class="plan-items">${day.items.map(it => {
@@ -17,8 +18,10 @@ export async function render(view) {
         : `<button class="btn full" data-start="${esc(p.id)}:${di}">Start this day</button>`}</div></details>`;
   view.innerHTML = `<div id="plans"><h1>Plans</h1>
     <p class="muted">Example plans to look at and start. Making and editing your own plans comes next.</p>
-    ${plans.map(p => `<section class="card"><b>${esc(p.name)}</b><p class="muted small">${esc(p.note)}</p>${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</section>`).join('')}</div>`;
+    ${plans.map(p => `<section class="card"><b>${esc(p.name)}</b><p class="muted small">${esc(p.note)}</p><button class="chip${mine === p.id ? ' on' : ''}" data-mine="${esc(p.id)}">${mine === p.id ? 'My plan ✓' : 'Use as my plan'}</button>${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</section>`).join('')}</div>`;
   view.querySelector('#plans').addEventListener('click', async e => {
+    const m = e.target.closest('[data-mine]');
+    if (m) { await db.setSetting('myPlan', m.dataset.mine === mine ? null : m.dataset.mine); return render(view); }
     const b = e.target.closest('[data-start]'); if (!b) return;
     const [pid, di] = b.dataset.start.split(':');
     const plan = plans.find(p => p.id === pid);
