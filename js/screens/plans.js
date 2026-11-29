@@ -7,7 +7,7 @@ import * as db from '../db.js';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export async function render(view) {
-  const [d, plans, active, mine] = await Promise.all([data.load(), fetch('./data/example-plans.json').then(r => r.json()), workout.getActive(), db.getSetting('myPlan', null)]);
+  const [d, plans, active, mine] = await Promise.all([data.load(), fetch('./data/example-plans.json').then(r => r.json()), workout.getActive(), db.getSetting('myPlan', 'omid-3day')]);
   const dayHTML = (p, day, di) => `<details class="sec day">
       <summary>${esc(day.name)} <span class="muted small">· ${day.items.length} exercises</span></summary>
       <div><ol class="plan-items">${day.items.map(it => {
