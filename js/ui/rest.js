@@ -28,6 +28,19 @@ export function beep() {
     });
   } catch (e) {}
 }
+function tone(freq, len, vol = 0.4) {
+  try {
+    unlock(); if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = 'sine'; o.frequency.value = freq; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.start(t); o.stop(t + len + 0.02);
+  } catch (e) {}
+}
+// short tick for the last 3 seconds of a phase
+export function blip() { tone(660, 0.12, 0.3); }
+// phase change: longer beep, plus vibration (Android) or a screen flash (iPhone)
+export function phase() { tone(990, 0.4); if (navigator.vibrate) navigator.vibrate(250); else flash(); }
 export function flash() {
   if (!flashEl) return;
   flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go');

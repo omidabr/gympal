@@ -3,6 +3,7 @@ import * as data from '../data.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
+import * as interval from './interval.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -30,16 +31,16 @@ function minutes(day) {
 
 export async function render(view, keep) {
   if (!keep) view.dataset.day = '';
-  const [w, flash, plans, myPlan, all, d] = await Promise.all([
+  const [w, flash, plans, myPlan, all, d, irun] = await Promise.all([
     workout.getActive(), Promise.resolve(workout.takeFlash()),
     fetch('./data/example-plans.json').then(r => r.json()), db.getSetting('myPlan', undefined),
-    db.getAll('workouts'), data.load(),
+    db.getAll('workouts'), data.load(), interval.getRun(),
   ]);
-  const fin = all.filter(x => x.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
+  const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const date = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-  const done = new Set(fin.map(x => startOfDay(x.startedAt)));
+  const done = new Set(all.filter(x => x.finishedAt).map(x => startOfDay(x.startedAt)));
 
   let main = '';
   if (w) {
@@ -82,7 +83,7 @@ export async function render(view, keep) {
 
   view.innerHTML = `<a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
     <h1>${hello}</h1><p class="muted today-date">${esc(date)}</p>
-    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${main}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}`;
+    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${irun && interval.TYPES[irun.type] ? `<a class="card cont" href="#/interval/${esc(irun.type)}"><b>${esc(interval.TYPES[irun.type].name)} timer is running</b><span class="btn full">Open timer</span></a>` : ''}${main}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}`;
 
   const go = async fn => { rest.unlock(); await fn(); location.hash = '#/workout'; };
   view.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { view.dataset.day = b.dataset.pick; render(view, true); });
