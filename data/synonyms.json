@@ -1,0 +1,28 @@
+{
+  "_note": "Everyday words -> muscle group keys used in data/exercises.json (chest, shoulders, back, biceps, triceps, forearms, abs, glutes, quads, hamstrings, calves, inner, hips, neck). The app also uses each exercise's own 'syn' list.",
+  "groups": {
+    "chest": ["chest", "pecs", "pec", "boobs", "upper chest"],
+    "shoulders": ["shoulder", "shoulders", "delts", "delt", "deltoid"],
+    "back": ["back", "lats", "lat", "upper back", "mid back", "traps", "rhomboids"],
+    "biceps": ["biceps", "bicep", "arms", "arm", "guns"],
+    "triceps": ["triceps", "tricep", "arms", "arm", "back of arm", "bat wings"],
+    "forearms": ["forearm", "forearms", "grip", "wrist"],
+    "abs": ["abs", "ab", "core", "six pack", "belly", "stomach", "tummy", "obliques", "love handles"],
+    "glutes": ["glutes", "glute", "butt", "bum", "booty", "buttocks"],
+    "quads": ["quads", "quad", "thighs", "thigh", "front of thigh", "legs", "leg"],
+    "hamstrings": ["hamstrings", "hamstring", "back of thigh", "legs", "leg"],
+    "calves": ["calves", "calf", "lower leg", "legs", "leg"],
+    "inner": ["inner thigh", "adductor", "groin"],
+    "hips": ["hips", "hip", "outer thigh", "abductor", "hip flexor"],
+    "neck": ["neck"]
+  },
+  "phrases": {
+    "pull-down thing": ["Wide-Grip_Lat_Pulldown", "Close-Grip_Front_Lat_Pulldown"],
+    "pull down thing": ["Wide-Grip_Lat_Pulldown", "Close-Grip_Front_Lat_Pulldown"],
+    "pec machine": ["Butterfly"],
+    "chest machine": ["Machine_Bench_Press", "Butterfly"],
+    "row machine": ["Seated_Cable_Rows"],
+    "leg machine": ["Leg_Press", "Leg_Extensions", "Seated_Leg_Curl"],
+    "ab machine": ["Ab_Crunch_Machine"]
+  }
+}
