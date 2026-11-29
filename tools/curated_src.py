@@ -562,15 +562,31 @@ ex('Dumbbell_Side_Bend', n='Dumbbell side bend',
    syn=['side bend', 'obliques', 'abs', 'love handles'])
 
 # ---------------- BEGINNER EXAMPLE PLANS (data only, shown in step 5) ----------------
+# items: (exercise id, sets, reps, rest seconds, note)   note and rest are optional
 PLANS = [
+ dict(id='omid-3day', name="Omid's 3-day plan", note='Monday upper, Wednesday lower, Friday upper-focused. Copied from the old gym-plan app (sets, reps and rest only; no weights).',
+      days=[
+       dict(name='Day 1 · Monday · Upper', items=[
+         ('Barbell_Bench_Press_-_Medium_Grip',3,'6-10',90),('Wide-Grip_Lat_Pulldown',3,'8-12',75),('Seated_Dumbbell_Press',3,'8-12',75),
+         ('One-Arm_Dumbbell_Row',3,'8-12',75,'per arm'),('Butterfly',2,'10-15',60,'dumbbell fly or pec machine'),('Side_Lateral_Raise',3,'10-15',60),
+         ('Standing_Dumbbell_Triceps_Extension',3,'10-15',60,'overhead'),('Hammer_Curls',3,'10-15',60)]),
+       dict(name='Day 2 · Wednesday · Lower', items=[
+         ('Stiff-Legged_Dumbbell_Deadlift',3,'6-10',90,'Romanian deadlift'),('Leg_Press',3,'6-10',90),('Seated_Leg_Curl',3,'10-15',60),
+         ('Barbell_Hip_Thrust',2,'8-12',75),('Leg_Extensions',2,'10-15',60,'light'),('Standing_Calf_Raises',4,'10-15',60),
+         ('Thigh_Abductor',3,'12-15',45,'machine or side-lying'),('Thigh_Adductor',3,'12-15',45)]),
+       dict(name='Day 3 · Friday · Upper focus', items=[
+         ('Dumbbell_Rear_Lunge',3,'6-10',90,'per leg'),('Incline_Dumbbell_Press',3,'8-12',75),('Chin-Up',3,'6-10',90,'assisted'),
+         ('Lying_Dumbbell_Tricep_Extension',3,'10-15',60,'skull crusher'),('Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench',2,'12-15',60,'chest-supported rear delt fly'),
+         ('Incline_Dumbbell_Curl',3,'10-15',60),('Dead_Bug',2,'10-15',45,'core finisher')]),
+      ]),
  dict(id='example-full-body', name='Full body A/B', note='2-3 days a week, about 45 minutes. Do A, then B, then A again next week.',
       days=[
-       dict(name='Day A', items=[('Leg_Press',3,'8-12'),('Machine_Bench_Press',3,'8-12'),('Wide-Grip_Lat_Pulldown',3,'8-12'),('Machine_Shoulder_Military_Press',2,'10-12'),('Plank',2,'20-40 s')]),
-       dict(name='Day B', items=[('Dumbbell_Squat_To_A_Bench',3,'8-12'),('Dumbbell_Bench_Press',3,'8-12'),('Seated_Cable_Rows',3,'8-12'),('Stiff-Legged_Dumbbell_Deadlift',2,'8-12'),('Side_Bridge',2,'15-30 s')]),
+       dict(name='Day A', items=[('Leg_Press',3,'8-12',90),('Machine_Bench_Press',3,'8-12',90),('Wide-Grip_Lat_Pulldown',3,'8-12',90),('Machine_Shoulder_Military_Press',2,'10-12',75),('Plank',2,'20-40 s',45)]),
+       dict(name='Day B', items=[('Dumbbell_Squat_To_A_Bench',3,'8-12',90),('Dumbbell_Bench_Press',3,'8-12',90),('Seated_Cable_Rows',3,'8-12',90),('Stiff-Legged_Dumbbell_Deadlift',2,'8-12',90),('Side_Bridge',2,'15-30 s',45)]),
       ]),
  dict(id='example-machines', name='Machines only', note='2 days a week, machines and cables only.',
       days=[
-       dict(name='Day 1', items=[('Leg_Press',3,'10-12'),('Machine_Bench_Press',3,'10-12'),('Seated_Cable_Rows',3,'10-12'),('Seated_Leg_Curl',2,'10-12'),('Ab_Crunch_Machine',2,'12-15')]),
-       dict(name='Day 2', items=[('Leg_Extensions',3,'10-12'),('Machine_Shoulder_Military_Press',3,'10-12'),('Wide-Grip_Lat_Pulldown',3,'10-12'),('Seated_Calf_Raise',2,'12-15'),('Triceps_Pushdown_-_Rope_Attachment',2,'10-12')]),
+       dict(name='Day 1', items=[('Leg_Press',3,'10-12',90),('Machine_Bench_Press',3,'10-12',90),('Seated_Cable_Rows',3,'10-12',90),('Seated_Leg_Curl',2,'10-12',75),('Ab_Crunch_Machine',2,'12-15',60)]),
+       dict(name='Day 2', items=[('Leg_Extensions',3,'10-12',75),('Machine_Shoulder_Military_Press',3,'10-12',75),('Wide-Grip_Lat_Pulldown',3,'10-12',90),('Seated_Calf_Raise',2,'12-15',60),('Triceps_Pushdown_-_Rope_Attachment',2,'10-12',60)]),
       ]),
 ]

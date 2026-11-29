@@ -3,6 +3,7 @@ import * as library from './screens/library.js';
 import * as settings from './screens/settings.js';
 import * as exercise from './screens/exercise.js';
 import * as workout from './screens/workout.js';
+import * as plans from './screens/plans.js';
 import * as rest from './ui/rest.js';
 import * as data from './data.js';
 
@@ -28,7 +29,6 @@ const screens = {
     return `<a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a><h1>Today</h1>
       ${flash ? `<p class="toast" role="status">${flash} ✓</p>` : ''}${card}`;
   },
-  plans() { return soon('Plans', 'Plans are coming in a later step.'); },
   history() { return soon('History', 'Your finished workouts will show up here.'); },
 };
 function soon(title, text) {
@@ -38,13 +38,14 @@ function soon(title, text) {
 async function route() {
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (screens[name] || ['exercises', 'ex', 'settings', 'workout'].includes(name)) ? name : 'today';
+  const page = (screens[name] || ['exercises', 'ex', 'settings', 'workout', 'plans'].includes(name)) ? name : 'today';
   const tab = page === 'ex' ? 'exercises' : (page === 'settings' || page === 'workout') ? 'today' : page;
   if (page !== 'workout') workout.leave();
   if (page === 'exercises') await library.render(view);
   else if (page === 'settings') await settings.render(view);
   else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'workout') await workout.render(view);
+  else if (page === 'plans') await plans.render(view);
   else view.innerHTML = await screens[page]();
   const fin = document.getElementById('fin-at');
   if (fin) fin.onclick = async () => { const a = await workout.getActive(); if (a && a.lastSetAt) { await workout.finishAt(a, a.lastSetAt); route(); } };

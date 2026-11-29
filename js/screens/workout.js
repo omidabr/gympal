@@ -29,6 +29,23 @@ const hasBar = x => x.bar || x.eq === 'Barbell';
 export async function finishAt(w, ts) {
   w.finishedAt = ts; await db.put('workouts', w); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
 }
+// start a workout from one day of a plan (sets pre-filled from last time, target and rest kept per exercise)
+export async function startFromPlan(plan, day) {
+  const existing = await getActive();
+  if (existing) return null;
+  const all = await db.getAll('workouts');
+  const fin = all.filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
+  const lastFor = id => { for (const w of fin) { const it = w.items.find(i => i.exerciseId === id); const ss = it && it.sets.filter(x => x.done); if (ss && ss.length) return ss; } return null; };
+  const items = day.items.map(p => {
+    const last = lastFor(p.id);
+    const blank = () => ({ kg: '', reps: '', sec: '', done: false });
+    const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', done: false } : blank());
+    return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null };
+  });
+  const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items };
+  await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
+  return w;
+}
 export const doneCount = it => it.sets.filter(s => s.done).length;
 export const itemDone = it => it.sets.length > 0 && doneCount(it) === it.sets.length;
 export function summary(w) {
@@ -100,14 +117,14 @@ export async function render(view, nav) {
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
       const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
-      const status = itemDone(it) ? '<span class="chk" aria-label="Done">✓</span>' : `<span class="muted small">${dn ? dn + ' of ' + it.sets.length + ' sets' : it.sets.length + ' sets'}</span>`;
+      const status = itemDone(it) ? '<span class="chk" aria-label="Done">✓</span>' : `<span class="muted small">${dn ? dn + ' of ' + it.sets.length + ' sets' : (it.target || it.sets.length + ' sets')}</span>`;
       let body = '';
       if (open) {
         const last = lastCache.get(it.exerciseId);
         const first = !last && dn === 0 && !it.sets.some(s => s.kg || s.reps || s.sec);
         body = `<div class="box-body">
           <div class="box-photo"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" width="96" height="96"><div>
-            <div class="small muted">${last ? 'Last: ' + esc(lastLine(last, log)) : 'No history yet'}</div>
+            <div class="small muted">${it.target ? 'Plan: ' + esc(it.target) + (it.rest ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? 'Last: ' + esc(lastLine(last, log)) : 'No history yet'}</div>
             <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a></div></div>
           ${first ? `<p class="first">First time? Start light – stop with 3–4 reps still in the tank. <button class="link" data-what>What?</button></p><p class="first-what" hidden>"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start.</p>` : ''}
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
@@ -133,7 +150,7 @@ export async function render(view, nav) {
     if (tk) {
       const it = itemOf(tk), s = it.sets[+tk.dataset.tick];
       s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
-      if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(); }
+      if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(it.rest || undefined); }
       await save();
       if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
       return paint();

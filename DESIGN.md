@@ -134,6 +134,7 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 4. Start now sheet (incl. Timer button) + interval timers + general Timer
    - incl. end-time timers, iPhone flash, sound unlock and "Keep this screen open" line [2]; spoken cues, on by default for interval timers [10]
 5. Plan editor
+   - (Added Nov 29 at Omid's request, before the editor exists: a read-only **Plans** tab listing Omid's 3-day plan (sets, reps, rest only, no weights) and the two beginner examples, each day with "Start this day", which opens the workout page with that day's exercises, targets and rest times.)
    - incl. "Start from an example" with Omid's plan + the two beginner plans [7]
 6. History, backup, sharing; import Omid's plan and logs
    - incl. edit past workouts and "+ Log past workout" [5]
