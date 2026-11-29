@@ -47,14 +47,17 @@ export function search(data, opts) {
           const fs = forms(t);
           const isGroupWord = fs.some(f => data.words[f]);
           // everyday muscle words ("butt", "abs", "arms") match the MAIN muscle only; other words match name, equipment and search words at the start of a word
+          // in a longer search ("hip thrust", "leg raise") the word may also be part of the name
+          const byName = fs.some(f => x.hay.includes(' ' + f));
           const hit = isGroupWord
-            ? fs.some(f => data.words[f] && [...data.words[f]].some(g => x.groupsMain.has(g)))
-            : fs.some(f => x.hay.includes(' ' + f));
+            ? fs.some(f => data.words[f] && [...data.words[f]].some(g => x.groupsMain.has(g))) || (tokens.length > 1 && byName)
+            : byName;
           if (!hit) { ok = false; break; }
           score += x.name.toLowerCase().includes(fs[fs.length - 1]) ? 3 : 1;
         }
         if (!ok) continue;
         if (x.name.toLowerCase().startsWith(q)) score += 5;
+        if (tokens.length > 1 && tokens.every(tk => forms(tk).some(f => x.name.toLowerCase().includes(f)))) score += 20;
       }
     }
     if (opts.group && x.groupsMain.has(opts.group)) score += 2;
