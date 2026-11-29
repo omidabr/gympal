@@ -245,3 +245,25 @@ a.tile{display:flex;align-items:center;justify-content:center;text-decoration:no
 .i-finish{width:100%;max-width:360px;min-height:72px;font-size:24px}
 .i-bar{display:flex;gap:12px;margin-top:12px}
 .i-foot{font-size:14px;opacity:.7;min-height:18px}
+/* plan editor */
+h2.label{margin:20px 0 4px}
+#plans .chips{padding:4px 0 8px}
+a.chip{display:inline-flex;align-items:center;text-decoration:none}
+.pe-name{font-size:22px;font-weight:700;margin:4px 0 8px}
+.pe-dayhead{display:flex;gap:8px;align-items:center}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:18px;cursor:pointer}
+.ic:disabled,.btn:disabled{opacity:.35}
+.pe-items{list-style:none;margin:8px 0;padding:0}
+.pe-items li{border-bottom:1px solid var(--line)}
+.pe-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:56px;justify-content:center;padding:4px 0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.pe-row small{color:var(--muted)}
+.pe-empty{padding:12px 0}
+.linkbtn{display:block;width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+.linkbtn.danger{margin-top:24px}
+#pe>.btn{margin-top:12px}
+.wk-list{list-style:none;margin:0;padding:0}
+.wk-list li{display:flex;justify-content:space-between;min-height:36px;align-items:center;border-bottom:1px solid var(--line)}
+.ie-l{display:block;margin:12px 0 0;color:var(--muted);font-size:14px}
+.ie-l .search{margin-top:4px;color:var(--text)}
+.ie-acts{display:flex;gap:8px;margin-top:16px}
+.ie-acts .btn{flex:1;padding:0 8px;font-size:14px}

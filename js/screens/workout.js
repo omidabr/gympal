@@ -237,7 +237,7 @@ function sessionStorageFlash(t) { flash = t; }
 export function takeFlash() { const f = flash; flash = ''; return f; }
 
 /* ---------- exercise picker ---------- */
-function openPicker(d, onPick) {
+export function openPicker(d, onPick) {
   const wrap = document.createElement('div');
   wrap.innerHTML = `<div class="scrim" style="z-index:40"></div>
     <section class="sheet picker" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Add exercise">

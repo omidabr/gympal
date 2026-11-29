@@ -136,5 +136,6 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 5. Plan editor
    - (Added Nov 29 at Omid's request, before the editor exists: a read-only **Plans** tab listing Omid's 3-day plan (sets, reps, rest only, no weights) and the two beginner examples, each day with "Start this day", which opens the workout page with that day's exercises, targets and rest times.)
    - incl. "Start from an example" with Omid's plan + the two beginner plans [7]
+   - Built Nov 29 (first part): Plans tab shows "My plans" and "Examples"; "+ New plan", "Copy and edit" on an example; editor with days (reorder, rename, remove) and exercises (sets, reps text like 8-12, rest, note; move, remove); every change saved at once in IndexedDB store `plans` (DB version 2); "Use as my plan"; collapsed "Sets per muscle each week" panel (Main = 1, Secondary = ½, Minor not counted). Still to come: Timer and Warm-up items in a day, supersets, extra fields (RIR), per-set variations, Today's "Short version".
 6. History, backup, sharing; import Omid's plan and logs
    - incl. edit past workouts and "+ Log past workout" [5]
