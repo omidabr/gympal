@@ -52,3 +52,33 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 
 .empty{text-align:center;padding:48px 8px}
 .empty .big{font-size:40px;line-height:1}
+
+/* library */
+.small{font-size:13px}
+.lib-head{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0 6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.lib-head h1{margin-top:0}
+.search{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
+.search:focus{outline:2px solid var(--primary);outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.exlist{list-style:none;margin:0;padding:0}
+.exrow{display:flex;gap:12px;align-items:center;min-height:76px;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.exrow img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none}
+.exrow .t{display:flex;flex-direction:column;min-width:0}
+.exrow small{color:var(--muted)}
+.btn.full{width:100%;margin-top:14px}
+.bm-wrap{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.bm{margin:0;flex:1;max-width:200px;text-align:center;color:var(--muted);font-size:12px}
+.bm svg{width:100%;height:auto;display:block}
+.bm .bm-out{fill:none;stroke:var(--line);stroke-width:1.5}
+.bm-r{fill:var(--soft);stroke:var(--muted);stroke-width:1;cursor:pointer}
+.bm-r.on,.bm-r:active{fill:var(--primary)}
+.bm-r:focus{outline:none;stroke:var(--text);stroke-width:2}
+.check{display:flex;align-items:center;gap:12px;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--primary)}
+.gear{float:right;margin-top:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--muted);text-decoration:none}
+.gear svg{width:24px;height:24px}
+.banner{position:static}
