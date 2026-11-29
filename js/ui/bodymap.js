@@ -19,12 +19,15 @@ const BACK = [
   ['hamstrings', '<ellipse cx="39" cy="145" rx="11" ry="22"/><ellipse cx="61" cy="145" rx="11" ry="22"/>'],
   ['calves', '<ellipse cx="38" cy="184" rx="7" ry="16"/><ellipse cx="62" cy="184" rx="7" ry="16"/>'],
 ];
-function view(name, regions, selected) {
+function view(name, regions, selected, levels) {
   const body = '<circle cx="50" cy="17" r="11" class="bm-out"/><path class="bm-out" d="M44 28h12v8H44z"/>';
   return `<figure class="bm"><svg viewBox="0 0 100 205" role="group" aria-label="${name} view">${body}` +
-    regions.map(([g, shape]) => `<g class="bm-r${selected === g ? ' on' : ''}" data-g="${g}" tabindex="0" role="button" aria-label="${g}">${shape}</g>`).join('') +
+    regions.map(([g, shape]) => levels
+      ? `<g class="bm-r l-${levels[g] || 'x'}">${shape}</g>`
+      : `<g class="bm-r${selected === g ? ' on' : ''}" data-g="${g}" tabindex="0" role="button" aria-label="${g}">${shape}</g>`).join('') +
     `</svg><figcaption>${name}</figcaption></figure>`;
 }
-export function bodyMapHTML(selected) {
-  return `<div class="bm-wrap">${view('Front', FRONT, selected)}${view('Back', BACK, selected)}</div>`;
+// selected = group key to highlight (tappable map); levels = {group: 'M'|'S'|'m'} for a read-only map
+export function bodyMapHTML(selected, levels) {
+  return `<div class="bm-wrap">${view('Front', FRONT, selected, levels)}${view('Back', BACK, selected, levels)}</div>`;
 }
