@@ -1,7 +1,7 @@
 // GymPal storage: IndexedDB "gympal". Plain objects with id + updatedAt, so sync can be added later.
 // Never touches localStorage (the old gym-plan app uses omid* keys on the same origin).
-const NAME = 'gympal', VERSION = 1;
-const STORES = ['workouts', 'notes', 'settings'];
+const NAME = 'gympal', VERSION = 2;
+const STORES = ['workouts', 'notes', 'settings', 'plans'];
 let dbp;
 
 export function open() {

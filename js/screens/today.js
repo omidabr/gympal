@@ -4,6 +4,7 @@ import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
 import * as interval from './interval.js';
+import * as pd from '../plans-data.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -33,7 +34,7 @@ export async function render(view, keep) {
   if (!keep) view.dataset.day = '';
   const [w, flash, plans, myPlan, all, d, irun] = await Promise.all([
     workout.getActive(), Promise.resolve(workout.takeFlash()),
-    fetch('./data/example-plans.json').then(r => r.json()), db.getSetting('myPlan', undefined),
+    pd.loadAll().then(x => x.all), db.getSetting('myPlan', undefined),
     db.getAll('workouts'), data.load(), interval.getRun(),
   ]);
   const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
@@ -62,7 +63,7 @@ export async function render(view, keep) {
       main = `<div class="card next" id="next"><a class="next-link" href="#/plans/${esc(plan.id)}/${plan.days.indexOf(day)}"><span class="muted small">Up next · ${esc(plan.name)}</span>
           <b class="big-name">${esc(day.name)}</b>
           <span class="muted">${day.items.length} exercises · about ${minutes(day)} min</span><i class="chev" aria-hidden="true">›</i></a>
-        <button class="btn full" id="go" data-day="${plan.days.indexOf(day)}">Start workout</button>
+        ${day.items.length ? `<button class="btn full" id="go" data-day="${plan.days.indexOf(day)}">Start workout</button>` : `<a class="btn full" href="#/plan/${esc(plan.id)}">Add exercises</a>`}
         ${plan.days.length > 1 ? `<div class="chips">${plan.days.map((x, i) => `<button class="chip${x === day ? ' on' : ''}" data-pick="${i}">${esc(x.name.split('·')[0].trim())}</button>`).join('')}</div>` : ''}
         <a class="small" href="#/plans">Change plan</a></div>`;
     } else if (!fin.length) {
