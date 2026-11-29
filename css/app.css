@@ -203,3 +203,16 @@ body.has-rest main{padding-bottom:calc(var(--tab-h) + var(--safe-b) + 110px)}
 h2.small{font-size:14px;margin:18px 0 0}
 .next-link{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;position:relative;padding-right:28px;min-height:48px}
 .next-link .chev{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:28px;color:var(--muted);font-style:normal}
+/* general timer */
+.back{display:inline-block;min-height:44px;line-height:44px;text-decoration:none;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 8px}
+.seg button{flex:1;min-height:48px;border:0;background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--primary);color:var(--on-primary)}
+.bigtime{font-size:76px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:28px 0 20px;letter-spacing:-1px}
+.bigtime.done{color:var(--ok)}
+#timer .chips{justify-content:center}
+.tbtns{display:flex;gap:10px;margin:22px 0}
+.tbtns .btn{flex:1;min-height:60px;font-size:18px}
+.laps{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.laps li{display:flex;align-items:baseline;gap:12px;min-height:48px;align-items:center;border-bottom:1px solid var(--line)}
+.laps li span{color:var(--muted);flex:1}

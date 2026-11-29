@@ -5,6 +5,7 @@ import * as exercise from './screens/exercise.js';
 import * as workout from './screens/workout.js';
 import * as plans from './screens/plans.js';
 import * as today from './screens/today.js';
+import * as timer from './screens/timer.js';
 import * as rest from './ui/rest.js';
 import * as data from './data.js';
 
@@ -22,14 +23,16 @@ function soon(title, text) {
 async function route() {
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (screens[name] || name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : (page === 'settings' || page === 'workout') ? 'today' : page;
+  const page = (screens[name] || name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' ? 'exercises' : (page === 'settings' || page === 'workout' || page === 'timer') ? 'today' : page;
   if (page !== 'workout') workout.leave();
+  if (page !== 'timer') timer.leave();
   if (page === 'exercises') await library.render(view);
   else if (page === 'settings') await settings.render(view);
   else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'workout') await workout.render(view);
   else if (page === 'plans') await plans.render(view);
+  else if (page === 'timer') await timer.render(view);
   else if (page === 'today') await today.render(view);
   else view.innerHTML = await screens[page]();
   const fin = document.getElementById('fin-at');
