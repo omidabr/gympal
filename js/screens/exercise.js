@@ -96,7 +96,7 @@ export async function render(view, id) {
       const rows = ws.filter(w => (w.items || []).some(i => i.exerciseId === hid)).sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0)).slice(0, 3);
       if (rows.length) el.outerHTML = '<ul class="plain">' + rows.map(w => {
         const sets = w.items.find(i => i.exerciseId === hid).sets.filter(s => s.done);
-        return `<li>${new Date(w.startedAt).toLocaleDateString()}: ${sets.map(s => (s.kg ? s.kg + ' kg × ' : '') + (s.reps || s.sec + ' s')).join(', ') || 'no sets done'}</li>`;
+        return `<li>${new Date(w.startedAt).toLocaleDateString()}: ${sets.map(s => (s.kg ? s.kg + ' kg × ' : '') + (s.reps || (s.min ? s.min + ' min' : (s.sec || 0) + ' s'))).join(', ') || 'no sets done'}</li>`;
       }).join('') + '</ul>';
     }
   }).catch(() => {});

@@ -38,8 +38,8 @@ export async function startFromPlan(plan, day) {
   const lastFor = id => { for (const w of fin) { const it = w.items.find(i => i.exerciseId === id); const ss = it && it.sets.filter(x => x.done); if (ss && ss.length) return ss; } return null; };
   const items = day.items.map(p => {
     const last = lastFor(p.id);
-    const blank = () => ({ kg: '', reps: '', sec: '', done: false });
-    const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', done: false } : blank());
+    const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
+    const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
     return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null };
   });
   const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items };
@@ -52,7 +52,7 @@ export async function startFromWorkout(src) {
   if (existing || !src) return null;
   const items = src.items.map(it => {
     const ss = it.sets.filter(s => s.done);
-    const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', done: false }));
+    const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false }));
     return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}) };
   });
   const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items };
@@ -82,7 +82,7 @@ async function lastSets(exerciseId, exceptId) {
   }
   return null;
 }
-const lastLine = (sets, log) => sets.map(s => log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? s.kg + ' × ' : '') + (s.reps ?? '')).join(', ');
+const lastLine = (sets, log) => sets.map(s => log === 'min' ? (s.min || 0) + ' min' : log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? s.kg + ' × ' : '') + (s.reps ?? '')).join(', ');
 
 /* ---------- page ---------- */
 export async function render(view, nav) {
@@ -121,7 +121,7 @@ export async function render(view, nav) {
     const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${s[f] ?? ''}" ${s.done ? '' : ''}>`;
     return `<div class="set${done}"><span class="n">${i + 1}</span>
       ${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : ''}
-      ${log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
+      ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>${log === 'wr' && hasBar(x) ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(plates.line(s.kg, plateCfg) || (i === 0 ? 'bar and plates' : ''))}</button>` : ''}</div>`;
   }
 
@@ -134,7 +134,7 @@ export async function render(view, nav) {
       let body = '';
       if (open) {
         const last = lastCache.get(it.exerciseId);
-        const first = !last && dn === 0 && !it.sets.some(s => s.kg || s.reps || s.sec);
+        const first = !last && dn === 0 && !it.sets.some(s => s.kg || s.reps || s.sec || s.min);
         body = `<div class="box-body">
           <div class="box-photo"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" width="96" height="96"><div>
             <div class="small muted">${it.target ? 'Plan: ' + esc(it.target) + (it.rest ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? 'Last: ' + esc(lastLine(last, log)) : 'No history yet'}</div>
@@ -170,7 +170,7 @@ export async function render(view, nav) {
     }
     if (t.closest('[data-addset]')) {
       const it = itemOf(t), prev = it.sets[it.sets.length - 1];
-      it.sets.push(prev ? { kg: prev.kg ?? '', reps: prev.reps ?? '', sec: prev.sec ?? '', done: false } : { kg: '', reps: '', sec: '', done: false });
+      it.sets.push(prev ? { kg: prev.kg ?? '', reps: prev.reps ?? '', sec: prev.sec ?? '', min: prev.min ?? '', done: false } : { kg: '', reps: '', sec: '', min: '', done: false });
       await save(); return paint();
     }
     if (t.closest('[data-rmset]')) { const it = itemOf(t); if (it.sets.length > 1) it.sets.pop(); await save(); return paint(); }
@@ -192,8 +192,8 @@ export async function render(view, nav) {
   $('#add').addEventListener('click', () => openPicker(d, async x => {
     const last = await lastSets(x.id, w.id);
     lastCache.set(x.id, last);
-    const blank = () => ({ kg: '', reps: '', sec: '', done: false });
-    const sets = last ? last.map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', done: false })) : [blank(), blank(), blank()];
+    const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
+    const sets = last ? last.map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false })) : [blank(), blank(), blank()];
     w.items.push({ exerciseId: x.id, sets });
     openIdx = w.items.length - 1;
     await save(); paint();

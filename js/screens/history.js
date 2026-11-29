@@ -39,7 +39,7 @@ async function detail(view, id) {
   function setRow(it, x, s, i) {
     const log = x.log || 'wr';
     const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(s[f] ?? '')}">`;
-    return `<div class="set${s.done ? ' done' : ''}"><span class="n">${i + 1}</span>${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : ''}${log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
+    return `<div class="set${s.done ? ' done' : ''}"><span class="n">${i + 1}</span>${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : ''}${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Counted: set ' : 'Not counted: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button></div>`;
   }
   function draw() {
@@ -81,13 +81,13 @@ async function detail(view, id) {
       box.addEventListener('click', async e => {
         const tk = e.target.closest('[data-tick]');
         if (tk) { const s = it.sets[+tk.dataset.tick]; s.done = !s.done; await save(); return draw(); }
-        if (e.target.closest('[data-addset]')) { const p = it.sets[it.sets.length - 1] || {}; it.sets.push({ kg: p.kg ?? '', reps: p.reps ?? '', sec: p.sec ?? '', done: true }); await save(); return draw(); }
+        if (e.target.closest('[data-addset]')) { const p = it.sets[it.sets.length - 1] || {}; it.sets.push({ kg: p.kg ?? '', reps: p.reps ?? '', sec: p.sec ?? '', min: p.min ?? '', done: true }); await save(); return draw(); }
         if (e.target.closest('[data-rmset]')) { if (it.sets.length > 1) it.sets.pop(); await save(); return draw(); }
         if (e.target.closest('[data-rmex]')) { w.items.splice(+box.dataset.idx, 1); await save(); return draw(); }
       });
     });
     $('#h-add').onclick = () => workout.openPicker(d, async x => {
-      w.items.push({ exerciseId: x.id, sets: [1, 2, 3].map(() => ({ kg: '', reps: '', sec: '', done: true })) });
+      w.items.push({ exerciseId: x.id, sets: [1, 2, 3].map(() => ({ kg: '', reps: '', sec: '', min: '', done: true })) });
       await save(); draw();
     });
     $('#h-feel').onclick = async e => { const b = e.target.closest('.chip'); if (!b) return; w.feel = w.feel === b.dataset.f ? '' : b.dataset.f; await save(); draw(); };
