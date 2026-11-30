@@ -1,50 +1,67 @@
-:root{
-  --bg:#fff; --surface:#fff; --text:#111; --muted:#6b6b6b; --line:#e2e2e2; --soft:#f4f4f4;
-  --primary:#111; --on-primary:#fff; --ok:#1e9e4a; --warn:#b26a00; --warn-bg:#fff4e0;
-  --accent:#C6F432; --tab-h:80px; --safe-b:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#000;--surface:#0b0b0b;--text:#f2f2f2;--muted:#9a9a9a;--line:#2a2a2a;--soft:#161616;--primary:#f2f2f2;--on-primary:#000;--ok:#43c46f;--warn:#f0a53a;--warn-bg:#2a1d08}
-}
+/* Tokens live in tokens.css (docs/design/DESIGN-SYSTEM.md). This file only uses them. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--font-body);-webkit-text-size-adjust:100%}
+body,input,button,select,textarea{font-variant-numeric:tabular-nums}
 body{min-height:100vh;min-height:100dvh}
-main{padding:20px 16px calc(var(--tab-h) + var(--safe-b) + 32px);max-width:640px;margin:0 auto;outline:none}
-h1{font-size:26px;margin:8px 0 4px}
-h2{font-size:18px;margin:0}
+main{padding:var(--space-5) var(--space-5) calc(var(--tabbar-height) + var(--safe-b) + 96px);max-width:640px;margin:0 auto;outline:none}
+h1{font:700 var(--fs-title-lg)/var(--lh-title-lg) var(--font-display);margin:var(--space-2) 0 var(--space-1)}
+h2{font:700 var(--fs-title-md)/var(--lh-title-md) var(--font-display);margin:0}
 p{margin:8px 0}
 .muted{color:var(--muted)}
 a{color:inherit}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);margin:14px 0}
-.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font:inherit;font-weight:600;cursor:pointer}
+.card{padding:0;margin:var(--space-6) 0}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--target-min);padding:0 var(--space-5);border-radius:var(--radius-full);border:0;background:var(--ink);color:var(--on-ink);font:600 var(--fs-body)/var(--lh-body) var(--font-body);cursor:pointer}
 .btn svg{width:20px;height:20px}
-.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
-svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{background:var(--surface-tap);color:var(--ink)}
+.btn.ghost:active{background:var(--surface-pressed)}
+.btn:active:not(.ghost){opacity:.85}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* bottom bar */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;height:calc(var(--tab-h) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--bg);border-top:1px solid var(--line)}
-.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tab-h);text-decoration:none;color:var(--muted);font-size:11px}
-.tabbar a svg{width:24px;height:24px}
-.tabbar a[aria-current="page"]{color:var(--text);font-weight:700}
-.plus{justify-self:center;width:56px;height:56px;margin-top:-18px;border-radius:50%;border:4px solid var(--bg);background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:31}
-.plus svg{width:28px;height:28px;stroke-width:2.6;transition:transform .2s}
-.plus[aria-expanded="true"] svg{transform:rotate(45deg)}
+/* bottom bar: 4 tabs, active = filled icon on a lime pill (design system: TabBar) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;height:calc(var(--tabbar-height) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--bg);border-top:1px solid var(--line)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);min-height:var(--target-min);text-decoration:none;color:var(--muted);font:600 var(--fs-caption)/var(--lh-caption) var(--font-body)}
+.tb-pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full);font-style:normal}
+.tabbar svg{width:24px;height:24px;stroke-width:1.8}
+.tabbar .i-fill{display:none;fill:currentColor;stroke:currentColor}
+.tabbar .i-fill .cut{fill:none;stroke:var(--accent);stroke-width:2}
+.tabbar a[aria-current="page"]{color:var(--ink);font-weight:700}
+.tabbar a[aria-current="page"] .tb-pill{background:var(--accent);color:var(--on-accent)}
+.tabbar a[aria-current="page"] .i-out{display:none}
+.tabbar a[aria-current="page"] .i-fill{display:block}
+.tabbar a:active .tb-pill{background:var(--surface-pressed)}
+.tabbar a[aria-current="page"]:active .tb-pill{background:var(--accent)}
+/* floating Start button (design system: StartButton), not part of the tab bar */
+.startbtn{position:fixed;right:var(--space-4);bottom:calc(var(--tabbar-height) + var(--safe-b) + var(--space-4));z-index:36;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-width:var(--target-gym);height:var(--target-gym);padding:0;border:0;border-radius:var(--radius-full);background:var(--ink);color:var(--on-ink);font:600 var(--fs-body)/var(--lh-body) var(--font-body);box-shadow:var(--shadow-float);cursor:pointer}
+.startbtn[hidden]{display:none}
+.startbtn.long{padding:0 var(--space-5) 0 var(--space-4)}
+.startbtn svg{width:24px;height:24px;stroke-width:2.2;transition:transform var(--motion)}
+.startbtn .sb-t{display:none}
+.startbtn.long .sb-t{display:inline}
+.startbtn[aria-expanded="true"] svg{transform:rotate(45deg)}
+.startbtn[aria-expanded="true"] .sb-t{display:none}
+.startbtn[aria-expanded="true"]{min-width:var(--target-gym);padding:0}
+.startbtn:active{transform:scale(.97)}
 
-/* sheet */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:10px 16px calc(var(--tab-h) + var(--safe-b) + 24px);transform:translateY(0);animation:up .2s ease-out}
+/* sheet (design system: Sheet) */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:25}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:640px;margin:0 auto;background:var(--surface-elevated);border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:var(--shadow-sheet);padding:var(--space-2) var(--space-5) calc(var(--tabbar-height) + var(--safe-b) + 88px);max-height:92vh;overflow:auto;animation:up var(--motion) ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet[hidden],.scrim[hidden],.banner[hidden]{display:none}
-.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sheet-head h2{font-size:24px}
-.row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:0 16px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-weight:600;text-align:left}
+.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--control-border);margin:0 auto var(--space-3)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)}
+.sheet-head h2{font:700 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
+.sheet-x{flex:none;width:var(--target-min);height:var(--target-min);display:grid;place-items:center;border:0;border-radius:50%;background:var(--surface-tap);color:var(--ink);cursor:pointer}
+.sheet-x svg{width:24px;height:24px}
+.sheet-x:active{background:var(--surface-pressed)}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:var(--target-gym);padding:0 var(--space-4);margin:var(--space-2) 0;border:0;border-radius:var(--radius-md);background:var(--surface-tap);color:var(--ink);font:600 var(--fs-body)/var(--lh-body) var(--font-body);text-align:left;text-decoration:none}
+.row:active{background:var(--surface-pressed)}
 .row small{color:var(--muted);font-weight:400}
-.label{margin:16px 0 8px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tile{min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-weight:600}
+.label{margin:var(--space-4) 0 var(--space-2);color:var(--muted);font:600 var(--fs-label)/var(--lh-label) var(--font-body);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+.tile{min-height:52px;border:0;border-radius:var(--radius-md);background:var(--surface-tap);color:var(--ink);font:600 var(--fs-body)/var(--lh-body) var(--font-body)}
+.tile:active{background:var(--surface-pressed)}
 .soon{opacity:.45}
-.hint{color:var(--muted);font-size:13px;margin-top:16px}
+.hint{color:var(--muted);font:400 var(--fs-caption)/var(--lh-caption) var(--font-body);margin-top:var(--space-4)}
 
 /* banner */
 .banner{position:sticky;top:0;z-index:15;display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:14px}
@@ -432,3 +449,12 @@ svg.fill{fill:currentColor;stroke:none}
 .im-row{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .im-b{display:flex;gap:8px;flex-wrap:wrap}
 .im-b .chip{min-height:44px}
+
+/* ---- design system foundation: focus ring, pressed state, reduced motion ---- */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:active:not(:disabled),.btn:active,.pill:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  button:active:not(:disabled),.btn:active,.pill:active,.startbtn:active{transform:none;opacity:.8}
+  .startbtn[aria-expanded="true"] svg{transform:none}
+}

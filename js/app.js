@@ -12,6 +12,7 @@ import * as history from './screens/history.js';
 import * as importplan from './screens/importplan.js';
 import * as importapp from './screens/importapp.js';
 import './ui/links.js';
+import './ui/sheet.js';
 import * as update from './ui/update.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
@@ -60,6 +61,9 @@ async function draw() {
   document.title = (page === 'today') ? 'GymPal' : 'GymPal · ' + page[0].toUpperCase() + page.slice(1);
   tabs.forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closeSheet();
+  // Start button: "+ Start" on Home, just "+" elsewhere, hidden while a workout is running
+  plus.classList.toggle('long', page === 'today');
+  plus.hidden = !!(await workout.getActive()) || page === 'workout';
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
@@ -82,7 +86,8 @@ plus.addEventListener('click', () => sheet.hidden ? openSheet() : closeSheet());
 scrim.addEventListener('click', closeSheet);
 document.getElementById('today-start').addEventListener('click', async () => { await today.startToday(false); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
 document.getElementById('free-start').addEventListener('click', async () => { rest.unlock(); await workout.startFree(); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
-addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+// tapping the tab you are on scrolls to the top
+tabs.forEach(a => a.addEventListener('click', () => { if (a.getAttribute('aria-current') === 'page' && (location.hash || '#/today').replace(/\/.*$/, '') === new URL(a.href).hash.replace(/\/.*$/, '')) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
 
 /* ---------- storage + iPhone banner ---------- */
 const banner = document.getElementById('banner');

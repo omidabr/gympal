@@ -6,7 +6,7 @@
 <title>GymPal</title>
 <meta name="description" content="A free gym companion. Guide, not coach.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GymPal">
@@ -14,7 +14,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./css/app.css?v=38">
+<link rel="stylesheet" href="./css/tokens.css?v=39">
+<link rel="stylesheet" href="./css/app.css?v=39">
 <script src="./js/errlog.js"></script>
 </head>
 <body>
@@ -22,21 +23,23 @@
 <main id="view" tabindex="-1"></main>
 
 <nav class="tabbar" aria-label="Main">
-  <a href="#/today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Today</span></a>
-  <a href="#/exercises" data-tab="exercises"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6M5 6v12M19 6v12M22 9v6M5 12h14"/></svg><span>Exercises</span></a>
-  <button id="plus" class="plus" aria-label="Start now" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-  <a href="#/plans" data-tab="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><span>Plans</span></a>
-  <a href="#/history" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></a>
+  <a href="#/today" data-tab="today"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>Today</span></a>
+  <a href="#/exercises" data-tab="exercises"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6M5 6v12M19 6v12M22 9v6M5 12h14"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="8" width="3" height="8" rx="1.5"/><rect x="5" y="5" width="3.5" height="14" rx="1.75"/><rect x="15.5" y="5" width="3.5" height="14" rx="1.75"/><rect x="19.5" y="8" width="3" height="8" rx="1.5"/><rect x="8" y="11" width="8" height="2"/></svg></i><span>Exercises</span></a>
+  <a href="#/plans" data-tab="plans"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path class="cut" d="M9 8h6M9 12h6M9 16h4"/></svg></i><span>Plans</span></a>
+  <a href="#/history" data-tab="history"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="cut" d="M12 7v5l3 2"/></svg></i><span>History</span></a>
 </nav>
+
+<button id="plus" class="startbtn" aria-label="Start now" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="sb-t">Start</span></button>
 
 <div id="scrim" class="scrim" hidden></div>
 <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
   <div class="sheet-head">
     <h2 id="sheet-title">Start now</h2>
-    <a class="btn" href="#/timer" id="open-timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 4L3 6M19 4l2 2"/></svg>Timer</a>
+    <button class="sheet-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <button class="row sheet-today" id="today-start" type="button" hidden><span><b id="today-title">Today's plan</b><small id="today-sub"></small></span><i aria-hidden="true">›</i></button>
   <button class="row" id="free-start" type="button"><span><b id="free-label">Free workout</b><small id="free-sub">Add exercises as you go</small></span><i aria-hidden="true">›</i></button>
+  <a class="row" id="open-timer" href="#/timer"><span><b>Timer</b><small>Stopwatch and countdown</small></span><i aria-hidden="true">›</i></a>
   <p class="label">Interval timers</p>
   <div class="grid">
     <a class="tile" href="#/interval/tabata">Tabata<small>20 / 10</small></a>
