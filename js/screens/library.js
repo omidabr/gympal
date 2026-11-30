@@ -1,6 +1,7 @@
 import * as data from '../data.js';
 import * as db from '../db.js';
 import { bodyMapHTML } from '../ui/bodymap.js';
+import * as langSw from '../ui/lang.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PAGE = 60;
@@ -14,7 +15,7 @@ export async function render(view) {
   const bookmarks = new Set((await db.getSetting('bookmarks', [])) || []);
   view.innerHTML = `
     <div class="lib-head">
-      <h1>Exercises</h1>
+      <div class="lib-title"><h1>Exercises</h1>${langSw.switchHTML()}</div>
       <input id="q" class="search" type="search" placeholder="Search, e.g. chest, butt, pull-down" autocomplete="off" enterkeyhint="search" value="${esc(state.q)}">
       <div class="chips" id="chips"></div>
     </div>
@@ -70,7 +71,7 @@ export async function render(view) {
 
   const row = x => `<li><a class="exrow" href="#/ex/${encodeURIComponent(x.id)}">
       <img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" loading="lazy" width="64" height="64">
-      <span class="t"><b>${esc(x.name)}</b><small>${esc(data.mainLine(x))}</small></span></a></li>`;
+      <span class="t"${data.langAttr()}><b>${esc(x.name)}</b>${data.enName(x)}<small>${esc(data.mainLine(x))}</small></span></a></li>`;
 
   function update() {
     chips();
@@ -86,5 +87,6 @@ export async function render(view) {
     const mb = $('more-btn'); if (mb) mb.onclick = () => { state.shown += PAGE; update(); };
     const ab = $('all-btn'); if (ab) ab.onclick = () => { state.showAll = true; update(); };
   }
+  langSw.wire(view, () => render(view).then(() => { const qq = view.querySelector('#q'); if (qq) qq.value = state.q; }));
   update();
 }

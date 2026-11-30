@@ -3,24 +3,80 @@ import * as db from './db.js';
 let loaded;
 // call after exercises of your own were added or removed, so the list is read again
 export function reload() { loaded = null; }
+
+/* ---------- exercise language ----------
+   Only exercise names and guides are translated (data/i18n/<lang>.json for names, muscles, equipment, search words;
+   data/i18n/<lang>-text.json for steps, cues, mistakes, safety, setup). The rest of the app stays English.
+   Search always works in all three languages. A missing translation falls back to English. */
+export const LANGS = [['en', 'EN', 'English'], ['fa', 'فا', 'فارسی'], ['it', 'IT', 'Italiano']];
+let LANG = 'en', TR = null;   // TR = the chosen language's terms (muscles, equipment, labels)
+export const lang = () => LANG;
+export async function setLang(l) {
+  if (!LANGS.some(x => x[0] === l)) l = 'en';
+  await db.setSetting('exLang', l); LANG = l; reload();
+}
+const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const faDigits = s => String(s).replace(/[0-9]/g, d => FA_DIGITS[d]);
+const local = s => (LANG === 'fa' && typeof s === 'string' ? faDigits(s) : s);
+// a label on the exercise page ("Steps", "Main", "Easier to learn"…) in the chosen language
+export const ui = s => local((TR && TR.ui && TR.ui[s]) || s);
+export const term = (kind, s) => local((TR && TR[kind] && TR[kind][s]) || s);
+// attributes for an element that holds translated text (Farsi reads right to left)
+export const langAttr = () => LANG === 'fa' ? ' lang="fa" dir="rtl"' : LANG === 'it' ? ' lang="it"' : '';
+// the English name, small and grey, under a translated name ('' in English)
+export const enName = (x, tag = 'small') => LANG !== 'en' && x && x.nameEn && x.nameEn !== x.name ? `<${tag} class="en-name${LANG === 'fa' ? ' r' : ''}" lang="en" dir="ltr">${String(x.nameEn).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</${tag}>` : '';
+// "Burpee" (a move typed in English, e.g. in the suggested Tabata) -> the name in the chosen language, if it is an exercise
+let moveMap = new Map();
+export const moveName = s => moveMap.get(norm(s)) || s;
+
+// search text: lower case, no accents, Arabic letters as Persian, Persian digits as 0-9, only letters and digits
+export const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+const getJSON = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+
 export function load() {
-  if (!loaded) loaded = Promise.all([
+  if (!loaded) loaded = db.getSetting('exLang', 'en').catch(() => 'en').then(l => { LANG = LANGS.some(x => x[0] === l) ? l : 'en'; }).then(() => Promise.all([
     fetch('./data/exercises.json').then(r => r.json()),
     fetch('./data/synonyms.json').then(r => r.json()),
     db.getSetting('customExercises', []).catch(() => []),   // exercises made by an import (see js/screens/importapp.js)
-  ]).then(([list, syn, custom]) => {
+    getJSON('./data/i18n/fa.json'), getJSON('./data/i18n/it.json'),   // names in both languages, for search
+    LANG === 'en' ? null : getJSON('./data/i18n/' + LANG + '-text.json'),
+  ])).then(([list, syn, custom, fa, it, text]) => {
     for (const c of custom || []) list.push({ photos: 0, steps: [], muscles: [], alt: [], level: '', cat: '', mech: '', eq: 'Other', ...c, custom: 1 });
+    const tr = { fa, it };
+    TR = LANG === 'en' ? null : tr[LANG];
     const byId = new Map();
+    moveMap = new Map();
     for (const x of list) {
+      x.nameEn = x.name;
+      const other = [fa, it].map(t => t && t.names && t.names[x.id]).filter(Boolean);
+      const otherSyn = [fa, it].flatMap(t => (t && t.syn && t.syn[x.id]) || []);
+      if (TR) {
+        if (TR.names && TR.names[x.id]) x.name = local(TR.names[x.id]);
+        const t = text && text[x.id];
+        x.trf = new Set();   // which guide parts are in the chosen language (the rest stays English)
+        if (t) for (const k of ['steps', 'cues', 'mistakes', 'safety', 'setup']) if (Array.isArray(t[k]) && t[k].length && x[k]) { x[k] = t[k].map(local); x.trf.add(k); }
+        if (t || (TR.names && TR.names[x.id])) x.tr = 1;   // has text in the chosen language
+        x.muscles = x.muscles.map(m => [term('muscles', m[0]), m[1], m[2]]);
+      }
       x.main = x.muscles.filter(m => m[1] === 'M');
-      x.hay = ' ' + [x.name, x.eq, (x.gear || []).join(' '), (x.syn || []).join(' ')].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+      x.nm = ' ' + norm([x.nameEn, ...other].join(' ')) + ' ';
+      x.hay = ' ' + norm([x.nameEn, ...other, x.eq, (x.gear || []).join(' '), (x.syn || []).join(' '), ...otherSyn].join(' '));
       x.groupsMain = new Set(x.main.map(m => m[2]));
       x.groupsAll = new Set(x.muscles.map(m => m[2]));
       byId.set(x.id, x);
+      if (x.name !== x.nameEn) moveMap.set(norm(x.nameEn), x.name);
     }
+    // everyday names of moves used in timers ("Push-up", "Mountain climbers") -> translated name
+    if (TR && TR.moves) for (const [en, name] of Object.entries(TR.moves)) moveMap.set(norm(en), local(name));
     const words = {};
-    for (const [g, ws] of Object.entries(syn.groups)) for (const w of ws) (words[w] ||= new Set()).add(g);
-    return { list, byId, words, phrases: syn.phrases || {} };
+    const addWords = groups => { for (const [g, ws] of Object.entries(groups || {})) for (const w of ws) (words[norm(w)] ||= new Set()).add(g); };
+    addWords(syn.groups); addWords(fa && fa.groups); addWords(it && it.groups);
+    const phrases = {};
+    for (const [p, ids] of Object.entries(syn.phrases || {})) phrases[norm(p)] = ids;
+    return { list, byId, words, phrases };
   });
   return loaded;
 }
@@ -35,10 +91,12 @@ const forms = t => (t.length > 3 && t.endsWith('s')) ? [t, t.slice(0, -1)] : [t]
 
 // opts: {q, group, eq (array or null), mine (Set of equipment or null)}
 export function search(data, opts) {
-  const q = (opts.q || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  const q = norm(opts.q);
   const tokens = q ? q.split(' ') : [];
   const phraseIds = new Set();
   for (const [p, ids] of Object.entries(data.phrases)) if (q && q.includes(p)) ids.forEach(i => phraseIds.add(i));
+  // multi-word everyday words ("back of arm", "پشت بازو") count as one word
+  const multi = Object.keys(data.words).filter(w => w.includes(' ') && (' ' + q + ' ').includes(' ' + w + ' '));
   const out = [];
   for (const x of data.list) {
     if (opts.group && !x.groupsAll.has(opts.group)) continue;
@@ -48,7 +106,9 @@ export function search(data, opts) {
       if (phraseIds.has(x.id)) score = 50;
       else {
         let ok = true;
-        for (const t of tokens) {
+        for (const w of multi) if (![...data.words[w]].some(g => x.groupsMain.has(g)) && !x.hay.includes(' ' + w)) { ok = false; break; }
+        const rest = multi.length ? norm(multi.reduce((s, w) => (' ' + s + ' ').replace(' ' + w + ' ', ' '), q)).split(' ').filter(Boolean) : tokens;
+        if (ok) for (const t of rest) {
           const fs = forms(t);
           const isGroupWord = fs.some(f => data.words[f]);
           // everyday muscle words ("butt", "abs", "arms") match the MAIN muscle only; other words match name, equipment and search words at the start of a word
@@ -58,11 +118,11 @@ export function search(data, opts) {
             ? fs.some(f => data.words[f] && [...data.words[f]].some(g => x.groupsMain.has(g))) || (tokens.length > 1 && byName)
             : byName;
           if (!hit) { ok = false; break; }
-          score += x.name.toLowerCase().includes(fs[fs.length - 1]) ? 3 : 1;
+          score += x.nm.includes(fs[fs.length - 1]) ? 3 : 1;
         }
         if (!ok) continue;
-        if (x.name.toLowerCase().startsWith(q)) score += 5;
-        if (tokens.length > 1 && tokens.every(tk => forms(tk).some(f => x.name.toLowerCase().includes(f)))) score += 20;
+        if (x.nm.includes(' ' + q)) score += 5;
+        if (tokens.length > 1 && tokens.every(tk => forms(tk).some(f => x.nm.includes(f)))) score += 20;
       }
     }
     if (opts.group && x.groupsMain.has(opts.group)) score += 2;
@@ -76,4 +136,6 @@ export function search(data, opts) {
   return { list: list.filter(inMine), rest: list.filter(x => !inMine(x)) };
 }
 
-export const mainLine = x => x.main.length ? x.main.map(m => m[0]).join(', ') : x.muscles.slice(0, 2).map(m => m[0]).join(', ');
+export const mainLine = x => (x.main.length ? x.main : x.muscles.slice(0, 2)).map(m => m[0]).join(LANG === 'fa' ? '، ' : ', ');
+// attributes for one part of a guide: the chosen language if that part is translated, else English (left to right)
+export const partAttr = (x, k) => LANG === 'en' ? '' : (x.trf && x.trf.has(k)) ? langAttr() : ' lang="en" dir="ltr"';

@@ -1,0 +1,72 @@
+{
+"Dumbbell_Side_Bend": {
+ "cues": ["Manubrio in una mano.", "Piegati di lato, poi torna.", "Anche ferme."],
+ "mistakes": ["Usare troppo peso.", "Ruotare il busto."],
+ "safety": ["Peso moderato."],
+ "setup": ["Stai dritto."],
+ "steps": ["Stai dritto con un manubrio nella mano sinistra (palmo verso il busto) e la mano destra sul fianco. Piedi alla larghezza delle spalle. Questa è la posizione di partenza.", "Tenendo la schiena dritta e la testa alta, piegati solo dalla vita verso destra il più possibile. Inspira mentre ti pieghi. Tieni per un secondo e torna alla posizione di partenza espirando. Consiglio: il resto del corpo resta fermo.", "Ora ripeti piegandoti verso sinistra. Tieni per un secondo e torna alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto, poi cambia mano."]
+},
+"Dumbbell_Squat_To_A_Bench": {
+ "cues": ["Tieni un manubrio davanti al petto.", "Siediti indietro fino a toccare appena la panca, poi alzati.", "Le ginocchia seguono la direzione delle punte."],
+ "mistakes": ["Lasciarsi cadere sulla panca.", "Ginocchia che cedono verso l'interno.", "Talloni che si alzano."],
+ "safety": ["Fermati prima di una profondità che fa male alle ginocchia."],
+ "setup": ["Piedi circa alla larghezza delle spalle."],
+ "steps": ["Stai dritto con una panca piana dietro di te e un manubrio per mano (palmi verso i lati delle gambe).", "Metti i piedi alla larghezza delle spalle, punte un po' in fuori. Tieni sempre la testa alta, perché guardare in basso ti sbilancia, e la schiena dritta. Questa è la posizione di partenza. (Qui si descrive questa posizione media dei piedi; esistono anche altre posizioni.)", "Scendi piano piegando le ginocchia, con la postura dritta e la testa alta. Continua finché tocchi appena la panca dietro di te. Inspira in questa fase. Consiglio: il testo originale dice che il ginocchio non deve superare la punta del piede; di solito va bene che vada un po' più avanti, purché il tallone resti a terra e non ci sia dolore.", "Risali espirando, spingendo il pavimento soprattutto con i talloni e distendendo le gambe fino alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Dumbbell_Step_Ups": {
+ "cues": ["Tutto il piede su un box o una panca bassa.", "Sali spingendo con la gamba davanti.", "Scendi piano."],
+ "mistakes": ["Spingere con il piede dietro.", "Usare un box troppo alto."],
+ "safety": ["Tieni il box basso (circa all'altezza del ginocchio o meno)."],
+ "setup": ["Tieni i manubri ai lati."],
+ "steps": ["Stai dritto con un manubrio per mano (palmi verso i lati delle gambe).", "Metti il piede destro sul rialzo. Sali distendendo anca e ginocchio della gamba destra. Usa soprattutto il tallone per sollevare il corpo e poi appoggia sul rialzo anche il piede sinistro. Espira mentre fai lo sforzo per salire.", "Scendi con la gamba sinistra piegando anca e ginocchio della gamba destra mentre inspiri. Poi riporta il piede destro accanto al sinistro, nella posizione iniziale.", "Ripeti con la gamba destra per il numero di ripetizioni previsto, poi fai lo stesso con la sinistra."]
+},
+"EZ-Bar_Curl": {
+ "cues": ["Gomiti ai fianchi.", "Porta il bilanciere all'altezza del petto.", "Scendi piano."],
+ "mistakes": ["Dondolare il corpo.", "Gomiti che vanno in avanti."],
+ "safety": ["Scegli un peso che riesci a controllare."],
+ "setup": ["Usa la parte angolata del bilanciere EZ per stare comodo con i polsi."],
+ "steps": ["Stai dritto tenendo il bilanciere EZ dalle impugnature esterne larghe. I palmi guardano avanti e, per la forma del bilanciere, un po' in dentro. Gomiti vicini al busto. Questa è la posizione di partenza.", "Ora, tenendo fermi i bracci, espira e porta su il peso contraendo i bicipiti. Concentrati sul muovere solo gli avambracci.", "Continua finché i bicipiti sono del tutto contratti e il bilanciere è all'altezza delle spalle. Tieni la contrazione in alto per un attimo e stringi i bicipiti.", "Poi inspira e riporta piano il bilanciere alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"EZ-Bar_Skullcrusher": {
+ "cues": ["Sdraiati su una panca, bilanciere sopra il petto a braccia tese.", "Piega solo i gomiti per portare il bilanciere alla fronte o appena dietro.", "Distendi le braccia per riportarlo su."],
+ "mistakes": ["Gomiti che si aprono.", "Troppo peso, così si muovono le spalle."],
+ "safety": ["Il bilanciere è sopra il tuo viso: inizia leggero e per le serie pesanti fatti assistere.", "Fermati se senti un dolore acuto ai gomiti."],
+ "setup": ["Usa un bilanciere EZ (quello a zigzag) per stare comodo con i polsi."],
+ "steps": ["Con una presa stretta, solleva il bilanciere EZ e tienilo con i gomiti stretti mentre ti sdrai sulla panca. Le braccia sono perpendicolari al pavimento. Questa è la posizione di partenza.", "Tenendo fermi i bracci, abbassa il bilanciere piegando i gomiti. Inspira in questa fase. Fai una pausa quando il bilanciere è proprio sopra la fronte.", "Riporta il bilanciere alla posizione di partenza distendendo i gomiti ed espirando.", "Ripeti."]
+},
+"Elliptical_Trainer": {
+ "cues": ["Stai dritto, piedi ben appoggiati, mani leggere sulle maniglie.", "Spingi e tira le maniglie per usare anche le braccia.", "Ginocchia morbide; non bloccarle."],
+ "mistakes": ["Appoggiarsi molto alle maniglie.", "Rimbalzare o salire sulle punte."],
+ "safety": ["Sali e scendi quando i pedali sono fermi, tenendo le maniglie.", "Fermati se hai un capogiro o dolore al petto."],
+ "setup": ["Inizia con 5 minuti a bassa resistenza.", "Alcune macchine permettono di pedalare all'indietro per variare."],
+ "steps": ["Sali sull'ellittica e scegli l'opzione che vuoi dal menu. Quasi tutte hanno una modalità manuale, oppure puoi scegliere un programma. Di solito puoi inserire età e peso per stimare le calorie consumate. Puoi regolare l'inclinazione per cambiare l'intensità.", "Le maniglie possono misurare il battito cardiaco per aiutarti a restare a un'intensità adatta."]
+},
+"Face_Pull": {
+ "cues": ["Corda circa all'altezza del viso.", "Tira verso la fronte con i gomiti alti e le mani separate.", "Stringi le scapole, torna piano."],
+ "mistakes": ["Usare troppo peso e piegarsi indietro.", "Tirare verso il mento con i gomiti bassi."],
+ "safety": ["Peso leggero. Fermati se senti le spalle bloccate."],
+ "setup": ["Fai un passo indietro così la corda è in tensione."],
+ "steps": ["Metti la carrucola circa all'altezza del viso con la corda.", "Tieni le estremità della corda con i pollici rivolti indietro e fai un passo indietro finché le braccia sono tese.", "Tira la corda verso il viso, gomiti alti e in fuori, con le estremità della corda che passano accanto alle orecchie.", "Fai una pausa, poi lascia tornare avanti le braccia piano."]
+},
+"Farmers_Walk": {
+ "cues": ["Postura alta, spalle basse e indietro.", "Passi corti e veloci.", "Pancia contratta; non piegarti."],
+ "mistakes": ["Arrotondare la schiena quando prendi o posi i pesi.", "Alzare le spalle o piegarti da un lato."],
+ "safety": ["Prepara un percorso libero.", "Posa i pesi prima che la presa ceda; non lasciarli cadere vicino ai piedi."],
+ "setup": ["Registra il tempo; scrivi il peso nella tua nota.", "Un peso in una mano sola (suitcase carry) fa lavorare anche gli obliqui."],
+ "steps": ["Prendi un manubrio pesante per mano con la schiena piatta, come in uno stacco.", "Stai dritto e cammina con passi corti e regolari.", "Cammina per il tempo o la distanza decisi, poi posa i pesi nello stesso modo in cui li hai presi."]
+},
+"Flat_Bench_Cable_Flyes": {
+ "cues": ["Leggera inclinazione in avanti, gomiti un po' piegati.", "Unisci le maniglie con un arco ampio davanti al petto.", "Torna piano mantenendo sempre la stessa piega dei gomiti."],
+ "mistakes": ["Trasformarlo in una spinta piegando sempre di più i gomiti.", "Usare troppo peso e dare slancio."],
+ "safety": ["Non lasciare che i cavi portino le braccia molto dietro il corpo."],
+ "setup": ["Carrucole circa all'altezza del petto, un passo avanti rispetto al centro."],
+ "steps": ["Metti una panca piana tra due carrucole basse in modo che, da sdraiato, il petto sia in linea con le carrucole.", "Sdraiati sulla panca con i piedi a terra.", "Fatti passare le maniglie da qualcuno. Afferra ciascuna maniglia con il palmo in su.", "Apri le braccia ai lati con i gomiti un po' piegati. Consiglio: tieni questa piega uguale per tutto il movimento. Le braccia sono parallele al pavimento. Questa è la posizione di partenza.", "Ora porta su le braccia con un movimento a semicerchio davanti a te, unendo i cavi finché le mani si incontrano in alto. Stringi il petto ed espira durante il movimento. Tieni la contrazione in alto per un secondo. Consiglio: se lo fai bene, in alto le braccia sono perpendicolari al busto e al pavimento e si toccano sopra il petto.", "Torna piano alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Flat_Bench_Lying_Leg_Raise": {
+ "cues": ["Sdraiati sulla schiena, mani sotto le anche o a tenere la panca dietro la testa.", "Solleva le gambe tese finché puntano in alto.", "Scendi piano, fermandoti prima che la zona lombare si inarchi."],
+ "mistakes": ["Zona lombare che si inarca mentre le gambe scendono.", "Lasciar cadere veloce le gambe."],
+ "safety": ["Piega le ginocchia se la zona lombare si stacca."],
+ "setup": ["All'inizio movimento più corto: scendi solo a metà."],
+ "steps": ["Sdraiati con la schiena piatta su una panca e le gambe distese oltre il bordo.", "Metti le mani sotto i glutei con i palmi in giù, oppure ai lati a tenere la panca. Questa è la posizione di partenza.", "Tenendo le gambe distese (ginocchia appena piegate ma ferme), solleva le gambe finché formano un angolo di 90 gradi con il pavimento. Espira in questa fase e tieni la contrazione in alto per un secondo.", "Ora, inspirando, riporta piano le gambe alla posizione di partenza."]
+}
+}

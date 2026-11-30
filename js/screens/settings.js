@@ -1,5 +1,6 @@
 import * as db from '../db.js';
 import { EQUIPMENT } from '../data.js';
+import * as data from '../data.js';
 import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
 import * as old from '../oldimport.js';
@@ -8,6 +9,7 @@ import * as undo from '../ui/undo.js';
 import * as report from '../ui/report.js';
 import * as importcsv from '../importcsv.js';
 import * as importapp from './importapp.js';
+import * as langSw from '../ui/lang.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -17,6 +19,9 @@ export async function render(view) {
   view.innerHTML = `<p><a href="#/today" class="back">‹ Back</a></p><h1>Settings</h1>
     <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
       <input class="search" id="uname" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${String(userName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"></div>
+    <div class="card"><b>Exercise language</b>
+      <p class="muted">Exercise names and guides in English, Farsi or Italian. The rest of the app stays in English. Search finds exercises in all three.</p>
+      ${langSw.switchHTML('big')}</div>
     <div class="card"><b>My gym</b>
       <p class="muted">Tick what your gym has. In Exercises, the "My gym" chip shows those first. The rest stays one tap away.</p>
       <div id="eq">${EQUIPMENT.map(e => `<label class="check"><input type="checkbox" value="${e}" ${set.has(e) ? 'checked' : ''}> ${e === 'Other' ? 'Other (balls, bands, bars…)' : e}</label>`).join('')}</div>
@@ -52,6 +57,7 @@ export async function render(view) {
       <p>Exercise guides written for GymPal.</p></div></details>
     <p class="muted small" id="off"></p>
     <p class="muted small">GymPal version ${APP_VERSION}</p>`;
+  langSw.wire(view, () => view.querySelectorAll('[data-lang]').forEach(b => { const on = b.dataset.lang === data.lang(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }));
   view.querySelector('#uname').oninput = e => db.setSetting('userName', e.target.value.trim());
   plates.mount(view.querySelector('#pl'));
   view.querySelector('#rest').addEventListener('click', async e => {

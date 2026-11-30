@@ -1,0 +1,114 @@
+{
+"Dead_Hang": {
+ "cues": ["Afferra la sbarra con tutta la mano, pollici attorno.", "Porta piano le spalle in basso, lontano dalle orecchie.", "Respira normalmente."],
+ "mistakes": ["Dondolare.", "Lasciare che le spalle salgano fino alle orecchie."],
+ "safety": ["Inizia con 10-20 secondi. Fermati quando la presa si indebolisce, non lasciarti cadere dall'alto.", "Dolore alla spalla: fermati e usa un box per scaricare un po' di peso."],
+ "setup": ["Per tenute brevi non servono magnesite o fasce.", "Utile per rinforzare la presa prima delle trazioni."],
+ "steps": ["Afferra una sbarra per trazioni con i palmi in avanti, mani un po' più larghe delle spalle.", "Resta appeso con le braccia tese e i piedi staccati da terra, oppure appoggiati a un box per scaricare un po' di peso.", "Tieni, poi scendi con attenzione."]
+},
+"Swimming": {
+ "cues": ["Espira in acqua e inspira quando giri la testa.", "Bracciata lunga e rilassata.", "Riposati al bordo tutte le volte che serve."],
+ "mistakes": ["Partire troppo veloce e restare senza fiato.", "Trattenere il respiro."],
+ "safety": ["Non nuotare mai da solo se non sei un nuotatore sicuro. Quando puoi, nuota in una corsia con il bagnino presente.", "Fermati se hai un capogiro o crampi."],
+ "setup": ["Conta le vasche da registrare, oppure registra solo i minuti."],
+ "steps": ["Nuota le vasche a ritmo costante con lo stile che conosci meglio.", "Riposati al bordo quando ne hai bisogno.", "Aumenta piano piano il numero di vasche."]
+},
+"Clamshell": {
+ "cues": ["Tieni le anche una sopra l'altra e ferme.", "Solleva dall'anca, non dalla schiena.", "Scendi piano."],
+ "mistakes": ["Ruotare il bacino indietro mentre sollevi.", "Usare lo slancio."],
+ "safety": ["Vai piano se senti un pizzicore all'anca.", "Fermati se ti fa male la zona lombare."],
+ "setup": ["Aggiungi una mini band leggera sopra le ginocchia solo quando è facile."],
+ "steps": ["Sdraiati su un fianco con le ginocchia piegate e i piedi uniti.", "Tenendo i piedi a contatto, solleva il ginocchio di sopra il più possibile senza che il bacino ruoti indietro.", "Scendi piano. Fai tutte le ripetizioni, poi cambia lato."]
+},
+"Hollow_Hold": {
+ "cues": ["La zona lombare resta premuta a terra.", "Costole giù, pancia contratta.", "Gambe più basse = più difficile. Piega le ginocchia per renderlo più facile."],
+ "mistakes": ["Zona lombare che si inarca e si stacca da terra.", "Trattenere il respiro.", "Gambe troppo basse per la tua forza."],
+ "safety": ["Se la zona lombare si stacca, alza di più le gambe o piega le ginocchia.", "Fermati se ti fa male il collo o la zona lombare."],
+ "setup": ["Inizia con 10-15 secondi, ginocchia piegate."],
+ "steps": ["Sdraiati sulla schiena con le braccia sopra la testa e le gambe tese.", "Premi la zona lombare a terra. Solleva spalle e gambe di pochi centimetri.", "Tieni una forma a ciotola, poi scendi con controllo."]
+},
+"Knee_Push-Up": {
+ "cues": ["Linea dritta dalla testa alle ginocchia.", "Mani un po' più larghe delle spalle.", "Abbassa il petto, non la testa."],
+ "mistakes": ["Anche piegate con il sedere in alto.", "Scendere solo a metà."],
+ "safety": ["Metti un tappetino o un asciugamano piegato sotto le ginocchia."],
+ "setup": ["Quando riesci a fare 12-15 ripetizioni fatte bene, prova i piegamenti completi."],
+ "steps": ["Parti a quattro zampe, poi porta le mani in avanti finché il corpo è in linea dritta dalla testa alle ginocchia.", "Abbassa il petto verso terra, gomiti a circa 45° dal corpo.", "Spingi di nuovo su finché le braccia sono tese."]
+},
+"Assisted_Chinup_Machine": {
+ "cues": ["Parti a braccia tese, spalle in basso.", "Porta i gomiti giù verso le costole.", "Scendi piano."],
+ "mistakes": ["Rimbalzare sul cuscinetto in basso.", "Mezze ripetizioni."],
+ "safety": ["Tieni le maniglie e scendi piano: quando scendi il cuscinetto scatta in su."],
+ "setup": ["Registra il peso di assistenza. Più diventi forte, più questo numero SCENDE."],
+ "steps": ["Scegli il peso di assistenza sulla pila: più peso vuol dire più aiuto.", "Inginocchiati o sali in piedi sul cuscinetto e afferra le maniglie con i palmi verso di te, circa alla larghezza delle spalle.", "Tira su il petto verso le maniglie, poi scendi piano finché le braccia sono tese.", "Alla fine tieni le maniglie e scendi con attenzione."]
+},
+"Assisted_Pullup_Machine": {
+ "cues": ["Parti a braccia tese, spalle in basso.", "Porta i gomiti giù e indietro.", "Scendi piano."],
+ "mistakes": ["Rimbalzare sul cuscinetto in basso.", "Mezze ripetizioni."],
+ "safety": ["Tieni le maniglie e scendi piano: quando scendi il cuscinetto scatta in su."],
+ "setup": ["Registra il peso di assistenza. Più diventi forte, più questo numero SCENDE."],
+ "steps": ["Scegli il peso di assistenza sulla pila: più peso vuol dire più aiuto.", "Inginocchiati o sali in piedi sul cuscinetto e afferra le maniglie larghe con i palmi in avanti.", "Tira su il petto verso le maniglie, poi scendi piano finché le braccia sono tese.", "Alla fine tieni le maniglie e scendi con attenzione."]
+},
+"Machine_Lateral_Raise": {
+ "cues": ["Spalle all'altezza del perno.", "Guida il movimento con i gomiti.", "Fermati all'altezza delle spalle."],
+ "mistakes": ["Alzare le spalle.", "Lasciar scendere il peso veloce."],
+ "safety": ["Peso moderato. Fermati se la spalla pizzica in alto."],
+ "setup": ["Scrivi la regolazione del sedile nella tua nota."],
+ "steps": ["Regola il sedile in modo che le spalle siano allineate con i perni della macchina.", "Siediti con il petto contro lo schienale e i cuscinetti all'esterno delle braccia.", "Solleva le braccia ai lati fino all'altezza delle spalle, poi scendi piano."]
+},
+"Dumbbell_Hip_Thrust": {
+ "cues": ["Mento un po' dentro, costole giù.", "Spingi con i talloni.", "Stringi i glutei in alto."],
+ "mistakes": ["Inarcare troppo la zona lombare in alto.", "Piedi troppo avanti o troppo vicini."],
+ "safety": ["Metti un asciugamano o un cuscinetto sotto il manubrio.", "Tieni il manubrio con entrambe le mani così non rotola."],
+ "setup": ["Bordo della panca sotto le scapole."],
+ "steps": ["Siediti a terra con la parte alta della schiena contro una panca e un manubrio sul bacino.", "Piedi piatti a terra, circa alla larghezza delle anche, ginocchia piegate.", "Spingi su il bacino finché il corpo è in linea dritta dalle spalle alle ginocchia, poi scendi piano."]
+},
+"Single_Leg_Romanian_Deadlift": {
+ "cues": ["Il bacino resta in piano, non si apre di lato.", "Schiena piatta, manubrio vicino alla gamba.", "Muoviti piano."],
+ "mistakes": ["Incurvare la schiena per scendere di più.", "Bacino che ruota e si apre.", "Bloccare il ginocchio della gamba d'appoggio."],
+ "safety": ["La parte difficile è l'equilibrio: all'inizio tieniti a un rack o al muro con la mano libera.", "Scendi solo quanto riesci con la schiena piatta."],
+ "setup": ["Inizia senza peso."],
+ "steps": ["In piedi su una gamba con un manubrio nella mano opposta, ginocchio della gamba d'appoggio leggermente piegato.", "Piegati in avanti dall'anca lasciando andare indietro la gamba libera in linea con il corpo, finché senti allungare il retro della gamba d'appoggio.", "Stringi il gluteo della gamba d'appoggio per risalire. Fai tutte le ripetizioni, poi cambia."]
+},
+"Machine_Glute_Kickback": {
+ "cues": ["Pancia contratta, zona lombare ferma.", "Spingi indietro con il tallone.", "Fermati quando l'anca è distesa."],
+ "mistakes": ["Inarcare la zona lombare per spingere di più.", "Dondolare il peso."],
+ "safety": ["Peso moderato; fermati se lo senti più nella zona lombare che nei glutei."],
+ "setup": ["Scrivi la regolazione nella tua nota."],
+ "steps": ["Regola la macchina in base alla tua altezza (cuscinetto o pedana dipendono dal modello).", "Tieni le maniglie, petto sul cuscinetto se c'è, un piede sulla pedana.", "Spingi la gamba indietro finché l'anca è distesa, poi torna piano. Fai tutte le ripetizioni, poi cambia gamba."]
+},
+"Cable_Hip_Abduction": {
+ "cues": ["Stai dritto; non inclinarti dall'altra parte.", "Solleva dall'anca, punta del piede in avanti.", "Lento al ritorno."],
+ "mistakes": ["Inclinare il corpo di lato.", "Girare la punta del piede verso l'alto.", "Dondolare."],
+ "safety": ["Peso leggero."],
+ "setup": ["Mettiti di fianco alla macchina."],
+ "steps": ["Allaccia una cavigliera alla gamba più lontana dalla carrucola bassa e tieniti al telaio.", "Con entrambe le gambe tese, solleva la gamba con la cavigliera di lato.", "Scendi piano. Fai tutte le ripetizioni, poi cambia gamba."]
+},
+"Hanging_Knee_Raise": {
+ "cues": ["Spalle attive, tirate un po' in basso.", "Arrotola il bacino, non sollevare solo le ginocchia.", "Ferma il dondolio prima della ripetizione successiva."],
+ "mistakes": ["Dondolare.", "Lasciar cadere le gambe veloce."],
+ "safety": ["Scendi su un box invece di lasciarti cadere.", "La presa cede prima? Usa la sedia romana (captain's chair)."],
+ "setup": ["Le fasce da sollevamento possono aiutare la presa."],
+ "steps": ["Appenditi a una sbarra per trazioni con le braccia tese.", "Porta le ginocchia verso il petto, arrotolando il bacino in su alla fine.", "Scendi piano senza dondolare."]
+},
+"Copenhagen_Plank": {
+ "cues": ["Gomito sotto la spalla.", "Corpo dritto dalla testa ai piedi.", "Tenute brevi fatte bene."],
+ "mistakes": ["Bacino che scende.", "Iniziare con la versione lunga (caviglia)."],
+ "safety": ["Inizia con il ginocchio sulla panca e tenute di 10-15 secondi.", "Fermati se senti tirare o dolore all'inguine o al ginocchio."],
+ "setup": ["Metti un tappetino sotto il gomito."],
+ "steps": ["Sdraiati su un fianco accanto a una panca. Appoggia la gamba di sopra sulla panca (con il ginocchio è la versione più facile, con la caviglia quella più difficile) e il gomito sotto la spalla.", "Solleva il bacino finché il corpo è in linea dritta; la gamba di sotto può pendere o sollevarsi.", "Tieni, poi scendi e cambia lato."]
+},
+"Kettlebell_Swing": {
+ "cues": ["È una flessione d'anca, non uno squat.", "La forza viene dalle anche; le braccia tengono soltanto.", "In alto stai dritto e stringi i glutei."],
+ "mistakes": ["Scendere in squat invece di piegarsi dalle anche.", "Sollevare con le braccia.", "Incurvare la schiena in basso.", "Inclinarsi indietro in alto."],
+ "safety": ["Impara prima la flessione d'anca (stacco rumeno) e, se puoi, chiedi a un istruttore di controllare il tuo swing.", "Controlla che nessuno sia davanti o dietro di te. Alla fine accompagna il kettlebell tra i piedi fino a terra."],
+ "setup": ["Inizia leggero e fai ogni ripetizione pulita e precisa."],
+ "steps": ["In piedi con i piedi un po' più larghi delle spalle, kettlebell a terra davanti a te.", "Piegati dalle anche, afferra la maniglia con entrambe le mani e portala indietro tra le gambe.", "Spingi forte le anche in avanti per far oscillare il kettlebell fino all'altezza del petto circa, braccia tese. Lascialo ricadere tra le gambe e ripeti."]
+},
+"Leg_Swings": {
+ "cues": ["Stai dritto; l'oscillazione parte dall'anca.", "Inizia piccolo, poi aumenta.", "Ritmo rilassato e controllato."],
+ "mistakes": ["Piegare il busto a ogni oscillazione.", "Calciare forte a fine escursione."],
+ "safety": ["Fallo in modo fluido; non forzare l'escursione."],
+ "setup": ["10-15 oscillazioni per direzione, per gamba, prima dell'allenamento gambe."],
+ "steps": ["Mettiti di fianco a un muro o a un rack e tieniti con una mano.", "Fai oscillare la gamba esterna avanti e indietro con un arco rilassato che diventa sempre più ampio.", "Poi mettiti di fronte al muro e fai oscillare la gamba da un lato all'altro davanti al corpo. Cambia gamba."]
+}
+}

@@ -1,0 +1,68 @@
+"""Build data/i18n/<lang>.json (names, muscles, equipment, labels, search words) and
+data/i18n/<lang>-text.json (steps, cues, mistakes, safety, setup) for Farsi (fa) and Italian (it).
+
+Sources, all in this folder (edit these, not the JSON in data/i18n):
+- names.txt          English name | Farsi name | Italian name   (one line per exercise)
+- terms_<lang>.json  labels on the exercise page, muscles, equipment, level, type, search words, timer moves
+- text_<lang>_*.json {exercise id: {"cues": [...], "mistakes": [...], "safety": [...], "setup": [...], "steps": [...]}}
+  Each list must have the same number of lines as the English one.
+
+Run: python3 tools/i18n/build.py   (prints what is still missing)
+"""
+import json, glob, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+LANGS = ['fa', 'it']
+FIELDS = ['cues', 'mistakes', 'safety', 'setup', 'steps']
+
+ex = json.load(open(os.path.join(ROOT, 'data', 'exercises.json'), encoding='utf-8'))
+by_name = {e['name']: e for e in ex}
+by_id = {e['id']: e for e in ex}
+
+names = {l: {} for l in LANGS}
+for n, line in enumerate(open(os.path.join(HERE, 'names.txt'), encoding='utf-8'), 1):
+    line = line.rstrip('\n')
+    if not line.strip() or line.startswith('#'):
+        continue
+    parts = line.split(' | ')
+    if len(parts) != 3:
+        sys.exit(f'names.txt line {n}: needs 3 columns, has {len(parts)}: {line!r}')
+    en, fa, it = (p.strip() for p in parts)
+    e = by_name.get(en)
+    if not e:
+        sys.exit(f'names.txt line {n}: no exercise called {en!r}')
+    if fa: names['fa'][e['id']] = fa
+    if it: names['it'][e['id']] = it
+
+problems = 0
+os.makedirs(os.path.join(ROOT, 'data', 'i18n'), exist_ok=True)
+for l in LANGS:
+    terms = json.load(open(os.path.join(HERE, f'terms_{l}.json'), encoding='utf-8'))
+    text = {}
+    for f in sorted(glob.glob(os.path.join(HERE, f'text_{l}_*.json'))):
+        for i, t in json.load(open(f, encoding='utf-8')).items():
+            e = by_id.get(i)
+            if not e:
+                print(f'{os.path.basename(f)}: unknown id {i}'); problems += 1; continue
+            for k, v in t.items():
+                if k not in FIELDS:
+                    print(f'{os.path.basename(f)} {i}: unknown field {k}'); problems += 1
+                elif len(v) != len(e.get(k) or []):
+                    print(f'{os.path.basename(f)} {i}.{k}: {len(v)} lines, English has {len(e.get(k) or [])}'); problems += 1
+            text.setdefault(i, {}).update({k: v for k, v in t.items() if k in FIELDS})
+    out = {'names': {i: names[l][i] for i in sorted(names[l])}, **terms}
+    json.dump(out, open(os.path.join(ROOT, 'data', 'i18n', f'{l}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({i: text[i] for i in sorted(text)}, open(os.path.join(ROOT, 'data', 'i18n', f'{l}-text.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    muscles = {m[0] for e in ex for m in e['muscles']}
+    miss_m = sorted(muscles - set(terms.get('muscles', {})))
+    no_name = [e['name'] for e in ex if e['id'] not in names[l]]
+    cur = [e for e in ex if e.get('curated')]
+    no_guide = [e['id'] for e in cur if not all(k in text.get(e['id'], {}) for k in FIELDS if e.get(k))]
+    no_steps = [e['id'] for e in ex if not e.get('curated') and e.get('steps') and 'steps' in text.get(e['id'], {})]
+    print(f'{l}: names {len(ex) - len(no_name)}/{len(ex)}, full guides {len(cur) - len(no_guide)}/{len(cur)}, '
+          f'database steps {len(no_steps)}/{len([e for e in ex if not e.get("curated") and e.get("steps")])}, muscles missing {miss_m or "none"}')
+    if '-v' in sys.argv:
+        print('  no name:', no_name[:20], '…' if len(no_name) > 20 else '')
+        print('  no full guide:', no_guide[:20], '…' if len(no_guide) > 20 else '')
+sys.exit(1 if problems else 0)

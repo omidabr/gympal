@@ -1,0 +1,904 @@
+# English name | Farsi name | Italian name  (one line per exercise; build with: python3 tools/i18n/build.py)
+# Farsi gym names follow common Iranian gym words (پرس سینه، زیربغل سیم‌کش، نشر جانب، جلو بازو، اسکوات ...).
+# Italian names follow common Italian gym words (panca piana, lat machine, lento avanti, alzate laterali, rematore ...).
+3/4 Sit-Up | درازونشست سه‌چهارم | Sit-up a 3/4
+90/90 Hamstring | کشش همسترینگ ۹۰/۹۰ | Allungamento femorali 90/90
+Ab crunch machine | دستگاه کرانچ شکم | Crunch alla macchina
+Ab wheel rollout | رول‌اوت با چرخ شکم | Ab wheel (ruota per addominali)
+Adductor | کشش داخل ران با فوم‌رولر | Adduttori con foam roller
+Adductor/Groin | کشش کشالهٔ ران | Allungamento adduttori e inguine
+Advanced Kettlebell Windmill | آسیاب بادی پیشرفته با کتل‌بل | Windmill avanzato con kettlebell
+Air Bike | دوچرخه در هوا (کرانچ) | Bicicletta a terra (crunch)
+All Fours Quad Stretch | کشش جلو ران در حالت چهاردست‌وپا | Allungamento quadricipiti a quattro zampe
+Alternate Hammer Curl | جلو بازو چکشی یک‌درمیان | Curl a martello alternato
+Alternate Heel Touchers | لمس پاشنه یک‌درمیان (پهلو) | Tocco dei talloni alternato
+Alternate Incline Dumbbell Curl | جلو بازو دمبل شیب‌دار یک‌درمیان | Curl alternato con manubri su panca inclinata
+Alternate Leg Diagonal Bound | پرش مورب یک‌پا یک‌درمیان | Balzi diagonali a gambe alternate
+Alternating Cable Shoulder Press | سرشانه سیم‌کش یک‌درمیان | Lento avanti alternato ai cavi
+Alternating Deltoid Raise | نشر جلو و جانب یک‌درمیان | Alzate alternate per deltoidi
+Alternating Floor Press | پرس سینه روی زمین یک‌درمیان | Floor press alternata
+Alternating Hang Clean | کلین از حالت آویزان یک‌درمیان (کتل‌بل) | Hang clean alternato con kettlebell
+Alternating Kettlebell Press | پرس سرشانه کتل‌بل یک‌درمیان | Lento avanti alternato con kettlebell
+Alternating Kettlebell Row | زیربغل کتل‌بل یک‌درمیان | Rematore alternato con kettlebell
+Alternating Renegade Row | رنگید رو (زیربغل در حالت شنا) | Renegade row alternato
+Ankle Circles | چرخش مچ پا | Rotazioni della caviglia
+Ankle On The Knee | کشش باسن (مچ پا روی زانو) | Allungamento glutei (caviglia sul ginocchio)
+Anterior Tibialis-SMR | ماساژ جلو ساق با فوم‌رولر | Foam roller sul tibiale anteriore
+Anti-Gravity Press | پرس ضد جاذبه (روی نیمکت شیب‌دار) | Anti-gravity press
+Arm circles | چرخش دست‌ها | Circonduzioni delle braccia
+Arnold press | پرس آرنولدی | Arnold press
+Around The Worlds | دور دنیا با دمبل (سینه) | Around the world con manubri
+Atlas Stone Trainer | تمرین سنگ اطلس | Atlas stone trainer
+Atlas Stones | سنگ اطلس | Atlas stones
+Axle Deadlift | ددلیفت با میلهٔ ضخیم | Stacco con asse spesso (axle)
+Back Flyes - With Bands | فلای معکوس با کش | Aperture posteriori con elastico
+Backward Drag | کشیدن سورتمه رو به عقب | Traino della slitta all'indietro
+Backward Medicine Ball Throw | پرتاب توپ طبی به عقب | Lancio all'indietro della palla medica
+Balance Board | تخته تعادل | Tavoletta propriocettiva
+Stability-ball hamstring curl | پشت پا با توپ پیلاتس | Leg curl con fitball
+Band Assisted Pull-Up | بارفیکس با کمک کش | Trazioni assistite con elastico
+Band Good Morning | گودمورنینگ با کش | Good morning con elastico
+Band Good Morning (Pull Through) | گودمورنینگ با کش (کشیدن از بین پاها) | Good morning con elastico (pull through)
+Band Hip Adductions | جمع کردن ران با کش | Adduzioni dell'anca con elastico
+Band Pull Apart | باز کردن کش جلوی سینه | Band pull apart
+Band Skull Crusher | پشت بازو خوابیده با کش | French press con elastico
+Barbell Ab Rollout | رول‌اوت شکم با هالتر | Rollout addominale con bilanciere
+Barbell Ab Rollout - On Knees | رول‌اوت شکم با هالتر روی زانو | Rollout addominale con bilanciere in ginocchio
+Barbell bench press | پرس سینه هالتر | Panca piana con bilanciere
+Barbell curl | جلو بازو هالتر | Curl con bilanciere
+Barbell Curls Lying Against An Incline | جلو بازو هالتر روی نیمکت شیب‌دار | Curl con bilanciere su panca inclinata
+Deadlift (barbell) | ددلیفت هالتر | Stacco da terra con bilanciere
+Barbell Full Squat | اسکوات کامل هالتر | Squat completo con bilanciere
+Barbell Glute Bridge | پل باسن با هالتر | Ponte glutei con bilanciere
+Barbell Guillotine Bench Press | پرس سینه گیوتینی هالتر | Panca ghigliottina con bilanciere
+Barbell Hack Squat | هاک اسکوات هالتر (هالتر پشت پا) | Hack squat con bilanciere
+Hip thrust | هیپ تراست | Hip thrust
+Incline barbell bench press | پرس بالا سینه هالتر | Panca inclinata con bilanciere
+Barbell Incline Shoulder Raise | بالا بردن شانه با هالتر روی نیمکت شیب‌دار | Alzate delle spalle con bilanciere su panca inclinata
+Barbell Lunge | لانج هالتر | Affondi con bilanciere
+Barbell Rear Delt Row | زیربغل هالتر برای سرشانه پشت | Rematore con bilanciere per deltoidi posteriori
+Barbell Rollout from Bench | رول‌اوت هالتر از روی نیمکت | Rollout con bilanciere dalla panca
+Barbell Seated Calf Raise | ساق پا نشسته با هالتر | Calf raise da seduto con bilanciere
+Barbell Shoulder Press | پرس سرشانه هالتر | Lento avanti con bilanciere
+Barbell shrug | شراگ هالتر | Scrollate con bilanciere
+Barbell Shrug Behind The Back | شراگ هالتر از پشت | Scrollate con bilanciere dietro la schiena
+Barbell Side Bend | خم شدن به پهلو با هالتر | Piegamenti laterali con bilanciere
+Barbell Side Split Squat | اسکوات بغل با هالتر | Split squat laterale con bilanciere
+Barbell back squat | اسکوات هالتر (هالتر پشت گردن) | Squat con bilanciere
+Barbell Squat To A Bench | اسکوات هالتر تا نیمکت | Squat con bilanciere fino alla panca
+Barbell Step Ups | بالا رفتن از پله با هالتر | Step up con bilanciere
+Barbell Walking Lunge | لانج راه‌رفتنی با هالتر | Affondi camminati con bilanciere
+Battling Ropes | طناب نبرد | Battle rope
+Bear Crawl Sled Drags | کشیدن سورتمه با راه رفتن خرسی | Traino della slitta a bear crawl
+Behind Head Chest Stretch | کشش سینه با دست پشت سر | Allungamento del petto con mani dietro la testa
+Bench dip | دیپ روی نیمکت (پشت بازو) | Dip su panca
+Bench Jump | پرش از روی نیمکت | Salto sulla panca
+Bench Press - Powerlifting | پرس سینه به سبک پاورلیفتینگ | Panca piana stile powerlifting
+Bench Press - With Bands | پرس سینه با کش | Panca piana con elastici
+Bench Press with Chains | پرس سینه با زنجیر | Panca piana con catene
+Bench Sprint | دویدن سریع روی پله (نیمکت) | Sprint sulla panca
+Bent-Arm Barbell Pullover | پول‌اور هالتر با آرنج خم | Pullover con bilanciere a braccia flesse
+Dumbbell pullover | پول‌اور دمبل | Pullover con manubrio
+Bent-Knee Hip Raise | بالا آوردن لگن با زانوی خم (زیرشکم) | Sollevamento del bacino a ginocchia piegate
+Barbell bent-over row | زیربغل هالتر خم | Rematore con bilanciere
+Rear delt raise (head on bench) | نشر خم (سر روی نیمکت) | Alzate posteriori (testa sulla panca)
+Bent Over Low-Pulley Side Lateral | نشر خم با سیم‌کش پایین | Alzate laterali a busto flesso al cavo basso
+Bent Over One-Arm Long Bar Row | زیربغل تی‌بار تک‌دست | Rematore al bilanciere a T con un braccio
+Bent Over Two-Arm Long Bar Row | زیربغل تی‌بار | Rematore al bilanciere a T
+Bent Over Two-Dumbbell Row | زیربغل دمبل خم (دو دست) | Rematore con due manubri
+Bent Over Two-Dumbbell Row With Palms In | زیربغل دمبل خم با کف دست‌ها رو به هم | Rematore con due manubri a presa neutra
+Bent Press | بنت پرس (پرس خم) | Bent press
+Bicycling | دوچرخه‌سواری | Ciclismo
+Exercise bike | دوچرخه ثابت | Cyclette
+Board Press | پرس سینه با تخته | Board press
+Body-Up | بادی‌آپ (از ساعد به کف دست) | Body-up
+Body Tricep Press | پشت بازو با وزن بدن | Estensioni tricipiti a corpo libero
+Bodyweight Flyes | فلای با وزن بدن (روی هالتر) | Croci a corpo libero
+Bodyweight Mid Row | زیربغل با وزن بدن | Rematore a corpo libero
+Bodyweight squat | اسکوات با وزن بدن | Squat a corpo libero
+Walking lunge | لانج راه‌رفتنی | Affondi camminati
+Bosu Ball Cable Crunch With Side Bends | کرانچ سیم‌کش روی بوسو با خم شدن به پهلو | Crunch al cavo su bosu con flessioni laterali
+Bottoms-Up Clean From The Hang Position | کلین وارونه کتل‌بل از حالت آویزان | Clean bottoms-up con kettlebell dall'hang
+Bottoms Up | بالا آوردن لگن خوابیده (زیرشکم) | Bottoms up (sollevamento del bacino)
+Box Jump (Multiple Response) | پرش روی جعبه (پشت سر هم) | Box jump (ripetuti)
+Box Skip | پرش جهشی روی جعبه | Box skip
+Box Squat | باکس اسکوات (اسکوات تا جعبه) | Box squat
+Box Squat with Bands | باکس اسکوات با کش | Box squat con elastici
+Box Squat with Chains | باکس اسکوات با زنجیر | Box squat con catene
+Brachialis-SMR | ماساژ بازو با فوم‌رولر | Foam roller sul brachiale
+Bradford/Rocky Presses | پرس برادفورد (جلو و پشت سر) | Bradford press
+Butt-Ups | بالا بردن باسن در حالت پلانک | Butt-up
+Glute bridge | پل باسن | Ponte glutei
+Pec fly machine (butterfly) | دستگاه پک‌دک (قفسه سینه) | Pectoral machine (croci)
+Cable chest press | پرس سینه سیم‌کش | Chest press ai cavi
+Cable crossover (high to low) | کراس‌اور سیم‌کش (از بالا به پایین) | Croci ai cavi (dall'alto in basso)
+Cable crunch | کرانچ سیم‌کش | Crunch al cavo
+Cable Deadlifts | ددلیفت با سیم‌کش | Stacco al cavo
+Cable rope hammer curl | جلو بازو چکشی سیم‌کش با طناب | Curl a martello al cavo con corda
+Cable hip adduction | جمع کردن ران با سیم‌کش | Adduzione dell'anca al cavo
+Cable Incline Pushdown | پول‌دان سیم‌کش روی نیمکت شیب‌دار | Pushdown al cavo su panca inclinata
+Cable Incline Triceps Extension | پشت بازو سیم‌کش روی نیمکت شیب‌دار | Estensioni tricipiti al cavo su panca inclinata
+Cable Internal Rotation | چرخش داخلی شانه با سیم‌کش | Intrarotazione della spalla al cavo
+Cable Iron Cross | صلیب آهنی با سیم‌کش | Iron cross al cavo
+Cable Judo Flip | چرخش جودو با سیم‌کش (پهلو) | Judo flip al cavo
+Cable Lying Triceps Extension | پشت بازو خوابیده با سیم‌کش | French press al cavo da sdraiato
+Cable One Arm Tricep Extension | پشت بازو سیم‌کش تک‌دست | Estensione tricipiti al cavo a un braccio
+Cable Preacher Curl | جلو بازو لاری با سیم‌کش | Curl alla panca Scott al cavo
+Cable reverse fly | فلای معکوس با سیم‌کش | Aperture posteriori ai cavi
+Cable Reverse Crunch | کرانچ معکوس با سیم‌کش | Crunch inverso al cavo
+Cable overhead triceps extension | پشت بازو سیم‌کش از بالای سر | Estensioni tricipiti sopra la testa al cavo
+Cable Rope Rear-Delt Rows | زیربغل سیم‌کش با طناب برای سرشانه پشت | Rematore al cavo con corda per deltoidi posteriori
+Cable Russian Twists | چرخش روسی با سیم‌کش | Russian twist al cavo
+Cable Seated Crunch | کرانچ نشسته با سیم‌کش | Crunch da seduto al cavo
+Cable Seated Lateral Raise | نشر جانب نشسته با سیم‌کش | Alzate laterali da seduto al cavo
+Cable Shoulder Press | پرس سرشانه سیم‌کش | Lento avanti al cavo
+Cable Shrugs | شراگ با سیم‌کش | Scrollate al cavo
+Cable Wrist Curl | مچ دست با سیم‌کش | Curl per i polsi al cavo
+Calf-Machine Shoulder Shrug | شراگ با دستگاه ساق پا | Scrollate alla calf machine
+Calf press machine | دستگاه ساق پا | Calf machine
+Calf press on the leg press | ساق پا با دستگاه پرس پا | Calf raise alla leg press
+Calf Raise On A Dumbbell | ساق پا روی دمبل | Calf raise su un manubrio
+Calf Raises - With Bands | ساق پا با کش | Calf raise con elastico
+Calf Stretch Elbows Against Wall | کشش ساق پا با آرنج روی دیوار | Allungamento polpacci con gomiti al muro
+Calf stretch (wall) | کشش ساق پا (کنار دیوار) | Allungamento polpacci (al muro)
+Calves-SMR | ماساژ ساق پا با فوم‌رولر | Foam roller sui polpacci
+Car Deadlift | ددلیفت ماشین | Stacco con l'auto
+Car Drivers | فرمان ماشین با صفحهٔ وزنه | Car driver (volante con disco)
+Carioca Quick Step | گام سریع کاریوکا | Passo carioca veloce
+Cat-cow | گربه و گاو | Gatto-mucca
+Catch and Overhead Throw | گرفتن و پرتاب توپ از بالای سر | Presa e lancio sopra la testa
+Chain Handle Extension | پشت بازو با دستهٔ زنجیری | Estensione tricipiti con catene
+Chain Press | پرس سینه با زنجیر | Chain press
+Chair Leg Extended Stretch | کشش پا روی صندلی | Allungamento della gamba sulla sedia
+Chair Lower Back Stretch | کشش کمر روی صندلی | Allungamento lombare sulla sedia
+Chair Squat | اسکوات با صندلی | Squat con sedia
+Chair Upper Body Stretch | کشش بالاتنه با صندلی | Allungamento parte alta del corpo con sedia
+Chest And Front Of Shoulder Stretch | کشش سینه و جلو شانه | Allungamento petto e spalla anteriore
+Chest Push from 3 point stance | پرتاب توپ طبی از جلوی سینه (حالت سه‌نقطه) | Lancio dal petto da posizione a tre appoggi
+Chest Push (multiple response) | پرتاب توپ طبی از جلوی سینه (پشت سر هم) | Lancio dal petto (ripetuto)
+Chest Push (single response) | پرتاب توپ طبی از جلوی سینه (تکی) | Lancio dal petto (singolo)
+Chest Push with Run Release | پرتاب توپ طبی از جلوی سینه و دویدن | Lancio dal petto con scatto
+Chest Stretch on Stability Ball | کشش سینه روی توپ پیلاتس | Allungamento del petto sulla fitball
+Child's Pose | حالت کودک | Posizione del bambino
+Chin-up | بارفیکس دست جمع (کف دست رو به صورت) | Trazioni a presa supina (chin-up)
+Chin To Chest Stretch | کشش گردن (چانه به سینه) | Allungamento del collo (mento al petto)
+Circus Bell | دمبل سیرک | Circus bell
+Clean | کلین | Girata (clean)
+Clean Deadlift | ددلیفت کلین | Stacco di girata
+Clean Pull | کلین پول | Tirata di girata
+Clean Shrug | شراگ کلین | Scrollata di girata
+Clean and Jerk | دوضرب | Slancio (clean and jerk)
+Clean and Press | کلین و پرس | Girata e distensione
+Clean from Blocks | کلین از روی بلوک | Girata dai blocchi
+Clock Push-Up | شنای ساعتی | Piegamenti a orologio
+Close-grip bench press | پرس سینه دست جمع | Panca piana a presa stretta
+Close-Grip Dumbbell Press | پرس دمبل دست جمع | Distensioni con manubri a presa stretta
+Close-Grip EZ-Bar Curl with Band | جلو بازو هالتر خمیده دست جمع با کش | Curl con bilanciere EZ a presa stretta con elastico
+Close-Grip EZ-Bar Press | پرس هالتر خمیده دست جمع | Distensioni con bilanciere EZ a presa stretta
+Close-Grip EZ Bar Curl | جلو بازو هالتر خمیده دست جمع | Curl con bilanciere EZ a presa stretta
+Close-grip lat pulldown | زیربغل سیم‌کش دست جمع | Lat machine a presa stretta
+Close-Grip Push-Up off of a Dumbbell | شنای دست جمع روی دمبل | Piegamenti a presa stretta su un manubrio
+Close-Grip Standing Barbell Curl | جلو بازو هالتر ایستاده دست جمع | Curl con bilanciere in piedi a presa stretta
+Cocoons | پیله (کرانچ کامل) | Cocoon (crunch raccolto)
+Conan's Wheel | چرخ کونان | Ruota di Conan
+Concentration curl | جلو بازو تمرکزی | Curl di concentrazione
+Cross-Body Crunch | کرانچ ضربدری | Crunch incrociato
+Cross Body Hammer Curl | جلو بازو چکشی جلوی بدن | Curl a martello incrociato
+Cross Over - With Bands | کراس‌اور با کش | Croci con elastici
+Crossover Reverse Lunge | لانج عقب ضربدری | Affondo indietro incrociato
+Crucifix | صلیب (نگه داشتن وزنه با دست باز) | Crocifisso
+Crunch - Hands Overhead | کرانچ با دست‌ها بالای سر | Crunch con braccia sopra la testa
+Crunch - Legs On Exercise Ball | کرانچ با پاها روی توپ | Crunch con gambe sulla fitball
+Crunch | کرانچ شکم | Crunch
+Cuban Press | پرس کوبایی | Cuban press
+Dancer's Stretch | کشش رقصنده | Allungamento del ballerino
+Dead bug | حشرهٔ مرده (دد باگ) | Dead bug
+Deadlift with Bands | ددلیفت با کش | Stacco da terra con elastici
+Deadlift with Chains | ددلیفت با زنجیر | Stacco da terra con catene
+Decline Barbell Bench Press | پرس زیر سینه هالتر | Panca declinata con bilanciere
+Decline Close-Grip Bench To Skull Crusher | پرس سینه دست جمع زیر سینه و پشت بازو خوابیده | Panca declinata stretta e french press
+Decline Crunch | کرانچ روی نیمکت شیب منفی | Crunch su panca declinata
+Decline Dumbbell Bench Press | پرس زیر سینه دمبل | Panca declinata con manubri
+Decline Dumbbell Flyes | قفسه زیر سینه دمبل | Croci su panca declinata con manubri
+Decline Dumbbell Triceps Extension | پشت بازو دمبل روی نیمکت شیب منفی | Estensioni tricipiti con manubri su panca declinata
+Decline EZ Bar Triceps Extension | پشت بازو هالتر خمیده روی نیمکت شیب منفی | French press con bilanciere EZ su panca declinata
+Decline Oblique Crunch | کرانچ پهلو روی نیمکت شیب منفی | Crunch obliquo su panca declinata
+Push-up, feet raised | شنا با پاهای بالا | Piegamenti con piedi rialzati
+Decline Reverse Crunch | کرانچ معکوس روی نیمکت شیب منفی | Crunch inverso su panca declinata
+Decline Smith Press | پرس زیر سینه اسمیت | Panca declinata al multipower
+Deficit Deadlift | ددلیفت از روی سکو | Stacco in deficit
+Depth Jump Leap | پرش عمقی | Salto in basso e balzo
+Seated dip machine | دستگاه دیپ نشسته | Dip machine da seduto
+Dips - Chest Version | دیپ برای سینه | Dip per il petto
+Dip (parallel bars) | دیپ پارالل | Dip alle parallele
+Donkey Calf Raises | ساق پا خرکی | Donkey calf raise
+Double Kettlebell Alternating Hang Clean | کلین آویزان با دو کتل‌بل یک‌درمیان | Hang clean alternato con due kettlebell
+Double Kettlebell Jerk | جرک با دو کتل‌بل | Slancio con due kettlebell
+Double Kettlebell Push Press | پوش پرس با دو کتل‌بل | Push press con due kettlebell
+Double Kettlebell Snatch | یک‌ضرب با دو کتل‌بل | Strappo con due kettlebell
+Double Kettlebell Windmill | آسیاب بادی با دو کتل‌بل | Windmill con due kettlebell
+Double Leg Butt Kick | پرش با زدن پاشنه به باسن | Salto calciando i glutei
+Downward Facing Balance | تعادل رو به پایین روی توپ | Equilibrio prono sulla fitball
+Drag Curl | جلو بازو درگ (کشیدن هالتر کنار بدن) | Drag curl
+Drop Push | شنای پرشی از روی جعبه | Drop push
+Dumbbell Alternate Bicep Curl | جلو بازو دمبل یک‌درمیان | Curl alternato con manubri
+Dumbbell bench press | پرس سینه دمبل | Panca piana con manubri
+Dumbbell Bench Press with Neutral Grip | پرس سینه دمبل با دست موازی | Panca con manubri a presa neutra
+Dumbbell curl | جلو بازو دمبل | Curl con manubri
+Dumbbell Clean | کلین دمبل | Girata con manubri
+Dumbbell Floor Press | پرس سینه دمبل روی زمین | Floor press con manubri
+Dumbbell fly | قفسه سینه دمبل | Croci con manubri
+Chest-supported dumbbell row | زیربغل دمبل با سینه روی نیمکت شیب‌دار | Rematore con manubri a petto appoggiato
+Dumbbell Incline Shoulder Raise | بالا بردن شانه با دمبل روی نیمکت شیب‌دار | Alzate delle spalle con manubri su panca inclinata
+Forward lunge (dumbbells) | لانج جلو با دمبل | Affondi in avanti con manubri
+Dumbbell Lying One-Arm Rear Lateral Raise | نشر خم خوابیده تک‌دست با دمبل | Alzata posteriore a un braccio da sdraiato
+Dumbbell Lying Pronation | چرخش ساعد به داخل خوابیده با دمبل | Pronazione con manubrio da sdraiato
+Dumbbell Lying Rear Lateral Raise | نشر خم خوابیده با دمبل | Alzate posteriori da sdraiato con manubri
+Dumbbell Lying Supination | چرخش ساعد به بیرون خوابیده با دمبل | Supinazione con manubrio da sdraiato
+Dumbbell One-Arm Shoulder Press | پرس سرشانه دمبل تک‌دست | Lento con manubrio a un braccio
+Dumbbell One-Arm Triceps Extension | پشت بازو دمبل تک‌دست از بالای سر | Estensione tricipite con manubrio a un braccio
+Dumbbell One-Arm Upright Row | کول دمبل تک‌دست (فیلی) | Tirata al mento con manubrio a un braccio
+Dumbbell Prone Incline Curl | جلو بازو دمبل دمر روی نیمکت شیب‌دار | Curl con manubri prono su panca inclinata
+Dumbbell Raise | نشر دمبل (بالا آوردن دمبل‌ها) | Alzate con manubri
+Reverse lunge | لانج عقب | Affondi indietro
+Dumbbell Scaption | نشر Y با دمبل (اسکپشن) | Scaption con manubri
+Dumbbell Seated Box Jump | پرش روی جعبه از حالت نشسته | Box jump da seduto
+Dumbbell Seated One-Leg Calf Raise | ساق پا نشسته تک‌پا با دمبل | Calf raise da seduto a una gamba con manubrio
+Dumbbell Shoulder Press | پرس سرشانه دمبل | Lento avanti con manubri
+Dumbbell shrug | شراگ دمبل | Scrollate con manubri
+Dumbbell side bend | خم شدن به پهلو با دمبل | Piegamenti laterali con manubrio
+Dumbbell Squat | اسکوات دمبل | Squat con manubri
+Goblet squat to a bench | اسکوات گابلت تا نیمکت | Goblet squat fino alla panca
+Dumbbell step-up | بالا رفتن از پله با دمبل | Step up con manubri
+Dumbbell Tricep Extension -Pronated Grip | پشت بازو دمبل خوابیده با کف دست رو به پا | Estensioni tricipiti con manubri a presa prona
+Dynamic Back Stretch | کشش پویای پشت | Allungamento dinamico della schiena
+Dynamic Chest Stretch | کشش پویای سینه | Allungamento dinamico del petto
+EZ-bar curl | جلو بازو هالتر خمیده | Curl con bilanciere EZ
+EZ-bar skull crusher | پشت بازو خوابیده هالتر خمیده | French press con bilanciere EZ
+Elbow Circles | چرخش آرنج | Circonduzioni dei gomiti
+Elbow to Knee | آرنج به زانو | Gomito al ginocchio
+Elbows Back | آرنج‌ها به عقب (کشش سینه) | Gomiti indietro
+Elevated Back Lunge | لانج عقب از روی سکو | Affondo indietro da rialzo
+Elevated Cable Rows | زیربغل سیم‌کش نشسته روی سکو | Pulley basso da rialzo
+Elliptical | الپتیکال | Ellittica
+Exercise Ball Crunch | کرانچ روی توپ پیلاتس | Crunch sulla fitball
+Exercise Ball Pull-In | جمع کردن زانو روی توپ پیلاتس | Pull-in sulla fitball
+Extended Range One-Arm Kettlebell Floor Press | پرس روی زمین تک‌دست با کتل‌بل (دامنهٔ بیشتر) | Floor press a un braccio con kettlebell
+External Rotation | چرخش خارجی شانه با دمبل | Extrarotazione della spalla con manubrio
+External Rotation with Band | چرخش خارجی شانه با کش | Extrarotazione della spalla con elastico
+External Rotation with Cable | چرخش خارجی شانه با سیم‌کش | Extrarotazione della spalla al cavo
+Face pull | فیس پول | Face pull
+Farmer's walk | راه رفتن کشاورز | Farmer's walk
+Fast Skipping | اسکیپ سریع | Skip veloce
+Finger Curls | جمع کردن انگشتان با هالتر | Curl delle dita con bilanciere
+Cable fly | قفسه سینه سیم‌کش | Croci ai cavi
+Flat Bench Leg Pull-In | جمع کردن پا روی نیمکت صاف | Raccolta delle gambe su panca piana
+Lying leg raise | زیرشکم خوابیده (بالا آوردن پا) | Sollevamento gambe da sdraiato
+Flexor Incline Dumbbell Curls | جلو بازو دمبل روی نیمکت شیب‌دار (برای ساعد) | Curl con manubri su panca inclinata per flessori
+Floor Glute-Ham Raise | پشت ران روی زمین (گلوت هم ریز) | Glute-ham raise a terra
+Floor Press | پرس سینه هالتر روی زمین | Floor press con bilanciere
+Floor Press with Chains | پرس سینه روی زمین با زنجیر | Floor press con catene
+Flutter kicks | قیچی پا (فلاتر کیک) | Flutter kick
+Foot-SMR | ماساژ کف پا با توپ | Massaggio della pianta del piede
+Forward Drag with Press | کشیدن سورتمه رو به جلو با پرس | Traino in avanti con spinta
+Frankenstein Squat | اسکوات فرانکنشتاین | Frankenstein squat
+Freehand Jump Squat | اسکوات پرشی | Squat jump a corpo libero
+Frog Hops | پرش قورباغه | Salti della rana
+Frog Sit-Ups | درازونشست قورباغه | Sit-up a rana
+Front Barbell Squat | اسکوات جلو هالتر | Front squat con bilanciere
+Front Barbell Squat To A Bench | اسکوات جلو هالتر تا نیمکت | Front squat fino alla panca
+Front Box Jump | پرش روی جعبه | Box jump frontale
+Front Cable Raise | نشر از جلو با سیم‌کش | Alzate frontali al cavo
+Front Cone Hops (or hurdle hops) | پرش از روی مانع | Salti sugli ostacoli
+Front raise (dumbbell) | نشر از جلو با دمبل | Alzate frontali con manubri
+Front Incline Dumbbell Raise | نشر از جلو روی نیمکت شیب‌دار | Alzate frontali con manubri su panca inclinata
+Front Leg Raises | تاب دادن پا به جلو | Slanci della gamba in avanti
+Front Plate Raise | نشر از جلو با صفحهٔ وزنه | Alzata frontale con disco
+Front Raise And Pullover | نشر از جلو و پول‌اور | Alzata frontale e pullover
+Front Squat (Clean Grip) | اسکوات جلو (گرفتن کلین) | Front squat (presa da girata)
+Front Squats With Two Kettlebells | اسکوات جلو با دو کتل‌بل | Front squat con due kettlebell
+Front Two-Dumbbell Raise | نشر از جلو با دو دمبل | Alzata frontale con due manubri
+Full Range-Of-Motion Lat Pulldown | زیربغل سیم‌کش با دامنهٔ کامل | Lat machine a escursione completa
+Gironda Sternum Chins | بارفیکس جیروندا (تا جناغ) | Trazioni allo sterno Gironda
+Glute Ham Raise | دستگاه گلوت هم ریز (پشت ران) | Glute-ham raise
+Glute Kickback | کیک‌بک باسن (لگد به عقب) | Slanci posteriori per glutei
+Goblet squat | اسکوات گابلت | Goblet squat
+Good Morning | گودمورنینگ | Good morning
+Good Morning off Pins | گودمورنینگ از روی پین | Good morning dai fermi
+Gorilla Chin/Crunch | بارفیکس و کرانچ گوریلی | Gorilla chin e crunch
+Groin and Back Stretch | کشش کشالهٔ ران و پشت | Allungamento inguine e schiena
+Groiners | گروینر (لانج کشالهٔ ران) | Groiner
+Hack squat machine | دستگاه هاک اسکوات | Hack squat alla macchina
+Hammer curl | جلو بازو چکشی دمبل | Curl a martello
+Hammer Grip Incline DB Bench Press | پرس بالا سینه دمبل با دست موازی | Panca inclinata con manubri a presa neutra
+Hamstring-SMR | ماساژ پشت ران با فوم‌رولر | Foam roller sui femorali
+Hamstring Stretch | کشش پشت ران | Allungamento femorali
+Handstand Push-Ups | شنای بالانس (دست‌ها روی زمین، پاها بالا) | Piegamenti in verticale
+Hang Clean | کلین از حالت آویزان | Hang clean (girata dall'alto)
+Hang Clean - Below the Knees | کلین آویزان از زیر زانو | Hang clean sotto le ginocchia
+Hang Snatch | یک‌ضرب از حالت آویزان | Strappo dall'hang
+Hang Snatch - Below Knees | یک‌ضرب آویزان از زیر زانو | Strappo dall'hang sotto le ginocchia
+Hanging Bar Good Morning | گودمورنینگ با هالتر آویزان | Good morning con bilanciere sospeso
+Hanging leg raise | زیرشکم آویزان (بالا آوردن پا) | Sollevamento gambe alla sbarra
+Hanging Pike | پایک آویزان | Pike alla sbarra
+Heaving Snatch Balance | تعادل یک‌ضرب با هل دادن | Snatch balance con spinta
+Heavy Bag Thrust | هل دادن کیسهٔ بوکس | Spinta al sacco pesante
+High Cable Curls | جلو بازو سیم‌کش از بالا | Curl ai cavi alti
+Hip Circles (prone) | چرخش لگن (دمر) | Circonduzioni dell'anca (prono)
+Hip Extension with Bands | باز کردن لگن با کش | Estensione dell'anca con elastico
+Hip Flexion with Band | خم کردن لگن با کش | Flessione dell'anca con elastico
+Hip Lift with Band | بالا بردن لگن با کش | Sollevamento del bacino con elastico
+Hug A Ball | بغل کردن توپ (کشش پشت) | Abbraccia la palla
+Hug Knees To Chest | بغل کردن زانوها | Ginocchia al petto
+Hurdle Hops | پرش از روی مانع | Salti degli ostacoli
+Back extension | فیله کمر (هایپراکستنشن) | Iperestensioni
+Hyperextensions With No Hyperextension Bench | فیله کمر بدون دستگاه | Iperestensioni senza panca
+IT Band and Glute Stretch | کشش بیرون ران و باسن | Allungamento bandelletta ileotibiale e glutei
+Iliotibial Tract-SMR | ماساژ بیرون ران با فوم‌رولر | Foam roller sulla bandelletta ileotibiale
+Inchworm | راه رفتن کرمی (اینچ‌وورم) | Inchworm (bruco)
+Incline Barbell Triceps Extension | پشت بازو هالتر روی نیمکت شیب‌دار | French press con bilanciere su panca inclinata
+Incline Bench Pull | زیربغل هالتر روی نیمکت شیب‌دار | Rematore su panca inclinata con bilanciere
+Incline cable chest press | پرس بالا سینه سیم‌کش | Distensioni inclinate ai cavi
+Incline Cable Flye | قفسه بالا سینه سیم‌کش | Croci su panca inclinata ai cavi
+Incline Dumbbell Bench With Palms Facing In | پرس بالا سینه دمبل با کف دست‌ها رو به هم | Panca inclinata con manubri a presa neutra
+Incline dumbbell curl | جلو بازو دمبل روی نیمکت شیب‌دار | Curl con manubri su panca inclinata
+Incline dumbbell fly | قفسه بالا سینه دمبل | Croci su panca inclinata con manubri
+Incline Dumbbell Flyes - With A Twist | قفسه بالا سینه دمبل با چرخش | Croci inclinate con manubri con rotazione
+Incline dumbbell press | پرس بالا سینه دمبل | Panca inclinata con manubri
+Incline Hammer Curls | جلو بازو چکشی روی نیمکت شیب‌دار | Curl a martello su panca inclinata
+Incline Inner Biceps Curl | جلو بازو داخلی روی نیمکت شیب‌دار | Curl interno su panca inclinata
+Push-up, hands raised | شنا با دست‌ها روی سکو | Piegamenti con mani rialzate
+Incline Push-Up Close-Grip | شنای دست جمع با دست‌ها روی سکو | Piegamenti inclinati a presa stretta
+Incline Push-Up Depth Jump | شنای پرشی شیب‌دار | Piegamenti inclinati con salto
+Incline Push-Up Medium | شنا با دست‌ها روی سکو (عرض متوسط) | Piegamenti inclinati a presa media
+Incline Push-Up Reverse Grip | شنا با دست‌ها روی سکو (دست برعکس) | Piegamenti inclinati a presa inversa
+Incline Push-Up Wide | شنای دست باز با دست‌ها روی سکو | Piegamenti inclinati a presa larga
+Intermediate Groin Stretch | کشش کشالهٔ ران (متوسط) | Allungamento inguine intermedio
+Intermediate Hip Flexor and Quad Stretch | کشش جلو لگن و جلو ران (متوسط) | Allungamento flessori dell'anca e quadricipiti
+Internal Rotation with Band | چرخش داخلی شانه با کش | Intrarotazione della spalla con elastico
+Inverted row | زیربغل معکوس (بدن زیر میله) | Rematore inverso
+Inverted Row with Straps | زیربغل معکوس با بند (تی‌آر‌ایکس) | Rematore inverso con cinghie
+Iron Cross | صلیب آهنی با دمبل | Iron cross con manubri
+Iron Crosses (stretch) | کشش صلیب آهنی | Iron cross (allungamento)
+Isometric Chest Squeezes | فشار ایستای کف دست‌ها (سینه) | Contrazioni isometriche del petto
+Isometric Neck Exercise - Front And Back | تمرین ایستای گردن (جلو و عقب) | Isometria del collo (avanti e indietro)
+Isometric Neck Exercise - Sides | تمرین ایستای گردن (پهلوها) | Isometria del collo (lati)
+Isometric Wipers | برف‌پاک‌کن ایستا (شنا) | Tergicristallo isometrico
+JM Press | جی‌ام پرس | JM press
+Jackknife Sit-Up | درازونشست چاقویی | Sit-up a coltello
+Janda Sit-Up | درازونشست یاندا | Sit-up Janda
+Jefferson Squats | اسکوات جفرسون | Jefferson squat
+Jerk Balance | تعادل جرک | Jerk balance
+Jerk Dip Squat | نیم‌اسکوات جرک | Dip squat di slancio
+Treadmill jog | دویدن آرام روی تردمیل | Corsa lenta sul tapis roulant
+Keg Load | بلند کردن بشکه | Carico del barile
+Kettlebell Arnold Press | پرس آرنولدی با کتل‌بل | Arnold press con kettlebell
+Kettlebell Dead Clean | کلین از زمین با کتل‌بل | Dead clean con kettlebell
+Kettlebell Figure 8 | هشت‌چرخ کتل‌بل (عدد ۸) | Figura a 8 con kettlebell
+Kettlebell Halo | هالهٔ کتل‌بل (چرخش دور سر) | Halo con kettlebell
+Kettlebell Halo with Overhead Extension | هالهٔ کتل‌بل با پشت بازو از بالای سر | Halo con kettlebell ed estensione sopra la testa
+Kettlebell Hang Clean | کلین آویزان با کتل‌بل | Hang clean con kettlebell
+Kettlebell One-Legged Deadlift | ددلیفت تک‌پا با کتل‌بل | Stacco a una gamba con kettlebell
+Kettlebell Overhead Triceps Extension | پشت بازو کتل‌بل از بالای سر | Estensione tricipiti sopra la testa con kettlebell
+Kettlebell Pass Between The Legs | رد کردن کتل‌بل از بین پاها | Passaggio del kettlebell tra le gambe
+Kettlebell Pirate Ships | کشتی دزدان دریایی با کتل‌بل | Nave pirata con kettlebell
+Kettlebell Pistol Squat | اسکوات تک‌پا (پیستول) با کتل‌بل | Pistol squat con kettlebell
+Kettlebell Seated Press | پرس سرشانه نشسته با کتل‌بل | Lento da seduto con kettlebell
+Kettlebell Seesaw Press | پرس الاکلنگی با کتل‌بل | Seesaw press con kettlebell
+Kettlebell Sumo High Pull | کول سومو با کتل‌بل | Tirata alta sumo con kettlebell
+Kettlebell Thruster | تراستر با کتل‌بل | Thruster con kettlebell
+Kettlebell Turkish Get-Up (Lunge style) | ترکیش گت‌آپ با کتل‌بل (سبک لانج) | Turkish get-up con kettlebell (stile affondo)
+Kettlebell Turkish Get-Up (Squat style) | ترکیش گت‌آپ با کتل‌بل (سبک اسکوات) | Turkish get-up con kettlebell (stile squat)
+Kettlebell Windmill | آسیاب بادی با کتل‌بل | Windmill con kettlebell
+Kipping Muscle Up | ماسل‌آپ با تاب (کیپینگ) | Muscle-up con kipping
+Knee Across The Body | کشش زانو به سمت مخالف بدن | Ginocchio attraverso il corpo
+Knee Circles | چرخش زانو | Circonduzioni delle ginocchia
+Captain's chair knee raise | زیرشکم با صندلی کاپیتان (بالا آوردن زانو) | Sollevamento ginocchia alla sedia romana
+Knee Tuck Jump | پرش با جمع کردن زانو | Salto raccolto
+Kneeling Arm Drill | حرکت دست دویدن در حالت زانو | Esercizio delle braccia in ginocchio
+Kneeling Cable Crunch With Alternating Oblique Twists | کرانچ سیم‌کش زانو زده با چرخش پهلو | Crunch al cavo in ginocchio con torsioni alternate
+Kneeling Cable Triceps Extension | پشت بازو سیم‌کش زانو زده | Estensione tricipiti al cavo in ginocchio
+Kneeling Forearm Stretch | کشش ساعد زانو زده | Allungamento avambracci in ginocchio
+Kneeling High Pulley Row | زیربغل سیم‌کش بالا زانو زده | Rematore al cavo alto in ginocchio
+Kneeling hip flexor stretch | کشش جلو لگن زانو زده | Allungamento flessori dell'anca in ginocchio
+Kneeling Jump Squat | پرش از حالت زانو به اسکوات | Squat jump da inginocchiato
+Kneeling Single-Arm High Pulley Row | زیربغل سیم‌کش بالا تک‌دست زانو زده | Rematore al cavo alto a un braccio in ginocchio
+Kneeling Squat | اسکوات زانو زده | Squat in ginocchio
+Landmine 180's | چرخش ۱۸۰ درجه با لندماین | Landmine 180
+Landmine Linear Jammer | جمر خطی با لندماین | Landmine jammer
+Lateral Bound | پرش جانبی | Balzo laterale
+Lateral Box Jump | پرش جانبی روی جعبه | Box jump laterale
+Lateral Cone Hops | پرش جانبی از روی مخروط | Salti laterali sui coni
+Lateral Raise - With Bands | نشر جانب با کش | Alzate laterali con elastico
+Latissimus Dorsi-SMR | ماساژ زیربغل (لت) با فوم‌رولر | Foam roller sui dorsali
+Leg-Over Floor Press | پرس روی زمین با پای ضربدری | Floor press con gamba incrociata
+Leg-Up Hamstring Stretch | کشش پشت ران با پای بالا | Allungamento femorali a gamba alzata
+Leg extension | جلو پا دستگاه | Leg extension
+Leg Lift | بالا آوردن پا | Sollevamento della gamba
+Leg press | پرس پا | Leg press (pressa)
+Leg Pull-In | جمع کردن پا (زیرشکم) | Raccolta delle gambe
+Leverage Chest Press | دستگاه پرس سینه | Chest press alla macchina
+Leverage Deadlift | ددلیفت با دستگاه | Stacco alla macchina
+Leverage Decline Chest Press | دستگاه پرس زیر سینه | Chest press declinata alla macchina
+Leverage High Row | دستگاه زیربغل از بالا | High row alla macchina
+Incline chest press machine | دستگاه پرس بالا سینه | Chest press inclinata alla macchina
+Machine row | دستگاه زیربغل (قایقی دستگاه) | Rematore alla macchina
+Leverage Shoulder Press | دستگاه پرس سرشانه | Shoulder press alla macchina
+Leverage Shrug | دستگاه شراگ | Scrollate alla macchina
+Linear 3-Part Start Technique | تکنیک شروع دو در ۳ بخش | Tecnica di partenza in 3 fasi
+Linear Acceleration Wall Drill | تمرین شتاب با دیوار | Esercizio di accelerazione al muro
+Linear Depth Jump | پرش عمقی رو به جلو | Salto in basso lineare
+Log Lift | بلند کردن کنده | Log lift
+London Bridges | پل لندن (بالا رفتن از طناب) | London bridge
+Looking At Ceiling | نگاه به سقف (کشش گردن) | Guardare il soffitto
+Low-to-high cable fly | قفسه سیم‌کش از پایین به بالا | Croci ai cavi dal basso in alto
+Low Cable Triceps Extension | پشت بازو سیم‌کش پایین | Estensione tricipiti al cavo basso
+Low Pulley Row To Neck | زیربغل سیم‌کش پایین تا گردن | Pulley basso al collo
+Lower Back-SMR | ماساژ کمر با فوم‌رولر | Foam roller sulla zona lombare
+Lower Back Curl | خم کردن کمر (کشش) | Curl lombare
+Lunge Pass Through | لانج با رد کردن وزنه | Affondo con passaggio
+Lunge Sprint | دویدن لانجی | Sprint in affondo
+Lying Bent Leg Groin | کشش کشالهٔ ران خوابیده | Allungamento inguine da sdraiato
+Lying Cable Curl | جلو بازو سیم‌کش خوابیده | Curl al cavo da sdraiato
+Lying Cambered Barbell Row | زیربغل هالتر خمیده خوابیده | Rematore da sdraiato con bilanciere curvo
+Lying Close-Grip Bar Curl On High Pulley | جلو بازو دست جمع خوابیده با سیم‌کش بالا | Curl stretto da sdraiato al cavo alto
+Lying Close-Grip Barbell Triceps Extension Behind The Head | پشت بازو هالتر دست جمع خوابیده پشت سر | French press stretta dietro la testa
+Lying Close-Grip Barbell Triceps Press To Chin | پشت بازو هالتر دست جمع خوابیده تا چانه | French press stretta al mento
+Lying Crossover | کشش ضربدری خوابیده | Torsione incrociata da sdraiato
+Dumbbell skull crusher | پشت بازو خوابیده دمبل | French press con manubri
+Lying Face Down Plate Neck Resistance | گردن دمر با صفحهٔ وزنه | Collo prono con disco
+Lying Face Up Plate Neck Resistance | گردن طاق‌باز با صفحهٔ وزنه | Collo supino con disco
+Lying Glute | کشش باسن خوابیده | Allungamento glutei da sdraiato
+Lying Hamstring | کشش پشت ران خوابیده | Allungamento femorali da sdraiato
+Lying High Bench Barbell Curl | جلو بازو هالتر خوابیده روی نیمکت بلند | Curl con bilanciere sdraiato su panca alta
+Lying leg curl | پشت پا خوابیده دستگاه | Leg curl da sdraiato
+Lying Machine Squat | دستگاه اسکوات خوابیده | Squat alla macchina da sdraiato
+Lying One-Arm Lateral Raise | نشر جانب خوابیده تک‌دست | Alzata laterale a un braccio da sdraiato
+Lying Prone Quadriceps | کشش جلو ران دمر | Allungamento quadricipiti da prono
+Lying Rear Delt Raise | نشر خم خوابیده | Alzate posteriori da sdraiato
+Lying Supine Dumbbell Curl | جلو بازو دمبل طاق‌باز | Curl con manubri da supino
+Chest-supported T-bar row | دستگاه تی‌بار با تکیه‌گاه سینه | Rematore T-bar con appoggio al petto
+Lying Triceps Press | پشت بازو خوابیده هالتر | French press con bilanciere
+Chest press machine | دستگاه پرس سینه | Chest press (macchina)
+Biceps curl machine | دستگاه جلو بازو | Curl alla macchina
+Preacher curl machine | دستگاه جلو بازو لاری | Panca Scott alla macchina
+Shoulder press machine | دستگاه پرس سرشانه | Shoulder press (macchina)
+Triceps extension machine | دستگاه پشت بازو | Macchina per tricipiti
+Medicine Ball Chest Pass | پاس سینه با توپ طبی | Passaggio al petto con palla medica
+Medicine Ball Full Twist | چرخش کامل با توپ طبی | Torsione completa con palla medica
+Medicine Ball Scoop Throw | پرتاب توپ طبی از پایین | Lancio a cucchiaio con palla medica
+Middle Back Shrug | شراگ وسط پشت | Scrollate per la parte centrale della schiena
+Middle Back Stretch | کشش وسط پشت | Allungamento parte centrale della schiena
+Mixed Grip Chin | بارفیکس دست ترکیبی | Trazioni a presa mista
+Monster Walk | راه رفتن هیولا با کش | Monster walk
+Mountain climber | کوهنوردی | Mountain climber
+Moving Claw Series | سری پنجهٔ متحرک | Serie dell'artiglio
+Muscle Snatch | ماسل اسنچ | Muscle snatch
+Muscle Up | ماسل‌آپ | Muscle-up
+Narrow Stance Hack Squats | هاک اسکوات پای جمع | Hack squat a piedi stretti
+Narrow Stance Leg Press | پرس پا با پای جمع | Leg press a piedi stretti
+Narrow Stance Squats | اسکوات پای جمع | Squat a piedi stretti
+Natural Glute Ham Raise | گلوت هم ریز طبیعی | Glute-ham raise naturale
+Neck-SMR | ماساژ گردن | Massaggio del collo
+Neck Press | پرس سینه تا گردن | Panca al collo
+Oblique Crunches | کرانچ پهلو | Crunch obliqui
+Oblique Crunches - On The Floor | کرانچ پهلو روی زمین | Crunch obliqui a terra
+Olympic Squat | اسکوات المپیکی | Squat olimpico
+On-Your-Back Quad Stretch | کشش جلو ران طاق‌باز | Allungamento quadricipiti da supino
+On Your Side Quad Stretch | کشش جلو ران به پهلو | Allungamento quadricipiti sul fianco
+One-arm dumbbell row | زیربغل دمبل تک‌خم (تک‌دست) | Rematore con manubrio a un braccio
+One-Arm Flat Bench Dumbbell Flye | قفسه سینه دمبل تک‌دست | Croce con manubrio a un braccio su panca piana
+One-Arm High-Pulley Cable Side Bends | خم شدن به پهلو با سیم‌کش بالا تک‌دست | Flessioni laterali al cavo alto a un braccio
+One-Arm Incline Lateral Raise | نشر جانب تک‌دست روی نیمکت شیب‌دار | Alzata laterale a un braccio su panca inclinata
+One-Arm Kettlebell Clean | کلین تک‌دست با کتل‌بل | Girata a un braccio con kettlebell
+One-Arm Kettlebell Clean and Jerk | دوضرب تک‌دست با کتل‌بل | Slancio a un braccio con kettlebell
+One-Arm Kettlebell Floor Press | پرس روی زمین تک‌دست با کتل‌بل | Floor press a un braccio con kettlebell
+One-Arm Kettlebell Jerk | جرک تک‌دست با کتل‌بل | Jerk a un braccio con kettlebell
+One-Arm Kettlebell Military Press To The Side | پرس نظامی تک‌دست با کتل‌بل به پهلو | Military press laterale a un braccio con kettlebell
+One-Arm Kettlebell Para Press | پارا پرس تک‌دست با کتل‌بل | Para press a un braccio con kettlebell
+One-Arm Kettlebell Push Press | پوش پرس تک‌دست با کتل‌بل | Push press a un braccio con kettlebell
+One-Arm Kettlebell Row | زیربغل تک‌دست با کتل‌بل | Rematore a un braccio con kettlebell
+One-Arm Kettlebell Snatch | یک‌ضرب تک‌دست با کتل‌بل | Strappo a un braccio con kettlebell
+One-Arm Kettlebell Split Jerk | اسپلیت جرک تک‌دست با کتل‌بل | Split jerk a un braccio con kettlebell
+One-Arm Kettlebell Split Snatch | اسپلیت اسنچ تک‌دست با کتل‌بل | Split snatch a un braccio con kettlebell
+One-Arm Kettlebell Swings | سوئینگ تک‌دست با کتل‌بل | Swing a un braccio con kettlebell
+One-Arm Long Bar Row | زیربغل تی‌بار تک‌دست (لندماین) | Rematore landmine a un braccio
+One-Arm Medicine Ball Slam | کوبیدن توپ طبی تک‌دست | Slam a un braccio con palla medica
+One-Arm Open Palm Kettlebell Clean | کلین تک‌دست با کف دست باز (کتل‌بل) | Girata a mano aperta a un braccio con kettlebell
+One-Arm Overhead Kettlebell Squats | اسکوات تک‌دست با کتل‌بل بالای سر | Squat con kettlebell sopra la testa a un braccio
+One-Arm Side Deadlift | ددلیفت بغل تک‌دست | Stacco laterale a un braccio
+One-Arm Side Laterals | نشر جانب تک‌دست | Alzata laterale a un braccio
+Cable glute kickback | کیک‌بک باسن با سیم‌کش | Slanci dei glutei al cavo
+One Arm Against Wall | کشش زیربغل با یک دست روی دیوار | Allungamento con un braccio al muro
+One Arm Chin-Up | بارفیکس تک‌دست | Trazione a un braccio
+One Arm Dumbbell Bench Press | پرس سینه دمبل تک‌دست | Panca con manubrio a un braccio
+Dumbbell preacher curl | جلو بازو لاری دمبل | Curl alla panca Scott con manubrio
+One Arm Floor Press | پرس روی زمین تک‌دست | Floor press a un braccio
+One-arm lat pulldown | زیربغل سیم‌کش تک‌دست | Lat machine a un braccio
+One Arm Pronated Dumbbell Triceps Extension | پشت بازو دمبل تک‌دست خوابیده (کف دست رو به پا) | Estensione tricipite a un braccio presa prona
+One Arm Supinated Dumbbell Triceps Extension | پشت بازو دمبل تک‌دست خوابیده (کف دست رو به صورت) | Estensione tricipite a un braccio presa supina
+One Half Locust | نیم‌ملخ (کشش جلو ران) | Mezza locusta
+One Handed Hang | آویزان شدن با یک دست | Sospensione a una mano
+One Knee To Chest | یک زانو به سینه | Un ginocchio al petto
+One Leg Barbell Squat | اسکوات تک‌پا با هالتر | Squat a una gamba con bilanciere
+Open Palm Kettlebell Clean | کلین با کف دست باز (کتل‌بل) | Girata a mano aperta con kettlebell
+Otis-Up | اوتیس‌آپ (درازونشست با صفحهٔ وزنه) | Otis-up
+Overhead Cable Curl | جلو بازو سیم‌کش بالای سر | Curl ai cavi sopra la testa
+Overhead Lat | کشش زیربغل بالای سر | Allungamento dorsali sopra la testa
+Overhead Slam | کوبیدن توپ از بالای سر | Slam sopra la testa
+Overhead Squat | اسکوات هالتر بالای سر | Squat con bilanciere sopra la testa
+Overhead Stretch | کشش بالای سر | Allungamento sopra la testa
+Overhead Triceps | کشش پشت بازو بالای سر | Allungamento tricipiti sopra la testa
+Pallof press | پالوف پرس | Pallof press
+Pallof Press With Rotation | پالوف پرس با چرخش | Pallof press con rotazione
+Palms-Down Dumbbell Wrist Curl Over A Bench | مچ دست دمبل روی نیمکت (کف دست رو به پایین) | Curl dei polsi con manubri sulla panca (palmi in giù)
+Palms-Down Wrist Curl Over A Bench | مچ دست هالتر روی نیمکت (کف دست رو به پایین) | Curl dei polsi con bilanciere sulla panca (palmi in giù)
+Palms-Up Barbell Wrist Curl Over A Bench | مچ دست هالتر روی نیمکت (کف دست رو به بالا) | Curl dei polsi con bilanciere sulla panca (palmi in su)
+Palms-Up Dumbbell Wrist Curl Over A Bench | مچ دست دمبل روی نیمکت (کف دست رو به بالا) | Curl dei polsi con manubri sulla panca (palmi in su)
+Parallel Bar Dip | دیپ پارالل (پشت بازو) | Dip alle parallele per tricipiti
+Pelvic Tilt Into Bridge | چرخش لگن تا پل | Retroversione del bacino fino al ponte
+Peroneals-SMR | ماساژ بیرون ساق با فوم‌رولر | Foam roller sui peronieri
+Peroneals Stretch | کشش بیرون ساق | Allungamento peronieri
+Physioball Hip Bridge | پل باسن روی توپ پیلاتس | Ponte dell'anca sulla fitball
+Pin Presses | پرس سینه از روی پین | Panca dai fermi
+Piriformis-SMR | ماساژ عضلهٔ گلابی‌شکل (باسن) با فوم‌رولر | Foam roller sul piriforme
+Plank | پلانک | Plank
+Plate Pinch | نگه داشتن صفحهٔ وزنه با انگشتان | Presa a pinza dei dischi
+Plate Twist | چرخش با صفحهٔ وزنه | Torsione con disco
+Platform Hamstring Slides | سُر دادن پا روی سکو (پشت ران) | Scivolamenti per femorali
+Sumo squat (dumbbell) | اسکوات سومو با دمبل | Squat sumo con manubrio
+Plyo Kettlebell Pushups | شنای پرشی با کتل‌بل | Piegamenti pliometrici su kettlebell
+Plyo Push-up | شنای پرشی | Piegamenti pliometrici
+Posterior Tibialis Stretch | کشش پشت ساق | Allungamento tibiale posteriore
+Power Clean | پاور کلین | Power clean (girata di potenza)
+Power Clean from Blocks | پاور کلین از روی بلوک | Power clean dai blocchi
+Power Jerk | پاور جرک | Power jerk
+Power Partials | نشر جانب نیمه (پاور پارشیال) | Alzate laterali parziali
+Power Snatch | پاور اسنچ | Power snatch (strappo di potenza)
+Power Snatch from Blocks | پاور اسنچ از روی بلوک | Power snatch dai blocchi
+Power Stairs | بالا بردن وزنه از پله‌ها | Power stairs
+Preacher curl (barbell or EZ bar) | جلو بازو لاری (هالتر یا هالتر خمیده) | Curl alla panca Scott (bilanciere o EZ)
+Preacher Hammer Dumbbell Curl | جلو بازو چکشی لاری با دمبل | Curl a martello alla panca Scott
+Press Sit-Up | درازونشست با پرس هالتر | Sit-up con distensione
+Prone Manual Hamstring | پشت ران دمر با کمک یار | Leg curl prono con partner
+Prowler Sprint | دویدن با سورتمهٔ پراولر | Sprint con prowler
+Cable pull-through | پول‌ترو با سیم‌کش | Pull-through al cavo
+Pull-up | بارفیکس | Trazioni alla sbarra
+Push-Up Wide | شنای دست باز | Piegamenti a presa larga
+Push-Ups - Close Triceps Position | شنای دست جمع (پشت بازو) | Piegamenti stretti per tricipiti
+Push-Ups With Feet Elevated | شنا با پاهای روی سکو | Piegamenti con piedi rialzati (variante)
+Push-Ups With Feet On An Exercise Ball | شنا با پاها روی توپ پیلاتس | Piegamenti con piedi sulla fitball
+Push Press | پوش پرس | Push press
+Push Press - Behind the Neck | پوش پرس از پشت گردن | Push press dietro la nuca
+Push Up to Side Plank | شنا و پلانک بغل | Piegamento e plank laterale
+Push-up | شنا سوئدی | Piegamenti (flessioni)
+Pushups (Close and Wide Hand Positions) | شنا (دست جمع و دست باز) | Piegamenti (mani strette e larghe)
+Pyramid | هرم (کشش) | Piramide
+Quad Stretch | کشش جلو ران | Allungamento quadricipiti
+Quadriceps-SMR | ماساژ جلو ران با فوم‌رولر | Foam roller sui quadricipiti
+Quick Leap | پرش سریع روی جعبه | Balzo rapido
+Rack Delivery | قرار دادن هالتر روی شانه (رک) | Rack delivery
+Rack Pull with Bands | رک پول با کش | Rack pull con elastici
+Rack Pulls | رک پول (ددلیفت از روی پین) | Rack pull
+Rear Leg Raises | تاب دادن پا به عقب | Slanci della gamba indietro
+Recumbent bike | دوچرخه ثابت خوابیده | Cyclette reclinata
+Return Push from Stance | پرتاب برگشتی از حالت ایستاده | Spinta di ritorno
+Reverse Band Bench Press | پرس سینه با کش معکوس | Panca con elastici inversi
+Reverse Band Box Squat | باکس اسکوات با کش معکوس | Box squat con elastici inversi
+Reverse Band Deadlift | ددلیفت با کش معکوس | Stacco con elastici inversi
+Reverse Band Power Squat | پاور اسکوات با کش معکوس | Power squat con elastici inversi
+Reverse Band Sumo Deadlift | ددلیفت سومو با کش معکوس | Stacco sumo con elastici inversi
+Reverse curl | جلو بازو برعکس (کف دست رو به پایین) | Curl inverso
+Reverse Barbell Preacher Curls | جلو بازو لاری برعکس با هالتر | Curl inverso alla panca Scott
+Reverse Cable Curl | جلو بازو برعکس با سیم‌کش | Curl inverso al cavo
+Reverse crunch | کرانچ معکوس | Crunch inverso
+Bent-over reverse fly (dumbbell) | نشر خم با دمبل | Alzate posteriori a busto flesso con manubri
+Reverse Flyes With External Rotation | نشر خم با چرخش خارجی | Aperture posteriori con extrarotazione
+Reverse Grip Bent-Over Rows | زیربغل هالتر خم دست برعکس | Rematore con bilanciere a presa inversa
+Reverse Grip Triceps Pushdown | پشت بازو سیم‌کش دست برعکس | Pushdown al cavo a presa inversa
+Reverse Hyperextension | فیله کمر معکوس | Iperestensioni inverse
+Rear delt fly machine (reverse pec deck) | دستگاه پک‌دک معکوس (سرشانه پشت) | Pectoral machine inversa (deltoidi posteriori)
+Reverse Plate Curls | جلو بازو برعکس با صفحهٔ وزنه | Curl inverso con disco
+Reverse Triceps Bench Press | پرس سینه دست برعکس (پشت بازو) | Panca a presa inversa per tricipiti
+Rhomboids-SMR | ماساژ بین دو کتف با فوم‌رولر | Foam roller sui romboidi
+Rickshaw Carry | حمل ریکشا | Trasporto del risciò
+Rickshaw Deadlift | ددلیفت ریکشا | Stacco col risciò
+Ring Dips | دیپ روی حلقه | Dip agli anelli
+Rocket Jump | پرش موشکی | Salto a razzo
+Rocking Standing Calf Raise | ساق پا ایستاده با هالتر (رفت و برگشت) | Calf raise in piedi oscillante
+Rocky Pull-Ups/Pulldowns | بارفیکس راکی (جلو و پشت گردن) | Trazioni Rocky
+Romanian deadlift (barbell) | ددلیفت رومانیایی هالتر | Stacco rumeno con bilanciere
+Romanian Deadlift from Deficit | ددلیفت رومانیایی از روی سکو | Stacco rumeno in deficit
+Rope Climb | بالا رفتن از طناب | Arrampicata alla fune
+Rope Crunch | کرانچ سیم‌کش با طناب | Crunch al cavo con corda
+Jump rope | طناب‌زنی | Salto con la corda
+Rope Straight-Arm Pulldown | پول‌اور سیم‌کش ایستاده با طناب | Pulldown a braccia tese con corda
+Round The World Shoulder Stretch | کشش شانه دور دنیا | Allungamento spalle "giro del mondo"
+Rowing machine | دستگاه پارو (روئینگ) | Vogatore
+Runner's Stretch | کشش دونده | Allungamento del corridore
+Treadmill run | دویدن روی تردمیل | Corsa sul tapis roulant
+Russian twist | چرخش روسی | Russian twist
+Sandbag Load | بلند کردن کیسهٔ شن | Carico del sacco di sabbia
+Scapular Pull-Up | بارفیکس کتفی | Trazioni scapolari
+Scissor Kick | قیچی پا | Forbici con le gambe
+Scissors Jump | پرش قیچی | Salto a forbice
+Seated Band Hamstring Curl | پشت پا نشسته با کش | Leg curl da seduto con elastico
+Seated Barbell Military Press | پرس سرشانه هالتر نشسته | Lento avanti con bilanciere da seduto
+Seated Barbell Twist | چرخش نشسته با هالتر | Torsioni da seduto con bilanciere
+Seated Bent-Over One-Arm Dumbbell Triceps Extension | پشت بازو دمبل تک‌دست نشسته خم | Kickback a un braccio da seduto
+Seated Bent-Over Rear Delt Raise | نشر خم نشسته | Alzate posteriori da seduto a busto flesso
+Seated Bent-Over Two-Arm Dumbbell Triceps Extension | پشت بازو دمبل دو دست نشسته خم | Kickback a due braccia da seduto
+Seated Biceps | کشش جلو بازو نشسته | Allungamento bicipiti da seduto
+Seated cable row | قایقی (زیربغل سیم‌کش نشسته) | Pulley basso
+Seated Cable Shoulder Press | پرس سرشانه سیم‌کش نشسته | Lento avanti al cavo da seduto
+Seated calf raise | ساق پا نشسته دستگاه | Calf raise da seduto
+Seated Calf Stretch | کشش ساق پا نشسته | Allungamento polpacci da seduto
+Seated Close-Grip Concentration Barbell Curl | جلو بازو تمرکزی هالتر نشسته دست جمع | Curl di concentrazione con bilanciere a presa stretta
+Seated Dumbbell Curl | جلو بازو دمبل نشسته | Curl con manubri da seduto
+Seated Dumbbell Inner Biceps Curl | جلو بازو داخلی دمبل نشسته | Curl interno con manubri da seduto
+Seated Dumbbell Palms-Down Wrist Curl | مچ دست دمبل نشسته (کف دست رو به پایین) | Curl dei polsi con manubri da seduto (palmi in giù)
+Seated Dumbbell Palms-Up Wrist Curl | مچ دست دمبل نشسته (کف دست رو به بالا) | Curl dei polsi con manubri da seduto (palmi in su)
+Seated dumbbell shoulder press | پرس سرشانه دمبل نشسته | Lento avanti con manubri da seduto
+Seated Flat Bench Leg Pull-In | جمع کردن پا نشسته روی نیمکت | Raccolta delle gambe da seduto su panca
+Seated Floor Hamstring Stretch | کشش پشت ران نشسته روی زمین | Allungamento femorali seduti a terra
+Seated Front Deltoid | کشش سرشانه جلو نشسته | Allungamento deltoide anteriore da seduto
+Seated Glute | کشش باسن نشسته | Allungamento glutei da seduto
+Seated Good Mornings | گودمورنینگ نشسته | Good morning da seduto
+Seated Hamstring | کشش پشت ران نشسته | Allungamento femorali da seduto
+Seated Hamstring and Calf Stretch | کشش پشت ران و ساق نشسته | Allungamento femorali e polpacci da seduto
+Seated Head Harness Neck Resistance | گردن نشسته با کلاه وزنه | Collo da seduto con imbracatura
+Seated leg curl | پشت پا نشسته دستگاه | Leg curl da seduto
+Seated Leg Tucks | جمع کردن پا نشسته | Raccolte delle gambe da seduto
+Seated One-Arm Dumbbell Palms-Down Wrist Curl | مچ دست دمبل تک‌دست نشسته (کف دست رو به پایین) | Curl del polso a un braccio da seduto (palmo in giù)
+Seated One-Arm Dumbbell Palms-Up Wrist Curl | مچ دست دمبل تک‌دست نشسته (کف دست رو به بالا) | Curl del polso a un braccio da seduto (palmo in su)
+One-arm cable row | قایقی تک‌دست | Pulley basso a un braccio
+Seated Overhead Stretch | کشش بالای سر نشسته | Allungamento sopra la testa da seduto
+Seated Palm-Up Barbell Wrist Curl | مچ دست هالتر نشسته (کف دست رو به بالا) | Curl dei polsi con bilanciere da seduto (palmi in su)
+Seated Palms-Down Barbell Wrist Curl | مچ دست هالتر نشسته (کف دست رو به پایین) | Curl dei polsi con bilanciere da seduto (palmi in giù)
+Seated lateral raise | نشر جانب نشسته | Alzate laterali da seduto
+Seated Triceps Press | پشت بازو دمبل نشسته از بالای سر | Estensione tricipiti con manubrio da seduto
+Seated Two-Arm Palms-Up Low-Pulley Wrist Curl | مچ دست سیم‌کش پایین نشسته (کف دست رو به بالا) | Curl dei polsi al cavo basso da seduto
+See-Saw Press (Alternating Side Press) | پرس الاکلنگی (پرس یک‌درمیان) | Seesaw press (lento alternato)
+Shotgun Row | زیربغل سیم‌کش تک‌دست با چرخش (شات‌گان) | Shotgun row
+Shoulder Circles | چرخش شانه | Circonduzioni delle spalle
+Shoulder Press - With Bands | پرس سرشانه با کش | Lento avanti con elastico
+Shoulder Raise | بالا انداختن شانه | Sollevamento delle spalle
+Shoulder Stretch | کشش شانه | Allungamento delle spalle
+Side-Lying Floor Stretch | کشش پهلو خوابیده روی زمین | Allungamento sul fianco a terra
+Side plank | پلانک بغل | Plank laterale
+Side Hop-Sprint | پرش جانبی و دویدن | Salto laterale e scatto
+Side Jackknife | چاقویی به پهلو | Jackknife laterale
+Dumbbell lateral raise | نشر جانب دمبل | Alzate laterali con manubri
+Side Laterals to Front Raise | نشر جانب تا نشر از جلو | Alzate laterali e frontali
+Side-lying leg raise | بالا بردن پا به پهلو خوابیده | Sollevamento laterale della gamba da sdraiato
+Side Lying Groin Stretch | کشش کشالهٔ ران به پهلو | Allungamento inguine sul fianco
+Side Neck Stretch | کشش کنار گردن | Allungamento laterale del collo
+Side Standing Long Jump | پرش طول جانبی | Salto in lungo laterale
+Side To Side Chins | بارفیکس به چپ و راست | Trazioni da lato a lato
+Side Wrist Pull | کشش مچ از کنار | Trazione laterale del polso
+Side to Side Box Shuffle | جابه‌جایی جانبی روی جعبه | Shuffle laterale sul box
+Single-Arm Cable Crossover | کراس‌اور سیم‌کش تک‌دست | Croce al cavo a un braccio
+Single-Arm Linear Jammer | جمر خطی تک‌دست | Jammer a un braccio
+Single-Arm Push-Up | شنای تک‌دست | Piegamento a un braccio
+Single-Cone Sprint Drill | تمرین دو سرعت دور یک مخروط | Sprint attorno al cono
+Single-Leg High Box Squat | اسکوات تک‌پا روی جعبهٔ بلند | Squat a una gamba su box alto
+Single-Leg Hop Progression | پرش تک‌پا (پیشرونده) | Progressione di saltelli su una gamba
+Single-Leg Lateral Hop | پرش جانبی تک‌پا | Saltello laterale su una gamba
+Single-Leg Leg Extension | جلو پا دستگاه تک‌پا | Leg extension a una gamba
+Single-Leg Stride Jump | پرش گامی تک‌پا | Salto in falcata su una gamba
+Single Dumbbell Raise | نشر از جلو با یک دمبل | Alzata frontale con un manubrio
+Single Leg Butt Kick | زدن پاشنه به باسن تک‌پا | Calcio ai glutei su una gamba
+Single-leg glute bridge | پل باسن تک‌پا | Ponte glutei a una gamba
+Single Leg Push-off | هل دادن با یک پا از روی جعبه | Spinta su una gamba
+Sit-Up | درازونشست | Sit-up
+Sit Squats | نشستن اسکوات (کشش) | Squat seduto (allungamento)
+Skating | پرش اسکیتی | Pattinaggio (skater)
+Sled Drag - Harness | کشیدن سورتمه با بند | Traino della slitta con imbracatura
+Sled Overhead Backward Walk | راه رفتن به عقب با سورتمه (دست‌ها بالا) | Camminata all'indietro con slitta sopra la testa
+Sled Overhead Triceps Extension | پشت بازو بالای سر با سورتمه | Estensione tricipiti con slitta
+Sled Push | هل دادن سورتمه | Spinta della slitta
+Sled Reverse Flye | فلای معکوس با سورتمه | Aperture posteriori con slitta
+Sled Row | زیربغل با سورتمه | Rematore con slitta
+Sledgehammer Swings | ضربه با پتک | Colpi con la mazza
+Smith Incline Shoulder Raise | بالا بردن شانه با اسمیت روی نیمکت شیب‌دار | Alzate delle spalle al multipower su panca inclinata
+Smith Machine Behind the Back Shrug | شراگ اسمیت از پشت | Scrollate dietro la schiena al multipower
+Smith machine bench press | پرس سینه اسمیت | Panca piana al multipower
+Smith Machine Bent Over Row | زیربغل خم با اسمیت | Rematore al multipower
+Smith Machine Calf Raise | ساق پا با اسمیت | Calf raise al multipower
+Smith Machine Close-Grip Bench Press | پرس سینه دست جمع اسمیت | Panca stretta al multipower
+Smith Machine Decline Press | پرس زیر سینه اسمیت | Panca declinata al multipower (variante)
+Smith Machine Hang Power Clean | پاور کلین آویزان با اسمیت | Hang power clean al multipower
+Smith Machine Hip Raise | بالا آوردن لگن با اسمیت | Sollevamento del bacino al multipower
+Smith Machine Incline Bench Press | پرس بالا سینه اسمیت | Panca inclinata al multipower
+Smith Machine Leg Press | پرس پا با اسمیت | Leg press al multipower
+Smith Machine One-Arm Upright Row | کول تک‌دست با اسمیت | Tirata al mento a un braccio al multipower
+Smith Machine Overhead Shoulder Press | پرس سرشانه اسمیت | Lento avanti al multipower
+Smith Machine Pistol Squat | اسکوات تک‌پا با اسمیت | Pistol squat al multipower
+Smith Machine Reverse Calf Raises | ساق پا معکوس با اسمیت (جلو ساق) | Calf raise inverso al multipower
+Smith machine squat | اسکوات اسمیت | Squat al multipower
+Smith Machine Stiff-Legged Deadlift | ددلیفت پا صاف با اسمیت | Stacco a gambe tese al multipower
+Smith Machine Upright Row | کول اسمیت (فیلی) | Tirata al mento al multipower
+Smith Single-Leg Split Squat | اسپلیت اسکوات تک‌پا با اسمیت | Split squat al multipower
+Snatch | یک‌ضرب | Strappo
+Snatch Balance | تعادل یک‌ضرب | Snatch balance
+Snatch Deadlift | ددلیفت یک‌ضرب | Stacco di strappo
+Snatch Pull | کشش یک‌ضرب | Tirata di strappo
+Snatch Shrug | شراگ یک‌ضرب | Scrollata di strappo
+Snatch from Blocks | یک‌ضرب از روی بلوک | Strappo dai blocchi
+Speed Band Overhead Triceps | پشت بازو سریع بالای سر با کش | Estensione tricipiti veloce con elastico
+Speed Box Squat | باکس اسکوات سرعتی | Box squat veloce
+Speed Squats | اسکوات سرعتی | Squat veloci
+Spell Caster | جادوگر (چرخش دمبل به پهلو) | Spell caster
+Spider Crawl | راه رفتن عنکبوتی | Camminata del ragno
+Spider Curl | جلو بازو عنکبوتی | Spider curl
+Spinal Stretch | کشش ستون فقرات | Allungamento della colonna
+Split Clean | کلین قیچی | Girata in sforbiciata
+Split Jerk | جرک قیچی | Slancio in sforbiciata
+Split Jump | پرش قیچی (لانج پرشی) | Affondi saltati
+Split Snatch | یک‌ضرب قیچی | Strappo in sforbiciata
+Split squat | اسپلیت اسکوات | Split squat
+Split Squats | اسپلیت اسکوات (کشش) | Split squat (allungamento)
+Squat Jerk | اسکوات جرک | Squat jerk
+Squat with Bands | اسکوات با کش | Squat con elastici
+Squat with Chains | اسکوات با زنجیر | Squat con catene
+Squat with Plate Movers | اسکوات با جابه‌جا کردن صفحه | Squat con spostamento dei dischi
+Squats - With Bands | اسکوات با کش (بدون هالتر) | Squat con elastico
+Stair climber | دستگاه پله | Stair climber (macchina a gradini)
+Standing Alternating Dumbbell Press | پرس سرشانه دمبل ایستاده یک‌درمیان | Lento alternato con manubri in piedi
+Standing Barbell Calf Raise | ساق پا ایستاده با هالتر | Calf raise in piedi con bilanciere
+Standing Barbell Press Behind Neck | پرس سرشانه هالتر از پشت گردن | Lento dietro con bilanciere in piedi
+Standing Bent-Over One-Arm Dumbbell Triceps Extension | پشت بازو دمبل تک‌دست ایستاده خم (کیک‌بک) | Kickback con manubrio a un braccio
+Standing Bent-Over Two-Arm Dumbbell Triceps Extension | پشت بازو دمبل دو دست ایستاده خم (کیک‌بک) | Kickback con manubri a due braccia
+Cable curl | جلو بازو سیم‌کش | Curl al cavo
+Standing Biceps Stretch | کشش جلو بازو ایستاده | Allungamento bicipiti in piedi
+Standing Bradford Press | پرس برادفورد ایستاده | Bradford press in piedi
+Standing Cable Chest Press | پرس سینه سیم‌کش ایستاده | Chest press al cavo in piedi
+Standing Cable Lift | چرخش از پایین به بالا با سیم‌کش | Sollevamento diagonale al cavo
+Cable woodchop | چوب‌شکن با سیم‌کش (وودچاپ) | Woodchop al cavo
+Standing calf raise (machine) | ساق پا ایستاده دستگاه | Calf raise in piedi (macchina)
+Standing Concentration Curl | جلو بازو تمرکزی ایستاده | Curl di concentrazione in piedi
+Dumbbell calf raise | ساق پا با دمبل | Calf raise con manubri
+Standing dumbbell shoulder press | پرس سرشانه دمبل ایستاده | Lento avanti con manubri in piedi
+Standing Dumbbell Reverse Curl | جلو بازو برعکس دمبل ایستاده | Curl inverso con manubri in piedi
+Standing Dumbbell Straight-Arm Front Delt Raise Above Head | نشر از جلو با دست صاف تا بالای سر | Alzata frontale a braccia tese sopra la testa
+Dumbbell overhead triceps extension | پشت بازو دمبل از بالای سر | Estensione tricipiti con manubrio sopra la testa
+Standing Dumbbell Upright Row | کول دمبل ایستاده (فیلی) | Tirata al mento con manubri
+Standing Elevated Quad Stretch | کشش جلو ران ایستاده با پای بالا | Allungamento quadricipiti in piedi con piede rialzato
+Standing Front Barbell Raise Over Head | نشر از جلو با هالتر تا بالای سر | Alzata frontale con bilanciere sopra la testa
+Standing Gastrocnemius Calf Stretch | کشش ساق پا ایستاده (دوقلو) | Allungamento gastrocnemio in piedi
+Standing Hamstring and Calf Stretch | کشش پشت ران و ساق ایستاده | Allungamento femorali e polpacci in piedi
+Standing Hip Circles | چرخش لگن ایستاده | Circonduzioni dell'anca in piedi
+Standing Hip Flexors | کشش جلو لگن ایستاده | Allungamento flessori dell'anca in piedi
+Standing Inner-Biceps Curl | جلو بازو داخلی ایستاده | Curl interno in piedi
+Standing Lateral Stretch | کشش پهلو ایستاده | Allungamento laterale in piedi
+Standing leg curl (machine) | پشت پا ایستاده دستگاه | Leg curl in piedi (macchina)
+Standing Long Jump | پرش طول جفت | Salto in lungo da fermo
+Cable lateral raise | نشر جانب سیم‌کش | Alzata laterale al cavo
+Standing Low-Pulley One-Arm Triceps Extension | پشت بازو سیم‌کش پایین تک‌دست ایستاده | Estensione tricipite al cavo basso a un braccio
+Barbell overhead press | پرس سرشانه هالتر ایستاده (پرس نظامی) | Lento avanti con bilanciere in piedi (military press)
+Standing Olympic Plate Hand Squeeze | فشردن صفحهٔ وزنه با دست | Stretta del disco olimpico
+Standing One-Arm Cable Curl | جلو بازو سیم‌کش تک‌دست ایستاده | Curl al cavo a un braccio in piedi
+Standing One-Arm Dumbbell Curl Over Incline Bench | جلو بازو دمبل تک‌دست روی پشتی نیمکت شیب‌دار | Curl a un braccio sullo schienale inclinato
+Standing One-Arm Dumbbell Triceps Extension | پشت بازو دمبل تک‌دست ایستاده از بالای سر | Estensione tricipite con manubrio a un braccio in piedi
+Standing Overhead Barbell Triceps Extension | پشت بازو هالتر ایستاده از بالای سر | French press in piedi con bilanciere
+Standing Palm-In One-Arm Dumbbell Press | پرس سرشانه دمبل تک‌دست با دست موازی | Lento con manubrio a un braccio presa neutra
+Standing Palms-In Dumbbell Press | پرس سرشانه دمبل ایستاده با دست موازی | Lento con manubri in piedi a presa neutra
+Standing Palms-Up Barbell Behind The Back Wrist Curl | مچ دست هالتر پشت بدن ایستاده | Curl dei polsi dietro la schiena con bilanciere
+Standing Pelvic Tilt | چرخش لگن ایستاده | Basculamento del bacino in piedi
+Standing Rope Crunch | کرانچ ایستاده با سیم‌کش و طناب | Crunch in piedi al cavo con corda
+Standing Soleus And Achilles Stretch | کشش ساق (نعلی) و تاندون آشیل ایستاده | Allungamento soleo e tendine d'Achille in piedi
+Standing Toe Touches | لمس پنجهٔ پا ایستاده | Toccare le punte dei piedi in piedi
+Standing Towel Triceps Extension | پشت بازو با حوله ایستاده | Estensione tricipiti con asciugamano
+Standing Two-Arm Overhead Throw | پرتاب دو دست از بالای سر ایستاده | Lancio sopra la testa a due braccia
+Star Jump | پرش ستاره | Salto a stella
+Step-up with Knee Raise | بالا رفتن از پله با بالا آوردن زانو | Step up con sollevamento del ginocchio
+Step Mill | دستگاه پله‌برقی (استپ میل) | Step mill
+Stiff-Legged Barbell Deadlift | ددلیفت پا صاف هالتر | Stacco a gambe tese con bilanciere
+Romanian deadlift (dumbbells) | ددلیفت رومانیایی دمبل | Stacco rumeno con manubri
+Stiff Leg Barbell Good Morning | گودمورنینگ پا صاف | Good morning a gambe tese
+Stomach Vacuum | واکیوم شکم (تو کشیدن شکم) | Vacuum addominale
+Straight-Arm Dumbbell Pullover | پول‌اور دمبل دست صاف | Pullover con manubrio a braccia tese
+Straight-arm pulldown | پول‌اور سیم‌کش ایستاده (دست صاف) | Pulldown a braccia tese
+Straight Bar Bench Mid Rows | زیربغل هالتر صاف روی نیمکت | Rematore al bilanciere sulla panca
+Straight Raises on Incline Bench | نشر دست صاف روی نیمکت شیب‌دار | Alzate a braccia tese su panca inclinata
+Stride Jump Crossover | پرش گامی ضربدری | Salto in falcata incrociato
+Sumo Deadlift | ددلیفت سومو | Stacco sumo
+Sumo Deadlift with Bands | ددلیفت سومو با کش | Stacco sumo con elastici
+Sumo Deadlift with Chains | ددلیفت سومو با زنجیر | Stacco sumo con catene
+Superman | سوپرمن | Superman
+Supine Chest Throw | پرتاب توپ از جلوی سینه خوابیده | Lancio dal petto da supino
+Supine One-Arm Overhead Throw | پرتاب تک‌دست از بالای سر خوابیده | Lancio sopra la testa a un braccio da supino
+Supine Two-Arm Overhead Throw | پرتاب دو دست از بالای سر خوابیده | Lancio sopra la testa a due braccia da supino
+Suspended Fallout | فال‌اوت با بند معلق (تی‌آر‌ایکس) | Fallout in sospensione
+Suspended Push-Up | شنا با بند معلق (تی‌آر‌ایکس) | Piegamenti in sospensione
+Suspended Reverse Crunch | کرانچ معکوس با بند معلق | Crunch inverso in sospensione
+Suspended Row | زیربغل با بند معلق (تی‌آر‌ایکس) | Rematore in sospensione
+Suspended Split Squat | اسپلیت اسکوات با بند معلق | Split squat in sospensione
+Svend Press | پرس اسوند (فشردن صفحه جلوی سینه) | Svend press
+T-bar row (landmine) | زیربغل تی‌بار (لندماین) | Rematore T-bar (landmine)
+Tate Press | پرس تیت (پشت بازو) | Tate press
+The Straddle | کشش پای باز (نشسته) | Divaricata
+Hip abduction machine | دستگاه باز کردن ران (ابداکشن) | Abductor machine
+Hip adduction machine | دستگاه جمع کردن ران (اداکشن) | Adductor machine
+Tire Flip | چرخاندن لاستیک | Ribaltamento dello pneumatico
+Toe Touchers | لمس پنجهٔ پا خوابیده | Tocco delle punte da sdraiato
+Torso Rotation | چرخش تنه | Rotazione del busto
+Trail Running/Walking | دویدن یا پیاده‌روی در طبیعت | Corsa o camminata su sentiero
+Trap bar deadlift | ددلیفت با هالتر شش‌ضلعی (ترپ بار) | Stacco con trap bar
+Triceps kickback | پشت بازو کیک‌بک | Kickback per tricipiti
+Tricep Side Stretch | کشش پشت بازو از کنار | Allungamento laterale dei tricipiti
+Triceps Overhead Extension with Rope | پشت بازو سیم‌کش با طناب از بالای سر | Estensione tricipiti sopra la testa con corda
+Triceps pushdown (bar) | پشت بازو سیم‌کش (میله) | Pushdown per tricipiti (barra)
+Triceps pushdown (rope) | پشت بازو سیم‌کش (طناب) | Pushdown per tricipiti (corda)
+Triceps Pushdown - V-Bar Attachment | پشت بازو سیم‌کش با دستهٔ وی | Pushdown per tricipiti con barra a V
+Triceps Stretch | کشش پشت بازو | Allungamento tricipiti
+Tuck Crunch | کرانچ جمع | Crunch raccolto
+Two-Arm Dumbbell Preacher Curl | جلو بازو لاری دمبل دو دست | Curl alla panca Scott con due manubri
+Two-Arm Kettlebell Clean | کلین دو دست با کتل‌بل | Girata a due braccia con kettlebell
+Two-Arm Kettlebell Jerk | جرک دو دست با کتل‌بل | Slancio a due braccia con kettlebell
+Two-Arm Kettlebell Military Press | پرس نظامی دو دست با کتل‌بل | Military press a due braccia con kettlebell
+Two-Arm Kettlebell Row | زیربغل دو دست با کتل‌بل | Rematore a due braccia con kettlebell
+Underhand pulldown | زیربغل سیم‌کش دست برعکس | Lat machine a presa inversa
+Upper Back-Leg Grab | کشش بالای پشت با گرفتن پا | Allungamento parte alta della schiena con presa delle gambe
+Upper Back Stretch | کشش بالای پشت | Allungamento parte alta della schiena
+Upright Barbell Row | کول هالتر (فیلی) | Tirata al mento con bilanciere
+Upright Cable Row | کول سیم‌کش (فیلی) | Tirata al mento al cavo
+Upright Row - With Bands | کول با کش | Tirata al mento con elastico
+Upward Stretch | کشش رو به بالا | Allungamento verso l'alto
+V-Bar Pulldown | زیربغل سیم‌کش با دستهٔ وی | Lat machine con barra a V
+V-Bar Pullup | بارفیکس با دستهٔ وی | Trazioni con barra a V
+Vertical Swing | سوئینگ عمودی با دمبل | Swing verticale con manubrio
+Treadmill walk | پیاده‌روی روی تردمیل | Camminata sul tapis roulant
+Weighted Ball Hyperextension | فیله کمر روی توپ با وزنه | Iperestensioni sulla fitball con peso
+Weighted Ball Side Bend | خم شدن به پهلو روی توپ با وزنه | Flessioni laterali sulla fitball con peso
+Weighted Bench Dip | دیپ روی نیمکت با وزنه | Dip su panca con peso
+Weighted Crunches | کرانچ با وزنه | Crunch con peso
+Weighted Jump Squat | اسکوات پرشی با وزنه | Squat jump con peso
+Weighted Pull Ups | بارفیکس با وزنه | Trazioni zavorrate
+Weighted Sissy Squat | سیسی اسکوات با وزنه | Sissy squat con peso
+Weighted Sit-Ups - With Bands | درازونشست با وزنه و کش | Sit-up con peso ed elastico
+Weighted Squat | اسکوات با وزنه آویزان (کمربند) | Squat con cintura zavorrata
+Wide-Grip Barbell Bench Press | پرس سینه هالتر دست باز | Panca piana a presa larga
+Wide-Grip Decline Barbell Bench Press | پرس زیر سینه هالتر دست باز | Panca declinata a presa larga
+Wide-Grip Decline Barbell Pullover | پول‌اور هالتر دست باز روی نیمکت شیب منفی | Pullover con bilanciere a presa larga su panca declinata
+Lat pulldown | زیربغل سیم‌کش (لت از جلو) | Lat machine
+Wide-Grip Pulldown Behind The Neck | زیربغل سیم‌کش دست باز از پشت گردن | Lat machine dietro la nuca a presa larga
+Wide-Grip Rear Pull-Up | بارفیکس دست باز از پشت گردن | Trazioni dietro la nuca a presa larga
+Wide-Grip Standing Barbell Curl | جلو بازو هالتر ایستاده دست باز | Curl con bilanciere in piedi a presa larga
+Wide Stance Barbell Squat | اسکوات هالتر پای باز | Squat con bilanciere a gambe larghe
+Wide Stance Stiff Legs | ددلیفت پا صاف با پای باز | Stacco a gambe tese e larghe
+Wind Sprints | دوهای سرعتی کوتاه | Scatti brevi
+Windmills | آسیاب بادی (کشش) | Mulino a vento
+World's greatest stretch | بهترین کشش دنیا | Il miglior allungamento del mondo
+Wrist Circles | چرخش مچ دست | Circonduzioni dei polsi
+Wrist Roller | پیچاندن طناب وزنه (رولر مچ) | Wrist roller (rullo per polsi)
+Wrist Rotations with Straight Bar | چرخش مچ با هالتر صاف | Rotazioni dei polsi con bilanciere
+Yoke Walk | راه رفتن با یوک | Yoke walk
+Zercher Squats | اسکوات زرچر | Squat Zercher
+Zottman Curl | جلو بازو زاتمن | Curl Zottman
+Zottman Preacher Curl | جلو بازو زاتمن لاری | Curl Zottman alla panca Scott
+Treadmill walk, incline | پیاده‌روی روی تردمیل با شیب | Camminata in salita sul tapis roulant
+Wall sit | اسکوات دیواری (صندلی) | Wall sit (sedia al muro)
+Bulgarian split squat | اسکوات بلغاری | Squat bulgaro
+Bird dog | پرنده و سگ (برد داگ) | Bird dog
+Burpee | برپی | Burpee
+Jumping jacks | پروانه (جامپینگ جک) | Jumping jack
+High knees | زانو بلند (دویدن درجا) | Skip a ginocchia alte
+Bicycle crunch | کرانچ دوچرخه | Crunch a bicicletta
+Side lunge | لانج بغل | Affondo laterale
+Dead hang | آویزان شدن از بارفیکس | Sospensione alla sbarra
+Swimming | شنا (استخر) | Nuoto
+Clamshell | صدفی (کلم‌شل) | Clamshell (conchiglia)
+Hollow hold | نگه داشتن هالو (قایق) | Hollow hold
+Push-up on knees | شنا روی زانو | Piegamenti sulle ginocchia
+Assisted chin-up (machine) | دستگاه بارفیکس کمکی (دست جمع) | Trazioni assistite alla macchina (presa supina)
+Assisted pull-up (machine) | دستگاه بارفیکس کمکی | Trazioni assistite alla macchina
+Lateral raise machine | دستگاه نشر جانب | Alzate laterali alla macchina
+Hip thrust (dumbbell) | هیپ تراست با دمبل | Hip thrust con manubrio
+Single-leg Romanian deadlift | ددلیفت رومانیایی تک‌پا | Stacco rumeno a una gamba
+Glute kickback machine | دستگاه کیک‌بک باسن | Glute machine (slanci)
+Cable hip abduction | باز کردن ران با سیم‌کش | Abduzione dell'anca al cavo
+Hanging knee raise | زیرشکم آویزان (بالا آوردن زانو) | Sollevamento ginocchia alla sbarra
+Copenhagen plank | پلانک کپنهاگ | Plank Copenhagen
+Kettlebell swing | سوئینگ کتل‌بل | Swing con kettlebell
+Leg swings | تاب دادن پا | Slanci delle gambe

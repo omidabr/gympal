@@ -1,0 +1,72 @@
+{
+"Incline_Dumbbell_Press": {
+ "cues": ["Panca a circa 30°, scapole bloccate indietro.", "Scendi alla parte alta del petto con i gomiti a 45-60° dal corpo.", "Spingi su senza inarcare la zona lombare."],
+ "mistakes": ["Panca troppo inclinata (diventa una spinta per le spalle).", "Inarcare la schiena per spingere su il peso."],
+ "safety": ["Siediti con i manubri sulle ginocchia e sdraiati; non tirarli su da terra con lo slancio."],
+ "setup": ["Una panca a circa 30° (poco inclinata) è un buon inizio."],
+ "steps": ["Sdraiati su una panca inclinata con un manubrio per mano appoggiato sulle cosce. I palmi sono uno verso l'altro.", "Poi, aiutandoti con le cosce, porta su i manubri uno alla volta fino a tenerli alla larghezza delle spalle.", "Alla larghezza delle spalle, ruota i polsi finché i palmi guardano lontano da te. Questa è la posizione di partenza.", "Tieni sempre i manubri sotto controllo. Poi espira e spingi su i manubri con il petto.", "In alto distendi le braccia, tieni per un secondo e poi inizia a scendere piano. Consiglio: idealmente la discesa dura circa il doppio della salita.", "Ripeti per il numero di ripetizioni previsto.", "Alla fine, riporta i manubri sulle cosce e poi a terra. È il modo più sicuro per posarli."]
+},
+"Incline_Push-Up": {
+ "cues": ["Mani su una panca o una sbarra fissa, corpo in linea retta.", "Porta il petto al bordo, gomiti a circa 45° dal corpo.", "Risali senza far cedere il bacino."],
+ "mistakes": ["Bacino che cede.", "Guardare in su piegando il collo."],
+ "safety": ["Assicurati che la panca o la sbarra non possano scivolare o ribaltarsi. Una sbarra bloccata nel rack o al multipower è la più sicura."],
+ "setup": ["Più alte sono le mani, più è facile. Abbassa l'altezza man mano che diventi più forte."],
+ "steps": ["Mettiti di fronte a una panca o a un rialzo stabile. Metti le mani sul bordo, un po' più larghe delle spalle.", "Porta i piedi indietro con braccia e corpo dritti. Le braccia sono perpendicolari al corpo. Tenendo il corpo dritto, porta il petto al bordo piegando le braccia.", "Spingi su finché le braccia sono tese. Ripeti."]
+},
+"Inverted_Row": {
+ "cues": ["Appenditi sotto una sbarra circa all'altezza della vita, corpo dritto, talloni a terra.", "Tira il petto verso la sbarra, gomiti indietro.", "Scendi piano finché le braccia sono tese."],
+ "mistakes": ["Bacino che cede.", "Portare il mento alla sbarra invece del petto."],
+ "safety": ["Usa una sbarra bloccata nel rack o al multipower che non possa muoversi. Controllala prima di appenderti."],
+ "setup": ["Sbarra più alta o ginocchia piegate = più facile. Sbarra più bassa = più difficile."],
+ "steps": ["Metti una sbarra nel rack circa all'altezza della vita. Puoi usare anche il multipower.", "Afferra la sbarra con una presa più larga delle spalle e appenditi sotto. Il corpo è dritto, con i talloni a terra e le braccia del tutto tese. Questa è la posizione di partenza.", "Inizia piegando i gomiti e tirando il petto verso la sbarra. Porta indietro le scapole durante il movimento.", "Fai una pausa in alto e torna alla posizione di partenza.", "Ripeti per il numero di ripetizioni che vuoi."]
+},
+"Jogging_Treadmill": {
+ "cues": ["Corri dritto con una leggera inclinazione dalle caviglie, non dalla vita.", "Passi corti e rapidi, appoggiando il piede sotto il corpo.", "Braccia rilassate e piegate a circa 90°."],
+ "mistakes": ["Passi lunghi che atterrano molto davanti a te.", "Stringere i corrimano.", "Partire troppo veloce e doversi fermare."],
+ "safety": ["Se il tapis roulant ha la chiave di sicurezza, agganciala ai vestiti così il nastro si ferma se cadi.", "Avvia il nastro piano con i piedi sui bordi laterali, poi sali. Rallenta prima di scendere.", "Fermati e riposa se hai un capogiro, dolore al petto o non riesci a respirare bene.", "Hai appena iniziato a correre? Alterna corsa lenta e camminata e aumenta piano nelle settimane. Dolore alle tibie o alle ginocchia significa che hai fatto troppo."],
+ "setup": ["Prima scaldati con 3-5 minuti di camminata.", "Un ritmo a cui riesci a dire una frase breve è un buon ritmo facile."],
+ "steps": ["Sali sul tapis roulant e scegli l'opzione che vuoi dal menu. Quasi tutti hanno una modalità manuale, oppure puoi scegliere un programma. Di solito puoi inserire età e peso per stimare le calorie consumate. Puoi regolare l'inclinazione per cambiare l'intensità.", "Il tapis roulant è comodo, fa bene a cuore e polmoni e di solito ha meno impatto della corsa all'aperto. Una persona di circa 68 kg brucia quasi 250 calorie con 30 minuti di corsa lenta, contro più di 450 correndo veloce. Mantieni una buona postura mentre corri e tieni le maniglie solo quando serve, per esempio per scendere o per controllare il battito."]
+},
+"Knee_Hip_Raise_On_Parallel_Bars": {
+ "cues": ["Schiena contro lo schienale, avambracci sui braccioli, gambe che pendono.", "Porta le ginocchia verso il petto, arrotolando il bacino in alto.", "Scendi piano senza oscillare."],
+ "mistakes": ["Far oscillare le gambe.", "Portare le ginocchia solo all'altezza delle anche senza arrotolare il bacino."],
+ "safety": ["Scendi con attenzione sui gradini.", "Fermati se ti fa male la zona lombare."],
+ "setup": ["A gambe tese è molto più difficile."],
+ "steps": ["Mettiti sulla sedia romana (panca per sollevamento gambe) con gli avambracci sui cuscinetti accanto al busto e le mani sulle maniglie. Le braccia sono piegate a 90 gradi.", "Il busto è dritto con la zona lombare premuta contro lo schienale e le gambe distese verso il pavimento. Questa è la posizione di partenza.", "Ora, espirando, solleva le gambe tenendole distese. Continua finché le gambe sono circa parallele al pavimento e tieni la contrazione per un secondo. Consiglio: non usare slancio né oscillazioni.", "Torna piano alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Kneeling_Hip_Flexor": {
+ "cues": ["Prima ruota indietro il bacino, poi vai avanti.", "Busto alto.", "Respira e rilassati nell'allungamento."],
+ "mistakes": ["Inarcare la zona lombare invece di allungare l'anca.", "Piegarsi molto in avanti."],
+ "safety": ["Metti un cuscinetto sotto il ginocchio.", "Solo un allungamento leggero, senza dolore."],
+ "setup": ["Tieni 20-30 secondi per lato."],
+ "steps": ["Inginocchiati su un ginocchio con l'altro piede ben appoggiato davanti, come in un affondo.", "Porta il coccige in dentro e stringi il gluteo della gamba dietro.", "Sposta piano il bacino in avanti finché senti allungare la parte anteriore dell'anca dietro. Tieni, poi cambia lato."]
+},
+"Leg_Extensions": {
+ "cues": ["Cuscinetto appena sopra le caviglie.", "Distendi le gambe senza bloccarle con forza in alto.", "Scendi piano."],
+ "mistakes": ["Portare su il peso con lo slancio.", "Bloccare forte le ginocchia."],
+ "safety": ["Peso da leggero a moderato: questo esercizio carica le ginocchia.", "Fermati se senti un dolore acuto al ginocchio."],
+ "setup": ["Allinea il ginocchio all'asse della macchina."],
+ "steps": ["Ti serve la macchina per leg extension. Scegli il peso e siediti con le gambe sotto il cuscinetto (punte in avanti) e le mani sulle maniglie laterali. Questa è la posizione di partenza. Consiglio: regola il cuscinetto in modo che sia sulla parte bassa della gamba, appena sopra i piedi. Gamba e coscia formano circa 90 gradi. Se la macchina ti fa piegare di più il ginocchio e lo senti scomodo, non scendere sotto i 90 gradi.", "Con i quadricipiti distendi le gambe al massimo mentre espiri. Il resto del corpo resta fermo sul sedile. Fai una pausa di un secondo in alto.", "Riporta piano il peso alla posizione iniziale inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Leg_Press": {
+ "cues": ["Piedi circa alla larghezza delle spalle sulla pedana, zona lombare piatta contro lo schienale.", "Scendi finché le ginocchia sono a circa 90° o fin dove sei comodo.", "Spingi su con tutto il piede senza bloccare forte le ginocchia."],
+ "mistakes": ["Scendere tanto da staccare la zona lombare dal sedile.", "Bloccare forte le ginocchia in alto.", "Rimbalzare in basso."],
+ "safety": ["Non bloccare mai forte le ginocchia sotto un carico pesante.", "Regola i fermi di sicurezza prima di caricare la macchina.", "Se la zona lombare si stacca dallo schienale, fermati più in alto."],
+ "setup": ["Piedi più alti sulla pedana = più glutei e femorali. Più bassi = più quadricipiti."],
+ "steps": ["Siediti alla leg press e metti i piedi sulla pedana davanti a te a distanza media (larghezza delle spalle). (Qui si descrive questa posizione media dei piedi; esistono anche altre posizioni.)", "Sblocca i fermi di sicurezza e spingi la pedana fino in cima finché le gambe sono distese davanti a te. Consiglio: non bloccare le ginocchia. Busto e gambe formano un angolo di 90 gradi. Questa è la posizione di partenza.", "Inspirando, abbassa piano la pedana finché coscia e gamba formano un angolo di 90 gradi.", "Spingendo soprattutto con i talloni e usando i quadricipiti, torna alla posizione di partenza espirando.", "Ripeti per il numero di ripetizioni previsto e alla fine blocca bene i fermi di sicurezza. Non vuoi che la pedana carica ti cada addosso."]
+},
+"Leverage_Incline_Chest_Press": {
+ "cues": ["Schiena piatta sullo schienale, scapole indietro.", "Spingi senza staccare il petto dallo schienale.", "Torna piano; fermati prima che i pesi si tocchino."],
+ "mistakes": ["Sedile troppo basso, così lavorano le spalle.", "Far sbattere il pacco pesi tra una ripetizione e l'altra."],
+ "safety": ["Regola il sedile e la posizione di partenza delle maniglie prima di aggiungere peso."],
+ "setup": ["Alcune macchine permettono di spingere un braccio alla volta: usalo per controllare che i due lati siano uguali."],
+ "steps": ["Regola il sedile in modo che le maniglie partano circa all'altezza della parte alta del petto.", "Siediti con la schiena contro lo schienale e afferra le maniglie.", "Spingi su e in avanti finché le braccia sono quasi tese, poi torna piano."]
+},
+"Leverage_Iso_Row": {
+ "cues": ["Il petto resta sul cuscinetto.", "Tira con i gomiti, non con le mani.", "Braccia tese davanti, senza alzare le spalle."],
+ "mistakes": ["Piegarsi indietro staccandosi dal cuscinetto.", "Ripetizioni corte e a strappi."],
+ "safety": ["È leggero per la zona lombare perché il cuscinetto sul petto ti sostiene."],
+ "setup": ["Impugnature diverse cambiano la sensazione: palmi uno verso l'altro è un buon inizio.", "Scrivi la regolazione del sedile nella tua nota."],
+ "steps": ["Regola il sedile in modo che le maniglie siano circa a metà petto, con il petto contro il cuscinetto.", "Afferra le maniglie e tirale verso il corpo, gomiti indietro.", "Stringi le scapole, poi lascia andare avanti le maniglie piano."]
+}
+}

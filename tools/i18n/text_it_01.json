@@ -1,0 +1,58 @@
+{
+"Ab_Crunch_Machine": {
+ "cues": ["Regola il sedile in modo che il cuscinetto sia all'altezza del petto.", "Porta le costole verso il bacino.", "Torna su piano."],
+ "mistakes": ["Tirare con le braccia.", "Usare gambe e anche."],
+ "safety": ["Peso moderato."],
+ "setup": ["Tieni le maniglie senza stringere troppo."],
+ "steps": ["Scegli un carico leggero e siediti sulla macchina, con i piedi sotto i cuscinetti e le mani sulle maniglie in alto. Le braccia sono piegate a 90 gradi e i tricipiti appoggiati sui cuscinetti. Questa è la posizione di partenza.", "Nello stesso momento solleva un po' le gambe e chiudi la parte alta del busto (crunch). Espira durante il movimento. Consiglio: muoviti lento e controllato. Usa gli addominali per spostare il peso e tieni gambe e piedi rilassati.", "Fai una pausa di un secondo, poi torna piano alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Ab_Roller": {
+ "cues": ["Costole giù, pancia tesa, schiena piatta.", "Rotola solo fin dove riesci a controllare.", "Torna indietro con gli addominali, non sedendoti sui talloni."],
+ "mistakes": ["Zona lombare che cede verso il basso.", "Andare troppo lontano troppo presto."],
+ "safety": ["Se gli addominali non sono pronti, il carico va sulla zona lombare. Inizia con rollout corti, oppure rotola verso un muro così la ruota si ferma.", "Fermati se ti fa male la zona lombare."],
+ "setup": ["Metti un tappetino o un asciugamano piegato sotto le ginocchia."],
+ "steps": ["Inginocchiati su un tappetino con la ruota sotto le spalle.", "Contrai la pancia e rotola avanti piano, schiena piatta, solo fin dove la zona lombare non cede.", "Riporta la ruota al punto di partenza usando gli addominali."]
+},
+"Arm_Circles": {
+ "cues": ["Collo rilassato.", "Inizia con cerchi piccoli e allargali.", "Cerchi fluidi e controllati."],
+ "mistakes": ["Alzare le spalle verso le orecchie.", "Agitare le braccia senza controllo."],
+ "safety": ["Non deve fare male."],
+ "setup": ["Un buon riscaldamento prima degli allenamenti per la parte alta."],
+ "steps": ["Stai dritto con le braccia aperte ai lati, all'altezza delle spalle.", "Fai piccoli cerchi in avanti e allargali piano piano.", "Dopo 10-15 secondi cambia direzione."]
+},
+"Arnold_Dumbbell_Press": {
+ "cues": ["Parti con i manubri davanti al petto, palmi verso di te.", "Mentre spingi su, ruota i palmi in fuori.", "Scendendo, fai la rotazione al contrario."],
+ "mistakes": ["Fare la rotazione di fretta.", "Inarcare la schiena."],
+ "safety": ["Inizia leggero: la rotazione è difficile."],
+ "setup": ["Siediti con lo schienale."],
+ "steps": ["Siediti su una panca con schienale e tieni due manubri davanti a te, più o meno all'altezza della parte alta del petto, palmi verso il corpo e gomiti piegati. Consiglio: le braccia stanno vicino al busto, come nella posizione alta di un curl con manubri.", "Per eseguire il movimento, solleva i manubri ruotando i palmi finché guardano in avanti.", "Continua a salire finché le braccia sono distese sopra di te. Espira in questa fase.", "Dopo una pausa di un secondo in alto, riporta giù i manubri ruotando di nuovo i palmi verso di te. Consiglio: il braccio sinistro ruota in senso antiorario e il destro in senso orario. Inspira in questa fase.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Ball_Leg_Curl": {
+ "cues": ["Sdraiati sulla schiena con i talloni sulla palla e il bacino alto.", "Porta la palla verso di te con i talloni.", "Torna giù piano."],
+ "mistakes": ["Lasciare scendere il bacino.", "Andare troppo veloce."],
+ "safety": ["Se i femorali vanno in crampo, riposa e allunga con delicatezza."],
+ "setup": ["Controlla che la palestra abbia una fitball."],
+ "steps": ["Sdraiati a terra sulla schiena con i piedi sopra la palla.", "Posiziona la palla in modo che, a gambe distese, le caviglie siano sopra la palla. Questa è la posizione di partenza.", "Solleva il bacino da terra, con il peso su scapole e piedi.", "Piega le ginocchia e porta la palla il più vicino possibile, contraendo i femorali.", "Dopo una breve pausa, torna alla posizione di partenza."]
+},
+"Barbell_Bench_Press_-_Medium_Grip": {
+ "cues": ["Scapole strette indietro e in basso, piedi ben appoggiati a terra.", "Porta il bilanciere a metà petto, gomiti a circa 45-60° dal corpo.", "Spingi su e un po' indietro, sopra le spalle."],
+ "mistakes": ["Far rimbalzare il bilanciere sul petto.", "Staccare il bacino dalla panca.", "Gomiti completamente aperti ai lati."],
+ "safety": ["Con carichi pesanti usa i fermi di sicurezza o un compagno: il bilanciere può schiacciarti.", "Non riappoggiare mai il bilanciere a occhio: guarda prima i ganci."],
+ "setup": ["Da sdraiato, gli occhi sono sotto il bilanciere.", "Non mettere il pollice dalla stessa parte delle dita (presa piena, pollici intorno al bilanciere)."],
+ "steps": ["Sdraiati su una panca piana. Con una presa media (le braccia formano un angolo di 90 gradi a metà movimento), stacca il bilanciere dal supporto e tienilo dritto sopra di te a braccia tese. Questa è la posizione di partenza.", "Dalla posizione di partenza inspira e scendi piano finché il bilanciere tocca la metà del petto.", "Dopo una breve pausa, spingi il bilanciere di nuovo su espirando. Concentrati sullo spingere con i pettorali. In alto distendi le braccia, stringi il petto per un secondo e poi ricomincia a scendere piano. Consiglio: idealmente la discesa dura circa il doppio della salita.", "Ripeti per il numero di ripetizioni previsto.", "Alla fine, rimetti il bilanciere sul supporto."]
+},
+"Barbell_Curl": {
+ "cues": ["Stai dritto, mani alla larghezza delle spalle, palmi in su.", "Porta su il bilanciere tenendo i gomiti ai lati.", "Scendi piano finché le braccia sono distese."],
+ "mistakes": ["Piegarsi indietro e dare lo slancio.", "Gomiti che vanno in avanti."],
+ "safety": ["Il bilanciere dritto può dare fastidio ai polsi; in quel caso passa al bilanciere EZ."],
+ "setup": ["Inizia con un bilanciere vuoto o un bilanciere fisso leggero."],
+ "steps": ["Stai in piedi con il busto dritto e tieni il bilanciere con una presa alla larghezza delle spalle. I palmi guardano avanti e i gomiti sono vicini al busto. Questa è la posizione di partenza.", "Tenendo fermi i bracci, porta su il bilanciere contraendo i bicipiti mentre espiri. Consiglio: si muovono solo gli avambracci.", "Continua finché i bicipiti sono del tutto contratti e il bilanciere è all'altezza delle spalle. Tieni la posizione per un secondo e stringi forte i bicipiti.", "Riporta piano il bilanciere alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Barbell_Deadlift": {
+ "cues": ["Bilanciere sopra il centro del piede e vicino alle gambe per tutto il movimento.", "Contrai la pancia e metti la schiena piatta prima che il bilanciere si stacchi da terra.", "Finisci in piedi dritto; non piegarti indietro."],
+ "mistakes": ["Arrotondare la zona lombare.", "Bilanciere che si allontana dalle gambe.", "Strappare il bilanciere da terra.", "Piegarsi indietro in alto."],
+ "safety": ["Impara il movimento con un peso leggero, meglio se con un istruttore che ti guarda. La tecnica conta più del carico.", "Finisci la serie se la schiena inizia ad arrotondarsi. Fermati e riposa se senti un dolore acuto alla schiena."],
+ "setup": ["Usa dischi di misura piena (o metti il bilanciere su dei rialzi) così il bilanciere parte a metà tibia.", "Inizia con la presa normale, entrambi i palmi verso di te."],
+ "steps": ["Mettiti con il bilanciere sopra il centro dei piedi, piedi più o meno alla larghezza delle anche.", "Piegati dalle anche e afferra il bilanciere appena fuori dalle gambe. Piega le ginocchia finché le tibie toccano il bilanciere.", "Petto in fuori, schiena piatta, pancia contratta. Spingi il pavimento lontano e alzati dritto, tenendo il bilanciere vicino alle gambe.", "Riportalo giù allo stesso modo: prima le anche indietro, poi piega le ginocchia quando il bilanciere le ha superate."]
+}
+}

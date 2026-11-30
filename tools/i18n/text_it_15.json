@@ -1,0 +1,107 @@
+{
+"Triceps_Pushdown": {
+ "cues": ["Di fronte alla carrucola alta, barra dritta o angolata, gomiti fermi ai fianchi.", "Spingi giù la barra finché le braccia sono tese.", "Lasciala risalire piano fino all'altezza del petto circa."],
+ "mistakes": ["Gomiti che vanno avanti e in alto.", "Piegarsi sopra la barra per spingere con il peso del corpo."],
+ "safety": ["Peso moderato; tieni i polsi dritti."],
+ "setup": ["Stai vicino alla pila dei pesi con una leggera inclinazione in avanti."],
+ "steps": ["Aggancia una barra dritta o angolata alla carrucola alta e afferrala con presa prona (palmi in giù) alla larghezza delle spalle.", "In piedi con il busto dritto e una piccolissima inclinazione in avanti, porta le braccia vicino al corpo e perpendicolari al pavimento. Gli avambracci puntano in su verso la carrucola mentre tengono la barra. Questa è la posizione di partenza.", "Con i tricipiti, porta giù la barra finché tocca la parte davanti delle cosce e le braccia sono del tutto tese e perpendicolari al pavimento. Le braccia restano sempre ferme accanto al busto e si muovono solo gli avambracci. Espira mentre lo fai.", "Dopo un secondo in contrazione, riporta lentamente la barra alla partenza. Inspira mentre lo fai.", "Ripeti per le ripetizioni previste."]
+},
+"Triceps_Pushdown_-_Rope_Attachment": {
+ "cues": ["Gomiti fermi ai fianchi.", "Spingi giù la corda e aprila un po'.", "Torna piano finché gli avambracci sono appena sopra il parallelo con il pavimento."],
+ "mistakes": ["Piegarsi sopra il peso e usare il peso del corpo.", "Gomiti che vanno avanti."],
+ "safety": ["Tieni il peso moderato; i gomiti non amano gli strappi improvvisi."],
+ "setup": ["Fai un piccolo passo indietro dalla pila dei pesi."],
+ "steps": ["Aggancia una corda alla carrucola alta e afferrala con presa neutra (palmi uno verso l'altro).", "In piedi con il busto dritto e una piccolissima inclinazione in avanti, porta le braccia vicino al corpo e perpendicolari al pavimento. Gli avambracci puntano in su verso la carrucola mentre tengono la corda, palmi uno verso l'altro. Questa è la posizione di partenza.", "Con i tricipiti, porta giù la corda portando ogni estremità ai lati delle cosce. Alla fine del movimento le braccia sono del tutto tese e perpendicolari al pavimento. Le braccia restano sempre ferme accanto al busto e si muovono solo gli avambracci. Espira mentre lo fai.", "Dopo un secondo in contrazione, riporta lentamente la corda alla partenza. Inspira mentre lo fai.", "Ripeti per le ripetizioni previste."]
+},
+"Underhand_Cable_Pulldowns": {
+ "cues": ["Palmi verso di te, mani circa alla larghezza delle spalle.", "Tira la barra alla parte alta del petto, gomiti giù e indietro.", "Lasciala risalire piano, braccia del tutto tese."],
+ "mistakes": ["Inclinarsi indietro e dondolare.", "Tirare solo con le braccia."],
+ "safety": ["Qui i bicipiti lavorano molto: alleggerisci se i gomiti fanno male."],
+ "setup": ["Cuscinetto delle cosce regolato in modo che le gambe siano ben bloccate."],
+ "steps": ["Siediti alla lat machine con la barra larga agganciata alla carrucola alta. Regola il cuscinetto per le ginocchia in base alla tua altezza. Questi cuscinetti impediscono al peso di sollevarti.", "Afferra la barra con i palmi verso il busto (presa supina). Le mani sono più strette della larghezza delle spalle.", "Con le braccia tese che tengono la barra, porta il busto indietro di circa 30 gradi, inarca un po' la zona lombare e spingi il petto in fuori. Questa è la posizione di partenza.", "Espirando, tira giù la barra finché tocca la parte alta del petto, portando spalle e braccia in basso e indietro. Consiglio: concentrati nello stringere i muscoli della schiena nella massima contrazione e tieni i gomiti vicini al corpo. Il busto resta fermo mentre porti la barra verso di te e si muovono solo le braccia. Gli avambracci servono solo a tenere la barra.", "Dopo un secondo in contrazione, inspirando riporta lentamente la barra alla posizione di partenza, con le braccia del tutto tese e i dorsali completamente allungati.", "Ripeti per le ripetizioni previste."]
+},
+"Walking_Treadmill": {
+ "cues": ["In piedi dritto, sguardo avanti, spalle rilassate.", "Passi naturali che atterrano sotto il corpo, non molto avanti.", "Muovi le braccia e lascia i corrimano quando ti senti stabile."],
+ "mistakes": ["Stringere forte i corrimano tutto il tempo.", "Guardarsi i piedi o inclinarsi indietro.", "Partire a una velocità che non riesci a tenere."],
+ "safety": ["Se il tapis roulant ha la chiave di sicurezza, agganciala ai vestiti così il nastro si ferma se cadi.", "Avvia il nastro piano con i piedi sui bordi laterali, poi sali. Rallenta prima di scendere.", "Fermati e riposa se hai un capogiro, dolore al petto o non riesci a respirare bene."],
+ "setup": ["Inizia con 5-10 minuti a una velocità facile, in cui riesci ancora a parlare.", "Cambia una cosa alla volta: velocità o pendenza, non tutte e due insieme."],
+ "steps": ["Sali sul tapis roulant e scegli l'opzione desiderata dal menu. Quasi tutti hanno una modalità manuale, oppure puoi scegliere un programma. Di solito puoi inserire età e peso per stimare le calorie bruciate. Puoi cambiare la pendenza per variare l'intensità.", "Il tapis roulant è comodo, fa bene al cuore e di solito ha meno impatto della camminata all'aperto. Cammina a passo da moderato a veloce, non a passeggio. Essendo un'attività meno intensa, camminare brucia meno calorie di altre attività, ma porta comunque grandi benefici. Una persona di 68 kg brucia circa 175 calorie camminando a circa 6,5 km/h per 30 minuti, contro 450 correndo al doppio della velocità. Mantieni una buona postura mentre cammini e tieniti alle maniglie solo quando serve, per esempio quando scendi o controlli la frequenza cardiaca."]
+},
+"Wide-Grip_Lat_Pulldown": {
+ "cues": ["Petto alto, inclinati indietro solo un poco.", "Tira la barra alla parte alta del petto portando giù i gomiti.", "Lascia risalire la barra piano finché le braccia sono tese."],
+ "mistakes": ["Inclinarsi molto indietro e dondolare il peso.", "Tirare la barra dietro il collo.", "Alzare le spalle fino alle orecchie."],
+ "safety": ["Tira davanti, non dietro il collo: le trazioni dietro il collo sforzano le spalle.", "In alto non restare appeso alla barra con le spalle del tutto rilassate."],
+ "setup": ["Regola il cuscinetto delle cosce in modo che le gambe siano ben bloccate.", "Mani un po' più larghe delle spalle."],
+ "steps": ["Siediti alla lat machine con la barra larga agganciata alla carrucola alta. Regola il cuscinetto per le ginocchia in base alla tua altezza. Questi cuscinetti impediscono al peso di sollevarti.", "Afferra la barra con i palmi in avanti, con la presa scelta. Prese: per la presa larga le mani sono più larghe delle spalle; per la media sono alla larghezza delle spalle; per la stretta sono più vicine della larghezza delle spalle.", "Con le braccia tese che tengono la barra, porta il busto indietro di circa 30 gradi, inarca un po' la zona lombare e spingi il petto in fuori. Questa è la posizione di partenza.", "Espirando, porta giù la barra finché tocca la parte alta del petto, portando spalle e braccia in basso e indietro. Consiglio: concentrati nello stringere i muscoli della schiena nella massima contrazione. Il busto resta fermo e si muovono solo le braccia. Gli avambracci servono solo a tenere la barra: non tirarla giù con gli avambracci.", "Dopo un secondo in contrazione stringendo le scapole, riporta lentamente la barra alla posizione di partenza, con le braccia del tutto tese e i dorsali completamente allungati. Inspira in questa fase.", "Ripeti per le ripetizioni previste."]
+},
+"Worlds_Greatest_Stretch": {
+ "cues": ["Il ginocchio dietro può poggiare a terra.", "Segui con gli occhi la mano che sale.", "Muoviti piano e respira."],
+ "mistakes": ["Farlo di fretta.", "Ginocchio davanti che cede verso l'interno."],
+ "safety": ["Deve essere un allungamento, mai dolore."],
+ "setup": ["3-5 ripetizioni per lato come riscaldamento."],
+ "steps": ["Porta un piede avanti in un affondo lungo e metti entrambe le mani a terra, all'interno del piede davanti.", "Porta verso terra il gomito dello stesso lato del piede davanti, poi ruota e allunga quel braccio verso il soffitto.", "Rimetti la mano a terra, distendi un po' la gamba davanti per allungare il femorale, poi riporta indietro il piede. Cambia lato."]
+},
+"Treadmill_Walk_Incline": {
+ "cues": ["Stai dritto; non inclinarti in avanti e non appenderti ai corrimano.", "Passi regolari e naturali.", "Aumenta la pendenza piano piano."],
+ "mistakes": ["Tenersi ai corrimano per sostegno.", "Inclinarsi in avanti o piegarsi dalla vita.", "Mettere subito una pendenza ripida."],
+ "safety": ["Se il tapis roulant ha la chiave di sicurezza, agganciala ai vestiti così il nastro si ferma se cadi.", "Avvia il nastro piano con i piedi sui bordi laterali, poi sali. Rallenta prima di scendere.", "Fermati e riposa se hai un capogiro, dolore al petto o non riesci a respirare bene.", "Le pendenze ripide caricano polpacci e tendine d'Achille. Aumenta nel corso delle settimane."],
+ "setup": ["Una pendenza leggera (circa 3-8%) è un buon inizio.", "Scaldati con 3 minuti di camminata in piano."],
+ "steps": ["Sali sul tapis roulant e parti a passo lento.", "Alza la pendenza poco alla volta finché la camminata è più dura ma riesci ancora a respirare in modo regolare.", "Cammina a passo costante. Abbassa la pendenza prima di rallentare per fermarti."]
+},
+"Wall_Sit": {
+ "cues": ["Schiena e bacino ben appoggiati al muro.", "Ginocchia sopra le caviglie, nella direzione delle punte.", "Respira normalmente; non trattenere il fiato."],
+ "mistakes": ["Piedi troppo vicini al muro, così le ginocchia vanno molto oltre le punte.", "Appoggiare le mani sulle cosce.", "Trattenere il fiato."],
+ "safety": ["Il bruciore alle cosce è normale. Il dolore acuto alle ginocchia no: fermati e risali.", "Alzati piano; le gambe potrebbero tremare."],
+ "setup": ["Stai più in alto (ginocchia meno piegate) per renderlo più facile.", "Inizia con 15-20 secondi e aggiungi qualche secondo ogni settimana."],
+ "steps": ["In piedi con la schiena appoggiata al muro e i piedi a circa un passo dal muro.", "Scivola in giù finché le ginocchia sono piegate, fin dove è comodo (un angolo di 90° è un obiettivo comune).", "Tieni la posizione con la schiena al muro. Per finire, risali scivolando."]
+},
+"Bulgarian_Split_Squat": {
+ "cues": ["Busto dritto, quasi tutto il peso sul piede davanti.", "Il ginocchio davanti segue la linea delle punte.", "Scendi dritto in giù, non inclinarti in avanti."],
+ "mistakes": ["Piede davanti troppo vicino alla panca, così il ginocchio va molto avanti.", "Ginocchio davanti che cede verso l'interno.", "Spingere con il piede dietro."],
+ "safety": ["La parte difficile è l'equilibrio: inizia senza peso e tieniti a un muro o a un rack.", "Aggiungi i manubri solo quando sei stabile. Fermati se senti dolore al ginocchio."],
+ "setup": ["Usa una panca alta più o meno come il ginocchio.", "Fai lo stesso numero di ripetizioni con entrambe le gambe."],
+ "steps": ["Mettiti a circa due passi davanti a una panca, di spalle. Appoggia il collo di un piede sulla panca dietro di te.", "Piega il ginocchio davanti e scendi dritto finché la coscia davanti è più o meno parallela al pavimento.", "Spingi con il piede davanti per alzarti. Fai tutte le ripetizioni, poi cambia gamba."]
+},
+"Bird_Dog": {
+ "cues": ["Tieni la schiena piatta, come se ci fosse sopra un bicchiere d'acqua.", "Allungati lontano invece di sollevare in alto.", "Muoviti piano e tieni il bacino in piano."],
+ "mistakes": ["Inarcare la zona lombare.", "Ruotare il bacino mentre sollevi la gamba.", "Fare le ripetizioni di fretta."],
+ "safety": ["Polsi doloranti? Appoggiati sui pugni o sugli avambracci.", "Fermati se senti dolore alla schiena o alla spalla."],
+ "setup": ["Se l'equilibrio è difficile, inizia con solo la gamba o solo il braccio."],
+ "steps": ["Parti a quattro zampe, mani sotto le spalle e ginocchia sotto le anche.", "Allunga un braccio in avanti e la gamba opposta indietro finché sono in linea con il corpo.", "Fai una pausa, torna piano, poi cambia lato."]
+},
+"Burpee": {
+ "cues": ["Tieni la pancia contratta quando i piedi vanno indietro, così il bacino non cede.", "Atterra morbido, ginocchia piegate.", "Trova un ritmo costante che riesci a mantenere."],
+ "mistakes": ["Bacino che cede in posizione di piegamento.", "Atterrare pesante a gambe tese.", "Andare così veloce che la forma cede."],
+ "safety": ["È un movimento duro e ad alto impatto. Se sei alle prime armi, porta i piedi indietro e avanti a passi invece di saltare.", "Polsi e zona lombare: fermati se fanno male."],
+ "setup": ["Inizia con 5 ripetizioni, riposa, ripeti.", "Per una versione più facile salta il piegamento e il salto."],
+ "steps": ["In piedi con i piedi alla larghezza delle spalle. Scendi in squat e metti le mani a terra.", "Porta i piedi indietro con un salto o a passi, in posizione di piegamento.", "Se vuoi fai un piegamento. Riporta i piedi verso le mani e alzati, con un piccolo salto se vuoi."]
+},
+"Jumping_Jacks": {
+ "cues": ["Atterra morbido sugli avampiedi.", "Ginocchia morbide.", "Respira in modo regolare."],
+ "mistakes": ["Atterrare con le gambe rigide e tese.", "Andare troppo veloce con movimenti piccoli e trascurati."],
+ "safety": ["Alto impatto: se ginocchia, anche o tibie fanno male, fai passi laterali invece di saltare."],
+ "setup": ["Ottimo come riscaldamento: prova 30-60 secondi."],
+ "steps": ["In piedi con i piedi uniti e le braccia lungo i fianchi.", "Salta aprendo i piedi ai lati mentre le braccia vanno sopra la testa.", "Salta tornando alla partenza. Ripeti a ritmo costante."]
+},
+"High_Knees": {
+ "cues": ["Resta dritto, non inclinarti indietro.", "Passi rapidi e leggeri sugli avampiedi.", "Muovi le braccia a tempo con le gambe."],
+ "mistakes": ["Inclinarsi indietro.", "Atterrare pesante."],
+ "safety": ["Alto impatto: se ginocchia, anche o tibie fanno male, marcia invece di correre."],
+ "setup": ["Prova 20-30 secondi, riposa, ripeti. Utile per il riscaldamento."],
+ "steps": ["In piedi dritto. Corri sul posto sollevando ogni ginocchio fino all'altezza delle anche circa.", "Muovi le braccia.", "Mantieni un ritmo rapido e costante."]
+},
+"Bicycle_Crunch": {
+ "cues": ["Ruota dalle costole, non tirando il collo.", "Tieni la zona lombare premuta verso il pavimento.", "Muoviti piano."],
+ "mistakes": ["Tirare testa e collo.", "Andare veloce e dondolare le gambe."],
+ "safety": ["Se la zona lombare si stacca da terra, alza di più le gambe o piega di più le ginocchia.", "Collo dolorante? Appoggia la punta delle dita vicino alle orecchie e guarda il soffitto."],
+ "setup": ["Conta ogni lato come una ripetizione, oppure entrambi come una; l'importante è contare sempre allo stesso modo."],
+ "steps": ["Sdraiati sulla schiena con le mani appoggiate dietro la testa e le ginocchia sollevate.", "Porta un gomito verso il ginocchio opposto mentre l'altra gamba si distende.", "Cambia lato con un ritmo lento e costante."]
+},
+"Side_Lunge": {
+ "cues": ["Petto alto, bacino indietro come per sederti su una sedia.", "Ginocchio sopra il centro del piede.", "Entrambi i piedi a terra, punte in avanti."],
+ "mistakes": ["Ginocchio che si piega verso l'interno.", "Tallone della gamba piegata che si alza.", "Inclinarsi molto in avanti."],
+ "safety": ["Fai un passo più corto se senti tirare all'interno coscia o dolore al ginocchio."],
+ "setup": ["Tieni un peso leggero al petto solo quando la versione a corpo libero è facile."],
+ "steps": ["In piedi dritto con i piedi uniti. Fai un grande passo di lato.", "Piega quel ginocchio e porta indietro il bacino, tenendo l'altra gamba tesa.", "Spingi con la gamba piegata per tornare alla partenza. Fai tutte le ripetizioni, poi cambia lato."]
+}
+}

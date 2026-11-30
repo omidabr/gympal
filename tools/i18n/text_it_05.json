@@ -1,0 +1,72 @@
+{
+"Decline_Push-Up": {
+ "cues": ["Mani sotto le spalle, piedi su una panca, corpo in linea retta.", "Porta il petto verso terra, gomiti a circa 45° dal corpo.", "Risali senza far cedere il bacino."],
+ "mistakes": ["Bacino che cede o sedere troppo alto.", "Gomiti completamente aperti ai lati."],
+ "safety": ["I polsi possono fare male: scaldali prima con piccoli cerchi.", "Troppo difficile? Fai piegamenti normali o con le mani su una panca."],
+ "setup": ["Più alti sono i piedi, più è difficile. Inizia con un gradino basso."],
+ "steps": ["Sdraiati a pancia in giù e metti le mani un po' più larghe delle spalle, tenendo il busto sollevato a braccia tese. Porta i piedi su un box o una panca. Questa è la posizione di partenza.", "Poi scendi inspirando finché il petto quasi tocca terra.", "Ora espira e spingi di nuovo su fino alla posizione di partenza stringendo il petto.", "Dopo una breve pausa in alto, scendi di nuovo per tutte le ripetizioni che servono."]
+},
+"Dip_Machine": {
+ "cues": ["Siediti con la schiena sullo schienale e le maniglie accanto ai fianchi.", "Spingi giù le maniglie finché le braccia sono tese.", "Lasciale risalire piano fino a circa l'altezza del petto."],
+ "mistakes": ["Lasciar salire troppo le maniglie, allungando troppo le spalle.", "Piegarsi in avanti staccandosi dallo schienale."],
+ "safety": ["Tieni un'ampiezza comoda per le spalle."],
+ "setup": ["Regola il sedile in modo che le maniglie partano circa dal fondo delle costole."],
+ "steps": ["Siediti bene sulla dip machine, scegli il peso e afferra con forza le maniglie.", "Tieni i gomiti vicini ai fianchi per far lavorare di più i tricipiti. I gomiti sono piegati a 90 gradi.", "Contraendo i tricipiti, distendi le braccia verso il basso mentre espiri. Consiglio: in basso tieni le braccia un po' piegate per mantenere la tensione sui tricipiti.", "Ora lascia risalire piano le braccia fino alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Dips_-_Triceps_Version": {
+ "cues": ["Sostieniti a braccia tese, spalle basse e lontane dalle orecchie.", "Piega i gomiti finché i bracci sono circa paralleli al pavimento o un po' più alti.", "Spingi di nuovo su fino a braccia tese."],
+ "mistakes": ["Scendere troppo.", "Spalle che vanno avanti e in su.", "Far oscillare le gambe."],
+ "safety": ["I dip profondi sforzano molto la parte anteriore della spalla. Scendi solo fin dove ti senti comodo.", "Troppo difficile? Inizia con la dip machine da seduto o i dip su panca."],
+ "setup": ["Busto dritto = più tricipiti; busto inclinato avanti = più petto."],
+ "steps": ["Per la posizione di partenza, sostieni il corpo con le braccia quasi tese sopra le parallele.", "Ora inspira e scendi piano. Il busto resta dritto e i gomiti vicini al corpo: così lavorano meglio i tricipiti. Scendi finché braccio e avambraccio formano un angolo di 90 gradi.", "Poi espira e spingi su con i tricipiti fino alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Dumbbell_Bench_Press": {
+ "cues": ["Manubri sopra la metà del petto, palmi in avanti.", "Scendi finché i gomiti sono circa all'altezza del petto, gomiti a 45-60° dal corpo.", "Spingi su e lascia avvicinare i manubri in alto."],
+ "mistakes": ["Manubri troppo lontani o troppo larghi.", "Lasciar cadere veloce i pesi in basso."],
+ "safety": ["Sollevare manubri pesanti da terra può sforzare la schiena: prima siediti con i manubri sulle ginocchia, poi sdraiati.", "Se non riesci a finire una ripetizione, porta i manubri ai lati e posali con sicurezza; non ruotare il busto."],
+ "setup": ["Inizia leggero: i manubri sono più difficili da tenere in equilibrio di una macchina."],
+ "steps": ["Sdraiati su una panca piana con un manubrio per mano appoggiato sulle cosce. I palmi sono uno verso l'altro.", "Poi, aiutandoti con le cosce, porta su i manubri uno alla volta fino a tenerli davanti a te alla larghezza delle spalle.", "Alla larghezza delle spalle, ruota i polsi finché i palmi guardano lontano da te. I manubri sono appena ai lati del petto e braccio e avambraccio formano un angolo di 90 gradi. Tieni sempre i manubri sotto controllo. Questa è la posizione di partenza.", "Poi, espirando, spingi su i manubri con il petto. In alto distendi le braccia e stringi il petto, tieni per un secondo e inizia a scendere piano. Consiglio: idealmente la discesa dura circa il doppio della salita.", "Ripeti per il numero di ripetizioni del tuo programma."]
+},
+"Dumbbell_Bicep_Curl": {
+ "cues": ["Stai dritto, manubri ai lati, palmi in avanti.", "Porta su tenendo i gomiti ai fianchi.", "Scendi piano finché le braccia sono tese."],
+ "mistakes": ["Dondolare il corpo.", "Gomiti che vanno in avanti.", "Mezze ripetizioni."],
+ "safety": ["Peso moderato; fermati se senti un dolore acuto al gomito."],
+ "setup": ["Puoi fare entrambe le braccia insieme o una alla volta."],
+ "steps": ["Stai dritto con un manubrio per mano a braccia tese. Tieni i gomiti vicini al busto e ruota i palmi finché guardano avanti. Questa è la posizione di partenza.", "Ora, tenendo fermi i bracci, espira e porta su i manubri contraendo i bicipiti. Continua finché i bicipiti sono del tutto contratti e i manubri all'altezza delle spalle. Fai una breve pausa stringendo i bicipiti.", "Poi inspira e riporta piano i manubri alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Dumbbell_Flyes": {
+ "cues": ["Sdraiati su una panca piana, manubri sopra il petto, gomiti un po' piegati.", "Apri le braccia con un arco ampio finché senti allungare il petto.", "Riporta i manubri insieme con lo stesso arco."],
+ "mistakes": ["Usare troppo peso: le croci non sono una spinta.", "Portare le braccia sotto il livello della panca, allungando troppo le spalle."],
+ "safety": ["Usa pesi leggeri. Le croci pesanti sforzano molto la parte anteriore della spalla."],
+ "setup": ["Tieni la stessa piega del gomito per tutta la ripetizione."],
+ "steps": ["Sdraiati su una panca piana con un manubrio per mano appoggiato sulle cosce. I palmi sono uno verso l'altro.", "Aiutandoti con le cosce, porta su i manubri uno alla volta fino a tenerli davanti a te alla larghezza delle spalle, palmi uno verso l'altro. Spingili su come in una distensione, ma fermati poco prima di distendere del tutto le braccia. Questa è la posizione di partenza.", "Con i gomiti un po' piegati (per non sforzare il tendine del bicipite), apri le braccia ai lati con un arco ampio finché senti allungare il petto. Inspira in questa fase. Consiglio: le braccia restano ferme per tutto il movimento; si muove solo l'articolazione della spalla.", "Riporta le braccia alla posizione di partenza stringendo il petto ed espirando. Consiglio: segui lo stesso arco della discesa.", "Tieni per un secondo in alto e ripeti per il numero di ripetizioni previsto."]
+},
+"Dumbbell_Incline_Row": {
+ "cues": ["Sdraiati a pancia in giù su una panca inclinata, petto sull'imbottitura.", "Tira entrambi i manubri verso le costole, gomiti vicini al corpo.", "Scendi piano senza alzare le spalle."],
+ "mistakes": ["Staccare il petto dalla panca per aiutarti.", "Alzare le spalle."],
+ "safety": ["È leggero per la zona lombare perché la panca ti sostiene."],
+ "setup": ["Panca a circa 30-45°."],
+ "steps": ["Appoggiati a pancia in giù su una panca inclinata.", "Prendi un manubrio per mano con i palmi uno verso l'altro, partendo a braccia tese. Questa è la posizione di partenza.", "Porta indietro le scapole e piega i gomiti per tirare i manubri ai fianchi.", "Fai una pausa in alto e torna alla posizione di partenza."]
+},
+"Dumbbell_Lunges": {
+ "cues": ["Stai dritto con i manubri ai lati.", "Fai un passo avanti e scendi finché entrambe le ginocchia sono piegate a circa 90°.", "Spingi con il piede davanti per tornare indietro."],
+ "mistakes": ["Passo corto, così il tallone davanti si alza.", "Ginocchio davanti che cede verso l'interno.", "Piegarsi molto in avanti."],
+ "safety": ["Gli affondi in avanti caricano il ginocchio davanti più di quelli indietro. Se il ginocchio fa male, passa agli affondi indietro.", "Imparali prima senza peso."],
+ "setup": ["Alterna le gambe, oppure fai tutte le ripetizioni da un lato."],
+ "steps": ["Stai con il busto dritto e due manubri ai lati. Questa è la posizione di partenza.", "Fai un passo avanti con la gamba destra di circa 60 cm e abbassa il corpo, tenendo il busto dritto e l'equilibrio. Inspira mentre scendi. Nota: il testo originale dice che il ginocchio non deve superare la punta del piede; di solito va bene che vada un po' più avanti, purché il tallone resti a terra e non ci sia dolore. La tibia davanti resta circa verticale.", "Spingendo soprattutto con il tallone, risali alla posizione di partenza espirando.", "Ripeti per il numero di ripetizioni previsto, poi fai lo stesso con la gamba sinistra."]
+},
+"Dumbbell_Rear_Lunge": {
+ "cues": ["Stai dritto con i manubri ai lati.", "Fai un passo indietro e abbassa il ginocchio dietro verso terra.", "Spingi con il piede davanti per tornare in piedi."],
+ "mistakes": ["Ginocchio davanti che cede verso l'interno.", "Piegarsi molto in avanti."],
+ "safety": ["Il passo indietro è più delicato per le ginocchia di quello in avanti.", "Tieniti a un appoggio se l'equilibrio è incerto."],
+ "setup": ["Fai un passo abbastanza lungo da tenere la tibia davanti circa verticale."],
+ "steps": ["Stai con il busto dritto e due manubri ai lati. Questa è la posizione di partenza.", "Fai un passo indietro con la gamba destra di circa 60 cm e abbassa il corpo, tenendo il busto dritto e l'equilibrio. Inspira mentre scendi. Consiglio: il testo originale dice che il ginocchio non deve superare la punta del piede; di solito va bene che vada un po' più avanti, purché il tallone resti a terra e non ci sia dolore. La tibia davanti resta circa verticale. Tieni il busto dritto: è importante avere flessori dell'anca elastici. Un passo lungo fa lavorare di più i glutei, un passo corto i quadricipiti.", "Risali alla posizione di partenza espirando. Consiglio: spingere con l'avampiede fa lavorare di più i quadricipiti; per i glutei, spingi con i talloni.", "Ora ripeti con l'altra gamba."]
+},
+"Dumbbell_Shrug": {
+ "cues": ["Stai dritto, manubri ai lati, braccia tese.", "Solleva le spalle dritte verso le orecchie.", "Pausa, poi scendi piano."],
+ "mistakes": ["Ruotare le spalle in cerchio.", "Piegare i gomiti per aiutarti.", "Ripetizioni corte e rimbalzate."],
+ "safety": ["Tieni il collo rilassato e in linea; non spingere la testa in avanti."],
+ "setup": ["Le fasce (straps) aiutano se la presa cede prima."],
+ "steps": ["Stai dritto con un manubrio per mano (palmi verso il busto), braccia tese ai lati.", "Solleva i manubri alzando le spalle il più possibile mentre espiri. Tieni la contrazione in alto per un secondo. Consiglio: le braccia restano sempre tese. Non usare i bicipiti per aiutarti. Si muovono solo le spalle, su e giù.", "Riporta i manubri alla posizione iniziale.", "Ripeti per il numero di ripetizioni previsto."]
+}
+}

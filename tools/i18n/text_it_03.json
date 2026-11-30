@@ -1,0 +1,72 @@
+{
+"Bodyweight_Walking_Lunge": {
+ "cues": ["Fai un passo avanti in affondo, piegando entrambe le ginocchia.", "Spingi con il piede davanti e porta avanti il piede dietro nel passo successivo.", "Busto dritto, passi regolari."],
+ "mistakes": ["Passi troppo corti.", "Ginocchio dietro che sbatte a terra."],
+ "safety": ["Assicurati di avere spazio libero davanti. Prendi i manubri solo quando l'equilibrio è sicuro."],
+ "setup": ["Conta ogni passo come una ripetizione, oppure ogni coppia di passi: basta essere coerenti."],
+ "steps": ["Parti in piedi con i piedi alla larghezza delle spalle e le mani sui fianchi.", "Fai un passo avanti con una gamba e piega le ginocchia per abbassare il bacino. Scendi finché il ginocchio dietro quasi tocca terra. Il busto resta dritto e il ginocchio davanti sopra il piede davanti.", "Spingi con il tallone del piede davanti e distendi le ginocchia per risalire.", "Porta avanti il piede dietro e ripeti l'affondo con l'altra gamba."]
+},
+"Butt_Lift_Bridge": {
+ "cues": ["Sdraiati sulla schiena, ginocchia piegate, piedi a terra.", "Solleva il bacino finché il corpo è in linea retta.", "Stringi i glutei, poi scendi piano."],
+ "mistakes": ["Salire troppo e inarcare la schiena.", "Spingere sulle punte dei piedi."],
+ "safety": ["Arriva alla linea retta, non oltre."],
+ "setup": ["Piedi circa alla larghezza delle anche, vicini al sedere."],
+ "steps": ["Sdraiati a terra sulla schiena con le mani lungo i fianchi e le ginocchia piegate. I piedi sono circa alla larghezza delle spalle. Questa è la posizione di partenza.", "Spingendo soprattutto con i talloni, solleva il bacino da terra tenendo la schiena dritta. Espira in questa fase e tieni in alto per un secondo.", "Torna piano alla posizione di partenza inspirando."]
+},
+"Butterfly": {
+ "cues": ["Regola il sedile in modo che le maniglie siano all'altezza del petto.", "Tieni i gomiti un po' piegati e unisci le maniglie con un arco ampio.", "Torna piano finché senti un leggero allungamento nel petto."],
+ "mistakes": ["Andare troppo indietro, tirando forte la parte anteriore della spalla.", "Spingere con le spalle invece che con il petto."],
+ "safety": ["Non lasciare andare le braccia molto dietro il corpo; fermati quando senti allungare, non quando la spalla si blocca."],
+ "setup": ["Schiena contro lo schienale e petto in fuori."],
+ "steps": ["Siediti sulla macchina con la schiena ben appoggiata.", "Afferra le maniglie. Consiglio: i bracci devono essere paralleli al pavimento; regola la macchina di conseguenza. Questa è la posizione di partenza.", "Unisci piano le maniglie stringendo il petto al centro. Espira in questa fase e tieni la contrazione per un secondo.", "Torna piano alla posizione di partenza inspirando, finché i pettorali sono del tutto allungati.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Cable_Chest_Press": {
+ "cues": ["Un piede avanti e uno dietro, pancia contratta, petto in fuori.", "Spingi in avanti e un po' verso il centro, gomiti a circa 45° dal corpo.", "Lascia tornare le maniglie solo fino all'altezza del petto."],
+ "mistakes": ["Piegarsi in avanti così lavora il peso del corpo.", "Lasciare che i cavi portino le braccia molto dietro il corpo.", "Alzare le spalle."],
+ "safety": ["Esci dalla posizione prima di lasciare le maniglie, così non tornano indietro di scatto."],
+ "setup": ["Inizia leggero: la parte difficile è l'equilibrio, non il petto.", "Si può fare anche con un braccio alla volta."],
+ "steps": ["Metti entrambe le carrucole circa all'altezza del petto e prendi una maniglia per mano.", "Fai un passo avanti (un piede avanti, uno dietro) in modo che i cavi siano in tensione, mani accanto al petto.", "Spingi avanti entrambe le maniglie finché le braccia sono quasi tese, poi torna piano."]
+},
+"Cable_Crossover": {
+ "cues": ["Carrucole alte, un passo avanti, busto un po' inclinato, gomiti morbidi.", "Porta le mani in basso e insieme, come un grande abbraccio davanti alla parte bassa del petto.", "Torna piano finché senti un leggero allungamento nel petto."],
+ "mistakes": ["Piegare e distendere i gomiti (diventa una spinta).", "Usare troppo peso e perdere l'arco.", "Lasciare andare le braccia molto dietro il corpo."],
+ "safety": ["Ferma l'allungamento quando lo senti nel petto, non come un blocco nella parte anteriore della spalla."],
+ "setup": ["Vanno bene anche le carrucole all'altezza delle spalle (movimento dritto)."],
+ "steps": ["Per la posizione di partenza metti le carrucole in alto (sopra la testa), scegli il peso e prendi una maniglia per mano.", "Fai un passo avanti oltre la linea immaginaria tra le due carrucole e porta le braccia insieme davanti a te. Il busto è un po' inclinato in avanti dalla vita. Questa è la posizione di partenza.", "Con i gomiti un po' piegati (per non sforzare il tendine del bicipite), apri le braccia ai lati con un arco ampio finché senti allungare il petto. Inspira in questa fase. Consiglio: braccia e busto restano fermi per tutto il movimento; si muove solo l'articolazione della spalla.", "Riporta le braccia alla posizione di partenza espirando, seguendo lo stesso arco della discesa.", "Tieni per un secondo nella posizione di partenza e ripeti per il numero di ripetizioni previsto."]
+},
+"Cable_Crunch": {
+ "cues": ["Inginocchiati verso il pacco pesi con la corda accanto alla testa.", "Porta le costole verso il bacino.", "Torna piano."],
+ "mistakes": ["Tirare con le braccia.", "Sedersi sui talloni."],
+ "safety": ["Arrotonda la parte alta della schiena con calma; non dare strappi."],
+ "setup": ["Le anche restano ferme."],
+ "steps": ["Inginocchiati sotto una carrucola alta con la corda.", "Afferra la corda e abbassala finché le mani sono accanto al viso.", "Piega un po' le anche e lascia che il peso estenda un po' la zona lombare. Questa è la posizione di partenza.", "Con le anche ferme, piega il busto contraendo gli addominali, così i gomiti vanno verso il centro delle cosce. Espira in questa fase e tieni la contrazione per un secondo.", "Torna piano alla posizione di partenza inspirando. Consiglio: tieni gli addominali sempre in tensione. Non scegliere un peso così alto che la maggior parte del lavoro la faccia la zona lombare.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Cable_Hammer_Curls_-_Rope_Attachment": {
+ "cues": ["Corda sulla carrucola bassa, pollici in su, gomiti fermi ai fianchi.", "Porta su senza dare lo slancio.", "Scendi piano."],
+ "mistakes": ["Piegarsi indietro.", "Gomiti che vanno in avanti."],
+ "safety": ["Peso moderato."],
+ "setup": ["Stai vicino al pacco pesi."],
+ "steps": ["Aggancia la corda a una carrucola bassa e mettiti di fronte alla macchina, a circa 30 cm.", "Afferra la corda con i palmi uno verso l'altro e stai dritto, mantenendo la curva naturale della schiena e il busto fermo.", "Porta i gomiti ai fianchi e tienili fermi lì per tutto il movimento. Consiglio: si muovono solo gli avambracci, non i bracci. Questa è la posizione di partenza.", "Con i bicipiti porta su le mani espirando, finché i bicipiti toccano gli avambracci. Consiglio: ricorda di tenere i gomiti stretti e i bracci fermi.", "Dopo un secondo di contrazione stringendo i bicipiti, riporta piano il peso alla posizione iniziale.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Cable_Hip_Adduction": {
+ "cues": ["Cavigliera agganciata, carrucola bassa, tieniti a un appoggio.", "Porta la gamba davanti alla gamba d'appoggio.", "Torna piano."],
+ "mistakes": ["Piegarsi dall'altra parte.", "Dare lo slancio."],
+ "safety": ["Peso leggero. Fermati se senti tirare all'inguine."],
+ "setup": ["Mettiti di fianco alla macchina."],
+ "steps": ["Mettiti davanti a una carrucola bassa guardando avanti, con una gamba vicina alla carrucola e l'altra lontana.", "Aggancia la cavigliera al cavo e alla caviglia della gamba vicina alla carrucola.", "Ora allontanati dal pacco pesi con le gambe larghe e afferra la barra della macchina.", "Stai sul piede senza cavigliera (quello lontano) e lascia che la gamba con la cavigliera venga tirata verso la carrucola. Questa è la posizione di partenza.", "Ora porta la gamba con la cavigliera davanti all'altra gamba usando l'interno coscia (adduzione dell'anca). Espira in questa fase.", "Torna piano alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto, poi fai lo stesso con l'altra gamba."]
+},
+"Cable_Rear_Delt_Fly": {
+ "cues": ["Incrocia i cavi, gomiti un po' piegati.", "Apri le braccia in fuori e indietro fino all'altezza delle spalle.", "Torna piano."],
+ "mistakes": ["Usare la schiena per tirare.", "Peso troppo alto."],
+ "safety": ["Pesi leggeri."],
+ "setup": ["Carrucole circa all'altezza delle spalle."],
+ "steps": ["Regola le carrucole all'altezza giusta e scegli il peso. Le carrucole devono essere sopra la testa.", "Prendi la carrucola sinistra con la mano destra e quella destra con la mano sinistra, incrociandole davanti a te. Questa è la posizione di partenza.", "Inizia portando le braccia indietro e in fuori, tenendole tese durante il movimento.", "Fai una pausa alla fine del movimento, poi riporta le maniglie alla posizione di partenza."]
+},
+"Cable_Rope_Overhead_Triceps_Extension": {
+ "cues": ["Di spalle alla carrucola, corda dietro la testa, gomiti in alto.", "Distendi le braccia sopra la testa; si muovono solo gli avambracci.", "Torna piano."],
+ "mistakes": ["Gomiti molto aperti.", "Inarcare la zona lombare."],
+ "safety": ["Peso più leggero. Fermati se senti un dolore acuto ai gomiti."],
+ "setup": ["Fai un passo avanti così il cavo è in tensione."],
+ "steps": ["Aggancia una corda alla carrucola bassa.", "Afferra la corda con due mani e distendi le braccia con le mani proprio sopra la testa, palmi uno verso l'altro. I gomiti sono vicini alla testa e le braccia perpendicolari al pavimento, con le nocche verso il soffitto. Questa è la posizione di partenza.", "Tenendo fermi i bracci, abbassa piano la corda dietro la testa. Inspira in questa fase e fai una pausa quando i tricipiti sono del tutto allungati.", "Torna alla posizione di partenza contraendo i tricipiti mentre espiri.", "Ripeti per il numero di ripetizioni previsto."]
+}
+}
