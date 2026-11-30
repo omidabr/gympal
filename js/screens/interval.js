@@ -22,6 +22,7 @@ export const TYPES = {
   amrap: { name: 'AMRAP', blurb: 'As many rounds as possible in the time. Tap to count your rounds.', fields: [
     { k: 'minutes', l: 'Minutes', min: 1, max: 90, step: 1, d: 10, u: 'min' },
   ] },
+  mix: { name: 'Mix', blurb: 'Several timers in a row, with a rest between.', fields: [] },
   fortime: { name: 'For time', blurb: 'The clock counts up. Tap Finish when you are done.', fields: [
     { k: 'cap', l: 'Time cap', min: 0, max: 90, step: 1, d: 0, u: 'min', zero: 'None' },
   ] },
@@ -37,6 +38,14 @@ let P = [], starts = [], total = 0, lastIdx = null, lastKey = '', endArm = 0, se
 /* ---------- plan of phases ---------- */
 function phases(type, c) {
   const L = [{ kind: 'prep', dur: PREP, label: 'Get ready' }];
+  if (type === 'mix') {
+    const bl = c.blocks || [];
+    bl.forEach((b, bi) => {
+      if (bi > 0 && c.rest > 0) L.push({ kind: 'rest', dur: c.rest, label: 'Rest', bb: true, ty: 'mix', bi, bn: bl.length });
+      phases(b.type, b.cfg).slice(1).forEach(p => L.push({ ...p, ty: b.type, cfg: b.cfg, bi, bn: bl.length }));
+    });
+    return L;
+  }
   if (type === 'tabata') {
     for (let s = 1; s <= c.sets; s++) for (let r = 1; r <= c.rounds; r++) {
       L.push({ kind: 'work', dur: c.work, label: 'Work', r, s });
@@ -64,10 +73,10 @@ function say(t) {
   try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } catch (e) {}
 }
 function cueText(p) {
-  const c = st.cfg;
-  if (p.kind === 'rest') return p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest';
-  if (st.type === 'tabata') return p.r === c.rounds && p.s === c.sets ? 'Last round' : (p.r === 1 && p.s === 1 ? 'Go' : 'Work');
-  if (st.type === 'emom') return p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r;
+  const c = p.cfg || st.cfg, ty = p.ty || st.type;
+  if (p.kind === 'rest') return p.bb ? 'Rest. Next block' : p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest';
+  if (ty === 'tabata') return p.r === c.rounds && p.s === c.sets ? 'Last round' : (p.r === 1 && p.s === 1 ? 'Go' : 'Work');
+  if (ty === 'emom') return p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r;
   return 'Go';
 }
 
@@ -84,6 +93,7 @@ export async function render(view, type) {
   const pend = await db.getSetting('intervalPending', null);
   if (pend && TYPES[pend.type]) { await db.setSetting('intervalPending', null); setup = { type: pend.type, cfg: clean(pend.type, pend.cfg), speech: pend.speech !== false }; await start(); return; }
   if (type === 'saved') return drawSaved();
+  if (type === 'mix') return drawMix();
   if (!TYPES[type]) { location.hash = '#/today'; return; }
   await drawSetup(type);
 }
@@ -93,8 +103,15 @@ export const getRun = () => db.getSetting(RUN, null);
 
 /* ---------- saved setups ---------- */
 const SAVED = 'savedTimers';
-const clean = (type, c = {}) => { const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; }); return o; };
+const MIXTYPES = ['tabata', 'emom', 'amrap'];
+const clean = (type, c = {}) => {
+  if (type === 'mix') {
+    const bl = (Array.isArray(c.blocks) ? c.blocks : []).filter(b => b && MIXTYPES.includes(b.type)).slice(0, 12).map(b => ({ type: b.type, cfg: clean(b.type, b.cfg) }));
+    return { blocks: bl, rest: Number.isFinite(c.rest) ? Math.min(300, Math.max(0, c.rest)) : 30 };
+  }
+  const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; }); return o; };
 function summary(type, c) {
+  if (type === 'mix') return c.blocks.map(b => TYPES[b.type].name).join(' + ') + ' · ' + mmss(workTotal('mix', c));
   if (type === 'tabata') return c.rounds + ' × ' + c.work + ' s work / ' + c.rest + ' s rest' + (c.sets > 1 ? ', ' + c.sets + ' sets' : '');
   if (type === 'emom') return c.rounds + ' × every ' + c.every + ' min';
   if (type === 'amrap') return c.minutes + ' min';
@@ -117,6 +134,52 @@ async function drawSaved() {
     if (arm !== b.dataset.del) { arm = b.dataset.del; b.textContent = 'Tap again to delete'; return; }
     await db.setSetting(SAVED, list.filter(y => y.id !== b.dataset.del)); drawSaved();
   });
+}
+
+/* ---------- mix: several timers in a row ---------- */
+async function drawMix() {
+  const saved = await db.getSetting('intervalCfg-mix', null);
+  const cfg = clean('mix', saved || {});
+  if (!cfg.blocks.length) cfg.blocks = [{ type: 'tabata', cfg: clean('tabata') }, { type: 'amrap', cfg: clean('amrap') }];
+  setup = { type: 'mix', cfg, speech: await db.getSetting('timerSpeech', true), name: '' };
+  paintMix();
+}
+function paintMix(openIdx) {
+  const { cfg, speech } = setup;
+  const open = openIdx != null ? openIdx : (viewEl.querySelector('#iset details[open]') ? +viewEl.querySelector('#iset details[open]').dataset.bi : -1);
+  const val = (f, v) => v === 0 && f.zero ? f.zero : v + (f.u ? ' ' + f.u : '');
+  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>Mix</h1><p class="muted">Timers one after the other. Tap a block to change it.</p>
+    ${cfg.blocks.map((b, bi) => { const T = TYPES[b.type]; return `<details class="sec mixb" data-bi="${bi}"${bi === open ? ' open' : ''}><summary>${bi + 1}. ${esc(T.name)} <span class="muted small">· ${esc(summary(b.type, b.cfg))}</span></summary><div>
+      ${T.fields.filter(f => !f.show || f.show(b.cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f, b.cfg[f.k]))}</b><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
+      <div class="box-actions"><button class="btn ghost" data-up="${bi}" ${bi === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" data-down="${bi}" ${bi === cfg.blocks.length - 1 ? 'disabled' : ''}>Move down</button><button class="btn ghost" data-rm="${bi}" ${cfg.blocks.length < 2 ? 'disabled' : ''}>Remove</button></div></div></details>`; }).join('')}
+    ${cfg.blocks.length < 12 ? `<div class="chips mix-add" aria-label="Add a timer"><span class="muted small">Add:</span>${MIXTYPES.map(k => `<button class="chip" data-add="${k}">+ ${esc(TYPES[k].name)}</button>`).join('')}</div>` : ''}
+    <div class="stp"><span>Rest between</span><button class="stp-b" data-rest="-1" aria-label="Less rest">−</button><b>${cfg.rest} s</b><button class="stp-b" data-rest="1" aria-label="More rest">+</button></div>
+    <p class="itotal">Total ${mmss(workTotal('mix', cfg))}</p>
+    <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
+    <button class="btn full big" id="istart">Start</button>
+    <div class="save-row"><input class="search" id="sv-name" maxlength="40" placeholder="Name this setup" aria-label="Name this setup" value="${esc(setup.name || '')}"><button class="btn ghost" id="sv-go">Save this setup</button></div>
+    <p class="muted small" id="sv-msg"></p><p class="center"><a class="small" href="#/interval/saved">Saved timers</a></p></div>`;
+  const q = s => viewEl.querySelector(s), qa = s => viewEl.querySelectorAll(s);
+  const keep = () => { const o = q('details[open]'); return o ? +o.dataset.bi : -1; };
+  qa('.stp-b[data-k]').forEach(b => b.onclick = () => {
+    const bi = +b.dataset.bi, blk = cfg.blocks[bi], f = TYPES[blk.type].fields.find(x => x.k === b.dataset.k);
+    blk.cfg[f.k] = Math.min(f.max, Math.max(f.min, blk.cfg[f.k] + f.step * +b.dataset.d)); paintMix(bi);
+  });
+  qa('[data-rest]').forEach(b => b.onclick = () => { cfg.rest = Math.min(300, Math.max(0, cfg.rest + 15 * +b.dataset.rest)); paintMix(keep()); });
+  qa('[data-add]').forEach(b => b.onclick = () => { cfg.blocks.push({ type: b.dataset.add, cfg: clean(b.dataset.add) }); paintMix(cfg.blocks.length - 1); });
+  qa('[data-rm]').forEach(b => b.onclick = () => { cfg.blocks.splice(+b.dataset.rm, 1); paintMix(-1); });
+  qa('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; [cfg.blocks[i - 1], cfg.blocks[i]] = [cfg.blocks[i], cfg.blocks[i - 1]]; paintMix(i - 1); });
+  qa('[data-down]').forEach(b => b.onclick = () => { const i = +b.dataset.down; [cfg.blocks[i + 1], cfg.blocks[i]] = [cfg.blocks[i], cfg.blocks[i + 1]]; paintMix(i + 1); });
+  q('#voice').onchange = e => { setup.speech = e.target.checked; db.setSetting('timerSpeech', setup.speech); };
+  q('#istart').onclick = () => start();
+  const nm = q('#sv-name'); nm.oninput = () => { setup.name = nm.value; };
+  q('#sv-go').onclick = async () => {
+    const name = nm.value.trim() || ('Mix · ' + summary('mix', cfg));
+    const list = (await db.getSetting(SAVED, [])) || [];
+    list.push({ id: db.uid(), name, type: 'mix', cfg: JSON.parse(JSON.stringify(cfg)), createdAt: Date.now() });
+    await db.setSetting(SAVED, list); setup.name = ''; nm.value = '';
+    q('#sv-msg').textContent = 'Saved as "' + name + '". Find it under Saved on the + sheet.';
+  };
 }
 
 /* ---------- setup ---------- */
@@ -215,14 +278,15 @@ function tick() {
     if (n === 10 && ph.dur >= 30) { const k = idx + ':10'; if (k !== lastKey) { lastKey = k; say('10 seconds'); } }
   }
   // paint
-  const c = st.cfg;
+  const c = ph.cfg || st.cfg, ty = ph.ty || st.type;
+  const blk = st.type === 'mix' && ph.bi != null ? 'Block ' + (ph.bi + 1) + ' of ' + ph.bn + (ph.bb ? ' next' : '') + (ph.bb ? '' : ' · ') : '';
   el.className = 'irun ' + ph.kind;
   const q = s => el.querySelector(s);
-  q('#i-label').textContent = st.pausedAt ? 'Paused' : ph.kind === 'prep' ? 'Get ready' : ph.kind === 'rest' ? (ph.brk ? 'Rest between sets' : 'Rest') : (st.type === 'tabata' ? 'Work' : TYPES[st.type].name);
-  q('#i-sub').textContent = ph.kind === 'prep' ? '' : st.type === 'tabata' ? 'Round ' + ph.r + ' of ' + c.rounds + (c.sets > 1 ? ' · Set ' + ph.s + ' of ' + c.sets : '') : st.type === 'emom' ? 'Round ' + ph.r + ' of ' + c.rounds : st.type === 'fortime' && c.cap ? 'Cap ' + mmss(c.cap * 60) : '';
+  q('#i-label').textContent = st.pausedAt ? 'Paused' : ph.kind === 'prep' ? 'Get ready' : ph.kind === 'rest' ? (ph.bb ? 'Rest between blocks' : ph.brk ? 'Rest between sets' : 'Rest') : (ty === 'tabata' ? 'Work' : TYPES[ty].name);
+  q('#i-sub').textContent = ph.kind === 'prep' ? '' : ph.bb ? blk : (blk + (ty === 'tabata' ? 'Round ' + ph.r + ' of ' + c.rounds + (c.sets > 1 ? ' · Set ' + ph.s + ' of ' + c.sets : '') : ty === 'emom' ? 'Round ' + ph.r + ' of ' + c.rounds : ty === 'fortime' && c.cap ? 'Cap ' + mmss(c.cap * 60) : '')).replace(/ · $/, '');
   q('#i-time').textContent = ph.dur == null || (st.type === 'fortime' && ph.kind !== 'prep') ? mmss(Math.floor(within)) : mmss(left);
   const nx = P[idx + 1];
-  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && st.type === 'tabata' ? 'Work ' + mmss(nx.dur) : nx.kind === 'work' && st.type === 'emom' ? 'Round ' + nx.r : TYPES[st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
+  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'tabata' ? 'Work ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'emom' ? 'Round ' + nx.r : TYPES[nx.ty || st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
   const rr = q('#i-rounds'); if (rr) rr.textContent = st.count;
   const pb = q('#i-pause'); if (pb) pb.textContent = st.pausedAt ? 'Resume' : 'Pause';
   const tt = q('#i-total'); if (tt) tt.textContent = total === Infinity ? '' : 'Time left ' + mmss(total - e);
@@ -238,6 +302,7 @@ async function finish(completed, late = 0) {
   await db.setSetting(RUN, null).catch(() => {});
   if (completed && late < 5) { rest.signal(); if (run.speech && 'speechSynthesis' in window) { try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance('Done')); } catch (x) {} } }
   const desc = run.type === 'tabata' ? c.rounds + ' × ' + c.work + '/' + c.rest + (c.sets > 1 ? ' × ' + c.sets + ' sets' : '')
+    : run.type === 'mix' ? c.blocks.length + ' timers'
     : run.type === 'emom' ? c.rounds + ' × ' + c.every + ' min' : run.type === 'amrap' ? c.minutes + ' min' : (c.cap ? 'cap ' + c.cap + ' min' : '');
   const name = T.name + (desc ? ' · ' + desc : '');
   if (secs >= 5 && viewEl) {
