@@ -4,6 +4,7 @@ import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
 import * as db from '../db.js';
 import * as pd from '../plans-data.js';
+import * as calendar from '../ui/calendar.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -20,7 +21,8 @@ export async function render(view) {
         : `<button class="btn full" data-start="${esc(p.id)}:${di}">Start this day</button>`}</div></details>`;
   const card = p => `<section class="card" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>${p.note ? `<p class="muted small">${esc(p.note)}</p>` : ''}
       <div class="chips wrap"><button class="chip${chosen === p.id ? ' on' : ''}" data-mine="${esc(p.id)}">${chosen === p.id ? 'My plan ✓' : 'Use as my plan'}</button>
-      ${p.example ? `<button class="chip" data-copy="${esc(p.id)}">Copy and edit</button>` : `<a class="chip" href="#/plan/${esc(p.id)}">Edit</a>`}</div>
+      ${p.example ? `<button class="chip" data-copy="${esc(p.id)}">Copy and edit</button>` : `<a class="chip" href="#/plan/${esc(p.id)}">Edit</a>`}
+      <button class="chip" data-cal="${esc(p.id)}">Add to calendar</button></div>
       ${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</section>`;
   view.innerHTML = `<div id="plans"><h1>Plans</h1>
     <button class="btn full" id="new-plan">+ New plan</button>
@@ -34,6 +36,8 @@ export async function render(view) {
   }
   view.querySelector('#plans').addEventListener('click', async e => {
     if (e.target.closest('#new-plan')) { const p = await pd.create(); location.hash = '#/plan/' + p.id; return; }
+    const cal = e.target.closest('[data-cal]');
+    if (cal) return calendar.openSheet(all.find(x => x.id === cal.dataset.cal), d);
     const cp = e.target.closest('[data-copy]');
     if (cp) { const p = await pd.copyOf(examples.find(x => x.id === cp.dataset.copy)); location.hash = '#/plan/' + p.id; return; }
     const m = e.target.closest('[data-mine]');

@@ -3,6 +3,11 @@ import { EQUIPMENT } from '../data.js';
 import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
 import * as old from '../oldimport.js';
+import { APP_VERSION } from '../version.js';
+import * as undo from '../ui/undo.js';
+import * as report from '../ui/report.js';
+import * as importcsv from '../importcsv.js';
+import * as importapp from './importapp.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -33,11 +38,20 @@ export async function render(view) {
       <label class="btn ghost full" for="old-file" id="old-file-label">Choose an old backup file</label>
       <input type="file" id="old-file" accept=".json,application/json" hidden>
       <p class="small" id="old-msg" role="status"></p></div>
+    <div class="card"><b>Import from another app</b>
+      <p class="muted">Bring your workouts from Strong or Hevy into History. Export a CSV file in that app, then choose it here. You see a preview first, and nothing you have now is changed.</p>
+      <label class="btn ghost full" for="app-file">Choose a Strong or Hevy file</label>
+      <input type="file" id="app-file" accept=".csv,text/csv,text/plain" hidden>
+      <p class="small" id="app-msg" role="status"></p>
+      <div id="app-undo"></div></div>
+    <div class="card"><b>Report a problem</b><p class="muted">Something not working? Send a message with technical details (no workout data, plans or names).</p>
+      <button class="btn ghost full" id="rp-open">Report a problem</button></div>
     <details class="card sec credits"><summary>Credits</summary><div class="small muted">
       <p>Exercise text and the remaining photos: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (text is public domain; where the photos come from is unknown).</p>
       <p>Most pictures are line drawings: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener">Workout Guide</a> by Bryl Lim, based on <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours inverted and resized for GymPal.</p>
       <p>Exercise guides written for GymPal.</p></div></details>
-    <p class="muted small" id="off"></p>`;
+    <p class="muted small" id="off"></p>
+    <p class="muted small">GymPal version ${APP_VERSION}</p>`;
   view.querySelector('#uname').oninput = e => db.setSetting('userName', e.target.value.trim());
   plates.mount(view.querySelector('#pl'));
   view.querySelector('#rest').addEventListener('click', async e => {
@@ -54,10 +68,25 @@ export async function render(view) {
   const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + new Date(t).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
   paintLast();
   view.querySelector('#bk-now').onclick = async () => { msg.textContent = ''; try { if (await backup.download()) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
+  const appMsg = view.querySelector('#app-msg');
+  view.querySelector('#app-file').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    let r; try { r = importcsv.parse(await f.text()); } catch (er) { r = { error: true }; }
+    if (r.error) { appMsg.textContent = "This file doesn't look like a Strong or Hevy export."; return; }
+    importapp.setPending(r); location.hash = '#/importapp';
+  };
+  importapp.lastImport().then(info => {
+    if (!info) return;
+    const box = view.querySelector('#app-undo');
+    box.innerHTML = `<p class="muted small">Last import: ${info.workouts.length} workout${info.workouts.length === 1 ? '' : 's'} from ${info.source === 'hevy' ? 'Hevy' : 'Strong'}, ${new Date(info.at).toLocaleDateString()}.</p><button class="btn ghost full" id="app-undo-b">Undo import</button>`;
+    box.querySelector('#app-undo-b').onclick = async () => { await importapp.undoImport(info); box.innerHTML = ''; };
+  });
+  view.querySelector('#rp-open').onclick = () => report.openSheet();
   const file = view.querySelector('#bk-file');
   view.querySelector('#bk-restore').onclick = () => file.click();
   file.onchange = async () => {
     const f = file.files[0]; file.value = ''; if (!f) return;
+    if (!await undo.confirmDialog({ title: 'Restore this backup?', text: 'Workouts, plans and notes from the file are added to what is on this phone. Newer things here are kept; nothing is deleted.', ok: 'Restore' })) return;
     try { const r = await backup.restore(f); msg.textContent = 'Restored: ' + r.workouts + ' workouts, ' + r.plans + ' plans, ' + r.notes + ' notes' + (r.skipped ? ' (' + r.skipped + ' already here and newer, left as they are)' : '') + '. Close and reopen the app to see everything.'; }
     catch (e) { msg.textContent = e.message; }
   };

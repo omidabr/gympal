@@ -10,7 +10,9 @@ import * as interval from './screens/interval.js';
 import * as planedit from './screens/planedit.js';
 import * as history from './screens/history.js';
 import * as importplan from './screens/importplan.js';
+import * as importapp from './screens/importapp.js';
 import './ui/links.js';
+import * as update from './ui/update.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
 document.addEventListener('error', e => {
@@ -36,20 +38,21 @@ async function route() {
 async function draw() {
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : (page === 'settings' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   if (page !== 'workout') workout.leave();
   if (page !== 'timer') timer.leave();
   if (page !== 'interval') interval.leave();
   if (page === 'exercises') await library.render(view);
   else if (page === 'settings') await settings.render(view);
-  else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''));
+  else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''), parts[2] === 'alt');
   else if (page === 'workout') await workout.render(view);
   else if (page === 'plans') await plans.render(view);
   else if (page === 'timer') await timer.render(view);
   else if (page === 'interval') await interval.render(view, parts[1]);
   else if (page === 'plan') await planedit.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'import') await importplan.render(view, parts[1] || '');
+  else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'today') await today.render(view);
   const fin = document.getElementById('fin-at');
@@ -98,9 +101,28 @@ async function setupStorage() {
 
 /* ---------- offline ---------- */
 if ('serviceWorker' in navigator) {
-  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(e => console.warn('sw', e)));
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(update.watch).catch(e => console.warn('sw', e)));
+  // a new version arrived while the Home page is open: show the line
+  document.addEventListener('gp-update', () => { if (['', '#/today', '#/'].includes(location.hash)) route(); });
 }
 
-route();
+// Android home-screen shortcuts open the app as /?action=... (see manifest.webmanifest)
+async function shortcut() {
+  const action = new URLSearchParams(location.search).get('action');
+  if (!action) return;
+  window.history.replaceState(null, '', location.pathname + location.hash);  // so a reload doesn't do it again
+  try { await db.open(); } catch (e) { return; }
+  if (action === 'timer') { location.hash = '#/timer'; return; }
+  if (action === 'free') { await workout.startFree(); location.hash = '#/workout'; return; }
+  if (action === 'start-today') {
+    if (await workout.getActive()) { location.hash = '#/workout'; return; }
+    const info = await today.todayInfo();
+    // no plan, a rest day (already trained today) or an empty day: stay on Home
+    if (!info || info.doneToday || !info.day.items.length) { location.hash = '#/today'; return; }
+    await today.startToday(false); location.hash = '#/workout';
+  }
+}
+
+shortcut().then(route, route);
 setupStorage();
 rest.init();

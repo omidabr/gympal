@@ -2,6 +2,8 @@ import * as data from '../data.js';
 import * as db from '../db.js';
 import { bodyMapHTML } from '../ui/bodymap.js';
 import { learnMoreHTML } from '../ui/links.js';
+import * as progress from '../ui/progress.js';
+import * as pain from '../ui/pain.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TAG = { similar: 'Similar', easier: 'Easier to learn', harder: 'Harder', machine: 'Machine' };
@@ -28,25 +30,25 @@ function pageHTML(x, d) {
   const type = { compound: 'Compound', isolation: 'Isolation' }[x.mech] || (x.cat ? x.cat[0].toUpperCase() + x.cat.slice(1) : '');
   const meta = [x.eq + (x.gear ? ' + ' + x.gear.join(', ') : ''), x.level, type].filter(Boolean).join(' · ');
   const cues = x.cues ? `<div class="cues"><b>3 key cues</b><ol>${x.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>` : '';
-  const basic = x.curated ? '' : '<p class="muted small">Basic info from the exercise database. Hand-written tips for this one come later.</p>';
+  const basic = x.curated ? '' : x.custom ? '<p class="muted small">Your own exercise, added when you imported workouts.</p>' : '<p class="muted small">Basic info from the exercise database. Hand-written tips for this one come later.</p>';
   return `<article class="pg" data-id="${esc(x.id)}">
     <div class="photos">${photos}</div>
     <h1 class="ex-name">${esc(x.name)}</h1>
     <p class="ex-main">${esc(data.mainLine(x))}</p>
     <p class="muted small">${esc(meta)}</p>
-    ${cues}${learnMoreHTML(x)}${basic}
+    <div data-pain-for="${esc(x.id)}"></div>${cues}${learnMoreHTML(x)}${basic}
     <label class="note"><span class="muted small">My note (e.g. machine settings)</span>
       <textarea rows="2" data-note="${esc(x.id)}" placeholder="Only you see this"></textarea></label>
     ${sec('Steps', list(x.steps, true))}
     ${sec('Common mistakes', list(x.mistakes))}
     ${sec('<span class="warn-i" aria-hidden="true">⚠</span> Safety', list(x.safety), 'safety')}
     ${sec('Setup tips', list(x.setup))}
-    ${sec('Muscles worked', musclesBlock(x))}
-    ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">No workouts with this exercise yet.</p>`)}
+    ${x.muscles.length ? sec('Muscles worked', musclesBlock(x)) : ''}
+    ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">Do this exercise twice to see your progress.</p>`)}
   </article>`;
 }
 
-export async function render(view, id) {
+export async function render(view, id, alt) {
   const d = await data.load();
   const x = d.byId.get(id);
   if (!x) { view.innerHTML = '<p><a href="#/exercises">‹ Exercises</a></p><p>Exercise not found.</p>'; return; }
@@ -83,6 +85,7 @@ export async function render(view, id) {
     await db.setSetting('bookmarks', [...bookmarks]); sync();
   });
   sync();
+  if (alt && pages.length > 1) requestAnimationFrame(() => { pager.scrollLeft = pager.clientWidth; sync(); });
 
   // notes: saved as you type
   for (const ta of view.querySelectorAll('textarea[data-note]')) {
@@ -90,15 +93,18 @@ export async function render(view, id) {
     db.get('notes', nid).then(n => { if (n) ta.value = n.text; });
     let t; ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => db.put('notes', { id: nid, text: ta.value }), 400); });
   }
-  // history (workouts are stored by the workout page, added in a later step)
+  // progress: line of the best set per workout, and the last 5 workouts
   db.getAll('workouts').then(ws => {
     for (const el of view.querySelectorAll('[data-hist]')) {
-      const hid = el.dataset.hist;
-      const rows = ws.filter(w => (w.items || []).some(i => i.exerciseId === hid)).sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0)).slice(0, 3);
-      if (rows.length) el.outerHTML = '<ul class="plain">' + rows.map(w => {
-        const sets = w.items.find(i => i.exerciseId === hid).sets.filter(s => s.done);
-        return `<li>${new Date(w.startedAt).toLocaleDateString()}: ${sets.map(s => (s.kg ? s.kg + ' kg × ' : '') + (s.reps || (s.min ? s.min + ' min' : (s.sec || 0) + ' s'))).join(', ') || 'no sets done'}</li>`;
-      }).join('') + '</ul>';
+      const x = d.byId.get(el.dataset.hist); if (!x) continue;
+      el.outerHTML = progress.progressHTML(x, ws);
     }
+    progress.wire(view);
+    // a note from last time: one grey line (with a link to the alternatives on the first page)
+    view.querySelectorAll('[data-pain-for]').forEach((el, i) => {
+      const p = pain.lastPain(ws, el.dataset.painFor, null);
+      el.outerHTML = pain.lineHTML(p, el.dataset.painFor, false).replace('</span></p>', (i === 0 && pages.length > 1 ? ' · <button class="link" type="button" data-alts>See alternatives</button>' : '') + '</span></p>');
+    });
+    const altBtn = view.querySelector('[data-alts]'); if (altBtn) altBtn.onclick = () => pager.scrollTo({ left: pager.clientWidth, behavior: 'smooth' });
   }).catch(() => {});
 }
