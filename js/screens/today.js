@@ -6,6 +6,7 @@ import * as rest from '../ui/rest.js';
 import * as interval from './interval.js';
 import * as pd from '../plans-data.js';
 import * as backup from '../backup.js';
+import * as update from '../ui/update.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -92,7 +93,8 @@ export async function render(view) {
     return `<button class="hm-row" type="button" data-repeat="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(day)} · ${len} min</small></span><span class="go">Repeat ›</span></button>`;
   }).join('') || '<button class="hm-row" type="button" data-free><span><b>Nothing yet</b><small>Your workouts show up here</small></span><span class="go">Start ›</span></button>';
 
-  view.innerHTML = `<header class="hm-head"><div><span class="hm-date">${esc(date)}</span><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
+  const upd = update.isWaiting() && !w ? '<button class="upd" type="button" id="upd">New version ready · <b>Refresh</b></button>' : '';
+  view.innerHTML = `${upd}<header class="hm-head"><div><span class="hm-date">${esc(date)}</span><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
     ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}
     <section class="hero" id="hero" aria-label="Main action"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title">${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
@@ -115,6 +117,7 @@ export async function render(view) {
   };
   hero$.addEventListener('click', e => { if (!e.target.closest('a,button')) act(); });
   const q = s => view.querySelector(s);
+  if (q('#upd')) q('#upd').onclick = () => update.apply();
   if (q('#h-go')) q('#h-go').onclick = () => go(() => startToday(false));
   if (q('#h-short')) q('#h-short').onclick = () => go(() => startToday(true));
   if (q('#h-build')) q('#h-build').onclick = async () => { const p = await pd.create('My plan'); await db.setSetting('myPlan', p.id); location.hash = '#/plan/' + encodeURIComponent(p.id); };

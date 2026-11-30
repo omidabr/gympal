@@ -11,6 +11,7 @@ import * as planedit from './screens/planedit.js';
 import * as history from './screens/history.js';
 import * as importplan from './screens/importplan.js';
 import './ui/links.js';
+import * as update from './ui/update.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
 document.addEventListener('error', e => {
@@ -98,7 +99,9 @@ async function setupStorage() {
 
 /* ---------- offline ---------- */
 if ('serviceWorker' in navigator) {
-  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(e => console.warn('sw', e)));
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(update.watch).catch(e => console.warn('sw', e)));
+  // a new version arrived while the Home page is open: show the line
+  document.addEventListener('gp-update', () => { if (['', '#/today', '#/'].includes(location.hash)) route(); });
 }
 
 route();

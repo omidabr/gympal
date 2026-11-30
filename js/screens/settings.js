@@ -3,6 +3,7 @@ import { EQUIPMENT } from '../data.js';
 import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
 import * as old from '../oldimport.js';
+import { APP_VERSION } from '../version.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -37,7 +38,8 @@ export async function render(view) {
       <p>Exercise text and the remaining photos: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (text is public domain; where the photos come from is unknown).</p>
       <p>Most pictures are line drawings: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener">Workout Guide</a> by Bryl Lim, based on <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours inverted and resized for GymPal.</p>
       <p>Exercise guides written for GymPal.</p></div></details>
-    <p class="muted small" id="off"></p>`;
+    <p class="muted small" id="off"></p>
+    <p class="muted small">GymPal version ${APP_VERSION}</p>`;
   view.querySelector('#uname').oninput = e => db.setSetting('userName', e.target.value.trim());
   plates.mount(view.querySelector('#pl'));
   view.querySelector('#rest').addEventListener('click', async e => {
