@@ -5,6 +5,7 @@ import * as backup from '../backup.js';
 import * as old from '../oldimport.js';
 import { APP_VERSION } from '../version.js';
 import * as undo from '../ui/undo.js';
+import * as report from '../ui/report.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -35,6 +36,8 @@ export async function render(view) {
       <label class="btn ghost full" for="old-file" id="old-file-label">Choose an old backup file</label>
       <input type="file" id="old-file" accept=".json,application/json" hidden>
       <p class="small" id="old-msg" role="status"></p></div>
+    <div class="card"><b>Report a problem</b><p class="muted">Something not working? Send a message with technical details (no workout data, plans or names).</p>
+      <button class="btn ghost full" id="rp-open">Report a problem</button></div>
     <details class="card sec credits"><summary>Credits</summary><div class="small muted">
       <p>Exercise text and the remaining photos: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (text is public domain; where the photos come from is unknown).</p>
       <p>Most pictures are line drawings: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener">Workout Guide</a> by Bryl Lim, based on <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours inverted and resized for GymPal.</p>
@@ -57,6 +60,7 @@ export async function render(view) {
   const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + new Date(t).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
   paintLast();
   view.querySelector('#bk-now').onclick = async () => { msg.textContent = ''; try { if (await backup.download()) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
+  view.querySelector('#rp-open').onclick = () => report.openSheet();
   const file = view.querySelector('#bk-file');
   view.querySelector('#bk-restore').onclick = () => file.click();
   file.onchange = async () => {
