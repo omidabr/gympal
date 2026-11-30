@@ -3,6 +3,7 @@ import * as data from '../data.js';
 import * as db from '../db.js';
 import * as rest from '../ui/rest.js';
 import * as plates from '../ui/plates.js';
+import { videoLinkHTML } from '../ui/links.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -141,7 +142,7 @@ export async function render(view, nav) {
         body = `<div class="box-body">
           <div class="box-photo"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" width="96" height="96"><div>
             <div class="small muted">${it.target ? 'Plan: ' + esc(it.target) + (it.rest ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? 'Last: ' + esc(lastLine(last, log)) : 'No history yet'}</div>
-            <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a></div></div>
+            <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a> · ${videoLinkHTML(x)}</div></div>
           ${first ? `<p class="first">First time? Start light – stop with 3–4 reps still in the tank. <button class="link" data-what>What?</button></p><p class="first-what" hidden>"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start.</p>` : ''}
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
           <div class="box-actions"><button class="btn ghost" data-addset>+ Add set</button><button class="btn ghost" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}>Remove last set</button><button class="btn ghost" data-rmex>Remove exercise</button></div>

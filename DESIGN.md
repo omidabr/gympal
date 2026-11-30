@@ -49,6 +49,7 @@ Clean, not messy, and never restrictive (nothing blocks the user from seeing or 
 - Free workout — empty workout page; add exercises from the library as you go (same boxes, sets, alternatives, rest timer)
 - Interval timers: Tabata / AMRAP / EMOM / For time / Mix — setup screen, add exercises from the library (optional), Start
 - Saved — favourite setups, one tap to start
+- Look (Nov 30, from docs/design/HOME-DESIGN.md): grabber bar, top corners 28 px, dim background 35 %, rows 64 px / radius 16, interval tiles 72 px; bottom bar 80 px, "+" 56 px raised 18 px.
 After finishing (workouts and interval timers): saved to History; option "Save as favourite"; option "Add to a plan" later.
 
 ## Workout page (revised Nov 29 — replaces the step-by-step flow)
@@ -148,3 +149,10 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
    - Built Nov 30: **Mix timer**. Tabata, EMOM and AMRAP blocks one after the other with a rest between (steppers per block, move up/down, remove, add up to 12); runs on the same end-time engine; the screen shows "Block 2 of 3"; a Mix can be saved like the other timers. For time is not allowed inside a Mix (it has no fixed length), and an AMRAP inside a Mix has no round counter.
    - Built Nov 30: **Saved timers**. On a Tabata / AMRAP / EMOM / For time setup screen, "Save this setup" (with an optional name) keeps it in the `savedTimers` setting; the "Saved" tile on the + sheet lists them (Start in one tap, Delete with two taps). Still not built: "Save as favourite" offered after a timer ends.
    - Built Nov 29 (third part): **Import from the old gym-plan app** (Settings). Reads (never writes) the old app's `omidlog:*` and `omidgt:sessions` from the same site address, or the old app's own backup file (`gym-log-backup-DATE.json`). One GymPal workout per logged date (id `old-DATE`, so running it again skips days already imported), named after the plan day, with the old workout timer's start/end when there is one (else noon, 60 min). The plan itself was already copied as an example. Old line keys map to GymPal exercises through `data/old-app-map.json`; sets logged with an alternative GymPal has no match for go under the line's main exercise and the person is told how many.
+
+## "Learn more" links on every exercise (Nov 30, from docs/design/EXERCISE-LINKS.md)
+- Every exercise page (and each alternative page) has a "Learn more" row under the 3 key cues: **YouTube Shorts** and **Google**, two plain links built from the exercise name (or the optional `searchName` in the curated data, for names that search badly). No hand-picked videos, no player, no API, no keys, no tracking. They open in a new tab.
+- The YouTube filter is one constant, `SHORTS_FILTER` in `js/ui/links.js` (now "under 4 minutes", `EgIYAQ%3D%3D`; to be replaced with YouTube's Type → Shorts value).
+- A grey note under the row says the videos are from YouTube creators and not checked by GymPal; follow the safety notes.
+- The open exercise box on the workout page has a small "Video ›" link (YouTube only) next to "Guide ›".
+- Offline: buttons stay visible and tappable; tapping shows a toast "Needs internet — try again when you're online".

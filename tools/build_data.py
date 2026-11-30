@@ -90,6 +90,7 @@ for e in db:
         if c.get('bar'): x['bar'] = 1
         x['cues'] = c['cues']; x['mistakes'] = c['mist']; x['safety'] = c['safe']; x['setup'] = c['setup']
         x['syn'] = c.get('syn', [])
+        if c.get('searchName'): x['searchName'] = c['searchName']  # for the Learn more links, when the real name searches badly
         x['alt'] = [[a, t] for a, t in c['alt']]
         if c.get('rv'): x['review'] = c['rv']
     else:
