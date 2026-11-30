@@ -30,6 +30,10 @@ export async function render(view) {
       <label class="btn ghost full" for="old-file" id="old-file-label">Choose an old backup file</label>
       <input type="file" id="old-file" accept=".json,application/json" hidden>
       <p class="small" id="old-msg" role="status"></p></div>
+    <details class="card sec credits"><summary>Credits</summary><div class="small muted">
+      <p>Exercise text and most photos: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (text is public domain; where the photos come from is unknown).</p>
+      <p>Line drawings: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener">Workout Guide</a> by Bryl Lim, based on <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours inverted and resized for GymPal.</p>
+      <p>Exercise guides written for GymPal.</p></div></details>
     <p class="muted small" id="off"></p>`;
   plates.mount(view.querySelector('#pl'));
   view.querySelector('#rest').addEventListener('click', async e => {
