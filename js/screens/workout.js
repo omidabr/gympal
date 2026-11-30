@@ -5,6 +5,7 @@ import * as rest from '../ui/rest.js';
 import * as plates from '../ui/plates.js';
 import { videoLinkHTML } from '../ui/links.js';
 import * as undo from '../ui/undo.js';
+import * as pain from '../ui/pain.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -107,6 +108,8 @@ export async function render(view, nav) {
   let plateCfg = await plates.load();
   const lastCache = new Map();
   for (const it of w.items) lastCache.set(it.exerciseId, await lastSets(it.exerciseId, w.id));
+  const everyWorkout = await db.getAll('workouts');
+  const painOf = id => pain.lastPain(everyWorkout, id, w.id);
 
   const save = () => db.put('workouts', w).catch(e => console.warn('save failed', e));
   const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
@@ -156,7 +159,9 @@ export async function render(view, nav) {
             <div class="small muted">${it.target ? 'Plan: ' + esc(it.target) + (it.rest ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? 'Last: ' + esc(lastLine(last, log)) : 'No history yet'}</div>
             <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a> · ${videoLinkHTML(x)}</div></div>
           ${first ? `<p class="first">First time? Start light – stop with 3–4 reps still in the tank. <button class="link" data-what>What?</button></p><p class="first-what" hidden>"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start.</p>` : ''}
+          ${pain.lineHTML(painOf(it.exerciseId), it.exerciseId)}
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
+          ${pain.buttonHTML(it)}
           <div class="box-actions"><button class="btn ghost" data-addset>+ Add set</button><button class="btn ghost" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}>Remove last set</button><button class="btn ghost" data-rmex>Remove exercise</button></div>
         </div>`;
       }
@@ -241,6 +246,7 @@ export async function render(view, nav) {
     if (t.closest('[data-pl]')) { return plates.openSheet(async () => { plateCfg = await plates.load(); paint(); }); }
     if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
     if (swiped) { swiped = false; return; }
+    if (t.closest('[data-pain]')) { const it = itemOf(t); return pain.openSheet(it, d.byId.get(it.exerciseId).name, async () => { await save(); paint(); }); }
     if (stepPress) { stepPress = false; return; }
     const tk = t.closest('[data-tick]');
     if (tk) return toggleTick(itemOf(tk), +tk.dataset.tick);

@@ -4,6 +4,7 @@ import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as undo from '../ui/undo.js';
 import * as weekly from '../ui/weekly.js';
+import * as pain from '../ui/pain.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
@@ -21,7 +22,7 @@ export async function render(view, id) {
     const head = m !== month ? `<h2 class="label">${esc(m)}</h2>` : ''; month = m;
     const info = w.type === 'timer' ? `${Math.round((w.timer?.seconds || 0) / 60) || '<1'} min timer${w.timer?.rounds != null ? ' · ' + w.timer.rounds + ' rounds' : ''}`
       : `${mins(w)} min · ${setsDone(w)} sets`;
-    return head + `<a class="card hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
+    return head + `<a class="card hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
   }).join('');
   view.innerHTML = `<h1>History</h1><div id="wk-card"></div><button class="btn ghost full" id="log-past">+ Log past workout</button>
     ${rows || '<div class="empty"><p class="muted">Finished workouts will show up here.</p></div>'}`;
@@ -53,7 +54,7 @@ async function detail(view, id) {
         <label>Minutes <input class="search" id="h-min" inputmode="numeric" value="${mins(w)}" aria-label="Minutes"></label></div>
       ${isTimer ? `<div class="card"><b>${esc(w.name)}</b><p class="muted">Time ${Math.floor((t?.seconds || 0) / 60)}:${String((t?.seconds || 0) % 60).padStart(2, '0')}${t?.rounds != null ? ' · ' + t.rounds + ' rounds' : ''}${t && !t.completed ? ' · stopped early' : ''}</p></div>` : `
       ${w.items.map((it, idx) => { const x = d.byId.get(it.exerciseId); if (!x) return '';
-        return `<section class="card hx" data-idx="${idx}"><div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>
+        return `<section class="card hx" data-idx="${idx}"><div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>${it.pain ? `<p class="pain-line small muted">${pain.ICON}<span>Felt pain: ${esc(it.pain.area)}${it.pain.note ? ' (' + esc(it.pain.note) + ')' : ''}</span></p>` : ''}
           <div class="sets">${it.sets.map((s, i) => setRow(it, x, s, i)).join('')}</div>
           <div class="box-actions"><button class="btn ghost" data-addset>+ Add set</button><button class="btn ghost" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}>Remove last set</button><button class="btn ghost" data-rmex>Remove exercise</button></div></section>`; }).join('')}
       ${w.items.length ? '' : '<p class="muted">No exercises yet.</p>'}

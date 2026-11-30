@@ -3,6 +3,7 @@ import * as db from '../db.js';
 import { bodyMapHTML } from '../ui/bodymap.js';
 import { learnMoreHTML } from '../ui/links.js';
 import * as progress from '../ui/progress.js';
+import * as pain from '../ui/pain.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TAG = { similar: 'Similar', easier: 'Easier to learn', harder: 'Harder', machine: 'Machine' };
@@ -35,7 +36,7 @@ function pageHTML(x, d) {
     <h1 class="ex-name">${esc(x.name)}</h1>
     <p class="ex-main">${esc(data.mainLine(x))}</p>
     <p class="muted small">${esc(meta)}</p>
-    ${cues}${learnMoreHTML(x)}${basic}
+    <div data-pain-for="${esc(x.id)}"></div>${cues}${learnMoreHTML(x)}${basic}
     <label class="note"><span class="muted small">My note (e.g. machine settings)</span>
       <textarea rows="2" data-note="${esc(x.id)}" placeholder="Only you see this"></textarea></label>
     ${sec('Steps', list(x.steps, true))}
@@ -47,7 +48,7 @@ function pageHTML(x, d) {
   </article>`;
 }
 
-export async function render(view, id) {
+export async function render(view, id, alt) {
   const d = await data.load();
   const x = d.byId.get(id);
   if (!x) { view.innerHTML = '<p><a href="#/exercises">‹ Exercises</a></p><p>Exercise not found.</p>'; return; }
@@ -84,6 +85,7 @@ export async function render(view, id) {
     await db.setSetting('bookmarks', [...bookmarks]); sync();
   });
   sync();
+  if (alt && pages.length > 1) requestAnimationFrame(() => { pager.scrollLeft = pager.clientWidth; sync(); });
 
   // notes: saved as you type
   for (const ta of view.querySelectorAll('textarea[data-note]')) {
@@ -98,5 +100,11 @@ export async function render(view, id) {
       el.outerHTML = progress.progressHTML(x, ws);
     }
     progress.wire(view);
+    // a note from last time: one grey line (with a link to the alternatives on the first page)
+    view.querySelectorAll('[data-pain-for]').forEach((el, i) => {
+      const p = pain.lastPain(ws, el.dataset.painFor, null);
+      el.outerHTML = pain.lineHTML(p, el.dataset.painFor, false).replace('</span></p>', (i === 0 && pages.length > 1 ? ' · <button class="link" type="button" data-alts>See alternatives</button>' : '') + '</span></p>');
+    });
+    const altBtn = view.querySelector('[data-alts]'); if (altBtn) altBtn.onclick = () => pager.scrollTo({ left: pager.clientWidth, behavior: 'smooth' });
   }).catch(() => {});
 }

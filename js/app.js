@@ -44,7 +44,7 @@ async function draw() {
   if (page !== 'interval') interval.leave();
   if (page === 'exercises') await library.render(view);
   else if (page === 'settings') await settings.render(view);
-  else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''));
+  else if (page === 'ex') await exercise.render(view, decodeURIComponent(parts[1] || ''), parts[2] === 'alt');
   else if (page === 'workout') await workout.render(view);
   else if (page === 'plans') await plans.render(view);
   else if (page === 'timer') await timer.render(view);
