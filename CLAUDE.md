@@ -32,7 +32,7 @@ The full design and every decision are in `DESIGN.md`. **`DESIGN.md` is the sour
 - Black and white, minimal: white surfaces, thin grey borders, black text and black primary buttons, grey secondary text. Colour only where it carries meaning (green check = done set, amber = safety). Dark mode = inverted.
 - On every screen, only the most important things are visible; everything else is one tap away (collapsed sections, sheets). Nothing ever blocks the user.
 - Big tap targets (one-handed use in the gym). Mobile first; check at 360–430 px wide.
-- English only. Plain, short words — users are beginners.
+- App text in English; exercise names and guides also in Farsi and Italian (`tools/i18n/`, see DESIGN.md "Exercise languages"). Plain, short words — users are beginners.
 
 ## Phone limits to respect
 - iPhone web apps **cannot vibrate** and lose sound when locked or in the background. Timers run on end times (not counting ticks); on iPhone a phase change = full-screen flash + beep. Unlock audio on the first tap on Start. Screen Wake Lock on iPhone needs iOS 18.4+.

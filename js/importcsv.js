@@ -127,7 +127,7 @@ export function bestMatch(name, d) {
     if (!best || score > best.score) best = { id: x.id, score: Math.min(1, score), name: x.name };
   };
   for (const x of d.list) {
-    consider(x, x._tok || (x._tok = tokens(x.name)), 1);
+    consider(x, x._tok || (x._tok = tokens(x.nameEn || x.name)), 1);   // Strong and Hevy names are English
     for (const s of x.syn || []) consider(x, tokens(s), 0.95);
   }
   return best;

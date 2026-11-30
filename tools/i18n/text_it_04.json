@@ -1,0 +1,72 @@
+{
+"Calf_Press": {
+ "cues": ["Siediti con l'avampiede sulla pedana e i talloni liberi.", "Spingi con le punte finché le caviglie sono del tutto distese.", "Scendi piano fino ad allungare."],
+ "mistakes": ["Rimbalzare.", "Piegare le ginocchia."],
+ "safety": ["Inizia leggero: polpacci e tendine d'Achille hanno bisogno di tempo per abituarsi al carico."],
+ "setup": ["Scrivi la regolazione del sedile nella tua nota."],
+ "steps": ["Regola il sedile in modo che nella posizione di partenza le gambe siano solo un po' piegate. L'avampiede è ben appoggiato sulla pedana.", "Scegli un peso adatto e afferra le maniglie. Questa è la posizione di partenza.", "Distendi le ginocchia, sollevando appena il peso dal pacco. La caviglia è del tutto flessa, con le punte verso l'alto. Ora spingi verso il basso con l'avampiede il più possibile.", "Dopo una breve pausa, torna indietro e ripeti."]
+},
+"Calf_Press_On_The_Leg_Press_Machine": {
+ "cues": ["Siediti alla leg press con l'avampiede sul bordo basso della pedana.", "Spingi via la pedana con le punte, gambe quasi tese.", "Scendi piano in un allungamento profondo."],
+ "mistakes": ["Piegare le ginocchia per aiutarti.", "Ripetizioni corte e rimbalzate."],
+ "safety": ["Tieni l'avampiede ben fermo sulla pedana: se un piede scivola, la pedana può scendere. Usa i fermi di sicurezza se la macchina li ha e inizia leggero."],
+ "setup": ["Aiutano scarpe con la suola rigida."],
+ "steps": ["Siediti alla leg press e metti i piedi sulla pedana davanti a te, a distanza media (larghezza delle spalle).", "Sblocca i fermi di sicurezza e spingi la pedana fino in cima finché le gambe sono distese davanti a te, senza bloccare le ginocchia. (In alcune macchine puoi lasciare inseriti i fermi per più sicurezza; se la tua lo permette, è il modo migliore.) Busto e gambe formano un angolo di 90 gradi. Ora appoggia con attenzione punte e avampiedi sulla parte bassa della pedana, con i talloni fuori. Le punte possono guardare avanti, un po' in fuori o un po' in dentro. Questa è la posizione di partenza.", "Spingi la pedana sollevando i talloni mentre espiri, distendendo le caviglie il più possibile e contraendo i polpacci. Le ginocchia restano sempre ferme e non si piegano mai. Tieni la contrazione per un secondo prima di scendere.", "Torna piano alla posizione di partenza inspirando, abbassando i talloni finché i polpacci si allungano.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Calf_Stretch_Hands_Against_Wall": {
+ "cues": ["Mani al muro, un piede indietro, tallone giù.", "Gamba dietro tesa; inclinati avanti finché senti allungare il polpaccio.", "Tieni, poi cambia lato."],
+ "mistakes": ["Tallone dietro che si alza.", "Punta del piede dietro girata in fuori."],
+ "safety": ["Allungamento leggero; niente molleggi."],
+ "setup": ["Piega un po' il ginocchio dietro per allungare anche la parte bassa del polpaccio."],
+ "steps": ["Mettiti di fronte a un muro, a qualche passo di distanza. Porta un piede avanti.", "Inclinati in avanti e appoggia le mani al muro, con tallone, anca e testa in linea retta.", "Cerca di tenere il tallone a terra. Tieni per 10-20 secondi, poi cambia lato."]
+},
+"Cat_Stretch": {
+ "cues": ["Muovi una parte della colonna alla volta.", "Respira seguendo il movimento.", "Movimento piccolo e comodo."],
+ "mistakes": ["Andare di fretta.", "Forzare le posizioni finali."],
+ "safety": ["Resta in un'ampiezza senza dolore."],
+ "setup": ["8-10 ripetizioni lente sono un buon riscaldamento."],
+ "steps": ["Parti a quattro zampe, mani sotto le spalle e ginocchia sotto le anche.", "Inspira e lascia scendere la pancia mentre sollevi petto e coccige (mucca).", "Espira e arrotonda la schiena verso il soffitto, portando il mento al petto (gatto). Passa piano da una posizione all'altra."]
+},
+"Chin-Up": {
+ "cues": ["Palmi verso di te, parti da appeso con le braccia tese e le spalle lontane dalle orecchie.", "Tira il petto verso la sbarra, gomiti verso il basso.", "Scendi piano finché le braccia sono tese."],
+ "mistakes": ["Scalciare o oscillare per salire.", "Fare solo mezze ripetizioni in alto."],
+ "safety": ["È difficile per chi inizia. Prima diventa più forte con la lat machine.", "Scendi dalla sbarra invece di lasciarti cadere."],
+ "setup": ["Se non ne riesci ancora a fare una, usa un rialzo o un elastico (chiedi allo staff dove si trova la macchina per trazioni assistite)."],
+ "steps": ["Afferra la sbarra con i palmi verso il busto e una presa più stretta delle spalle.", "Con le braccia tese che tengono la sbarra, tieni il busto il più dritto possibile, con una leggera curva nella zona lombare e il petto in fuori. Questa è la posizione di partenza. Consiglio: un busto dritto fa lavorare di più i bicipiti e meno la schiena.", "Espirando, tira su il busto finché la testa è circa all'altezza della sbarra. Concentrati sull'usare i bicipiti. Tieni i gomiti vicini al corpo. Consiglio: il busto resta fermo e si muovono solo le braccia. Gli avambracci servono solo a tenere la sbarra.", "Dopo un secondo stringendo i bicipiti in alto, scendi piano fino alla posizione di partenza, a braccia del tutto tese. Inspira in questa fase.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Close-Grip_Barbell_Bench_Press": {
+ "cues": ["Presa circa alla larghezza delle spalle, non più stretta.", "Porta il bilanciere alla parte bassa del petto, gomiti vicini al corpo.", "Spingi su finché le braccia sono tese."],
+ "mistakes": ["Mani troppo vicine, che sforzano i polsi.", "Gomiti che si aprono."],
+ "safety": ["Per le serie pesanti usa i fermi di sicurezza o un compagno."],
+ "setup": ["Pollici intorno al bilanciere."],
+ "steps": ["Sdraiati su una panca piana. Con una presa stretta (circa alla larghezza delle spalle) stacca il bilanciere e tienilo dritto sopra di te a braccia tese. Questa è la posizione di partenza.", "Inspirando, scendi piano finché senti il bilanciere a metà petto. Consiglio: a differenza della panca normale, tieni sempre i gomiti vicini al busto per far lavorare di più i tricipiti.", "Dopo una pausa di un secondo, riporta su il bilanciere espirando e spingendo con i tricipiti. In alto distendi le braccia, tieni per un secondo e poi ricomincia a scendere piano. Consiglio: la discesa dovrebbe durare almeno il doppio della salita.", "Ripeti per il numero di ripetizioni previsto.", "Alla fine, rimetti il bilanciere sul supporto."]
+},
+"Close-Grip_Front_Lat_Pulldown": {
+ "cues": ["Petto in fuori, palmi uno verso l'altro o un po' in dentro.", "Tira la maniglia alla parte alta del petto, gomiti giù e vicini.", "Lasciala tornare su piano finché le braccia sono tese."],
+ "mistakes": ["Oscillare indietro per tirare il peso.", "Alzare le spalle."],
+ "safety": ["Tira solo davanti al corpo."],
+ "setup": ["Usa il triangolo (maniglia a V) o una barra stretta sulla carrucola alta."],
+ "steps": ["Siediti alla lat machine con la barra agganciata alla carrucola alta. Regola il cuscinetto per le ginocchia alla tua altezza: impedisce che il peso ti sollevi.", "Afferra la barra con la presa indicata. Sulle prese: larga significa mani più larghe delle spalle, media alla larghezza delle spalle, stretta più vicine delle spalle.", "Con le braccia tese che tengono la barra, porta il busto indietro di circa 30 gradi, con una leggera curva nella zona lombare e il petto in fuori. Questa è la posizione di partenza.", "Espirando, tira giù la barra fino a toccare la parte alta del petto portando spalle e braccia in basso e indietro. Consiglio: in basso stringi i muscoli della schiena. Il busto resta fermo e si muovono solo le braccia. Gli avambracci servono solo a tenere la barra: non tirare con gli avambracci.", "Dopo un secondo in basso stringendo le scapole, riporta piano su la barra finché le braccia sono tese e i dorsali del tutto allungati. Inspira in questa fase.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Concentration_Curls": {
+ "cues": ["Siediti, inclinati in avanti, retro del braccio contro l'interno della coscia.", "Porta il manubrio verso la spalla.", "Scendi piano finché il braccio è teso."],
+ "mistakes": ["Staccare il gomito dalla coscia.", "Dondolare il corpo."],
+ "safety": ["Peso da leggero a moderato."],
+ "setup": ["Fai tutte le ripetizioni con un braccio, poi cambia."],
+ "steps": ["Siediti su una panca piana con un manubrio davanti a te tra le gambe. Gambe divaricate, ginocchia piegate e piedi a terra.", "Prendi il manubrio con la mano destra. Appoggia il retro del braccio destro sulla parte alta dell'interno coscia destra. Ruota il palmo finché guarda avanti, lontano dalla coscia. Consiglio: il braccio è teso e il manubrio sopra il pavimento. Questa è la posizione di partenza.", "Tenendo fermo il braccio, porta su il manubrio contraendo il bicipite mentre espiri. Si muove solo l'avambraccio. Continua finché il bicipite è del tutto contratto e il manubrio è all'altezza della spalla. Consiglio: in alto il mignolo è un po' più in alto del pollice; così la contrazione è migliore. Tieni per un secondo stringendo il bicipite.", "Riporta piano il manubrio alla posizione di partenza inspirando. Attenzione: non dare mai slancio.", "Ripeti per il numero di ripetizioni previsto. Poi fai lo stesso con il braccio sinistro."]
+},
+"Crunches": {
+ "cues": ["Sdraiati sulla schiena, ginocchia piegate, punte delle dita vicino alle orecchie.", "Porta le costole verso il bacino finché le scapole si staccano da terra.", "Scendi piano."],
+ "mistakes": ["Tirare il collo.", "Salire fino a sedersi."],
+ "safety": ["Ti fa male il collo? Incrocia le braccia sul petto e guarda il soffitto."],
+ "setup": ["Espira mentre sali."],
+ "steps": ["Sdraiati sulla schiena con i piedi a terra, oppure appoggiati su una panca con le ginocchia a 90 gradi. Se i piedi sono sulla panca, tienili a 8-10 cm di distanza con le punte girate in dentro fino a toccarsi.", "Appoggia le mani leggere ai lati della testa con i gomiti stretti. Consiglio: non intrecciare le dita dietro la testa.", "Spingendo la parte bassa della schiena verso il pavimento per isolare meglio gli addominali, inizia a staccare le spalle da terra.", "Continua a spingere la zona lombare verso il basso mentre contrai gli addominali ed espiri. Le spalle salgono solo di circa 10 cm e la zona lombare resta a terra. In alto contrai forte gli addominali e tieni per un secondo. Consiglio: movimento lento e controllato, senza slancio.", "Dopo un secondo, torna piano alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Dead_Bug": {
+ "cues": ["Sdraiati sulla schiena, braccia in alto, ginocchia a 90° sopra le anche.", "Premi piano la zona lombare contro il pavimento.", "Abbassa piano un braccio e la gamba opposta verso terra, torna, poi cambia."],
+ "mistakes": ["Zona lombare che si inarca staccandosi da terra.", "Muoversi veloce.", "Trattenere il respiro."],
+ "safety": ["Se la zona lombare si solleva, abbassa meno la gamba."],
+ "setup": ["Più facile: muovi solo le gambe. Più difficile: tieni un peso leggero in mano."],
+ "steps": ["Sdraiati sulla schiena con le braccia tese verso il soffitto.", "Porta piedi, ginocchia e anche a 90 gradi.", "Espira forte per abbassare le costole e appiattire la schiena a terra, ruotando un po' il bacino verso l'alto e stringendo i glutei. Tieni questa posizione per tutto l'esercizio. Questa è la posizione di partenza.", "Inizia distendendo una gamba: allunga ginocchio e anca finché la gamba è appena sopra il pavimento.", "Mantieni la posizione di zona lombare e bacino durante il movimento, perché la schiena tenderà a inarcarsi.", "Resta contratto e riporta la gamba alla posizione di partenza.", "Ripeti dall'altro lato, alternando fino alla fine della serie."]
+}
+}

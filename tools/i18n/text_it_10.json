@@ -1,0 +1,72 @@
+{
+"One-Arm_Dumbbell_Row": {
+ "cues": ["Una mano e un ginocchio sulla panca, schiena piatta.", "Tira il manubrio verso l'anca, gomito vicino al corpo.", "Scendi piano finché il braccio è teso."],
+ "mistakes": ["Ruotare il corpo per tirare su il peso.", "Incurvare la schiena."],
+ "safety": ["Tieni la schiena piatta, non curva. Alleggerisci se hai male alla zona lombare."],
+ "setup": ["Metti la mano sulla panca proprio sotto la spalla."],
+ "steps": ["Scegli una panca piana e metti un manubrio per lato.", "Appoggia la gamba destra sull'estremità della panca, piega il busto in avanti dalla vita finché è parallelo al pavimento e appoggia la mano destra sull'altra estremità della panca.", "Con la mano sinistra prendi il manubrio da terra e tienilo mantenendo la zona lombare dritta. Il palmo è rivolto verso il busto. Questa è la posizione di partenza.", "Tira il peso dritto in su fino al lato del petto, braccio vicino al fianco e busto fermo. Espira mentre lo fai. Consiglio: concentrati nello stringere i muscoli della schiena nella massima contrazione. La forza deve venire dalla schiena, non dalle braccia. Il busto resta fermo e si muove solo il braccio. L'avambraccio serve solo a tenere il manubrio: non tirarlo su con l'avambraccio.", "Riporta il peso dritto in giù alla posizione di partenza. Inspira mentre lo fai.", "Ripeti per le ripetizioni previste.", "Cambia lato e ripeti con l'altro braccio."]
+},
+"One-Legged_Cable_Kickback": {
+ "cues": ["Cavigliera allacciata, di fronte alla carrucola bassa, mani sul telaio.", "Spingi la gamba dritta indietro con il ginocchio leggermente piegato.", "Torna piano; fai tutte le ripetizioni, poi cambia gamba."],
+ "mistakes": ["Inarcare la zona lombare per calciare più in alto.", "Dondolare."],
+ "safety": ["Peso leggero. Ferma la gamba quando la zona lombare inizia a inarcarsi."],
+ "setup": ["Inclinati un po' in avanti e tieni la pancia contratta."],
+ "steps": ["Aggancia una cavigliera di cuoio alla carrucola bassa e allacciala alla caviglia.", "Mettiti di fronte alla pila dei pesi a circa 60 cm, tenendoti al telaio d'acciaio.", "Ginocchia e anche leggermente piegate e addome contratto: contrai i glutei e, espirando, \"calcia\" lentamente la gamba che lavora all'indietro con un arco a semicerchio, fin dove sale comodamente. Consiglio: in massima estensione stringi i glutei per un secondo.", "Ora riporta lentamente la gamba in avanti, resistendo alla trazione del cavo, fino alla posizione di partenza.", "Ripeti per le ripetizioni previste.", "Cambia gamba e ripeti il movimento dall'altro lato."]
+},
+"One_Arm_Dumbbell_Preacher_Curl": {
+ "cues": ["Braccio piatto sul cuscinetto.", "Piega e sali.", "Scendi piano, fermandoti appena prima che il braccio si blocchi del tutto teso."],
+ "mistakes": ["Lasciar cadere il peso in basso.", "Staccare il gomito dal cuscinetto."],
+ "safety": ["Con un peso pesante non distendere del tutto il braccio in basso: allunga molto il bicipite."],
+ "setup": ["Regola il cuscinetto in modo che l'ascella sia sul bordo alto."],
+ "steps": ["Prendi un manubrio con la mano destra e appoggia il braccio sulla panca Scott o sulla panca inclinata. Il manubrio è all'altezza della spalla. Questa è la posizione di partenza.", "Inspirando, scendi lentamente finché il braccio è disteso e il bicipite completamente allungato.", "Espirando, usa il bicipite per portare su il peso finché il bicipite è completamente contratto e il manubrio è all'altezza della spalla. Per una contrazione completa, porta il mignolo più in alto del pollice.", "Stringi forte il bicipite per un secondo in contrazione e ripeti per le ripetizioni previste.", "Cambia braccio e ripeti il movimento."]
+},
+"One_Arm_Lat_Pulldown": {
+ "cues": ["Seduto o in ginocchio di fronte alla carrucola alta, una maniglia singola in una mano.", "Porta il gomito giù verso il fianco, un po' dietro di te.", "Lascia risalire piano il braccio finché è teso."],
+ "mistakes": ["Ruotare il corpo per tirare.", "Tirare con la mano invece di portare giù il gomito."],
+ "safety": ["Peso moderato; tieni la spalla bassa, lontana dall'orecchio."],
+ "setup": ["Appoggia la mano libera sulla coscia o sul sedile."],
+ "steps": ["Scegli un peso adatto e regola il cuscinetto per le ginocchia in modo che ti tenga giù. Afferra la maniglia con presa prona. Questa è la posizione di partenza.", "Tira giù la maniglia, piegando il gomito e stringendolo verso il fianco.", "Fai una pausa in basso, poi riporta lentamente la maniglia alla posizione di partenza.", "Tra una ripetizione e l'altra non far tornare del tutto il peso, così il muscolo resta in tensione."]
+},
+"Pallof_Press": {
+ "cues": ["In piedi di fianco a un cavo all'altezza del petto.", "Spingi la maniglia dritta in avanti e tieni un attimo.", "Non lasciare che il cavo ti faccia ruotare."],
+ "mistakes": ["Ruotare il corpo.", "Inclinarsi dalla parte opposta."],
+ "safety": ["Peso leggero."],
+ "setup": ["Piedi alla larghezza delle spalle."],
+ "steps": ["Aggancia una maniglia normale alla torre e, se puoi, metti il cavo all'altezza delle spalle. Altrimenti va bene anche la carrucola bassa.", "Di fianco al cavo, afferra la maniglia con entrambe le mani e allontanati dalla torre. Devi essere a circa un braccio di distanza dalla carrucola, con il cavo in tensione.", "Piedi alla larghezza delle anche e ginocchia leggermente piegate, tieni il cavo al centro del petto. Questa è la posizione di partenza.", "Spingi il cavo lontano dal petto, distendendo del tutto le braccia. Il core deve essere contratto e attivo.", "Tieni per qualche secondo, poi torna alla posizione di partenza.", "Alla fine della serie ripeti rivolto dall'altra parte."]
+},
+"Plank": {
+ "cues": ["Gomiti sotto le spalle, corpo in una linea dritta.", "Stringi i glutei e contrai la pancia.", "Respira normalmente."],
+ "mistakes": ["Bacino che cede verso il basso.", "Bacino troppo alto.", "Trattenere il respiro."],
+ "safety": ["Fermati quando la forma cede; meglio una tenuta più corta ma fatta bene."],
+ "setup": ["Guarda un punto sul pavimento."],
+ "steps": ["Mettiti a pancia in giù sul pavimento, appoggiato sulle punte dei piedi e sugli avambracci. Braccia piegate, gomiti proprio sotto le spalle.", "Tieni sempre il corpo dritto e resta in questa posizione il più a lungo possibile. Per renderlo più difficile puoi sollevare un braccio o una gamba."]
+},
+"Plie_Dumbbell_Squat": {
+ "cues": ["Gambe larghe, punte in fuori, un manubrio che pende tra le gambe.", "Scendi dritto, ginocchia che spingono in fuori nella direzione delle punte.", "Risali e stringi i glutei."],
+ "mistakes": ["Ginocchia che cedono verso l'interno.", "Inclinarsi in avanti."],
+ "safety": ["Allarga le gambe e scendi solo quanto anche e ginocchia permettono comodamente."],
+ "setup": ["Sali su due step bassi se il manubrio tocca terra troppo presto."],
+ "steps": ["Tieni un manubrio per l'estremità con entrambe le mani e stai in piedi dritto. Allarga le gambe più della larghezza delle spalle, ginocchia leggermente piegate.", "Punte dei piedi in fuori. Nota: le braccia restano ferme durante l'esercizio. Questa è la posizione di partenza.", "Piega lentamente le ginocchia e scendi finché le cosce sono parallele al pavimento. Inspira in questa fase (la discesa).", "Spingi soprattutto con il tallone per tornare alla posizione di partenza, espirando.", "Ripeti per le ripetizioni previste."]
+},
+"Preacher_Curl": {
+ "cues": ["Siediti con il retro delle braccia piatto sul cuscinetto, ascelle sul bordo alto.", "Porta su il bilanciere senza staccare i gomiti.", "Scendi piano, fermandoti appena prima che le braccia si blocchino tese."],
+ "mistakes": ["Scendere veloce in fondo.", "Staccare i gomiti dal cuscinetto."],
+ "safety": ["La parte bassa del curl alla panca Scott sforza il gomito: scendi piano e non rimbalzare."],
+ "setup": ["Il bilanciere EZ è più comodo per i polsi.", "Regola il sedile in modo che le braccia poggino del tutto sul cuscinetto."],
+ "steps": ["Per questo esercizio ti servono una panca Scott e un bilanciere EZ. Afferra il bilanciere EZ sulle impugnature interne strette (meglio se qualcuno te lo passa, oppure prendilo dal supporto davanti alla panca). I palmi sono rivolti in avanti e un po' inclinati verso l'interno per la forma del bilanciere.", "Con le braccia appoggiate al cuscinetto e il petto contro di esso, tieni il bilanciere all'altezza delle spalle. Questa è la posizione di partenza.", "Inspirando, scendi lentamente finché il braccio è disteso e il bicipite completamente allungato.", "Espirando, usa il bicipite per portare su il peso finché il bicipite è completamente contratto e il bilanciere è all'altezza delle spalle. Stringi forte il bicipite e tieni per un secondo.", "Ripeti per le ripetizioni previste."]
+},
+"Pull_Through": {
+ "cues": ["Di spalle alla carrucola bassa, corda tra le gambe.", "Porta indietro il bacino con la schiena piatta e le ginocchia morbide.", "Spingi avanti il bacino e stringi i glutei per alzarti."],
+ "mistakes": ["Tirare con le braccia.", "Incurvare la schiena."],
+ "safety": ["Tieni la schiena piatta e muoviti dalle anche."],
+ "setup": ["Allontanati abbastanza perché il cavo resti in tensione."],
+ "steps": ["Parti in piedi a circa un metro davanti a una carrucola bassa con corda o maniglia. Di spalle alla macchina, con il cavo tra le gambe e i piedi ben larghi.", "Inizia portando le mani il più indietro possibile tra le gambe, piegandoti dalle anche. Ginocchia leggermente piegate. Con le braccia tese, distendi le anche fino a stare dritto. Non tirare con le spalle: tutto il movimento deve partire dalle anche."]
+},
+"Pullups": {
+ "cues": ["Palmi in avanti, mani un po' più larghe delle spalle, parti da appeso con le braccia tese.", "Porta i gomiti giù verso le costole finché il mento supera la sbarra.", "Scendi piano finché le braccia sono tese."],
+ "mistakes": ["Scalciare o dondolare.", "Mezze ripetizioni che si fermano prima delle braccia tese.", "Alzare le spalle fino alle orecchie in alto."],
+ "safety": ["Scendi su un box invece di lasciarti cadere.", "Fermati se senti un dolore acuto a spalla o gomito."],
+ "setup": ["Non ne riesci ancora a fare una? Usa la macchina assistita o la lat machine e migliora piano piano."],
+ "steps": ["Afferra la sbarra con i palmi in avanti, con la presa scelta. Prese: per la presa larga le mani sono più larghe delle spalle; per la media sono alla larghezza delle spalle; per la stretta sono più vicine della larghezza delle spalle.", "Con le braccia tese che tengono la sbarra, porta il busto indietro di circa 30 gradi, inarca un po' la zona lombare e spingi il petto in fuori. Questa è la posizione di partenza.", "Tira su il busto finché la sbarra tocca la parte alta del petto, portando spalle e braccia in basso e indietro. Espira in questa fase. Consiglio: concentrati nello stringere i muscoli della schiena nella massima contrazione. Il busto resta fermo mentre sale e si muovono solo le braccia. Gli avambracci servono solo a tenere la sbarra.", "Dopo un secondo in contrazione, inspira e abbassa lentamente il busto fino alla posizione di partenza, con le braccia del tutto tese e i dorsali completamente allungati.", "Ripeti per le ripetizioni previste."]
+}
+}

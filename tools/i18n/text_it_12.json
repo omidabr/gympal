@@ -1,0 +1,72 @@
+{
+"Russian_Twist": {
+ "cues": ["Siediti con le ginocchia piegate e inclinati un po' indietro, schiena dritta.", "Ruota le spalle da un lato, poi dall'altro.", "Muoviti piano, ruotando dalle costole."],
+ "mistakes": ["Incurvare la schiena.", "Muovere solo le braccia.", "Andare veloce."],
+ "safety": ["Tieni i piedi a terra. Saltalo se la rotazione dà fastidio alla zona lombare; il Pallof press è una scelta più delicata."],
+ "setup": ["Tieni un disco o un manubrio leggero per renderlo più difficile."],
+ "steps": ["Sdraiati a terra con i piedi sotto qualcosa che non si muove, oppure fatteli tenere da un compagno. Ginocchia piegate.", "Solleva il busto in modo che formi una V immaginaria con le cosce. Braccia tese davanti a te, perpendicolari al busto, mani unite. Questa è la posizione di partenza.", "Espirando, ruota il busto a destra finché le braccia sono parallele al pavimento.", "Tieni la contrazione per un secondo e torna alla posizione di partenza inspirando. Ora fai lo stesso verso sinistra.", "Ripeti per le ripetizioni previste."]
+},
+"Seated_Cable_Rows": {
+ "cues": ["Seduto dritto con le ginocchia leggermente piegate, petto alto.", "Tira la maniglia verso la pancia e stringi le scapole.", "Torna piano finché le braccia sono tese, senza incurvare la schiena."],
+ "mistakes": ["Inclinarsi molto indietro per tirare il peso.", "Incurvare la schiena quando vai in avanti.", "Alzare le spalle."],
+ "safety": ["Tieni la schiena piatta e neutra, soprattutto nel punto di massimo allungamento."],
+ "setup": ["Pedana regolata in modo che le ginocchia siano leggermente piegate."],
+ "steps": ["Per questo esercizio ti serve un pulley basso con maniglia a V. Nota: la maniglia a V ti dà una presa neutra, con i palmi uno verso l'altro. Per la posizione di partenza, siediti sulla macchina e metti i piedi sulla pedana davanti, con le ginocchia leggermente piegate e non bloccate.", "Piegati in avanti mantenendo la curva naturale della schiena e afferra la maniglia a V.", "Con le braccia tese, tira indietro finché il busto forma un angolo di 90 gradi con le gambe. La schiena è leggermente inarcata e il petto in fuori. Tenendo la maniglia davanti a te dovresti sentire un buon allungamento dei dorsali. Questa è la posizione di partenza.", "Tenendo fermo il busto, tira le maniglie verso di te con le braccia vicine al corpo finché toccano la pancia. Espira mentre lo fai. In quel punto stringi forte i muscoli della schiena. Tieni la contrazione per un secondo e torna piano alla posizione iniziale inspirando.", "Ripeti per le ripetizioni previste."]
+},
+"Seated_Calf_Raise": {
+ "cues": ["Ginocchia sotto il cuscinetto, avampiedi sulla pedana.", "Abbassa i talloni fino al massimo allungamento.", "Spingi in su e fai una pausa."],
+ "mistakes": ["Rimbalzare.", "Mezza escursione."],
+ "safety": ["Vai piano in basso."],
+ "setup": ["Il cuscinetto poggia appena sopra le ginocchia."],
+ "steps": ["Siediti sulla macchina e metti le punte dei piedi sulla parte bassa della pedana, con i talloni fuori. Scegli come orientare le punte (in avanti, in dentro o in fuori).", "Metti la parte bassa delle cosce sotto il cuscinetto della leva, regolandolo in base all'altezza delle cosce. Ora appoggia le mani sul cuscinetto perché non scivoli in avanti.", "Solleva un po' la leva spingendo in su i talloni e sblocca la sicura. Questa è la posizione di partenza.", "Abbassa lentamente i talloni piegando le caviglie finché i polpacci sono completamente allungati. Inspira mentre lo fai.", "Solleva i talloni il più in alto possibile contraendo i polpacci ed espirando. Tieni la contrazione in alto per un secondo.", "Ripeti per le ripetizioni previste."]
+},
+"Seated_Dumbbell_Press": {
+ "cues": ["Seduto con la schiena appoggiata, manubri all'altezza delle spalle.", "Spingi in alto finché le braccia sono quasi tese.", "Scendi piano fino all'altezza delle spalle."],
+ "mistakes": ["Inarcare la zona lombare.", "Lasciare che i manubri vadano in avanti."],
+ "safety": ["Se la zona lombare si inarca molto, alleggerisci o usa una panca con schienale.", "Fermati se senti un pizzicore in cima alla spalla."],
+ "setup": ["Schienale quasi verticale (circa 80-90°)."],
+ "steps": ["Prendi due manubri e siediti su una panca per military press o su una panca con schienale, appoggiando i manubri in verticale sulle cosce.", "Porta su i manubri uno alla volta aiutandoti con le cosce, fino all'altezza delle spalle ai due lati.", "Ruota i polsi in modo che i palmi guardino in avanti. Questa è la posizione di partenza.", "Espirando, spingi i manubri in alto finché si toccano sopra la testa.", "Dopo un secondo di pausa, scendi lentamente alla posizione di partenza inspirando.", "Ripeti per le ripetizioni previste."]
+},
+"Seated_Leg_Curl": {
+ "cues": ["Cuscinetto appena sopra i talloni e cuscinetto delle cosce ben aderente.", "Porta i talloni indietro e in giù.", "Torna piano."],
+ "mistakes": ["Alzare il bacino dal sedile.", "Dare strappi al peso."],
+ "safety": ["Inizia leggero; i femorali possono avere crampi."],
+ "setup": ["Allinea il ginocchio con l'asse della macchina."],
+ "steps": ["Regola la leva in base alla tua altezza e siediti con la schiena contro lo schienale.", "Appoggia il retro della gamba sul cuscinetto della leva (pochi centimetri sotto il polpaccio) e blocca il cuscinetto sulle cosce, appena sopra le ginocchia. Poi afferra le maniglie laterali, punte dei piedi dritte, e controlla che le gambe siano del tutto tese davanti a te. Questa è la posizione di partenza.", "Espirando, piega le ginocchia e porta la leva il più indietro possibile verso il retro delle cosce. Tieni sempre fermo il busto. Tieni la contrazione per un secondo.", "Inspirando, torna lentamente alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Seated_One-arm_Cable_Pulley_Rows": {
+ "cues": ["Seduto di fronte alla carrucola bassa con una maniglia, petto alto.", "Tira la maniglia al lato della vita, gomito vicino al corpo.", "Lasciala tornare avanti piano con il braccio teso, senza ruotare."],
+ "mistakes": ["Ruotare il busto per tirare.", "Incurvare la schiena quando il braccio va avanti."],
+ "safety": ["Peso moderato; schiena dritta."],
+ "setup": ["Utile per pareggiare un lato più debole."],
+ "steps": ["Per la posizione di partenza, siediti sulla macchina e metti i piedi sulla pedana davanti, con le ginocchia leggermente piegate e non bloccate.", "Piegati in avanti mantenendo la curva naturale della schiena e afferra la maniglia singola con la mano sinistra, palmo in giù.", "Con il braccio teso, tira indietro finché il busto forma un angolo di 90 gradi con le gambe. Schiena leggermente inarcata e petto in fuori. Dovresti sentire un buon allungamento del dorsale. Il braccio destro può stare vicino alla vita. Questa è la posizione di partenza.", "Tenendo fermo il busto, tira la maniglia verso di te con il braccio vicino al corpo e intanto ruota il polso, così quando la mano arriva alla pancia il palmo guarda il busto. Espira mentre lo fai. In quel punto stringi forte i muscoli della schiena.", "Tieni la contrazione per un secondo e torna piano alla posizione iniziale inspirando. Consiglio: tornando indietro ruota di nuovo il polso, così il palmo torna verso il basso.", "Ripeti per le ripetizioni previste, poi fai lo stesso con la mano destra."]
+},
+"Seated_Side_Lateral_Raise": {
+ "cues": ["Seduto dritto su una panca, gomiti leggermente piegati.", "Solleva i manubri ai lati fino all'altezza delle spalle.", "Scendi piano."],
+ "mistakes": ["Dondolare con il corpo.", "Alzare le spalle."],
+ "safety": ["Usa pesi leggeri."],
+ "setup": ["Siediti vicino al bordo davanti così i pesi non toccano la panca."],
+ "steps": ["Prendi due manubri e siediti in fondo a una panca piana, piedi ben piantati a terra. Tieni i manubri con i palmi verso l'interno e le braccia tese lungo i fianchi. Questa è la posizione di partenza.", "Con il busto fermo (senza dondolare), solleva i manubri ai lati con i gomiti leggermente piegati e le mani un po' inclinate in avanti, come se versassi acqua in un bicchiere. Sali finché le braccia sono parallele al pavimento. Espira mentre lo fai e fai una pausa di un secondo in alto.", "Inspirando, riporta lentamente i manubri alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Side_Bridge": {
+ "cues": ["Avambraccio sotto la spalla, bacino sollevato così il corpo è dritto.", "Tieni le anche una sopra l'altra.", "Respira normalmente."],
+ "mistakes": ["Bacino che scende.", "Ruotare in avanti."],
+ "safety": ["Fermati quando la forma cede."],
+ "setup": ["Piedi uno sopra l'altro o uno davanti all'altro."],
+ "steps": ["Sdraiati su un fianco con il gomito sotto la spalla e le gambe una sopra l'altra.", "Solleva il bacino finché il corpo è in linea dritta dalla testa ai piedi.", "Tieni, poi scendi e cambia lato."]
+},
+"Side_Lateral_Raise": {
+ "cues": ["In piedi dritto, gomiti leggermente piegati.", "Solleva le braccia ai lati fino all'altezza delle spalle.", "Scendi piano, senza dondolare."],
+ "mistakes": ["Troppo peso e dondolio.", "Salire sopra le spalle o alzare le spalle."],
+ "safety": ["Bastano pesi leggeri; fermati se la spalla pizzica mentre sali."],
+ "setup": ["Va bene inclinarsi un po' in avanti e tenere il mignolo un po' più alto del pollice."],
+ "steps": ["Prendi due manubri e stai in piedi con il busto dritto, manubri lungo i fianchi a braccia tese e palmi rivolti verso di te. Questa è la posizione di partenza.", "Con il busto fermo (senza dondolare), solleva i manubri ai lati con i gomiti leggermente piegati e le mani un po' inclinate in avanti, come se versassi acqua in un bicchiere. Sali finché le braccia sono parallele al pavimento. Espira mentre lo fai e fai una pausa di un secondo in alto.", "Inspirando, riporta lentamente i manubri alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Side_Leg_Raises": {
+ "cues": ["Sdraiati su un fianco, anche una sopra l'altra.", "Solleva la gamba di sopra senza ruotare indietro.", "Scendi piano."],
+ "mistakes": ["Ruotare il bacino indietro.", "Dondolare la gamba."],
+ "safety": ["Movimento facile, senza rischi particolari."],
+ "setup": ["Appoggia la testa sul braccio."],
+ "steps": ["Sdraiati su un fianco con le gambe tese una sopra l'altra, testa appoggiata sul braccio di sotto.", "Tieni le anche una sopra l'altra e la punta del piede di sopra rivolta in avanti.", "Solleva la gamba di sopra in alto e un po' indietro, senza ruotare il bacino all'indietro.", "Scendi piano. Fai tutte le ripetizioni, poi cambia lato."]
+}
+}

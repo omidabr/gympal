@@ -171,7 +171,7 @@ export async function render(view, nav) {
         </div>`;
       }
       return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}" data-idx="${idx}">
-        <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${idx + 1}</span><span class="nm">${esc(x.name)}</span>${status}</button>${body}</section>`;
+        <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${idx + 1}</span><span class="nm"${data.langAttr()}>${esc(x.name)}</span>${status}</button>${body}</section>`;
     }).join('');
   }
   // ---- one-hand logging: tick, step, swipe ----
@@ -361,7 +361,7 @@ export function openPicker(d, onPick) {
   const q = wrap.querySelector('#pk-q'), list = wrap.querySelector('#pk-list');
   const paint = () => {
     const r = data.search(d, { q: q.value }).list.slice(0, 40);
-    list.innerHTML = r.map(x => `<li><button class="exrow pick" data-id="${esc(x.id)}"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" loading="lazy" width="64" height="64"><span class="t"><b>${esc(x.name)}</b><small>${esc(data.mainLine(x))}</small></span></button></li>`).join('') || '<li class="empty muted">Nothing found.</li>';
+    list.innerHTML = r.map(x => `<li><button class="exrow pick" data-id="${esc(x.id)}"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" loading="lazy" width="64" height="64"><span class="t"${data.langAttr()}><b>${esc(x.name)}</b>${data.enName(x)}<small>${esc(data.mainLine(x))}</small></span></button></li>`).join('') || '<li class="empty muted">Nothing found.</li>';
   };
   q.addEventListener('input', paint); paint();
   wrap.querySelector('.scrim').onclick = close; wrap.querySelector('#pk-close').onclick = close;

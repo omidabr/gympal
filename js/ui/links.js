@@ -2,7 +2,7 @@
 // Omid will replace this with YouTube's own "Type → Shorts" filter value later.
 export const SHORTS_FILTER = 'EgIYAQ%3D%3D';
 
-const query = x => encodeURIComponent((x.searchName || x.name || '').trim());
+const query = x => encodeURIComponent((x.searchName || x.nameEn || x.name || '').trim());   // always English: far more videos
 export const shortsUrl = x => `https://www.youtube.com/results?search_query=${query(x)}+form+%23shorts&sp=${SHORTS_FILTER}`;
 export const googleUrl = x => `https://www.google.com/search?q=${query(x)}+exercise+how+to`;
 

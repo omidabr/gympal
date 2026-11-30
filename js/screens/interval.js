@@ -71,16 +71,23 @@ const elapsed = () => ((st.pausedAt || Date.now()) - st.t0 - st.pauseAcc) / 1000
 const persist = () => db.setSetting(RUN, st).catch(() => {});
 
 /* ---------- voice ---------- */
-function say(t) {
+// t = English words, m = a move name (said in the exercise language when the phone has that voice, else in English)
+function say(t, m) {
   if (!st || !st.speech || !('speechSynthesis' in window)) return;
-  try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } catch (e) {}
+  try {
+    speechSynthesis.cancel();
+    const l = data.lang(), voice = l !== 'en' && m && data.moveName(m) !== m ? speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(l)) : null;
+    const u = new SpeechSynthesisUtterance(voice ? t : t + (m ? (t ? '. ' : '') + m : '')); u.lang = 'en'; if (u.text) speechSynthesis.speak(u);
+    if (voice) { const v = new SpeechSynthesisUtterance(data.moveName(m)); v.voice = voice; v.lang = voice.lang; speechSynthesis.speak(v); }
+  } catch (e) {}
 }
+const mvName = m => (m ? data.moveName(m) : m);
 function cueText(p) {
   const c = p.cfg || st.cfg, ty = p.ty || st.type;
-  if (p.kind === 'rest') return p.bb ? 'Rest. Next block' : p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest';
-  if (ty === 'tabata') { const m = moveAt(p, c); return p.r === c.rounds && p.s === c.sets ? 'Last round' + (m ? '. ' + m : '') : m ? (p.r === 1 && p.s === 1 ? 'Go. ' : '') + m : (p.r === 1 && p.s === 1 ? 'Go' : 'Work'); }
-  if (ty === 'emom') { const m = moveAt(p, c); return (p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r) + (m ? '. ' + m : ''); }
-  return 'Go';
+  if (p.kind === 'rest') return [p.bb ? 'Rest. Next block' : p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest'];
+  if (ty === 'tabata') { const m = moveAt(p, c); return p.r === c.rounds && p.s === c.sets ? ['Last round', m] : m ? [p.r === 1 && p.s === 1 ? 'Go' : '', m] : [p.r === 1 && p.s === 1 ? 'Go' : 'Work']; }
+  if (ty === 'emom') { const m = moveAt(p, c); return [p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r, m]; }
+  return ['Go'];
 }
 
 /* ---------- screen wake ---------- */
@@ -91,6 +98,7 @@ const onVisible = () => { if (document.visibilityState === 'visible') { tick(); 
 /* ---------- entry points ---------- */
 export async function render(view, type) {
   viewEl = view; leaveTimers();
+  await data.load().catch(() => {});   // move names in the exercise language
   const run = await db.getSetting(RUN, null);
   if (run && TYPES[run.type]) { st = run; begin(); return; }
   const pend = await db.getSetting('intervalPending', null);
@@ -328,8 +336,8 @@ function tick() {
   let idx = 0; while (idx + 1 < P.length && e >= starts[idx + 1]) idx++;
   const ph = P[idx], within = e - starts[idx], left = ph.dur == null ? null : ph.dur - within;
   if (idx !== lastIdx) {
-    if (lastIdx !== null && !st.pausedAt && within < 2) { rest.phase(); say(cueText(ph)); }
-    else if (lastIdx === null && ph.kind !== 'prep' && !st.pausedAt && within < 2) say(cueText(ph));
+    if (lastIdx !== null && !st.pausedAt && within < 2) { rest.phase(); say(...cueText(ph)); }
+    else if (lastIdx === null && ph.kind !== 'prep' && !st.pausedAt && within < 2) say(...cueText(ph));
     lastIdx = idx;
   }
   if (left != null && !st.pausedAt) {
@@ -346,11 +354,11 @@ function tick() {
   q('#i-sub').textContent = ph.kind === 'prep' ? '' : ph.bb ? blk : (blk + (ty === 'tabata' ? 'Round ' + ph.r + ' of ' + c.rounds + (c.sets > 1 ? ' · Set ' + ph.s + ' of ' + c.sets : '') : ty === 'emom' ? 'Round ' + ph.r + ' of ' + c.rounds : ty === 'fortime' && c.cap ? 'Cap ' + mmss(c.cap * 60) : '')).replace(/ · $/, '');
   q('#i-time').textContent = ph.dur == null || (st.type === 'fortime' && ph.kind !== 'prep') ? mmss(Math.floor(within)) : mmss(left);
   const nx = P[idx + 1];
-  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'tabata' ? 'Work ' + mmss(nx.dur) + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + moveAt(nx, nx.cfg || st.cfg) : '') : nx.kind === 'work' && (nx.ty || st.type) === 'emom' ? 'Round ' + nx.r + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + moveAt(nx, nx.cfg || st.cfg) : '') : TYPES[nx.ty || st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
+  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'tabata' ? 'Work ' + mmss(nx.dur) + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + mvName(moveAt(nx, nx.cfg || st.cfg)) : '') : nx.kind === 'work' && (nx.ty || st.type) === 'emom' ? 'Round ' + nx.r + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + mvName(moveAt(nx, nx.cfg || st.cfg)) : '') : TYPES[nx.ty || st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
   const listy = LISTY.includes(ty) ? (c.moves || []) : [];
-  const mvNow = moveAt(ph, c), mvNext = ph.kind === 'work' || LISTY.includes(ty) ? '' : moveAt(nx, nx && nx.cfg || st.cfg);
+  const mvNow = mvName(moveAt(ph, c)), mvNext = ph.kind === 'work' || LISTY.includes(ty) ? '' : mvName(moveAt(nx, nx && nx.cfg || st.cfg));
   q('#i-move').textContent = mvNow || (mvNext ? (ph.kind === 'prep' ? 'First: ' : 'Next: ') + mvNext : '');
-  const lst = q('#i-list'), key = listy.join('\n'); if (lst.dataset.k !== key) { lst.dataset.k = key; lst.innerHTML = listy.map(m => `<li>${esc(m)}</li>`).join(''); }
+  const lst = q('#i-list'), key = listy.join('\n'); if (lst.dataset.k !== key) { lst.dataset.k = key; lst.innerHTML = listy.map(m => `<li>${esc(mvName(m))}</li>`).join(''); }
   q('#i-note').textContent = ph.kind === 'prep' ? (st.cfg.note || '') : (c.note || '');
   const rr = q('#i-rounds'); if (rr) rr.textContent = st.count;
   const pb = q('#i-pause'); if (pb) pb.textContent = st.pausedAt ? 'Resume' : 'Pause';

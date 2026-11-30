@@ -1,0 +1,72 @@
+{
+"Flutter_Kicks": {
+ "cues": ["Sdraiati sulla schiena, mani sotto le anche, gambe tese e un po' sollevate.", "Fai piccoli calci veloci su e giù.", "Tieni la zona lombare premuta a terra."],
+ "mistakes": ["Zona lombare che si inarca.", "Calci ampi e lenti."],
+ "safety": ["Tieni le gambe più alte se la schiena si stacca da terra."],
+ "setup": ["Prova 15-20 secondi."],
+ "steps": ["Sdraiati a pancia in giù su una panca piana con le anche sul bordo, le gambe tese e le punte sollevate da terra, e le mani che tengono il bordo anteriore della panca.", "Stringi glutei e femorali e distendi le gambe finché sono all'altezza delle anche. Questa è la posizione di partenza.", "Inizia sollevando la gamba sinistra più in alto della destra.", "Poi abbassa la sinistra mentre sollevi la destra.", "Continua ad alternare così (come se battessi le gambe in acqua) fino al numero di ripetizioni previsto per ogni gamba. Muoviti sempre in modo controllato. Consiglio: respira normalmente."]
+},
+"Front_Dumbbell_Raise": {
+ "cues": ["Stai dritto, manubri davanti alle cosce.", "Solleva uno o entrambi i bracci davanti a te fino all'altezza delle spalle, gomiti morbidi.", "Scendi piano."],
+ "mistakes": ["Dondolare il corpo.", "Salire molto sopra l'altezza delle spalle."],
+ "safety": ["Pesi leggeri. Il deltoide anteriore lavora già molto in tutte le distensioni."],
+ "setup": ["Va bene anche un disco o il cavo."],
+ "steps": ["Prendi due manubri e stai con il busto dritto e i manubri davanti alle cosce, a braccia tese, palmi verso le cosce. Questa è la posizione di partenza.", "Tenendo fermo il busto (senza dondolare), solleva il manubrio sinistro in avanti con il gomito un po' piegato e il palmo sempre verso il basso. Sali finché il braccio è un po' sopra la linea parallela al pavimento. Espira in questa fase e fai una pausa di un secondo in alto. Inspira dopo la pausa.", "Ora riporta piano giù il manubrio alla posizione di partenza mentre sollevi il manubrio destro.", "Continua ad alternare così fino al numero di ripetizioni previsto per ogni braccio."]
+},
+"Goblet_Squat": {
+ "cues": ["Tieni un manubrio in verticale contro il petto, gomiti verso il basso.", "Siediti giù tra le ginocchia, petto in fuori.", "Alzati spingendo con tutto il piede."],
+ "mistakes": ["Petto che cade in avanti.", "Ginocchia che cedono verso l'interno.", "Talloni che si alzano."],
+ "safety": ["Scendi solo fin dove riesci con la schiena piatta e senza dolore alle ginocchia."],
+ "setup": ["Va bene anche un kettlebell tenuto per la maniglia."],
+ "steps": ["Stai in piedi tenendo un kettlebell leggero per i lati della maniglia, vicino al petto. Questa è la posizione di partenza.", "Scendi in squat tra le gambe finché i femorali toccano i polpacci. Tieni petto e testa alti e la schiena dritta.", "In basso fai una pausa e usa i gomiti per spingere le ginocchia in fuori. Torna alla posizione di partenza e ripeti 10-20 volte."]
+},
+"Hack_Squat": {
+ "cues": ["Schiena piatta contro lo schienale.", "Le ginocchia seguono le punte.", "In alto fermati poco prima di bloccare le ginocchia."],
+ "mistakes": ["Talloni che si alzano.", "Ginocchia che cedono verso l'interno.", "Bloccare forte le ginocchia in alto."],
+ "safety": ["Prima di aggiungere peso impara dove sono le leve di sicurezza.", "Scendi solo fin dove le ginocchia sono comode."],
+ "setup": ["Piedi più alti sulla pedana = più glutei; più bassi = più quadricipiti."],
+ "steps": ["Sali sulla pedana con schiena e spalle contro i cuscinetti, piedi circa alla larghezza delle spalle.", "Sblocca le leve di sicurezza. Piega le ginocchia e scendi finché le cosce sono circa parallele alla pedana, o fin dove sei comodo.", "Spingi con tutto il piede per risalire.", "Blocca di nuovo le leve di sicurezza prima di uscire."]
+},
+"Hammer_Curls": {
+ "cues": ["Palmi uno verso l'altro, gomiti ai fianchi.", "Porta su i manubri senza dare slancio.", "Scendi piano."],
+ "mistakes": ["Dondolare il corpo.", "Gomiti che vanno in avanti."],
+ "safety": ["Scegli un peso che controlli; lo slancio può sforzare la zona lombare."],
+ "setup": ["Stai dritto, ginocchia morbide."],
+ "steps": ["Stai in piedi con il busto dritto e un manubrio per mano a braccia tese. I gomiti sono vicini al busto.", "I palmi guardano il busto. Questa è la posizione di partenza.", "Ora, tenendo fermo il braccio, espira e porta su il peso contraendo il bicipite. Continua finché il bicipite è del tutto contratto e il manubrio è all'altezza della spalla. Tieni un attimo stringendo il bicipite. Consiglio: concentrati sul tenere fermo il gomito e muovere solo l'avambraccio.", "Dopo la breve pausa, inspira e riporta piano i manubri alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Hanging_Leg_Raise": {
+ "cues": ["Appeso a braccia tese, gambe tese.", "Solleva le gambe almeno all'altezza delle anche, arrotolando il bacino verso l'alto.", "Scendi piano senza oscillare."],
+ "mistakes": ["Oscillare per portare su le gambe.", "Piegare le ginocchia a metà."],
+ "safety": ["È difficile: prima impara bene il sollevamento delle ginocchia alla sbarra.", "Fermati se ti fa male la zona lombare."],
+ "setup": ["Una leggera piega delle ginocchia lo rende più facile."],
+ "steps": ["Appenditi a una sbarra con le braccia tese sopra di te, presa larga o media. Le gambe sono dritte verso il basso con il bacino un po' ruotato indietro. Questa è la posizione di partenza.", "Solleva le gambe finché busto e gambe formano un angolo di 90 gradi. Espira durante il movimento e tieni la contrazione per circa un secondo.", "Torna piano alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Hyperextensions_Back_Extensions": {
+ "cues": ["Anche sul cuscinetto, corpo dritto.", "Abbassa il busto e risali fino alla linea retta.", "In alto stringi i glutei."],
+ "mistakes": ["Inarcare la zona lombare oltre la linea retta.", "Risalire veloce con slancio."],
+ "safety": ["Sali solo finché il corpo è in linea retta. Inarcare troppo può sforzare la zona lombare.", "All'inizio usa il peso del corpo e carichi leggeri."],
+ "setup": ["Regola il cuscinetto in modo che sia all'altezza della piega dell'anca."],
+ "steps": ["Sdraiati a pancia in giù sulla panca per iperestensioni, con le caviglie ben bloccate sotto i cuscinetti per i piedi.", "Se possibile regola il cuscinetto superiore in modo che la parte alta delle cosce sia appoggiata sul cuscinetto largo, lasciando spazio per piegarti in vita senza ostacoli.", "Con il corpo dritto, incrocia le braccia davanti al petto o dietro la testa. Questa è la posizione di partenza. Consiglio: per più resistenza puoi tenere un disco davanti al petto sotto le braccia incrociate.", "Inizia a piegarti piano in avanti dalla vita, fin dove riesci tenendo la schiena piatta. Inspira durante questo movimento. Continua finché senti un buon allungamento nei femorali e non puoi andare oltre senza arrotondare la schiena. Consiglio: non arrotondare mai la schiena. Ognuno ha una flessibilità diversa: l'importante è andare solo fin dove la schiena resta piatta.", "Risali piano con il busto alla posizione iniziale espirando. Consiglio: non inarcare la schiena oltre la linea retta. Per proteggere la schiena non dare mai slancio con il busto.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Incline_Cable_Chest_Press": {
+ "cues": ["Scapole indietro e in basso sulla panca.", "Spingi su, sopra la parte alta del petto.", "Scendi finché le mani sono all'altezza del petto."],
+ "mistakes": ["Panca troppo inclinata (diventa una spinta per le spalle).", "Mani che si allontanano troppo in basso."],
+ "safety": ["Mettiti seduto e riaccompagna piano le maniglie verso il pacco pesi; non lasciarle andare da sdraiato."],
+ "setup": ["Panca occupata? Stai in piedi e spingi in alto e in avanti dalle carrucole basse."],
+ "steps": ["Metti una panca inclinata (circa 30°) al centro di una stazione ai cavi con entrambe le carrucole in basso.", "Sdraiati tenendo una maniglia per mano accanto alla parte alta del petto.", "Spingi su e un po' verso il centro finché le braccia sono quasi tese, poi scendi piano."]
+},
+"Incline_Dumbbell_Curl": {
+ "cues": ["Siediti appoggiato su una panca inclinata con le braccia che pendono dritte.", "Porta su senza spostare in avanti i bracci.", "Scendi piano fino all'allungamento completo."],
+ "mistakes": ["Portare i gomiti in avanti.", "Troppo peso."],
+ "safety": ["Inizia leggero. La posizione allungata in basso è impegnativa per la parte anteriore della spalla."],
+ "setup": ["Panca a circa 45-60°."],
+ "steps": ["Siediti appoggiato su una panca inclinata con un manubrio per mano a braccia tese. Tieni i gomiti vicini al busto e ruota i palmi finché guardano avanti. Questa è la posizione di partenza.", "Tenendo fermo il braccio, porta su i pesi contraendo i bicipiti mentre espiri. Si muovono solo gli avambracci. Continua finché i bicipiti sono del tutto contratti e i manubri all'altezza delle spalle. Tieni per un secondo.", "Riporta piano i manubri alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Incline_Dumbbell_Flyes": {
+ "cues": ["Panca a circa 30°, manubri sopra il petto, gomiti un po' piegati.", "Apri le braccia con un arco ampio finché senti allungare il petto.", "Riportali insieme con lo stesso arco."],
+ "mistakes": ["Usare tanto peso e trasformarlo in una spinta.", "Portare le braccia molto sotto il livello della panca."],
+ "safety": ["Usa pesi leggeri. Croci profonde e pesanti sforzano la parte anteriore della spalla."],
+ "setup": ["Siediti con i manubri sulle ginocchia e sdraiati, poi spingili su per iniziare."],
+ "steps": ["Tieni un manubrio per mano e sdraiati su una panca inclinata a non più di 30 gradi.", "Distendi le braccia sopra di te con i gomiti un po' piegati.", "Ora ruota i polsi finché i palmi guardano verso di te. Consiglio: i mignoli sono uno accanto all'altro. Questa è la posizione di partenza.", "Inspirando, abbassa piano le braccia ai lati tenendole distese e ruotando i polsi finché i palmi sono uno verso l'altro. Consiglio: alla fine del movimento le braccia sono ai lati con i palmi verso il soffitto.", "Espirando, riporta su i manubri alla posizione di partenza facendo il movimento al contrario e ruotando le mani finché i mignoli sono di nuovo vicini. Consiglio: il movimento avviene solo alla spalla e al polso; il gomito non si muove.", "Ripeti per il numero di ripetizioni previsto."]
+}
+}

@@ -1,0 +1,86 @@
+{
+"Standing_Dumbbell_Triceps_Extension": {
+ "cues": ["Gomiti in avanti e in alto, vicini alla testa.", "Si muovono solo gli avambracci.", "Scendi finché senti allungare, poi distendi del tutto."],
+ "mistakes": ["Gomiti che si aprono molto.", "Inarcare la zona lombare.", "Così pesante che si muovono le spalle."],
+ "safety": ["Tieni il manubrio ben saldo: si muove sopra la testa.", "Fermati se senti un dolore acuto a gomito o spalla; un peso più leggero o la versione al cavo possono andare meglio."],
+ "setup": ["Seduto su una panca con schienale la zona lombare resta ferma."],
+ "steps": ["Seduto o in piedi dritto, tieni un manubrio con entrambe le mani, palmi sotto il disco in alto.", "Spingilo dritto sopra la testa.", "Piega i gomiti per portare il manubrio dietro la testa, poi distendi le braccia per risalire."]
+},
+"Standing_Leg_Curl": {
+ "cues": ["In piedi di fronte alla macchina, cuscinetto appena sopra il tallone, mani sulle maniglie.", "Porta un tallone verso il gluteo.", "Scendi piano; fai tutte le ripetizioni, poi cambia gamba."],
+ "mistakes": ["Ruotare il bacino.", "Inclinarsi in avanti per barare."],
+ "safety": ["Peso moderato; fermati se ti fa male il ginocchio."],
+ "setup": ["Allinea il ginocchio con il perno."],
+ "steps": ["Regola la leva in base alla tua altezza e mettiti con il busto piegato in avanti dalla vita di circa 30-45 gradi (la posizione inclinata attiva meglio i femorali), con il cuscinetto della leva dietro la gamba destra (pochi centimetri sotto il polpaccio) e la parte davanti della gamba destra sul cuscinetto della macchina.", "Tenendo il busto piegato in avanti, controlla che la gamba sia del tutto distesa e afferra le maniglie laterali. Punta del piede dritta. Questa è la posizione di partenza.", "Espirando, piega la gamba destra il più possibile senza staccare la coscia dal cuscinetto. Nella massima contrazione tieni per un secondo.", "Inspirando, riporta la gamba alla posizione iniziale. Ripeti per le ripetizioni previste.", "Ora fai lo stesso esercizio con la gamba sinistra."]
+},
+"Standing_Low-Pulley_Deltoid_Raise": {
+ "cues": ["In piedi di fianco alla carrucola bassa, maniglia nella mano più lontana.", "Solleva il braccio di lato fino all'altezza della spalla.", "Scendi piano."],
+ "mistakes": ["Inclinarsi dall'altra parte per dare lo slancio.", "Alzare la spalla."],
+ "safety": ["Pesi leggeri."],
+ "setup": ["La maniglia parte davanti al corpo."],
+ "steps": ["Mettiti in piedi alla destra di una carrucola bassa. Con la mano sinistra passa davanti al corpo e afferra la maniglia singola con presa prona (palmo in giù). Lascia il braccio davanti a te. Con la mano destra tieniti alla macchina per avere più appoggio ed equilibrio.", "Schiena dritta e piedi alla larghezza delle spalle. Questa è la posizione di partenza.", "Espirando, porta la mano sinistra dall'altra parte del corpo e verso l'esterno fino all'altezza della spalla.", "Senti la contrazione in alto per un secondo e riporta lentamente la maniglia alla posizione di partenza inspirando.", "Ripeti per le ripetizioni previste.", "Cambia braccio e ripeti l'esercizio."]
+},
+"Standing_Military_Press": {
+ "cues": ["Stringi i glutei e tieni le costole basse.", "Spingi il bilanciere dalle clavicole dritto sopra la testa.", "Sposta la testa indietro e poi di nuovo avanti quando il bilanciere passa davanti al viso."],
+ "mistakes": ["Inclinarsi indietro per spingere.", "Spingere il bilanciere in avanti ad arco."],
+ "safety": ["Non inclinarti molto indietro: sovraccarica la zona lombare.", "Usa un rack con i fermi di sicurezza regolati così puoi lasciare il bilanciere."],
+ "setup": ["Mani appena più larghe delle spalle."],
+ "steps": ["Metti un bilanciere su un rack da squat più o meno all'altezza del petto. Scelto il peso, afferralo con presa prona (palmi in avanti), più larga delle spalle.", "Piega un po' le ginocchia e appoggia il bilanciere sulle clavicole. Sollevalo tenendolo appoggiato al petto. Fai un passo indietro e metti i piedi alla larghezza delle spalle.", "Con la presa giusta, porta il bilanciere sopra la testa distendendo le braccia. Tienilo più o meno sopra le spalle e un po' davanti alla testa. Questa è la posizione di partenza.", "Inspirando, scendi lentamente fino alle clavicole.", "Espirando, riporta il bilanciere alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Stiff-Legged_Dumbbell_Deadlift": {
+ "cues": ["Ginocchia morbide, manubri vicino alle gambe.", "Porta indietro il bacino finché senti tirare il retro delle cosce.", "Tieni la schiena piatta, poi spingi avanti il bacino per alzarti."],
+ "mistakes": ["Incurvare la zona lombare.", "Piegare molto le ginocchia (diventa uno squat).", "Lasciare che i pesi si allontanino dalle gambe."],
+ "safety": ["Smetti di scendere quando la schiena inizia a incurvarsi, non a una profondità fissa.", "Fermati se senti un dolore acuto nella zona lombare."],
+ "setup": ["Guarda un punto sul pavimento qualche passo avanti, non in alto verso lo specchio."],
+ "steps": ["Prendi due manubri e tienili lungo i fianchi a braccia tese.", "In piedi con il busto dritto, piedi alla larghezza delle spalle o più stretti. Ginocchia leggermente piegate. Questa è la posizione di partenza.", "Con le ginocchia ferme, porta i manubri sopra i piedi piegandoti dalla vita e tenendo la schiena dritta. Continua in avanti come per raccogliere qualcosa da terra, finché senti allungare i femorali. Espira mentre lo fai.", "Riporta il busto dritto distendendo anche e vita fino alla posizione di partenza. Inspira mentre lo fai.", "Ripeti per le ripetizioni previste."]
+},
+"Straight-Arm_Pulldown": {
+ "cues": ["Di fronte alla carrucola alta con barra o corda, braccia quasi tese, un po' piegato in avanti.", "Porta giù la barra ad arco fino alle cosce, gomiti quasi tesi.", "Lasciala risalire piano fino all'altezza degli occhi circa."],
+ "mistakes": ["Piegare i gomiti, così diventa un pushdown.", "Dondolare il corpo per muovere il peso."],
+ "safety": ["Peso da leggero a moderato. Fermati se le spalle pizzicano in alto."],
+ "setup": ["Vanno bene sia la corda sia la barra dritta."],
+ "steps": ["Afferra la barra larga della carrucola alta della lat machine con presa prona (palmi in giù) più larga delle spalle. Fai circa 60 cm indietro.", "Piega il busto in avanti dalla vita di circa 30 gradi, con le braccia tese davanti a te e i gomiti leggermente piegati. Se le braccia non sono tese, fai ancora un passo indietro. Quando le braccia sono tese e il busto un po' piegato, contrai i dorsali e sei pronto.", "Con le braccia tese, tira giù la barra contraendo i dorsali finché le mani sono ai lati delle cosce. Espira mentre lo fai.", "Con le braccia tese, torna alla posizione di partenza inspirando.", "Ripeti per le ripetizioni previste."]
+},
+"Superman": {
+ "cues": ["Sdraiati a pancia in giù, braccia distese in avanti.", "Solleva braccia, petto e gambe di pochi centimetri da terra.", "Tieni per 1-2 secondi, poi scendi piano."],
+ "mistakes": ["Salire il più possibile forzando la zona lombare.", "Piegare il collo per guardare in alto."],
+ "safety": ["Basta sollevarsi poco. Fermati se ti fa male la zona lombare."],
+ "setup": ["Più facile: solleva solo le braccia o solo le gambe."],
+ "steps": ["Sdraiati dritto a pancia in giù sul pavimento o su un tappetino. Braccia del tutto distese davanti a te. Questa è la posizione di partenza.", "Solleva insieme braccia, gambe e petto da terra e tieni la contrazione per 2 secondi. Consiglio: contrai la zona lombare per ottenere il massimo. Espira durante il movimento. Nota: in questa posizione dovresti sembrare Superman in volo.", "Inspirando, riporta lentamente braccia, gambe e petto alla posizione di partenza.", "Ripeti per le ripetizioni previste dal tuo programma."]
+},
+"T-Bar_Row_with_Handle": {
+ "cues": ["In piedi sopra il bilanciere, piegati in avanti dalle anche con la schiena piatta, ginocchia leggermente piegate.", "Tira la maniglia verso il petto, gomiti indietro.", "Scendi con controllo senza incurvarti."],
+ "mistakes": ["Incurvare la zona lombare.", "Raddrizzarsi di più a ogni ripetizione per tirare su il peso.", "Dischi grandi che accorciano l'escursione."],
+ "safety": ["La zona lombare ti tiene in posizione: resta leggero finché tenere la schiena piatta è facile.", "Fermati se senti un dolore acuto nella zona lombare."],
+ "setup": ["Metti l'estremità libera del bilanciere in un angolo o in un supporto landmine così non scivola.", "Dischi più piccoli permettono un'escursione più lunga."],
+ "steps": ["Metti un bilanciere in un landmine o in un angolo perché non si muova. Carica il peso adatto sulla tua estremità.", "In piedi sopra il bilanciere, metti una maniglia a V attorno al bilanciere vicino al fermo. Usando anche e gambe, alzati in piedi.", "Gambe larghe, bacino indietro e petto alto. Braccia tese. Questa è la posizione di partenza.", "Tira il peso verso la parte alta della pancia stringendo le scapole e piegando i gomiti. Non dare strappi e non barare durante il movimento.", "Dopo una breve pausa, torna alla posizione di partenza."]
+},
+"Thigh_Abductor": {
+ "cues": ["Seduto dritto, schiena contro lo schienale.", "Spingi piano le ginocchia in fuori.", "Fai una pausa, poi torna con controllo."],
+ "mistakes": ["Usare lo slancio.", "Inclinarsi in avanti."],
+ "safety": ["Non lasciare che i pesi sbattano tornando."],
+ "setup": ["Regola l'apertura di partenza in un'escursione comoda."],
+ "steps": ["Siediti sulla macchina per abduttori e scegli un peso con cui ti trovi bene. Quando le gambe sono in posizione, afferra le maniglie ai lati. Tutta la parte alta del corpo (dalla vita in su) resta ferma. Questa è la posizione di partenza.", "Espirando, spingi piano con le gambe contro la macchina per allontanarle tra loro.", "Senti la contrazione per un secondo e riporta le gambe alla posizione di partenza inspirando. Nota: tieni ferma la parte alta del corpo per evitare infortuni.", "Ripeti per le ripetizioni previste."]
+},
+"Thigh_Adductor": {
+ "cues": ["Seduto dritto, schiena contro lo schienale.", "Stringi piano le gambe tra loro.", "Torna con controllo."],
+ "mistakes": ["Usare lo slancio.", "Partire da un'apertura troppo larga."],
+ "safety": ["Inizia con un'escursione stretta se senti tirare all'inguine. Non forzare mai una partenza troppo larga."],
+ "setup": ["Regola l'apertura di partenza."],
+ "steps": ["Siediti sulla macchina per adduttori e scegli un peso con cui ti trovi bene. Quando le gambe sono ben appoggiate sui cuscinetti, afferra le maniglie ai lati. Tutta la parte alta del corpo (dalla vita in su) resta ferma. Questa è la posizione di partenza.", "Espirando, spingi piano con le gambe contro la macchina per avvicinarle tra loro.", "Senti la contrazione per un secondo e riporta le gambe alla posizione di partenza inspirando. Nota: tieni ferma la parte alta del corpo ed evita movimenti bruschi per evitare infortuni.", "Ripeti per le ripetizioni previste."]
+},
+"Trap_Bar_Deadlift": {
+ "cues": ["In piedi al centro del bilanciere, piedi circa alla larghezza delle anche, maniglie accanto ai piedi.", "Bacino indietro, ginocchia piegate, petto alto; afferra le maniglie e contrai la pancia.", "Spingi via il pavimento e alzati dritto, poi scendi allo stesso modo."],
+ "mistakes": ["Incurvare la zona lombare.", "Non stare al centro, così il bilanciere si inclina.", "Tirare su il peso con uno strappo."],
+ "safety": ["Più facile per la zona lombare dello stacco con bilanciere dritto, ma aumenta comunque piano.", "Appoggia il bilanciere con controllo; non lasciarlo cadere."],
+ "setup": ["Se il bilanciere ha maniglie alte e basse, per iniziare sono più facili quelle alte.", "Chiedi allo staff quanto pesa il trap bar e scrivilo nella tua nota."],
+ "steps": ["Per questo esercizio carica un trap bar (detto anche hex bar) con il peso adatto, appoggiato a terra. Mettiti al centro e afferra entrambe le maniglie.", "Abbassa il bacino, guarda avanti e tieni il petto alto.", "Inizia spingendo con i talloni e distendendo anche e ginocchia. Non incurvare mai la schiena.", "Alla fine del movimento, riporta il peso a terra con controllo."]
+},
+"Tricep_Dumbbell_Kickback": {
+ "cues": ["Piegati in avanti dalle anche con la schiena piatta, una mano sulla panca se vuoi.", "Braccio vicino al fianco e parallelo al pavimento.", "Distendi il braccio indietro, fai una pausa, poi piegalo piano."],
+ "mistakes": ["Braccio che scende.", "Dondolare il peso."],
+ "safety": ["Peso leggero; appoggiati a una panca per proteggere la zona lombare."],
+ "setup": ["Va bene anche un cavo con cavigliera o senza maniglia."],
+ "steps": ["Parti con un manubrio per mano e i palmi verso il busto. Schiena dritta, ginocchia leggermente piegate, piegati in avanti dalla vita. Il busto è quasi parallelo al pavimento. Tieni la testa alta. Braccia vicine al busto e parallele al pavimento. Gli avambracci puntano verso il pavimento mentre tieni i pesi. Tra avambraccio e braccio c'è un angolo di 90 gradi. Questa è la posizione di partenza.", "Ora, con le braccia ferme, espira e usa i tricipiti per sollevare i pesi finché il braccio è del tutto disteso. Concentrati sul movimento dell'avambraccio.", "Dopo una breve pausa in contrazione, inspira e riporta lentamente i manubri alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+}
+}

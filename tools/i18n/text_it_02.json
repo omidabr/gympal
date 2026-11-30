@@ -1,0 +1,72 @@
+{
+"Barbell_Hip_Thrust": {
+ "cues": ["Parte alta della schiena sulla panca, piedi a terra, bilanciere sopra le anche (usa un cuscinetto).", "Spingi su le anche finché il corpo è in linea retta.", "Stringi i glutei e scendi controllato."],
+ "mistakes": ["Inarcare troppo la zona lombare in alto.", "Spingere sulle punte dei piedi."],
+ "safety": ["Metti un cuscinetto o un asciugamano sotto il bilanciere.", "Non salire oltre la linea retta."],
+ "setup": ["Il bordo della panca è sotto le scapole."],
+ "steps": ["Siediti a terra con una panca subito dietro di te e un bilanciere carico sopra le gambe. Un bilanciere spesso o un cuscinetto sul bilanciere riduce molto il fastidio di questo esercizio.", "Fai rotolare il bilanciere finché è proprio sopra le anche e appoggiati alla panca con le scapole vicino al bordo.", "Inizia il movimento spingendo con i piedi e portando le anche verso l'alto sotto il bilanciere. Il peso è sostenuto da scapole e piedi. Sali il più possibile, poi torna indietro alla posizione di partenza."]
+},
+"Barbell_Incline_Bench_Press_-_Medium_Grip": {
+ "cues": ["Panca a circa 30°, scapole strette indietro.", "Porta il bilanciere alla parte alta del petto, gomiti a 45-60° dal corpo.", "Spingi su senza inarcare la zona lombare."],
+ "mistakes": ["Far rimbalzare il bilanciere sul petto.", "Panca troppo inclinata."],
+ "safety": ["Per le serie pesanti usa i fermi di sicurezza o un compagno."],
+ "setup": ["Controlla che i ganci siano a un'altezza da cui stacchi il bilanciere senza allungarti troppo."],
+ "steps": ["Sdraiati su una panca inclinata. Con una presa media (le braccia formano un angolo di 90 gradi a metà movimento), stacca il bilanciere e tienilo dritto sopra di te a braccia tese. Questa è la posizione di partenza.", "Inspirando, scendi piano finché senti il bilanciere sulla parte alta del petto.", "Dopo una pausa di un secondo, riporta su il bilanciere espirando e spingendo con i pettorali. In alto distendi le braccia, stringi il petto per un secondo e poi ricomincia a scendere piano. Consiglio: la discesa dovrebbe durare almeno il doppio della salita.", "Ripeti per il numero di ripetizioni previsto.", "Alla fine, rimetti il bilanciere sul supporto."]
+},
+"Barbell_Shrug": {
+ "cues": ["Tieni il bilanciere davanti alle cosce, mani appena fuori dalle gambe.", "Solleva le spalle dritte verso le orecchie.", "Pausa, poi scendi piano."],
+ "mistakes": ["Ruotare le spalle.", "Piegarsi indietro.", "Dare lo slancio con le gambe."],
+ "safety": ["Con carichi pesanti prendi il bilanciere da un supporto all'altezza delle cosce, invece di sollevarlo da terra."],
+ "setup": ["Le fasce (straps) aiutano se la presa cede prima."],
+ "steps": ["Stai dritto con i piedi alla larghezza delle spalle e tieni il bilanciere con due mani davanti a te, palmi verso le cosce. Consiglio: le mani sono un po' più larghe delle spalle. Per una presa migliore puoi usare le fasce. Questa è la posizione di partenza.", "Solleva le spalle più che puoi espirando e tieni la contrazione per un secondo. Consiglio: non tirare su il bilanciere con i bicipiti.", "Torna piano alla posizione di partenza inspirando.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Barbell_Squat": {
+ "cues": ["Bilanciere sulla parte alta della schiena; contrai la pancia come se stessi per ricevere un pugno.", "Siediti giù e indietro tra le anche, fino a una profondità comoda.", "Alzati spingendo con tutto il piede."],
+ "mistakes": ["Ginocchia che cedono verso l'interno.", "Petto che cade e schiena che si arrotonda.", "Talloni che si alzano."],
+ "safety": ["Usa un rack con i fermi di sicurezza o i perni regolati in basso.", "Non scendere fino al punto in cui la zona lombare si arrotonda o le ginocchia fanno male.", "Imparalo prima con il bilanciere vuoto."],
+ "setup": ["Piedi circa alla larghezza delle spalle, punte un po' in fuori."],
+ "steps": ["Per sicurezza è meglio fare questo esercizio dentro un rack. Prima metti il bilanciere sul supporto appena sotto l'altezza delle spalle. Quando l'altezza è giusta e il bilanciere è carico, entra sotto e appoggialo sulla parte posteriore delle spalle (poco sotto il collo).", "Afferra il bilanciere con le due mani ai lati e staccalo dal supporto spingendo con le gambe e raddrizzando il busto nello stesso momento.", "Allontanati dal rack e metti i piedi alla larghezza delle spalle, punte un po' in fuori. Tieni sempre la testa alta e la schiena dritta. Questa è la posizione di partenza. (Qui si descrive questa posizione media dei piedi, adatta allo sviluppo generale; esistono anche altre posizioni.)", "Scendi piano piegando ginocchia e anche, con la postura dritta e la testa alta. Continua finché l'angolo tra coscia e polpaccio è un po' meno di 90 gradi. Inspira in questa fase. Consiglio: il testo originale dice che le ginocchia non devono superare le punte dei piedi; per la maggior parte delle persone è normale che vadano un po' più avanti, purché i talloni restino a terra e non ci sia dolore.", "Risali espirando, spingendo il pavimento con i talloni e distendendo le gambe fino alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Bench_Dips": {
+ "cues": ["Mani sul bordo di una panca dietro di te, dita in avanti.", "Piega i gomiti per abbassare il bacino, con la schiena vicina alla panca.", "Spingi di nuovo su fino a braccia tese."],
+ "mistakes": ["Scendere troppo.", "Gomiti aperti ai lati.", "Bacino lontano dalla panca."],
+ "safety": ["Questa posizione può affaticare la parte anteriore della spalla. Fermati quando il gomito è piegato a 90°, o prima se senti le spalle bloccate."],
+ "setup": ["Ginocchia piegate = più facile; gambe tese = più difficile."],
+ "steps": ["Ti serve una panca dietro la schiena. Di spalle alla panca, afferra il bordo con le mani alla larghezza delle spalle e le braccia tese. Le gambe sono distese in avanti e il corpo è piegato in vita. Questa è la posizione di partenza.", "Inspirando, scendi piano piegando i gomiti finché l'angolo tra braccio e avambraccio è un po' meno di 90 gradi. Consiglio: tieni i gomiti più vicini possibile per tutto il movimento. Gli avambracci puntano sempre in basso.", "Usando i tricipiti, risali alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Bent-Arm_Dumbbell_Pullover": {
+ "cues": ["Sdraiati su una panca tenendo un manubrio sopra il petto con due mani.", "Gomiti un po' piegati, porta il peso indietro sopra la testa.", "Riportalo sopra il petto con pettorali e dorsali, non solo con le braccia."],
+ "mistakes": ["Usare troppo peso.", "Inarcare la schiena staccandola dalla panca.", "Piegare e distendere i gomiti come in un'estensione per tricipiti."],
+ "safety": ["Usa un peso leggero e tienilo saldo con due mani: passa sopra il tuo viso. Fermati se in basso senti le spalle bloccate."],
+ "setup": ["Tieni il manubrio con i palmi sotto il disco superiore."],
+ "steps": ["Metti un manubrio in piedi su una panca piana.", "Assicurati che il manubrio resti fermo sulla panca, poi sdraiati di traverso (a croce) con solo le spalle appoggiate. Il bacino è più in basso della panca, le ginocchia piegate e i piedi ben a terra. Anche la testa è fuori dalla panca.", "Afferra il manubrio con due mani e tienilo dritto sopra il petto con le braccia un po' piegate. I palmi spingono contro la parte interna di un disco. Questa è la posizione di partenza. Attenzione: controlla sempre che il manubrio sia sicuro. Un manubrio con dischi allentati può aprirsi e caderti sul viso.", "Tenendo le braccia ferme in questa posizione piegata, porta il peso piano indietro con un arco dietro la testa inspirando, finché senti il petto allungarsi.", "Poi riporta il manubrio alla posizione di partenza seguendo lo stesso arco ed espira.", "Tieni il peso nella posizione iniziale per un secondo e ripeti per il numero di ripetizioni previsto."]
+},
+"Bent_Over_Barbell_Row": {
+ "cues": ["Piegati dalle anche a circa 45°, schiena piatta.", "Tira il bilanciere verso le costole basse, gomiti indietro.", "Scendi controllato senza arrotondare."],
+ "mistakes": ["Arrotondare la zona lombare.", "Raddrizzarsi a ogni ripetizione per tirare su il peso.", "Usare troppo peso."],
+ "safety": ["Questo esercizio carica molto la zona lombare. Usa poco peso finché non riesci a tenere la schiena piatta in ogni ripetizione.", "Fermati se senti un dolore acuto nella zona lombare."],
+ "setup": ["Ginocchia leggermente piegate."],
+ "steps": ["Tieni il bilanciere con i palmi verso il basso, piega un po' le ginocchia e porta il busto in avanti piegandoti in vita, schiena dritta, finché è quasi parallelo al pavimento. Consiglio: tieni la testa alta. Il bilanciere pende davanti a te con le braccia perpendicolari al pavimento. Questa è la posizione di partenza.", "Tenendo fermo il busto, espira e tira il bilanciere verso di te. Tieni i gomiti vicini al corpo; gli avambracci servono solo a tenere il peso. In alto stringi i muscoli della schiena e fai una breve pausa.", "Poi inspira e riporta piano il bilanciere alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": {
+ "cues": ["Appoggia la fronte su una panca e piegati in avanti con la schiena piatta.", "Apri i manubri leggeri ai lati con i gomiti morbidi.", "Scendi piano."],
+ "mistakes": ["Troppo peso, così la schiena oscilla.", "Alzare le spalle."],
+ "safety": ["Solo pesi leggeri."],
+ "setup": ["Se c'è una panca inclinata, usala come appoggio."],
+ "steps": ["Stai dritto con un manubrio in ogni mano e una panca inclinata davanti a te.", "Tenendo la schiena dritta con la sua curva naturale, piegati in avanti finché la fronte tocca la panca. Lascia pendere le braccia davanti a te, perpendicolari al pavimento, palmi uno verso l'altro e busto parallelo al pavimento. Questa è la posizione di partenza.", "Busto fermo, braccia quasi tese con i gomiti un po' piegati: solleva i manubri di lato finché le braccia sono parallele al pavimento. Espira mentre sollevi. Attenzione: non far oscillare il busto e non portare le braccia indietro: vanno di lato.", "Dopo un secondo di contrazione in alto, riporta piano i manubri alla posizione di partenza.", "Ripeti per il numero di ripetizioni previsto."]
+},
+"Bicycling_Stationary": {
+ "cues": ["Altezza del sellino: ginocchio un po' piegato quando il pedale è in basso.", "Stai seduto dritto, mani leggere sul manubrio.", "Pedala in cerchi fluidi; aumenta la resistenza poco alla volta."],
+ "mistakes": ["Sellino troppo basso (ginocchia troppo piegate) o troppo alto (il bacino oscilla).", "Stringere forte il manubrio.", "Resistenza così alta da rimbalzare o fare troppa fatica."],
+ "safety": ["Fermati se senti un dolore acuto al ginocchio o un capogiro.", "Controlla che i piedi siano fissati con le cinghie o ben appoggiati sui pedali."],
+ "setup": ["Regola il sellino prima di iniziare; se hai dubbi chiedi allo staff.", "Inizio facile: 5 minuti con resistenza leggera."],
+ "steps": ["Siediti sulla cyclette e regola il sellino alla tua altezza.", "Scegli l'opzione che vuoi dal menu. Forse devi iniziare a pedalare per accenderla. Puoi usare la modalità manuale o scegliere un programma. Di solito puoi inserire età e peso per stimare le calorie consumate. Puoi cambiare la resistenza durante l'allenamento. Le maniglie possono misurare il battito cardiaco per aiutarti a restare a un'intensità adatta."]
+},
+"Bodyweight_Squat": {
+ "cues": ["Piedi circa alla larghezza delle spalle, punte un po' in fuori.", "Siediti giù e indietro, con le ginocchia che seguono le punte.", "Alzati spingendo con tutto il piede."],
+ "mistakes": ["Ginocchia che cedono verso l'interno.", "Talloni che si alzano.", "Schiena che si arrotonda in basso."],
+ "safety": ["Scendi solo fin dove riesci con i talloni a terra e senza dolore alle ginocchia. Fare lo squat fino a una panca aiuta."],
+ "setup": ["Braccia in avanti per l'equilibrio."],
+ "steps": ["Stai in piedi con i piedi alla larghezza delle spalle. Puoi mettere le mani dietro la testa. Questa è la posizione di partenza.", "Inizia piegando ginocchia e anche e portando il bacino indietro.", "Se riesci scendi fino in fondo, poi inverti subito il movimento e torna alla posizione di partenza. Durante lo squat tieni testa e petto alti e spingi le ginocchia verso l'esterno."]
+}
+}

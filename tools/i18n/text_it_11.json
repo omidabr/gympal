@@ -1,0 +1,72 @@
+{
+"Pushups": {
+ "cues": ["Mani un po' più larghe delle spalle, corpo in una linea dritta dalla testa ai talloni.", "Abbassa il petto fino a poco sopra il pavimento, gomiti a circa 45° dal corpo.", "Spingi via il pavimento finché le braccia sono tese."],
+ "mistakes": ["Bacino che cede o che resta alto.", "Gomiti aperti del tutto ai lati.", "Scendere solo a metà."],
+ "safety": ["Polsi doloranti: scaldali, oppure tieni le impugnature dei manubri così i polsi restano dritti.", "Troppo difficile? Fai la versione sulle ginocchia o con le mani rialzate finché riesci a fare 8-10 ripetizioni fatte bene."],
+ "setup": ["Stringi glutei e pancia per tenere il corpo dritto."],
+ "steps": ["Mettiti a pancia in giù sul pavimento e appoggia le mani un po' più larghe delle spalle, tenendo il busto sollevato con le braccia tese.", "Poi, inspirando, scendi finché il petto quasi tocca il pavimento.", "Ora espira e spingi il busto di nuovo su fino alla posizione di partenza, contraendo il petto.", "Dopo una breve pausa in alto puoi scendere di nuovo, per tutte le ripetizioni necessarie."]
+},
+"Recumbent_Bike": {
+ "cues": ["Schiena contro lo schienale, ginocchio leggermente piegato quando il pedale è nel punto più lontano.", "Pedala con cerchi fluidi.", "Aumenta la resistenza poco alla volta."],
+ "mistakes": ["Sedile troppo vicino o troppo lontano.", "Resistenza così alta da fare fatica a spingere."],
+ "safety": ["Fermati se senti un dolore acuto al ginocchio o un capogiro."],
+ "setup": ["Regola il sedile in modo che le gambe siano quasi tese nel punto più lontano."],
+ "steps": ["Siediti sulla bici e regola il sedile in base alla tua altezza.", "Scegli l'opzione desiderata dal menu. Potrebbe servire pedalare per accenderla. Puoi usare la modalità manuale o scegliere un programma. Di solito puoi inserire età e peso per stimare le calorie bruciate. La resistenza si può cambiare durante l'allenamento. Le maniglie servono a controllare la frequenza cardiaca per restare a un'intensità adatta.", "La cyclette reclinata è comoda, fa bene al cuore e ha meno impatto di altre attività. Una persona di 68 kg brucia circa 230 calorie pedalando a ritmo moderato per 30 minuti, contro 450 o più correndo."]
+},
+"Reverse_Barbell_Curl": {
+ "cues": ["Tieni il bilanciere con i palmi in giù, mani alla larghezza delle spalle.", "Piega e sali, gomiti ai fianchi e polsi dritti.", "Scendi piano."],
+ "mistakes": ["Polsi che si piegano all'indietro.", "Dondolare."],
+ "safety": ["Usa un peso leggero: questa presa è più debole del curl normale."],
+ "setup": ["Il bilanciere EZ è più comodo per i polsi."],
+ "steps": ["In piedi con il busto dritto, tieni un bilanciere alla larghezza delle spalle, gomiti vicino al busto. Palmi in giù (presa prona). Questa è la posizione di partenza.", "Tenendo ferme le braccia, porta su il peso contraendo i bicipiti ed espirando. Si muovono solo gli avambracci. Continua finché i bicipiti sono completamente contratti e il bilanciere è all'altezza delle spalle. Tieni la contrazione per un secondo stringendo il muscolo.", "Inspirando, riporta lentamente il bilanciere alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Reverse_Crunch": {
+ "cues": ["Sdraiati sulla schiena, ginocchia piegate.", "Solleva il bacino da terra, ginocchia verso il petto.", "Scendi piano."],
+ "mistakes": ["Dondolare le gambe.", "Usare lo slancio."],
+ "safety": ["Muoviti lentamente."],
+ "setup": ["Mani ai fianchi o sotto il bacino."],
+ "steps": ["Sdraiati sul pavimento con le gambe tese e le braccia lungo i fianchi, palmi a terra. Le braccia restano ferme per tutto l'esercizio.", "Solleva le gambe in modo che le cosce siano perpendicolari al pavimento e i piedi uniti e paralleli al pavimento. Questa è la posizione di partenza.", "Inspirando, porta le gambe verso il busto arrotolando il bacino all'indietro e sollevando le anche da terra. Alla fine del movimento le ginocchia toccano il petto.", "Tieni la contrazione per un secondo e riporta le gambe alla posizione di partenza espirando.", "Ripeti per le ripetizioni previste."]
+},
+"Reverse_Flyes": {
+ "cues": ["Piegati in avanti dalle anche con la schiena piatta, manubri leggeri sotto le spalle.", "Apri le braccia ai lati con i gomiti morbidi.", "Scendi piano."],
+ "mistakes": ["Raddrizzarsi mentre sali.", "Troppo peso, così il corpo dondola."],
+ "safety": ["La zona lombare tiene la posizione piegata: se si stanca, usa la versione con la testa appoggiata alla panca."],
+ "setup": ["Si può fare anche seduto, piegato sulle ginocchia."],
+ "steps": ["Per iniziare, sdraiati a pancia in giù su una panca inclinata, con petto e pancia appoggiati. Tieni un manubrio per mano, palmi uno verso l'altro (presa neutra).", "Distendi le braccia davanti a te, perpendicolari all'inclinazione della panca. Le gambe restano ferme spingendo con l'avampiede. Questa è la posizione di partenza.", "Mantenendo i gomiti leggermente piegati, porta i pesi verso l'esterno (ai lati) con un arco, espirando. Consiglio: cerca di stringere le scapole tra loro per ottenere il massimo da questo esercizio.", "Solleva le braccia finché sono parallele al pavimento.", "Senti la contrazione e riporta lentamente i pesi alla posizione di partenza inspirando.", "Ripeti per le ripetizioni previste."]
+},
+"Reverse_Machine_Flyes": {
+ "cues": ["Seduto di fronte allo schienale, maniglie all'altezza delle spalle.", "Porta le braccia indietro e in fuori con i gomiti morbidi.", "Torna piano."],
+ "mistakes": ["Alzare le spalle.", "Inclinarsi indietro per tirare."],
+ "safety": ["Regola le maniglie in modo che la partenza non allunghi troppo la spalla."],
+ "setup": ["In molte pectoral machine i bracci girano per questo esercizio; se non sei sicuro chiedi allo staff."],
+ "steps": ["Regola le maniglie tutte indietro. Scegli il peso adatto e regola l'altezza del sedile in modo che le maniglie siano all'altezza delle spalle. Afferra le maniglie con le mani rivolte verso l'interno. Questa è la posizione di partenza.", "Con un movimento a semicerchio, porta le mani ai lati e indietro, contraendo i deltoidi posteriori.", "Tieni le braccia leggermente piegate per tutto il movimento: tutto avviene all'articolazione della spalla.", "Fai una pausa nel punto più indietro e riporta lentamente il peso alla posizione di partenza."]
+},
+"Romanian_Deadlift": {
+ "cues": ["Ginocchia morbide, bilanciere vicino alle gambe.", "Porta indietro il bacino finché senti tirare il retro delle cosce.", "Tieni la schiena piatta, poi spingi avanti il bacino per alzarti."],
+ "mistakes": ["Incurvare la zona lombare.", "Bilanciere che si allontana dalle gambe.", "Piegare molto le ginocchia."],
+ "safety": ["Inizia leggero. Smetti di scendere quando la schiena inizia a incurvarsi.", "Fermati se senti un dolore acuto nella zona lombare."],
+ "setup": ["Mani appena fuori dalle cosce."],
+ "steps": ["Metti un bilanciere a terra davanti a te e afferralo con presa prona (palmi in giù), un po' più larga delle spalle. Consiglio: a seconda del peso, potrebbero servirti delle fasce per i polsi e una pedana rialzata per avere più escursione.", "Piega leggermente le ginocchia, tibie verticali, bacino indietro e schiena dritta. Questa è la posizione di partenza.", "Con schiena e braccia sempre del tutto dritte, usa le anche per sollevare il bilanciere espirando. Consiglio: il movimento non deve essere veloce, ma costante e controllato.", "Quando sei in piedi del tutto dritto, abbassa il bilanciere portando indietro il bacino e piegando solo un po' le ginocchia, non come nello squat. Consiglio: fai un respiro profondo all'inizio e tieni il petto alto. Trattieni il fiato mentre scendi ed espira alla fine del movimento.", "Ripeti per le ripetizioni previste."]
+},
+"Rope_Jumping": {
+ "cues": ["Saltelli piccoli, alti quanto basta per far passare la corda.", "Fai girare la corda con i polsi, gomiti vicino ai fianchi.", "Atterra morbido sugli avampiedi."],
+ "mistakes": ["Saltare troppo in alto.", "Grandi cerchi con le braccia.", "Atterrare a piedi piatti e gambe rigide."],
+ "safety": ["Usa un pavimento piatto e non scivoloso.", "Polpacci e tibie si indolenziscono presto: inizia con round brevi (30 secondi) e riposa."],
+ "setup": ["Lunghezza della corda: in piedi sul centro, le impugnature arrivano più o meno alle ascelle."],
+ "steps": ["Tieni un'estremità della corda in ogni mano. Metti la corda a terra dietro di te. Alza le braccia e fai passare la corda sopra la testa portandola davanti. Quando tocca terra, saltaci sopra. Trova un ritmo che riesci a mantenere. Puoi variare velocità e tecniche.", "Saltare la corda è divertente, mette alla prova la coordinazione e richiede molta energia. Una persona di 68 kg brucia circa 350 calorie saltando la corda per 30 minuti, contro oltre 450 correndo."]
+},
+"Rowing_Stationary": {
+ "cues": ["Prima spingi con le gambe, poi inclinati un po' indietro, poi tira la maniglia verso la pancia.", "Torna nell'ordine inverso: braccia, poi busto, poi ginocchia.", "Schiena dritta, petto alto."],
+ "mistakes": ["Tirare prima con le braccia.", "Incurvare la schiena.", "Inclinarsi molto indietro alla fine."],
+ "safety": ["Se ti fa male la zona lombare, fermati e chiedi allo staff di controllare la tecnica.", "Allaccia bene i piedi con le cinghie."],
+ "setup": ["Usa una resistenza bassa (il damper): qui \"più duro\" non vuol dire \"meglio\".", "Prova prima 3-5 minuti facili."],
+ "steps": ["Siediti sul vogatore. Assicurati che i talloni poggino comodi in fondo alle pedane e che le cinghie siano allacciate. Se c'è, scegli il programma che vuoi. Siediti dritto e piegati in avanti dalle anche.", "Il vogatore ha tre fasi. La prima è quando scivoli in avanti. Ginocchia piegate e vicine al petto. Il busto è un po' inclinato in avanti ma con una buona postura. Poi spingi sulle pedane e distendi le gambe portando le mani alla parte alta della pancia, stringendo le spalle indietro. Per non sforzare la schiena, usa soprattutto i muscoli di gambe e anche.", "La fase di ritorno consiste nel distendere le braccia, piegare le ginocchia e portare di nuovo il corpo in avanti, tornando alla prima fase."]
+},
+"Running_Treadmill": {
+ "cues": ["Corri alto, con una leggera inclinazione dalle caviglie, non dalla vita.", "Passi rapidi e leggeri che atterrano sotto il corpo.", "Respira con un ritmo regolare; braccia rilassate."],
+ "mistakes": ["Tenersi ai corrimano.", "Passi troppo lunghi (atterrare con la gamba tesa molto avanti).", "Passare subito a velocità alta senza riscaldamento."],
+ "safety": ["Se il tapis roulant ha la chiave di sicurezza, agganciala ai vestiti così il nastro si ferma se cadi.", "Avvia il nastro piano con i piedi sui bordi laterali, poi sali. Rallenta prima di scendere.", "Fermati e riposa se hai un capogiro, dolore al petto o non riesci a respirare bene.", "Aumenta velocità e tempo piano piano nel corso delle settimane. Tibie o ginocchia doloranti vogliono dire che hai esagerato."],
+ "setup": ["Scaldati con 3-5 minuti di camminata o corsa leggera.", "Un tapis roulant all'1% di pendenza è il più simile alla corsa all'aperto."],
+ "steps": ["Sali sul tapis roulant e scegli l'opzione desiderata dal menu. Quasi tutti hanno una modalità manuale, oppure puoi scegliere un programma. Di solito puoi inserire età e peso per stimare le calorie bruciate. Puoi cambiare la pendenza per variare l'intensità.", "Il tapis roulant è comodo, fa bene al cuore e di solito ha meno impatto della corsa all'aperto. Una persona di 68 kg brucia oltre 450 calorie correndo a circa 13 km/h per 30 minuti. Mantieni una buona postura mentre corri e tieniti alle maniglie solo quando serve, per esempio quando scendi o controlli la frequenza cardiaca."]
+}
+}

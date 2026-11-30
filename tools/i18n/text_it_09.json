@@ -1,0 +1,72 @@
+{
+"Low_Cable_Crossover": {
+ "cues": ["Carrucole in basso, un passo avanti, gomiti leggermente piegati.", "Porta le mani in alto e verso il centro fino a circa l'altezza del mento.", "Scendi piano seguendo lo stesso arco."],
+ "mistakes": ["Sollevare con le spalle (alzarle verso le orecchie).", "Piegare di più i gomiti mentre sali."],
+ "safety": ["Usa un peso leggero: la parte anteriore della spalla lavora molto."],
+ "setup": ["Palmi in su o rivolti l'uno verso l'altro, come ti trovi meglio."],
+ "steps": ["Per la posizione di partenza, metti le carrucole in basso, scegli il peso e prendi una maniglia per mano.", "Fai un passo avanti per mettere in tensione i cavi. Palmi in avanti, mani sotto la vita e braccia tese. Questa è la posizione di partenza.", "Con le braccia leggermente piegate, porta le mani verso l'alto e verso il centro del corpo. Le mani si incontrano davanti al petto, palmi in su.", "Dopo una breve pausa, riporta le braccia alla posizione di partenza."]
+},
+"Lying_Dumbbell_Tricep_Extension": {
+ "cues": ["Le braccia restano ferme, verso l'alto o un po' all'indietro.", "Scendi ai lati della testa, non sulla faccia.", "In alto distendi completamente le braccia."],
+ "mistakes": ["Gomiti che si aprono verso l'esterno.", "Muovere le braccia, così lavorano le spalle.", "Scendere troppo veloce."],
+ "safety": ["Usa un peso che controlli facilmente: si muove vicino alla testa.", "Dolore al gomito: alleggerisci o passa ai pushdown al cavo."],
+ "setup": ["Siediti con i manubri sulle ginocchia, poi sdraiati e spingili in alto per partire."],
+ "steps": ["Sdraiati su una panca piana con un manubrio per mano sopra il petto, palmi uno verso l'altro.", "Tieni ferme le braccia e piega i gomiti per portare i manubri accanto alla testa.", "Distendi le braccia per risalire."]
+},
+"Lying_Leg_Curls": {
+ "cues": ["Sdraiati a pancia in giù, cuscinetto appena sopra i talloni e ginocchia appena fuori dal bordo.", "Porta i talloni verso i glutei.", "Scendi piano finché le gambe sono quasi tese."],
+ "mistakes": ["Anche che si alzano dal cuscinetto.", "Sollevare il peso con lo slancio."],
+ "safety": ["I crampi ai femorali sono comuni: alleggerisci e allunga con dolcezza."],
+ "setup": ["Allinea le ginocchia con il perno della macchina."],
+ "steps": ["Regola la leva della macchina in base alla tua altezza e sdraiati a pancia in giù sulla leg curl, con il cuscinetto della leva dietro le gambe (pochi centimetri sotto i polpacci). Consiglio: se puoi, usa una leg curl inclinata invece che piana, perché la posizione inclinata attiva meglio i femorali.", "Tieni il busto piatto sulla panca, gambe ben distese, e afferra le maniglie laterali. Punte dei piedi dritte. Questa è la posizione di partenza.", "Espirando, piega le gambe il più possibile senza staccare le cosce dal cuscinetto. Nella massima contrazione tieni per un secondo.", "Inspirando, riporta le gambe alla posizione iniziale. Ripeti per le ripetizioni previste."]
+},
+"Lying_T-Bar_Row": {
+ "cues": ["Sdraiati a pancia in giù sul cuscinetto, petto appoggiato, e afferra le maniglie.", "Tira le maniglie finché i gomiti superano il corpo.", "Scendi con controllo fino a braccia tese."],
+ "mistakes": ["Staccare il petto dal cuscinetto per dare lo strappo.", "Mezze ripetizioni corte."],
+ "safety": ["Più facile per la zona lombare del rematore a busto flesso, perché il cuscinetto ti sostiene."],
+ "setup": ["Sali sulla pedana e appoggia la parte alta del petto in cima al cuscinetto."],
+ "steps": ["Carica la macchina T-bar con il peso scelto e regola l'altezza della pedana in modo che la parte alta del petto sia in cima al cuscinetto. Consiglio: in alcune macchine basta salire sul gradino giusto per avere il petto all'altezza del bordo del cuscinetto.", "Sdraiati a pancia in giù sul cuscinetto e afferra le maniglie. Puoi tenere i palmi in giù, in su o uno verso l'altro, a seconda della parte della schiena che vuoi far lavorare di più.", "Solleva la barra dal supporto e distendi le braccia davanti a te. Questa è la posizione di partenza.", "Espirando, tira lentamente il peso in alto e stringi la schiena in cima al movimento. Consiglio: tieni le braccia il più vicino possibile al busto per tutto il movimento, così lavorano meglio i muscoli della schiena. Non staccare mai il corpo dal cuscinetto e non usare i bicipiti per sollevare il peso.", "Dopo un secondo di contrazione in alto, inspirando torna lentamente alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Machine_Bench_Press": {
+ "cues": ["Regola il sedile in modo che le maniglie siano all'altezza di metà petto.", "Spingi in avanti finché le braccia sono quasi tese; non bloccare forte i gomiti.", "Torna piano e fermati prima che i pesi si tocchino."],
+ "mistakes": ["Sedile troppo basso o troppo alto, così lavorano le spalle.", "Lasciar sbattere la pila dei pesi."],
+ "safety": ["Regola sedile e maniglie prima di aggiungere peso; una maniglia troppo indietro può sforzare la parte anteriore della spalla."],
+ "setup": ["Schiena piatta sullo schienale e scapole tirate indietro."],
+ "steps": ["Siediti sulla chest press e scegli il peso.", "Premi la leva della macchina con il piede: aiuta a portare avanti le maniglie, così puoi afferrarle e distendere del tutto le braccia.", "Afferra le maniglie con i palmi in giù e alza i gomiti in modo che le braccia siano parallele al pavimento, ai lati del busto. Consiglio: gli avambracci puntano in avanti perché tieni le maniglie. Quando hai portato avanti le maniglie e disteso le braccia, sei nella posizione di partenza.", "Ora riporta le maniglie verso di te inspirando.", "Spingi le maniglie lontano da te contraendo i pettorali ed espirando. Tieni la contrazione per un secondo prima di tornare alla posizione di partenza.", "Ripeti per le ripetizioni previste.", "Alla fine premi di nuovo la leva e riporta piano le maniglie al loro posto."]
+},
+"Machine_Bicep_Curl": {
+ "cues": ["Regola il sedile in modo che le braccia poggino sul cuscinetto.", "Porta su le maniglie piegando i gomiti.", "Scendi piano."],
+ "mistakes": ["Alzare le spalle.", "Lasciar cadere il peso."],
+ "safety": ["Controlla l'altezza del sedile prima di aggiungere peso."],
+ "setup": ["Gomiti allineati con l'asse della macchina."],
+ "steps": ["Regola il sedile all'altezza giusta e scegli il peso. Appoggia le braccia sui cuscinetti e afferra le maniglie. Questa è la posizione di partenza.", "Piega il gomito portando l'avambraccio verso il braccio.", "Fai una pausa in alto, poi riporta lentamente il peso alla posizione di partenza.", "Fino alla fine della serie non appoggiare del tutto i pesi, così il muscolo resta in tensione."]
+},
+"Machine_Preacher_Curls": {
+ "cues": ["Regola il sedile in modo che le braccia stiano piatte sul cuscinetto, gomiti in linea con il perno.", "Porta su le maniglie senza staccare i gomiti.", "Scendi piano."],
+ "mistakes": ["Sedile troppo alto o troppo basso.", "Alzare il bacino dal sedile per aiutarti."],
+ "safety": ["Non lasciar scendere il peso veloce in basso."],
+ "setup": ["Scrivi la regolazione del sedile nella tua nota."],
+ "steps": ["Siediti sulla macchina per curl alla panca Scott e scegli il peso.", "Appoggia il retro delle braccia (i tricipiti) sul cuscinetto e afferra le maniglie con presa supina (palmi in su). Consiglio: quando appoggi le braccia, tieni i gomiti stretti. Questa è la posizione di partenza.", "Ora solleva le maniglie espirando e contraendo i bicipiti. In alto tieni la contrazione per un secondo. Consiglio: si muovono solo gli avambracci. Le braccia restano sempre ferme sul cuscinetto.", "Inspirando, riporta lentamente le maniglie alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Machine_Shoulder_Military_Press": {
+ "cues": ["Sedile regolato in modo che le maniglie partano più o meno all'altezza delle spalle.", "Spingi in alto senza alzare le spalle verso le orecchie.", "Torna piano alla partenza."],
+ "mistakes": ["Alzare le spalle verso le orecchie.", "Sedile troppo alto o troppo basso."],
+ "safety": ["Controlla l'altezza del sedile prima di aggiungere peso."],
+ "setup": ["Schiena piatta sullo schienale."],
+ "steps": ["Siediti sulla shoulder press e scegli il peso.", "Afferra le maniglie ai lati, con i gomiti piegati e in linea con il busto. Questa è la posizione di partenza.", "Ora solleva le maniglie espirando e distendi del tutto le braccia. In alto tieni la contrazione per un secondo.", "Inspirando, riporta lentamente le maniglie alla posizione di partenza.", "Ripeti per le ripetizioni previste."]
+},
+"Machine_Triceps_Extension": {
+ "cues": ["Regola il sedile in modo che i gomiti siano in linea con il perno della macchina.", "Spingi le maniglie fino a braccia tese.", "Torna piano."],
+ "mistakes": ["Sedile regolato male, così aiutano le spalle.", "Lasciar sbattere la pila dei pesi."],
+ "safety": ["Fermati se senti un dolore acuto ai gomiti."],
+ "setup": ["Scrivi la regolazione del sedile nella tua nota."],
+ "steps": ["Regola il sedile all'altezza giusta e scegli il peso. Appoggia le braccia sui cuscinetti e afferra le maniglie. Questa è la posizione di partenza.", "Distendi il gomito allontanando l'avambraccio dal braccio.", "Fai una pausa a fine movimento, poi riporta lentamente il peso alla posizione di partenza.", "Fino alla fine della serie non appoggiare del tutto i pesi, così il muscolo resta in tensione."]
+},
+"Mountain_Climbers": {
+ "cues": ["Bacino basso, in linea con le spalle.", "Mani sotto le spalle.", "Ritmo costante."],
+ "mistakes": ["Bacino troppo alto.", "Bacino che rimbalza."],
+ "safety": ["Polsi doloranti: appoggiati sui pugni o sulle impugnature dei manubri.", "Rallenta se la zona lombare cede verso il basso."],
+ "setup": ["Prova 20-30 secondi."],
+ "steps": ["Parti in posizione di piegamento, mani sotto le spalle.", "Porta un ginocchio verso il petto, poi cambia gamba velocemente.", "Continua a ritmo costante."]
+}
+}
