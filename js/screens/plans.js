@@ -8,9 +8,35 @@ import * as calendar from '../ui/calendar.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// one short sentence for the list: the first sentence of the note, else a count
+const oneLine = p => {
+  const n = String(p.note || '').trim();
+  if (n) { const m = n.match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : n; }
+  const ex = p.days.reduce((t, d) => t + d.items.length, 0);
+  return p.days.length + ' day' + (p.days.length === 1 ? '' : 's') + ' · ' + ex + ' exercise' + (ex === 1 ? '' : 's');
+};
+
 export async function render(view) {
+  const [, planId, dayIdx] = location.hash.replace(/^#\//, '').split('/');
   const [d, { mine: own, examples, all }, active, chosen] = await Promise.all([data.load(), pd.loadAll(), workout.getActive(), db.getSetting('myPlan', 'omid-3day')]);
-  const dayHTML = (p, day, di) => `<details class="sec day">
+  const plan = planId ? all.find(p => p.id === decodeURIComponent(planId)) : null;
+  if (planId && !plan) { location.hash = '#/plans'; return; }
+  return plan ? detail(view, plan, { d, examples, all, active, chosen, dayIdx }) : list(view, { own, examples, chosen });
+}
+
+/* ---- the list: only the name and one sentence, tap to open ---- */
+function list(view, { own, examples, chosen }) {
+  const row = p => `<a class="plan-row" href="#/plans/${encodeURIComponent(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(oneLine(p))}</small></span>${chosen === p.id ? '<em class="plan-mine">My plan</em>' : ''}</a>`;
+  view.innerHTML = `<div id="plans"><h1>Plans</h1>
+    <button class="btn ghost full" id="new-plan">Create a plan</button>
+    ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : '<p class="muted">Make your own plan, or open an example and copy it.</p>'}
+    <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}</div></div>`;
+  view.querySelector('#new-plan').onclick = async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; };
+}
+
+/* ---- one plan: description, actions, days with their exercises ---- */
+function detail(view, p, { d, examples, all, active, chosen, dayIdx }) {
+  const dayHTML = (day, di) => `<details class="sec day">
       <summary>${esc(day.name)} <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}</span></summary>
       <div><ol class="plan-items">${day.items.map(it => {
         const x = d.byId.get(it.id); if (!x) return '';
@@ -18,35 +44,22 @@ export async function render(view) {
       }).join('')}</ol>
       ${!day.items.length ? `<p class="muted small">No exercises yet.</p>${p.example ? '' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Add exercises</a>`}`
         : active ? '<p class="muted small">You already have a workout open. Finish it first, then start this day.</p><a class="btn ghost full" href="#/workout">Continue workout</a>'
-        : `<button class="btn full" data-start="${esc(p.id)}:${di}">Start this day</button>`}</div></details>`;
-  const card = p => `<section class="card" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>${p.note ? `<p class="muted small">${esc(p.note)}</p>` : ''}
-      <div class="chips wrap"><button class="chip${chosen === p.id ? ' on' : ''}" data-mine="${esc(p.id)}">${chosen === p.id ? 'My plan ✓' : 'Use as my plan'}</button>
-      ${p.example ? `<button class="chip" data-copy="${esc(p.id)}">Copy and edit</button>` : `<a class="chip" href="#/plan/${esc(p.id)}">Edit</a>`}
-      <button class="chip" data-cal="${esc(p.id)}">Add to calendar</button></div>
-      <div class="list">${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</div></section>`;
-  view.innerHTML = `<div id="plans"><h1>Plans</h1>
-    <button class="btn ghost full" id="new-plan">Create a plan</button>
-    ${own.length ? `<h2 class="label">My plans</h2>${own.map(card).join('')}` : '<p class="muted">Make your own plan, or copy an example and change it.</p>'}
-    <h2 class="label">Examples</h2>${examples.map(card).join('')}</div>`;
-  const [, hp, hd] = location.hash.replace(/^#\//, '').split('/');
-  if (hp) {
-    const sec = [...view.querySelectorAll('[data-plan]')].find(x => x.dataset.plan === hp);
-    const det = sec && sec.querySelectorAll('details')[+hd || 0];
-    if (det) { det.open = true; sec.scrollIntoView(); }
-  }
-  view.querySelector('#plans').addEventListener('click', async e => {
-    if (e.target.closest('#new-plan')) { const p = await pd.create(); location.hash = '#/plan/' + p.id; return; }
-    const cal = e.target.closest('[data-cal]');
-    if (cal) return calendar.openSheet(all.find(x => x.id === cal.dataset.cal), d);
-    const cp = e.target.closest('[data-copy]');
-    if (cp) { const p = await pd.copyOf(examples.find(x => x.id === cp.dataset.copy)); location.hash = '#/plan/' + p.id; return; }
-    const m = e.target.closest('[data-mine]');
-    if (m) { await db.setSetting('myPlan', m.dataset.mine === chosen ? null : m.dataset.mine); return render(view); }
-    const b = e.target.closest('[data-start]'); if (!b) return;
-    const [pid, di] = b.dataset.start.split(':');
-    const plan = all.find(p => p.id === pid);
+        : `<button class="btn ghost full" data-start="${di}">Start this day</button>`}</div></details>`;
+  view.innerHTML = `<div id="plans"><a href="#/plans" class="back">‹ Plans</a>
+    <h1>${esc(p.name)}</h1>${p.note ? `<p class="muted">${esc(p.note)}</p>` : `<p class="muted">${esc(oneLine(p))}</p>`}
+    <button class="btn full" id="p-mine">${chosen === p.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
+    ${p.example ? '<button class="btn ghost full" id="p-copy">Copy and edit</button>' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Edit plan</a>`}
+    <button class="btn ghost full" id="p-cal">Add to calendar</button>
+    <h2 class="label">Days</h2><div class="list">${p.days.map(dayHTML).join('')}</div></div>`;
+  const det = view.querySelectorAll('details')[+dayIdx];
+  if (dayIdx !== undefined && det) { det.open = true; det.scrollIntoView(); }
+  const $ = s => view.querySelector(s);
+  $('#p-mine').onclick = async () => { await db.setSetting('myPlan', chosen === p.id ? null : p.id); render(view); };
+  if ($('#p-copy')) $('#p-copy').onclick = async () => { const c = await pd.copyOf(p); location.hash = '#/plan/' + c.id; };
+  $('#p-cal').onclick = () => calendar.openSheet(p, d);
+  view.querySelectorAll('[data-start]').forEach(b => b.onclick = async () => {
     rest.unlock();
-    await workout.startFromPlan(plan, plan.days[+di]);
+    await workout.startFromPlan(p, p.days[+b.dataset.start]);
     location.hash = '#/workout';
   });
 }
