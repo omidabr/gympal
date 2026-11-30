@@ -3,7 +3,7 @@
 import { GROUPS } from '../data.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const mins = w => Math.max(1, Math.round(((w.finishedAt || w.startedAt) - w.startedAt) / 60000));
+import { mins, hasTime } from '../duration.js';
 const fmt = n => String(Math.round(n * 10) / 10);
 const RANK = { M: 3, S: 2, m: 1 }, WEIGHT = { M: 1, S: 0.5, m: 0 };
 
@@ -17,7 +17,7 @@ export function summarize(workouts, d, offset) {
   const ws = workouts.filter(w => w.finishedAt && w.type !== 'timer' && w.startedAt >= start.getTime() && w.startedAt < end.getTime());
   let sets = 0, time = 0; const groups = new Map();   // group -> {value, ex: Map(exerciseId -> {name, sets, value})}
   for (const w of ws) {
-    time += mins(w);
+    if (hasTime(w)) time += mins(w);
     for (const it of w.items || []) {
       const n = (it.sets || []).filter(s => s.done && !s.warmup).length; if (!n) continue;
       sets += n;
@@ -47,7 +47,7 @@ export function mount(el, workouts, d) {
       <div class="ws-head"><button class="icon-btn" id="ws-prev" aria-label="Earlier week" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="ws-title"><b>${esc(label)}</b><span class="muted small">${esc(short(s.start))} – ${esc(short(s.end))}</span></div>
         <button class="icon-btn" id="ws-next" aria-label="Later week" type="button" ${offset === 0 ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      <div class="ws-stats"><div><b>${s.workouts}</b><span class="muted small">workouts</span></div><div><b>${s.workouts ? esc(t) : '–'}</b><span class="muted small">time</span></div><div><b>${s.sets}</b><span class="muted small">sets</span></div></div>
+      <div class="ws-stats"><div><b>${s.workouts}</b><span class="muted small">workouts</span></div><div><b>${s.time ? esc(t) : '–'}</b><span class="muted small">time</span></div><div><b>${s.sets}</b><span class="muted small">sets</span></div></div>
       ${s.list.length ? `<p class="small muted ws-cap">Sets per muscle group · estimate</p><ul class="ws-list">${s.list.map(r => `<li><button class="ws-row" type="button" data-g="${esc(r.g)}" aria-expanded="${open === r.g}"><span class="ws-n">${esc(r.name)}</span><span class="ws-bar"><i style="width:${Math.max(3, Math.round(r.value / max * 100))}%"></i></span><b>${fmt(r.value)}</b></button>
         ${open === r.g ? `<ul class="ws-ex">${r.ex.map(e => `<li><a href="#/ex/${encodeURIComponent(e.id)}">${esc(e.name)}</a><span class="muted small">${e.sets} set${e.sets === 1 ? '' : 's'} · counted ${fmt(e.value)}</span></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>
         <p class="small muted">A main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. A rough estimate, not a score.</p>` : `<p class="muted small ws-empty">${s.workouts ? 'No sets ticked this week.' : 'No workouts this week.'}</p>`}</section>`;

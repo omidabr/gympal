@@ -8,7 +8,7 @@ import * as pain from '../ui/pain.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
-const mins = w => Math.max(1, Math.round(((w.finishedAt || w.startedAt) - w.startedAt) / 60000));
+import { mins, hasTime } from '../duration.js';
 const dateVal = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => s.done && !s.warmup).length, 0);
 
@@ -21,7 +21,7 @@ export async function render(view, id) {
     const m = new Date(w.startedAt).toLocaleDateString([], { month: 'long', year: 'numeric' });
     const head = m !== month ? `${n ? '</div>' : ''}<h2 class="label">${esc(m)}</h2><div class="list">` : ''; month = m;
     const info = w.type === 'timer' ? `${Math.round((w.timer?.seconds || 0) / 60) || '<1'} min timer${w.timer?.rounds != null ? ' · ' + w.timer.rounds + ' rounds' : ''}`
-      : `${mins(w)} min · ${setsDone(w)} sets`;
+      : `${hasTime(w) ? mins(w) + ' min · ' : ''}${setsDone(w)} sets`;
     return head + `<a class="hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
   }).join('') + (all.length ? '</div>' : '');
   view.innerHTML = `<h1>History</h1><div id="wk-card"></div><button class="btn ghost full" id="log-past">Log a past workout</button>
@@ -51,7 +51,7 @@ async function detail(view, id) {
     view.innerHTML = `<div id="hd"><a href="#/history" class="back">‹ History</a>
       <input class="search pe-name" id="h-name" value="${esc(w.name)}" aria-label="Workout name" maxlength="60">
       <div class="hmeta"><label>Date <input class="search" type="date" id="h-date" value="${dateVal(w.startedAt)}" max="${dateVal(Date.now())}"></label>
-        <label>Minutes <input class="search" id="h-min" inputmode="numeric" value="${mins(w)}" aria-label="Minutes"></label></div>
+        <label>Minutes <input class="search" id="h-min" inputmode="numeric" value="${hasTime(w) ? mins(w) : ''}" placeholder="–" aria-label="Minutes"></label></div>
       ${isTimer ? `<div class="card"><b>${esc(w.name)}</b><p class="muted">Time ${Math.floor((t?.seconds || 0) / 60)}:${String((t?.seconds || 0) % 60).padStart(2, '0')}${t?.rounds != null ? ' · ' + t.rounds + ' rounds' : ''}${t && !t.completed ? ' · stopped early' : ''}</p></div>` : `
       ${w.items.map((it, idx) => { const x = d.byId.get(it.exerciseId); if (!x) return '';
         return `<section class="card hx" data-idx="${idx}"><div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>${it.pain ? `<p class="pain-line small muted">${pain.ICON}<span>Felt pain: ${esc(it.pain.area)}${it.pain.note ? ' (' + esc(it.pain.note) + ')' : ''}</span></p>` : ''}
@@ -73,7 +73,7 @@ async function detail(view, id) {
       const nd = new Date(y, m - 1, dd, old.getHours(), old.getMinutes());
       w.startedAt = nd.getTime(); w.finishedAt = w.startedAt + len; if (w.lastSetAt) w.lastSetAt = w.finishedAt; save();
     };
-    $('#h-min').oninput = e => { const v = Math.max(1, Math.min(600, parseInt(e.target.value, 10) || 0)); if (!v) return; w.finishedAt = w.startedAt + v * 60000; if (w.lastSetAt) w.lastSetAt = w.finishedAt; save(); };
+    $('#h-min').oninput = e => { const v = Math.max(1, Math.min(600, parseInt(e.target.value, 10) || 0)); if (!v) return; delete w.noTimer; w.finishedAt = w.startedAt + v * 60000; if (w.lastSetAt) w.lastSetAt = w.finishedAt; save(); };
     $('#h-del').onclick = async () => {
       const snap = JSON.parse(JSON.stringify(w));
       await db.remove('workouts', w.id); location.hash = '#/history';
