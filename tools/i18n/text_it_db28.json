@@ -1,0 +1,149 @@
+{
+ "Shoulder_Raise": {
+  "steps": [
+   "Rilassa le braccia lungo i fianchi, solleva le spalle verso le orecchie e poi riabbassale."
+  ]
+ },
+ "Shoulder_Stretch": {
+  "steps": [
+   "Porta il braccio sinistro davanti al corpo verso l'altro lato e tienilo teso."
+  ]
+ },
+ "Side-Lying_Floor_Stretch": {
+  "steps": [
+   "Sdraiati sul fianco sinistro e piega il ginocchio sinistro davanti a te per stabilizzare il busto (usa anche gli addominali per restare dritto).",
+   "Distendi la gamba destra e appoggia il piede destro a terra dietro il sinistro. Distendi il braccio destro sopra la testa e tira piano il polso destro per allungare tutto il lato destro del corpo. Cambia lato."
+  ]
+ },
+ "Side_Hop-Sprint": {
+  "steps": [
+   "Mettiti di fianco a un cono o a un ostacolo.",
+   "Salta lateralmente oltre l'ostacolo e, appena atterri, rimbalza per tornare al punto di partenza.",
+   "Fai i salti previsti il più velocemente possibile e, all'ultimo atterraggio, finisci con uno scatto breve."
+  ]
+ },
+ "Side_Jackknife": {
+  "steps": [
+   "Sdraiati sul fianco con le gambe tese e sovrapposte, il braccio sotto a terra per appoggio e la mano sopra dietro la testa.",
+   "Solleva la gamba sopra e porta il gomito sopra verso di essa, contraendo il fianco.",
+   "Scendi lentamente. Fai tutte le ripetizioni, poi cambia lato."
+  ]
+ },
+ "Side_Laterals_to_Front_Raise": {
+  "steps": [
+   "In piedi, tieni un manubrio per mano lungo i fianchi. Questa è la posizione di partenza.",
+   "Con i gomiti leggermente piegati, solleva i pesi davanti a te fino all'altezza delle spalle, senza slanci né trucchi.",
+   "In alto, porta i pesi dal davanti verso i lati tenendo le braccia distese.",
+   "Abbassa i pesi in modo controllato.",
+   "Alla ripetizione successiva, solleva i pesi davanti fino all'altezza delle spalle e poi portali lateralmente ai lati.",
+   "Abbassa i pesi alla posizione di partenza."
+  ]
+ },
+ "Side_Lying_Groin_Stretch": {
+  "steps": [
+   "Sdraiati sul fianco destro e piega il ginocchio destro davanti a te per stabilizzare il busto.",
+   "Appoggia la testa sulla mano o sulla spalla destra. Solleva la gamba sinistra e tienila dietro il ginocchio (più facile) o dal piede (più difficile).",
+   "Tira il ginocchio sinistro verso la spalla sinistra e allo stesso tempo spingi il piede o il ginocchio verso il pavimento. Per allungare di più, distendi la gamba sinistra. Cambia lato."
+  ]
+ },
+ "Side_Neck_Stretch": {
+  "steps": [
+   "Con le spalle rilassate, inclina piano la testa verso una spalla.",
+   "Aiuta l'allungamento tirando piano il lato della testa con la mano."
+  ]
+ },
+ "Side_Standing_Long_Jump": {
+  "steps": [
+   "In piedi con i piedi alla larghezza dei fianchi, in posizione atletica. Testa e petto alti, ginocchia e fianchi leggermente piegati. Questa è la posizione di partenza.",
+   "Inclinandoti a destra, distendi fianchi, ginocchia e caviglie e salta. Usa le braccia per guidare il movimento e salta più a destra che puoi.",
+   "Atterra rivolto nella stessa direzione, piedi alla larghezza dei fianchi, assorbendo l'impatto con le gambe."
+  ]
+ },
+ "Side_To_Side_Chins": {
+  "steps": [
+   "Afferra la sbarra con presa larga e palmi in avanti.",
+   "Con le braccia tese che tengono la sbarra, porta il busto indietro di circa 30 gradi, inarca leggermente la zona lombare e spingi fuori il petto. Questa è la posizione di partenza.",
+   "Espirando, tirati su spostandoti verso sinistra, portando spalle e braccia in basso e indietro, finché la sbarra quasi tocca la parte alta del petto. In alto stringi i muscoli della schiena. Il busto resta fermo (niente slanci) e si muovono solo le braccia; gli avambracci tengono solo la sbarra.",
+   "Dopo un secondo di contrazione, inspirando torna alla posizione di partenza.",
+   "Ora, espirando, tirati su spostandoti questa volta verso destra, finché la sbarra quasi tocca la parte alta del petto. In alto stringi i muscoli della schiena. Il busto resta fermo e si muovono solo le braccia.",
+   "Dopo un secondo di contrazione, inspirando torna alla posizione di partenza.",
+   "Ripeti i passi 3-6 fino al numero di ripetizioni previsto per ogni lato."
+  ]
+ },
+ "Side_Wrist_Pull": {
+  "steps": [
+   "Questo allungamento si fa meglio in piedi. Porta il braccio sinistro davanti al corpo verso l'altro lato e tieni il polso sinistro con la mano destra, all'altezza dei fianchi. Inizia con il braccio sinistro piegato.",
+   "Distendilo lentamente, tira e sollevalo fino all'altezza delle spalle. Dovresti sentire l'allungamento nella schiena, non nelle spalle; non tirare troppo l'articolazione della spalla. Cambia lato."
+  ]
+ },
+ "Side_to_Side_Box_Shuffle": {
+  "steps": [
+   "Mettiti a lato del box con il piede sinistro appoggiato al centro di esso.",
+   "Salta dall'altra parte del box, atterrando con il piede destro sul box e il sinistro a terra. Aiutati con le braccia.",
+   "Continua a spostarti avanti e indietro sopra il box."
+  ]
+ },
+ "Single-Arm_Cable_Crossover": {
+  "steps": [
+   "Porta le pulegge in alto, scegli il carico e prendi una maniglia per mano.",
+   "Fai un passo avanti rispetto alle pulegge con le braccia tese davanti a te e le mani unite. Testa e petto alti, busto leggermente in avanti, un piede davanti all'altro. Questa è la posizione di partenza.",
+   "Tenendo fermo il braccio sinistro, lascia che il destro si apra di lato con il gomito leggermente piegato, fino a essere perpendicolare al corpo, circa all'altezza delle spalle.",
+   "Riporta il braccio alla posizione di partenza tirando la mano verso il centro del corpo.",
+   "Tieni un secondo nella posizione di partenza e ripeti con l'altro braccio. Continua alternando fino alle ripetizioni previste."
+  ]
+ },
+ "Single-Arm_Linear_Jammer": {
+  "steps": [
+   "Metti un'estremità del bilanciere in un landmine o fissala bene in un angolo. Carica il peso adatto.",
+   "Solleva l'altra estremità da terra e portala alla spalla con una o due mani. Piedi larghi. Questa è la posizione di partenza.",
+   "Distendi il gomito e spingi il peso in alto e in avanti. Muoviti in modo esplosivo, distendendo del tutto fianchi e ginocchia per produrre la massima forza.",
+   "Torna alla posizione di partenza."
+  ]
+ },
+ "Single-Arm_Push-Up": {
+  "steps": [
+   "Sdraiati a pancia in giù. Sollevati sostenendo il peso sulle punte dei piedi e su un braccio. Il braccio che lavora è proprio sotto la spalla, ben teso. Le gambe sono tese; probabilmente ti servirà una base più ampia, con i piedi più larghi che nel piegamento normale.",
+   "Mantieni una buona postura e metti la mano libera dietro la schiena. Questa è la posizione di partenza.",
+   "Scendi piegando il gomito fino a toccare terra.",
+   "Scendi lentamente e risali distendendo il braccio fino alla posizione di partenza."
+  ]
+ },
+ "Single-Cone_Sprint_Drill": {
+  "steps": [
+   "Questo esercizio allena la rapidità dei piedi. Ti serve un solo cono. Mettiti accanto al cono con un braccio indietro e uno avanti.",
+   "Muovi i piedi il più velocemente possibile con passi corti, aiutandoti con le braccia. Gira attorno al cono con le ginocchia alte e un'azione dei piedi molto energica.",
+   "Riposa dopo tre giri attorno al cono."
+  ]
+ },
+ "Single-Leg_High_Box_Squat": {
+  "steps": [
+   "Metti un box dentro un rack e fissa un elastico o una corda sopra il box.",
+   "In piedi davanti al box, salici sopra con una gamba fino a stare del tutto in piedi, lasciando l'altra gamba libera. Tieniti all'elastico per l'equilibrio.",
+   "Continua a salire e scendere con la stessa gamba, poi cambia lato."
+  ]
+ },
+ "Single-Leg_Hop_Progression": {
+  "steps": [
+   "Metti una fila di coni davanti a te. In piedi, rilassato, in equilibrio su una gamba, con il ginocchio dell'altra sollevato. Questa è la posizione di partenza.",
+   "Salta in avanti oltre il cono, saltando e atterrando con la stessa gamba.",
+   "Con un piccolo piegamento e uno slancio rapido, salta da un cono all'altro.",
+   "Alla fine girati e torna indietro sull'altra gamba."
+  ]
+ },
+ "Single-Leg_Lateral_Hop": {
+  "steps": [
+   "Mettiti di fianco a un cono o a un ostacolo. Per la posizione di partenza, stai su una gamba con il ginocchio leggermente piegato.",
+   "Con un piccolo piegamento e uno slancio, salta lateralmente oltre il cono.",
+   "Atterra sulla stessa gamba e rimbalza subito tornando al punto di partenza.",
+   "Continua a saltare avanti e indietro."
+  ]
+ },
+ "Single-Leg_Leg_Extension": {
+  "steps": [
+   "Siediti sulla macchina e regolala per te. Il cuscinetto è sulla parte bassa dello stinco ma non tocca la caviglia. Regola il sedile in modo che il perno sia in linea con il ginocchio. Scegli un peso adatto a te.",
+   "Con una buona postura, distendi del tutto una gamba e fai una pausa in alto.",
+   "Torna alla posizione di partenza senza far fermare il peso, così il muscolo resta in tensione.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "Spell_Caster": {
+  "steps": [
+   "Tieni un manubrio per mano con presa prona. Piedi larghi, fianchi e ginocchia distesi. Questa è la posizione di partenza.",
+   "Porta entrambi i manubri da un lato, accanto al fianco, ruotando il busto.",
+   "Con le braccia tese e i manubri paralleli al pavimento, ruota il busto per portare i pesi dall'altro lato.",
+   "Continua alternando da un lato all'altro fino alla fine della serie."
+  ]
+ },
+ "Spider_Crawl": {
+  "steps": [
+   "Parti a pancia in giù. Sostieni il peso su mani e punte dei piedi, piedi uniti e corpo dritto. Gomiti piegati a 90 gradi. Questa è la posizione di partenza.",
+   "Solleva un piede da terra, ruota la gamba verso l'esterno e porta il ginocchio verso il gomito, più avanti possibile.",
+   "Riporta la gamba alla posizione di partenza e ripeti dall'altro lato."
+  ]
+ },
+ "Spider_Curl": {
+  "steps": [
+   "Appoggia il bilanciere sulla parte della panca Scott dove di solito ti siedi, ben bilanciato perché non cada.",
+   "Spostati sul lato anteriore della panca Scott (dove di solito appoggi le braccia) e mettiti inclinato a 45 gradi, con petto e pancia appoggiati al lato anteriore della panca.",
+   "Piedi (soprattutto le punte) ben appoggiati a terra; appoggia le braccia sul cuscinetto dal lato interno della panca.",
+   "Afferra il bilanciere con presa supina (palmi in alto), alla larghezza delle spalle o poco più stretta.",
+   "Espirando, solleva lentamente il bilanciere. Tieni un secondo stringendo i bicipiti.",
+   "Inspirando, riporta lentamente il bilanciere alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Spinal_Stretch": {
+  "steps": [
+   "Siediti su una sedia con la schiena dritta e i piedi ben appoggiati.",
+   "Intreccia le dita dietro la testa, gomiti aperti e mento in basso.",
+   "Ruota la parte alta del corpo da un lato per circa 3 volte, fin dove ti è comodo. Poi piegati in avanti e ruota il busto portando il gomito verso il pavimento, all'interno del ginocchio.",
+   "Torna dritto e ripeti dall'altro lato."
+  ]
+ },
+ "Split_Clean": {
+  "steps": [
+   "Con il bilanciere a terra vicino agli stinchi, prendi una presa prona appena fuori dalle gambe. Abbassa i fianchi con il peso sui talloni, schiena dritta, sguardo avanti, petto alto e spalle appena davanti al bilanciere. Questa è la posizione di partenza.",
+   "Prima tirata: spingi con i talloni e distendi le ginocchia. L'angolo della schiena resta uguale e le braccia tese. Porta il peso in modo controllato fin sopra le ginocchia.",
+   "Seconda tirata, la principale fonte di accelerazione della girata: quando il bilanciere si avvicina a metà coscia, distendi i fianchi. Come in un salto, accelera distendendo fianchi, ginocchia e caviglie. Non serve tirare con le braccia; alla fine il corpo è del tutto disteso, leggermente inclinato indietro, con le braccia ancora tese.",
+   "A distensione completa, terza tirata: solleva con forza le spalle e piega le braccia con i gomiti in alto e in fuori. Al culmine, tirati giù con decisione ruotando i gomiti sotto il bilanciere.",
+   "Ricevi il bilanciere a gambe divaricate avanti e indietro: un piede va avanti e uno indietro con decisione. Il bilanciere poggia sulle spalle in avanti, sfiora la gola, mani rilassate. Scendi fino in fondo: aiuta a risalire.",
+   "Risali subito spingendo con i talloni, busto dritto e gomiti alti. Riunisci i piedi mentre ti alzi."
+  ]
+ },
+ "Split_Jerk": {
+  "steps": [
+   "In piedi con il bilanciere appoggiato davanti alle spalle, inizia con il piegamento: piedi proprio sotto i fianchi, piega le ginocchia senza portare indietro i fianchi.",
+   "Scendi solo un po' e inverti con tutta la forza possibile. Spingi con i talloni per creare più velocità e forza possibile e sposta la testa quando il bilanciere lascia le spalle. In quel momento, mentre i piedi si staccano da terra, vanno portati il più in fretta possibile in posizione di ricezione.",
+   "Nel breve istante in cui i piedi non spingono sulla pedana, lo sforzo di spingere su il bilanciere porta giù il corpo. I piedi vanno in posizione divaricata, uno avanti e uno indietro, con le ginocchia un po' piegate. Ricevi il bilanciere a braccia bloccate sopra la testa.",
+   "Torna in piedi riunendo i piedi."
+  ]
+ },
+ "Split_Jump": {
+  "steps": [
+   "Mettiti in posizione di affondo: un piede avanti con il ginocchio piegato e il ginocchio dietro quasi a terra.",
+   "Il ginocchio davanti è sopra il centro del piede.",
+   "Distendi entrambe le gambe e salta più in alto che puoi, aiutandoti con le braccia.",
+   "In aria riunisci i piedi e riportali nella posizione iniziale mentre atterri.",
+   "Assorbi l'impatto tornando alla posizione di partenza."
+  ]
+ },
+ "Split_Snatch": {
+  "steps": [
+   "Parti con il bilanciere carico a terra, vicino o a contatto con gli stinchi, presa larga. Piedi proprio sotto i fianchi, punte in fuori se serve. Abbassa i fianchi, petto alto e sguardo avanti. Spalle appena davanti al bilanciere. Questa è la posizione di partenza.",
+   "Prima tirata: spingi con la parte anteriore dei talloni e solleva il bilanciere da terra. L'angolo della schiena resta uguale finché il bilanciere supera le ginocchia.",
+   "Seconda tirata: distendi fianchi, ginocchia e caviglie e porta su il bilanciere il più velocemente possibile, vicino al corpo. Alla massima distensione, solleva le spalle e lascia piegare i gomiti di lato.",
+   "Mentre porti i piedi in posizione di ricezione, tirati con forza sotto il bilanciere e portalo sopra la testa. I piedi vanno con decisione in posizione divaricata, uno avanti e uno indietro. Ricevi il bilanciere il più in basso possibile, a braccia tese sopra la testa.",
+   "Con il bilanciere sopra la parte anteriore dei talloni, testa e petto alti, spingi con i talloni, alzati e riunisci i piedi.",
+   "Riporta il peso a terra con attenzione."
+  ]
+ },
+ "Split_Squats": {
+  "steps": [
+   "Parti in piedi. Salta in posizione divaricata, una gamba avanti e una indietro, piegando le ginocchia e abbassando un po' i fianchi.",
+   "Appena scendi, inverti subito: risali, salta e scambia la posizione delle gambe. Ripeti 5-10 volte per gamba."
+  ]
+ },
+ "Squat_Jerk": {
+  "steps": [
+   "In piedi con il bilanciere appoggiato davanti alle spalle, inizia con il piegamento: piedi proprio sotto i fianchi, piega le ginocchia senza portare indietro i fianchi. Scendi solo un po' e inverti con tutta la forza possibile. Spingi con i talloni per creare più velocità e forza possibile e sposta la testa quando il bilanciere lascia le spalle.",
+   "In quel momento, mentre i piedi si staccano da terra, vanno portati il più in fretta possibile in posizione di ricezione. Nel breve istante in cui i piedi non spingono sulla pedana, lo sforzo di spingere su il bilanciere porta giù il corpo. I piedi vanno con decisione appena fuori dai fianchi, punte in fuori se serve. Ricevi il bilanciere in squat completo con le braccia tese sopra la testa.",
+   "Con il bilanciere sopra la parte anteriore dei talloni, testa e petto alti, spingi con i talloni e alzati. Riporta il peso a terra con attenzione."
+  ]
+ },
+ "Squat_with_Bands": {
+  "steps": [
+   "Fissa gli elastici alle estremità del bilanciere e ancorali a pioli per elastici, al rack o a dei manubri, in modo da avere la tensione giusta.",
+   "Mettiti sotto il bilanciere e appoggialo sulla parte posteriore delle spalle. Stringi le scapole e ruota i gomiti in avanti, come per piegare il bilanciere sulle spalle. Stacca il bilanciere mantenendo ben salda la curva lombare e fai un passo indietro. Piedi larghi per lavorare di più schiena, glutei, adduttori e femorali. Guarda avanti.",
+   "Con schiena, spalle e addome tesi, porta ginocchia e sedere in fuori e scendi. Siediti indietro con i fianchi il più possibile; idealmente gli stinchi restano quasi verticali. Con il bilanciere più in basso sulla schiena serve più inclinazione del busto per tenerlo sopra i talloni. Scendi fino a superare il parallelo, cioè finché la piega dell'anca è allineata con la parte alta del ginocchio.",
+   "Con il peso sui talloni e spingendo piedi e ginocchia in fuori, risali guidando il movimento con la testa. Mantieni tutto il corpo teso dalla testa ai piedi fino alla posizione di partenza."
+  ]
+ },
+ "Squat_with_Chains": {
+  "steps": [
+   "Per montare le catene, fai passare la catena leggera (di guida) sulle estremità del bilanciere. Attacca la catena pesante con un moschettone. Regola la lunghezza della catena di guida in modo che, in alto, qualche anello resti ancora a terra.",
+   "Mettiti sotto il bilanciere e appoggialo sulla parte posteriore delle spalle. Stringi le scapole e ruota i gomiti in avanti, come per piegare il bilanciere sulle spalle. Stacca il bilanciere mantenendo ben salda la curva lombare e fai un passo indietro. Piedi larghi per lavorare di più schiena, glutei, adduttori e femorali. Guarda avanti.",
+   "Con schiena, spalle e addome tesi, porta ginocchia e sedere in fuori e scendi. Siediti indietro con i fianchi il più possibile; idealmente gli stinchi restano quasi verticali. Con il bilanciere più in basso sulla schiena serve più inclinazione del busto per tenerlo sopra i talloni. Scendi fino a superare il parallelo, cioè finché la piega dell'anca è allineata con la parte alta del ginocchio.",
+   "Con il peso sui talloni e spingendo piedi e ginocchia in fuori, risali guidando il movimento con la testa. Mantieni tutto il corpo teso dalla testa ai piedi fino alla posizione di partenza."
+  ]
+ },
+ "Squat_with_Plate_Movers": {
+  "steps": [
+   "Metti il bilanciere sul rack poco sotto l'altezza delle spalle. Metti un disco a terra circa mezzo metro dietro il rack. Dopo aver caricato il bilanciere, mettiti sotto e appoggialo sulla parte alta della schiena.",
+   "Afferra il bilanciere con entrambe le mani e staccalo spingendo con le gambe e raddrizzando il busto.",
+   "Allontanati dal rack e metti i piedi larghi, punte leggermente in fuori, con un piede sul disco. Tieni sempre la testa alta. Questa è la posizione di partenza.",
+   "Scendi lentamente piegando ginocchia e fianchi finché l'angolo tra cosce e polpacci è poco meno di 90 gradi.",
+   "Espirando, risali spingendo con i talloni e distendendo fianchi e ginocchia.",
+   "In alto, fai un passo laterale e riunisci i piedi dall'altra parte del disco.",
+   "Con il piede interno, spingi il disco facendolo scivolare sul pavimento fin dove eri prima.",
+   "Metti il piede interno sul disco e allarga i piedi per la ripetizione successiva."
+  ]
+ },
+ "Squats_-_With_Bands": {
+  "steps": [
+   "Assicurati che l'elastico sia diviso in parti uguali tra lato destro e sinistro: prendi i due lati con le mani e metti entrambi i piedi al centro dell'elastico. Piedi alla larghezza delle spalle.",
+   "I due lati dell'elastico sono alla stessa altezza. Usa una presa prona (palmi in avanti) con le maniglie accanto al viso. Questa è la posizione di partenza.",
+   "Inspirando, piega lentamente le ginocchia e scendi finché le cosce sono parallele al pavimento.",
+   "Espirando, spingi con i talloni e torna alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Standing_Alternating_Dumbbell_Press": {
+  "steps": [
+   "In piedi con un manubrio per mano. Porta i manubri alle spalle, palmi in avanti e gomiti in fuori. Questa è la posizione di partenza.",
+   "Distendi un braccio e spingi il manubrio dritto in alto, tenendo ferma l'altra mano. Non inclinarti e non dare strattoni.",
+   "Dopo una breve pausa, riporta il peso alla posizione di partenza.",
+   "Ripeti con l'altro braccio e continua alternando."
+  ]
+ },
+ "Standing_Barbell_Calf_Raise": {
+  "steps": [
+   "Per sicurezza è meglio farlo dentro un rack per squat. Metti il bilanciere a un'altezza adatta a te. Dopo averlo caricato, mettiti sotto e appoggialo sulla parte alta della schiena (poco sotto il collo).",
+   "Afferra il bilanciere con entrambe le mani ai lati e staccalo dal supporto spingendo con le gambe e raddrizzando il busto.",
+   "Allontanati dal rack e metti i piedi alla larghezza delle spalle, punte leggermente in fuori. Tieni la testa alta: guardare in basso fa perdere l'equilibrio. Schiena dritta e ginocchia leggermente piegate, mai bloccate. Questa è la posizione di partenza. Per più escursione puoi mettere l'avampiede su un rialzo di legno solido, ma fai attenzione: serve più equilibrio.",
+   "Espirando, sali sulle punte più in alto che puoi contraendo i polpacci. Le ginocchia restano sempre ferme, senza piegarsi. Tieni un secondo in alto.",
+   "Inspirando, scendi lentamente con i talloni finché i polpacci sono in allungamento.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Standing_Barbell_Press_Behind_Neck": {
+  "steps": [
+   "Per prendere il bilanciere più facilmente è meglio farlo dentro un rack per squat. Metti il bilanciere a un'altezza adatta a te. Dopo averlo caricato, mettiti sotto e appoggialo sulla parte alta della schiena (poco sotto il collo). (La spinta dietro la nuca mette molto sotto stress le spalle: se sei principiante o le spalle non sono a loro agio, scegli la spinta davanti.)",
+   "Afferra il bilanciere con entrambe le mani ai lati e staccalo dal supporto spingendo con le gambe e raddrizzando il busto.",
+   "Allontanati dal rack e metti i piedi alla larghezza delle spalle, punte leggermente in fuori. Tieni la schiena dritta durante l'esercizio. Questa è la posizione di partenza.",
+   "Espirando, spingi il bilanciere sopra la testa distendendo del tutto le braccia.",
+   "Tieni un secondo e, inspirando, riporta il bilanciere alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+  "steps": [
+   "Con un manubrio in una mano e il palmo verso il busto, piega leggermente le ginocchia e porta il busto in avanti piegandoti dalla vita, con la schiena dritta, finché è quasi parallelo al pavimento. Tieni la testa alta.",
+   "Il braccio è vicino al busto e parallelo al pavimento, con l'avambraccio verso il pavimento. Tra avambraccio e braccio ci sono 90 gradi. Questa è la posizione di partenza.",
+   "Tenendo fermo il braccio, espirando solleva il peso con il tricipite finché l'avambraccio è parallelo al pavimento e tutto il braccio è disteso. Si muove solo l'avambraccio.",
+   "Dopo un secondo di contrazione in alto, inspirando riporta lentamente il manubrio alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste.",
+   "Cambia braccio e ripeti."
+  ]
+ },
+ "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+  "steps": [
+   "Con un manubrio per mano e i palmi verso il busto, piega leggermente le ginocchia e porta il busto in avanti piegandoti dalla vita, con la schiena dritta, finché è quasi parallelo al pavimento. Tieni la testa alta. Le braccia sono vicine al busto e parallele al pavimento, con gli avambracci verso il pavimento. Tra avambraccio e braccio ci sono 90 gradi. Questa è la posizione di partenza.",
+   "Tenendo ferme le braccia, espirando solleva i pesi con i tricipiti finché gli avambracci sono paralleli al pavimento e le braccia distese. Si muovono solo gli avambracci.",
+   "Dopo un secondo di contrazione in alto, inspirando riporta lentamente i manubri alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Standing_Biceps_Stretch": {
+  "steps": [
+   "Intreccia le mani dietro la schiena con i palmi uniti, distendi le braccia e poi ruotale così che i palmi guardino in basso.",
+   "Solleva le braccia e tieni finché senti allungare i bicipiti."
+  ]
+ }
+}
