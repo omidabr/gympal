@@ -378,3 +378,19 @@ svg.fill{fill:currentColor;stroke:none}
 .rp-b .btn{text-decoration:none;display:flex;align-items:center;justify-content:center}
 .rp-pre pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--soft);border-radius:10px;padding:10px;max-height:220px;overflow:auto}
 .rp-pre summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+
+/* Progress line on the exercise page */
+.pg-cap{margin:4px 0 0}
+.pg svg{width:100%;height:auto;display:block;overflow:visible}
+.pg text{stroke:none}
+.pg-grid{stroke:var(--line);stroke-width:1}
+.pg-line{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pg-dot{fill:var(--bg);stroke:var(--text);stroke-width:2}
+.pg-dot.sel{fill:var(--text)}
+.pg-ax{fill:var(--muted);font-size:10px}
+.pg-val{fill:var(--text);font-size:11px;font-weight:600}
+.pg-hit{fill:transparent;cursor:pointer;stroke:none}
+.pg-tip{margin:4px 0 8px;font-weight:600;font-size:14px}
+.pg-rows{margin:4px 0 0;padding:0;list-style:none}
+.pg-row{display:grid;grid-template-columns:64px 1fr 16px;gap:8px;align-items:center;min-height:48px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);font-size:14px}
+.pg-row i{font-style:normal;color:var(--muted)}

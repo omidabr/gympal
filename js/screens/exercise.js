@@ -2,6 +2,7 @@ import * as data from '../data.js';
 import * as db from '../db.js';
 import { bodyMapHTML } from '../ui/bodymap.js';
 import { learnMoreHTML } from '../ui/links.js';
+import * as progress from '../ui/progress.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TAG = { similar: 'Similar', easier: 'Easier to learn', harder: 'Harder', machine: 'Machine' };
@@ -42,7 +43,7 @@ function pageHTML(x, d) {
     ${sec('<span class="warn-i" aria-hidden="true">⚠</span> Safety', list(x.safety), 'safety')}
     ${sec('Setup tips', list(x.setup))}
     ${sec('Muscles worked', musclesBlock(x))}
-    ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">No workouts with this exercise yet.</p>`)}
+    ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">Do this exercise twice to see your progress.</p>`)}
   </article>`;
 }
 
@@ -90,15 +91,12 @@ export async function render(view, id) {
     db.get('notes', nid).then(n => { if (n) ta.value = n.text; });
     let t; ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => db.put('notes', { id: nid, text: ta.value }), 400); });
   }
-  // history (workouts are stored by the workout page, added in a later step)
+  // progress: line of the best set per workout, and the last 5 workouts
   db.getAll('workouts').then(ws => {
     for (const el of view.querySelectorAll('[data-hist]')) {
-      const hid = el.dataset.hist;
-      const rows = ws.filter(w => (w.items || []).some(i => i.exerciseId === hid)).sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0)).slice(0, 3);
-      if (rows.length) el.outerHTML = '<ul class="plain">' + rows.map(w => {
-        const sets = w.items.find(i => i.exerciseId === hid).sets.filter(s => s.done);
-        return `<li>${new Date(w.startedAt).toLocaleDateString()}: ${sets.map(s => (s.kg ? s.kg + ' kg × ' : '') + (s.reps || (s.min ? s.min + ' min' : (s.sec || 0) + ' s'))).join(', ') || 'no sets done'}</li>`;
-      }).join('') + '</ul>';
+      const x = d.byId.get(el.dataset.hist); if (!x) continue;
+      el.outerHTML = progress.progressHTML(x, ws);
     }
+    progress.wire(view);
   }).catch(() => {});
 }
