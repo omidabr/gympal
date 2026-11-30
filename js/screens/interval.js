@@ -78,7 +78,7 @@ function cueText(p) {
   const c = p.cfg || st.cfg, ty = p.ty || st.type;
   if (p.kind === 'rest') return p.bb ? 'Rest. Next block' : p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest';
   if (ty === 'tabata') { const m = moveAt(p, c); return p.r === c.rounds && p.s === c.sets ? 'Last round' + (m ? '. ' + m : '') : m ? (p.r === 1 && p.s === 1 ? 'Go. ' : '') + m : (p.r === 1 && p.s === 1 ? 'Go' : 'Work'); }
-  if (ty === 'emom') return p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r;
+  if (ty === 'emom') { const m = moveAt(p, c); return (p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r) + (m ? '. ' + m : ''); }
   return 'Go';
 }
 
@@ -112,10 +112,11 @@ const clean = (type, c = {}) => {
     return { blocks: bl, rest: Number.isFinite(c.rest) ? Math.min(300, Math.max(0, c.rest)) : 30 };
   }
   const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; });
-  if (type === 'tabata') { o.moves = (Array.isArray(c.moves) ? c.moves : []).map(s => String(s).trim().slice(0, 40)).filter(Boolean).slice(0, 12); o.note = String(c.note || '').slice(0, 200); }
+  { o.moves = (Array.isArray(c.moves) ? c.moves : []).map(s => String(s).trim().slice(0, 40)).filter(Boolean).slice(0, 12); o.note = String(c.note || '').slice(0, 200); }
   return o;
 };
 // which move is on in a Tabata work phase (round by round, in order, repeating)
+const LISTY = ['amrap', 'fortime'];
 const moveAt = (ph, c) => ph && ph.kind === 'work' && c && c.moves && c.moves.length ? c.moves[(((ph.s || 1) - 1) * c.rounds + (ph.r || 1) - 1) % c.moves.length] : '';
 function summary(type, c) {
   if (type === 'mix') return c.blocks.map(b => TYPES[b.type].name).join(' + ') + ' · ' + mmss(workTotal('mix', c));
@@ -158,6 +159,7 @@ function paintMix(openIdx) {
   viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>Mix</h1><p class="muted">Timers one after the other. Tap a block to change it.</p>
     ${cfg.blocks.map((b, bi) => { const T = TYPES[b.type]; return `<details class="sec mixb" data-bi="${bi}"${bi === open ? ' open' : ''}><summary>${bi + 1}. ${esc(T.name)} <span class="muted small">· ${esc(summary(b.type, b.cfg))}</span></summary><div>
       ${T.fields.filter(f => !f.show || f.show(b.cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f, b.cfg[f.k]))}</b><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
+      ${movesHTML(b.cfg, b.type, 'b' + bi)}
       <div class="box-actions"><button class="btn ghost" data-up="${bi}" ${bi === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" data-down="${bi}" ${bi === cfg.blocks.length - 1 ? 'disabled' : ''}>Move down</button><button class="btn ghost" data-rm="${bi}" ${cfg.blocks.length < 2 ? 'disabled' : ''}>Remove</button></div></div></details>`; }).join('')}
     ${cfg.blocks.length < 12 ? `<div class="chips mix-add" aria-label="Add a timer"><span class="muted small">Add:</span>${MIXTYPES.map(k => `<button class="chip" data-add="${k}">+ ${esc(TYPES[k].name)}</button>`).join('')}</div>` : ''}
     <div class="stp"><span>Rest between</span><button class="stp-b" data-rest="-1" aria-label="Less rest">−</button><b>${cfg.rest} s</b><button class="stp-b" data-rest="1" aria-label="More rest">+</button></div>
@@ -172,6 +174,7 @@ function paintMix(openIdx) {
     const bi = +b.dataset.bi, blk = cfg.blocks[bi], f = TYPES[blk.type].fields.find(x => x.k === b.dataset.k);
     blk.cfg[f.k] = Math.min(f.max, Math.max(f.min, blk.cfg[f.k] + f.step * +b.dataset.d)); paintMix(bi);
   });
+  qa('details.mixb').forEach(d => wireMoves(d, cfg.blocks[+d.dataset.bi].cfg, () => paintMix(+d.dataset.bi)));
   qa('[data-rest]').forEach(b => b.onclick = () => { cfg.rest = Math.min(300, Math.max(0, cfg.rest + 15 * +b.dataset.rest)); paintMix(keep()); });
   qa('[data-add]').forEach(b => b.onclick = () => { cfg.blocks.push({ type: b.dataset.add, cfg: clean(b.dataset.add) }); paintMix(cfg.blocks.length - 1); });
   qa('[data-rm]').forEach(b => b.onclick = () => { cfg.blocks.splice(+b.dataset.rm, 1); paintMix(-1); });
@@ -198,21 +201,22 @@ async function drawSetup(type) {
   setup = { type, cfg, speech, name: '' };
   paintSetup();
 }
-function movesHTML(cfg) {
-  const mv = cfg.moves || [];
-  return `<div class="moves"><p class="label">Moves (optional)</p><p class="muted small">One move per round, in order. They repeat if there are fewer moves than rounds. They show on the timer screen.</p>
+function movesHTML(cfg, type, k) {
+  const mv = cfg.moves || [], list = LISTY.includes(type);
+  const help = list ? 'Your moves for each round, for example "10 squats". They show as a list on the timer.' : type === 'emom' ? 'One move per minute-round, in order. They repeat if there are fewer moves than rounds.' : 'One move per round, in order. They repeat if there are fewer moves than rounds.';
+  return `<div class="moves" data-mvbox="${k}"><p class="label">Moves (optional)</p><p class="muted small">${help}</p>
     ${mv.map((m, i) => `<div class="mv-row"><span class="n">${i + 1}</span><input class="search" data-mv="${i}" maxlength="40" placeholder="Move name" aria-label="Move ${i + 1}" value="${esc(m)}"><button class="linkbtn" data-mvrm="${i}" aria-label="Remove move ${i + 1}">✕</button></div>`).join('')}
-    <div class="chips">${mv.length < 12 ? '<button class="chip" id="mv-add">+ Add move</button><button class="chip" id="mv-pick">Pick from list</button>' : ''}</div>
-    <label class="note"><span class="muted small">Note (shown on the timer)</span><textarea rows="2" id="mv-note" maxlength="200" placeholder="e.g. Keep your back flat">${esc(cfg.note || '')}</textarea></label></div>`;
+    <div class="chips">${mv.length < 12 ? '<button class="chip" data-mvadd>+ Add move</button><button class="chip" data-mvpick>Pick from list</button>' : ''}</div>
+    <label class="note"><span class="muted small">Note (shown on the timer)</span><textarea rows="2" data-mvnote maxlength="200" placeholder="e.g. Keep your back flat">${esc(cfg.note || '')}</textarea></label></div>`;
 }
-function wireMoves(cfg) {
-  const q = s => viewEl.querySelector(s);
+function wireMoves(root, cfg, repaint) {
+  const box = root.querySelector('.moves'); if (!box) return;
   cfg.moves = cfg.moves || [];
-  viewEl.querySelectorAll('[data-mv]').forEach(i => i.oninput = () => { cfg.moves[+i.dataset.mv] = i.value; });
-  viewEl.querySelectorAll('[data-mvrm]').forEach(b => b.onclick = () => { cfg.moves.splice(+b.dataset.mvrm, 1); paintSetup(); });
-  const add = q('#mv-add'); if (add) add.onclick = () => { cfg.moves.push(''); paintSetup(); const l = [...viewEl.querySelectorAll('[data-mv]')].pop(); if (l) l.focus(); };
-  const pick = q('#mv-pick'); if (pick) pick.onclick = async () => { const d = await data.load(); workout.openPicker(d, x => { cfg.moves.push(x.name); paintSetup(); }); };
-  q('#mv-note').oninput = e => { cfg.note = e.target.value; };
+  box.querySelectorAll('[data-mv]').forEach(i => i.oninput = () => { cfg.moves[+i.dataset.mv] = i.value; });
+  box.querySelectorAll('[data-mvrm]').forEach(b => b.onclick = () => { cfg.moves.splice(+b.dataset.mvrm, 1); repaint(); });
+  const add = box.querySelector('[data-mvadd]'); if (add) add.onclick = () => { cfg.moves.push(''); repaint(); const l = [...viewEl.querySelectorAll('[data-mvbox="' + box.dataset.mvbox + '"] [data-mv]')].pop(); if (l) l.focus(); };
+  const pick = box.querySelector('[data-mvpick]'); if (pick) pick.onclick = async () => { const d = await data.load(); workout.openPicker(d, x => { cfg.moves.push(x.name); repaint(); }); };
+  box.querySelector('[data-mvnote]').oninput = e => { cfg.note = e.target.value; };
 }
 function paintSetup() {
   const { type, cfg, speech } = setup, T = TYPES[type];
@@ -221,7 +225,7 @@ function paintSetup() {
   viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>${esc(T.name)}</h1><p class="muted">${esc(T.blurb)}</p>
     ${T.fields.filter(f => !f.show || f.show(cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span>
       <button class="stp-b" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f))}</b><button class="stp-b" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
-    ${type === 'tabata' ? movesHTML(cfg) : ''}
+    ${movesHTML(cfg, type, 's')}
     <p class="itotal">${wt == null ? (cfg.cap ? 'Stops at ' + cfg.cap + ' min' : 'No time limit') : 'Total ' + mmss(wt)}</p>
     <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
     <button class="btn full big" id="istart">Start</button>
@@ -233,7 +237,7 @@ function paintSetup() {
     paintSetup();
   });
   viewEl.querySelector('#voice').onchange = e => { setup.speech = e.target.checked; db.setSetting('timerSpeech', setup.speech); };
-  if (type === 'tabata') wireMoves(cfg);
+  wireMoves(viewEl, cfg, paintSetup);
   viewEl.querySelector('#istart').onclick = () => start();
   const nm = viewEl.querySelector('#sv-name');
   nm.oninput = () => { setup.name = nm.value; };
@@ -266,7 +270,7 @@ function drawRun() {
   viewEl.innerHTML = `<div class="irun prep" id="irun">
     <div class="i-top"><span id="i-label"></span><span id="i-sub"></span></div>
     <div class="i-time" id="i-time"></div>
-    <div class="i-move" id="i-move"></div><div class="i-note" id="i-note"></div>
+    <div class="i-move" id="i-move"></div><ol class="i-list" id="i-list"></ol><div class="i-note" id="i-note"></div>
     <div class="i-next" id="i-next"></div>
     ${st.type === 'amrap' ? '<div class="i-count"><button class="i-btn" id="i-minus" aria-label="One round less">−</button><div><b id="i-rounds">0</b><span>rounds</span></div><button class="i-btn pri" id="i-plus">+1 round</button></div>' : ''}
     ${st.type === 'fortime' ? '<button class="i-btn pri i-finish" id="i-finish">Finish</button>' : ''}
@@ -312,10 +316,12 @@ function tick() {
   q('#i-sub').textContent = ph.kind === 'prep' ? '' : ph.bb ? blk : (blk + (ty === 'tabata' ? 'Round ' + ph.r + ' of ' + c.rounds + (c.sets > 1 ? ' · Set ' + ph.s + ' of ' + c.sets : '') : ty === 'emom' ? 'Round ' + ph.r + ' of ' + c.rounds : ty === 'fortime' && c.cap ? 'Cap ' + mmss(c.cap * 60) : '')).replace(/ · $/, '');
   q('#i-time').textContent = ph.dur == null || (st.type === 'fortime' && ph.kind !== 'prep') ? mmss(Math.floor(within)) : mmss(left);
   const nx = P[idx + 1];
-  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'tabata' ? 'Work ' + mmss(nx.dur) + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + moveAt(nx, nx.cfg || st.cfg) : '') : nx.kind === 'work' && (nx.ty || st.type) === 'emom' ? 'Round ' + nx.r : TYPES[nx.ty || st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
-  const mvNow = moveAt(ph, c), mvNext = ph.kind === 'work' ? '' : moveAt(nx, nx && nx.cfg || st.cfg);
+  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'tabata' ? 'Work ' + mmss(nx.dur) + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + moveAt(nx, nx.cfg || st.cfg) : '') : nx.kind === 'work' && (nx.ty || st.type) === 'emom' ? 'Round ' + nx.r + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + moveAt(nx, nx.cfg || st.cfg) : '') : TYPES[nx.ty || st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
+  const listy = LISTY.includes(ty) ? (c.moves || []) : [];
+  const mvNow = moveAt(ph, c), mvNext = ph.kind === 'work' || LISTY.includes(ty) ? '' : moveAt(nx, nx && nx.cfg || st.cfg);
   q('#i-move').textContent = mvNow || (mvNext ? (ph.kind === 'prep' ? 'First: ' : 'Next: ') + mvNext : '');
-  q('#i-note').textContent = ty === 'tabata' && c.note && ph.kind !== 'prep' ? c.note : (ph.kind === 'prep' && st.type === 'tabata' && st.cfg.note ? st.cfg.note : '');
+  const lst = q('#i-list'), key = listy.join('\n'); if (lst.dataset.k !== key) { lst.dataset.k = key; lst.innerHTML = listy.map(m => `<li>${esc(m)}</li>`).join(''); }
+  q('#i-note').textContent = ph.kind === 'prep' ? (st.cfg.note || '') : (c.note || '');
   const rr = q('#i-rounds'); if (rr) rr.textContent = st.count;
   const pb = q('#i-pause'); if (pb) pb.textContent = st.pausedAt ? 'Resume' : 'Pause';
   const tt = q('#i-total'); if (tt) tt.textContent = total === Infinity ? '' : 'Time left ' + mmss(total - e);
