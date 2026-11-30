@@ -1,10 +1,10 @@
 // GymPal service worker: app files + data are saved for offline; photos are saved as you view them (light offline version).
 // Bump CACHE on every release that changes a cached file.
-const CACHE = 'gympal-v31';
+const CACHE = 'gympal-v32';
 const PHOTOS = 'gympal-photos-v2';  // v2: photos swapped for drawings, so old saved photos are dropped
 const MAX_PHOTOS = 400;
 const SHELL = [
-  './', './index.html', './manifest.webmanifest', './css/app.css',
+  './', './index.html', './manifest.webmanifest', './icons/shortcut-start.png', './icons/shortcut-free.png', './icons/shortcut-timer.png', './css/app.css',
   './js/app.js', './js/db.js', './js/data.js', './js/screens/library.js', './js/screens/settings.js', './js/screens/exercise.js', './js/screens/workout.js', './js/screens/plans.js', './js/screens/today.js', './js/screens/timer.js', './js/screens/interval.js', './js/screens/planedit.js', './js/screens/history.js', './js/screens/importplan.js', './js/backup.js', './js/oldimport.js', './js/share.js', './js/plans-data.js', './js/ui/bodymap.js', './js/ui/rest.js', './js/ui/plates.js', './js/ui/links.js', './js/ui/update.js', './js/ui/undo.js', './js/version.js',
   './data/exercises.json', './data/synonyms.json', './data/example-plans.json', './data/old-app-map.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',

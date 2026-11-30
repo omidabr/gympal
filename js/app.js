@@ -104,6 +104,23 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('gp-update', () => { if (['', '#/today', '#/'].includes(location.hash)) route(); });
 }
 
-route();
+// Android home-screen shortcuts open the app as /?action=... (see manifest.webmanifest)
+async function shortcut() {
+  const action = new URLSearchParams(location.search).get('action');
+  if (!action) return;
+  window.history.replaceState(null, '', location.pathname + location.hash);  // so a reload doesn't do it again
+  try { await db.open(); } catch (e) { return; }
+  if (action === 'timer') { location.hash = '#/timer'; return; }
+  if (action === 'free') { await workout.startFree(); location.hash = '#/workout'; return; }
+  if (action === 'start-today') {
+    if (await workout.getActive()) { location.hash = '#/workout'; return; }
+    const info = await today.todayInfo();
+    // no plan, a rest day (already trained today) or an empty day: stay on Home
+    if (!info || info.doneToday || !info.day.items.length) { location.hash = '#/today'; return; }
+    await today.startToday(false); location.hash = '#/workout';
+  }
+}
+
+shortcut().then(route, route);
 setupStorage();
 rest.init();

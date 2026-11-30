@@ -5,6 +5,7 @@ export const isWaiting = () => waiting;
 function mark() { waiting = true; document.dispatchEvent(new Event('gp-update')); }
 
 export function watch(r) {
+  if (!r) return;
   reg = r;
   if (r.waiting && navigator.serviceWorker.controller) mark();
   r.addEventListener('updatefound', () => {
