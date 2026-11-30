@@ -1,0 +1,156 @@
+{
+ "Stride_Jump_Crossover": {
+  "steps": [
+   "Mettiti di fianco a un box con il piede più vicino appoggiato sopra, vicino al bordo.",
+   "Slancia le braccia in alto mentre spingi con la gamba sul box e salta più in alto che puoi. Cerca di portare in alto il ginocchio opposto.",
+   "Atterra nella posizione opposta, dall'altro lato del box: il piede che era sul box ora è a terra e l'altro è sul box.",
+   "Ripeti il movimento tornando dall'altro lato."
+  ]
+ },
+ "Sumo_Deadlift": {
+  "steps": [
+   "Parti con il bilanciere carico a terra. Avvicinati finché il bilanciere è sopra il centro dei piedi. Piedi molto larghi, vicino ai dischi. Piegati dai fianchi per afferrare il bilanciere. Le braccia sono proprio sotto le spalle, dentro le gambe; puoi usare presa prona, presa mista o presa a uncino. Rilassa le spalle: in pratica le braccia diventano più lunghe.",
+   "Fai un respiro, abbassa i fianchi, guarda avanti e tieni il petto alto. Spingi nel pavimento come per allargare i piedi, con il peso sulla metà posteriore del piede. Distendi fianchi e ginocchia.",
+   "Quando il bilanciere supera le ginocchia, inclinati indietro e porta i fianchi verso il bilanciere, avvicinando le scapole.",
+   "Riporta il peso a terra piegandoti dai fianchi e controllandolo durante la discesa."
+  ]
+ },
+ "Sumo_Deadlift_with_Bands": {
+  "steps": [
+   "Per lo stacco con elastici corti, passali sul bilanciere prima di iniziare e infila i piedi dentro. Gli elastici devono stare sotto la metà posteriore del piede, proprio dove spingi nel pavimento.",
+   "Parti con il bilanciere carico a terra. Avvicinati finché il bilanciere è sopra il centro dei piedi. Piedi molto larghi, vicino ai dischi. Piegati dai fianchi per afferrare il bilanciere. Le braccia sono proprio sotto le spalle, dentro le gambe; puoi usare presa prona, presa mista o presa a uncino.",
+   "Fai un respiro, abbassa i fianchi, guarda avanti e tieni il petto alto. Spingi nel pavimento come per allargare i piedi, con il peso sulla metà posteriore del piede. Distendi fianchi e ginocchia.",
+   "Quando il bilanciere supera le ginocchia, inclinati indietro e porta i fianchi verso il bilanciere, avvicinando le scapole.",
+   "Riporta il peso a terra piegandoti dai fianchi e controllandolo durante la discesa."
+  ]
+ },
+ "Sumo_Deadlift_with_Chains": {
+  "steps": [
+   "Puoi attaccare le catene alle estremità del bilanciere oppure appoggiarne il centro sul bilanciere, così il peso aumenta di più mentre sollevi. Tieni le estremità delle catene lontane dai dischi per non colpirle quando abbassi il peso.",
+   "Parti con il bilanciere carico a terra. Avvicinati finché il bilanciere è sopra il centro dei piedi. Piedi molto larghi, vicino ai dischi. Piegati dai fianchi per afferrare il bilanciere. Le braccia sono proprio sotto le spalle, dentro le gambe; puoi usare presa prona, presa mista o presa a uncino. Rilassa le spalle: in pratica le braccia diventano più lunghe.",
+   "Fai un respiro, abbassa i fianchi, guarda avanti e tieni il petto alto. Spingi nel pavimento come per allargare i piedi, con il peso sulla metà posteriore del piede. Distendi fianchi e ginocchia.",
+   "Quando il bilanciere supera le ginocchia, inclinati indietro e porta i fianchi verso il bilanciere, avvicinando le scapole.",
+   "Riporta il peso a terra piegandoti dai fianchi e controllandolo durante la discesa."
+  ]
+ },
+ "Supine_Chest_Throw": {
+  "steps": [
+   "Ottimo per i passaggi dal petto quando non hai un compagno o un muro abbastanza solido. Sdraiati sulla schiena con le ginocchia piegate.",
+   "Parti con la palla sul petto, tenuta da sotto con entrambe le mani.",
+   "Distendi i gomiti in modo esplosivo e lancia la palla dritta sopra di te, più in alto che puoi.",
+   "Riprendi la palla con entrambe le mani quando scende."
+  ]
+ },
+ "Supine_One-Arm_Overhead_Throw": {
+  "steps": [
+   "Sdraiati sulla schiena con le ginocchia piegate. Tieni la palla con una mano, braccio teso dietro la testa. Questa è la posizione di partenza.",
+   "Parti dalla spalla e lancia la palla dritta davanti a te mentre ti siedi, cercando la massima distanza.",
+   "Puoi lanciarla a un compagno o farla rimbalzare contro un muro."
+  ]
+ },
+ "Supine_Two-Arm_Overhead_Throw": {
+  "steps": [
+   "Sdraiati sulla schiena con le ginocchia piegate.",
+   "Tieni la palla con entrambe le mani, braccia tese dietro la testa. Questa è la posizione di partenza.",
+   "Parti dalle spalle e lancia la palla dritta davanti a te mentre ti siedi, cercando la massima distanza.",
+   "Puoi lanciarla a un compagno o farla rimbalzare contro un muro."
+  ]
+ },
+ "Suspended_Fallout": {
+  "steps": [
+   "Regola le cinghie in modo che le maniglie siano a un'altezza adatta, sotto la vita.",
+   "Parti in piedi tenendo le maniglie. Inclinati verso le cinghie fino a una posizione di piegamento inclinato. Questa è la posizione di partenza.",
+   "Con le braccia tese, inclinati ancora di più verso le cinghie, avvicinando il corpo a terra e lasciando salire le braccia sopra la testa.",
+   "Schiena neutra e resto del corpo dritto: si muovono solo le spalle.",
+   "Fai una pausa alla massima contrazione, poi torna alla posizione di partenza."
+  ]
+ },
+ "Suspended_Push-Up": {
+  "steps": [
+   "Fissa bene le cinghie in sospensione alla parte alta di un rack o di un altro supporto.",
+   "Inclinandoti verso le cinghie, prendi una maniglia per mano e mettiti in posizione di plank da piegamento. Avvicinati il più possibile al parallelo con il pavimento, braccia tese e buona postura.",
+   "Con il busto dritto e rigido, scendi lentamente piegando i gomiti.",
+   "Continua finché i gomiti superano i 90 gradi, fai una pausa e distendi le braccia per tornare alla posizione di partenza."
+  ]
+ },
+ "Suspended_Reverse_Crunch": {
+  "steps": [
+   "Fissa le cinghie in sospensione con le maniglie a circa 30 cm da terra. Mettiti in posizione di plank da piegamento, di spalle al rack.",
+   "Infila i piedi nelle maniglie. Mantieni il corpo dritto, senza far cedere i fianchi. Questa è la posizione di partenza.",
+   "Piega ginocchia e fianchi portando le ginocchia verso il busto. Allo stesso tempo ruota il bacino così che la zona lombare si arrotondi.",
+   "In alto, con movimento controllato, torna alla posizione di partenza."
+  ]
+ },
+ "Suspended_Row": {
+  "steps": [
+   "Appendi le cinghie circa all'altezza del petto. Prendi una maniglia per mano e inclinati indietro. Corpo dritto, testa e petto alti, braccia tese. Questa è la posizione di partenza.",
+   "Piega i gomiti per iniziare il movimento e allo stesso tempo avvicina le scapole.",
+   "Alla fine del movimento fai una pausa, poi torna alla posizione di partenza."
+  ]
+ },
+ "Suspended_Split_Squat": {
+  "steps": [
+   "Appendi le cinghie in modo che le maniglie siano a 45-75 cm da terra.",
+   "Di spalle all'attrezzo, infila il piede dietro nella maniglia. Guarda avanti, petto alto, ginocchio leggermente piegato. Questa è la posizione di partenza.",
+   "Scendi verso terra piegando ginocchio e fianchi. Tieni il peso sul tallone del piede davanti e mantieni la postura per tutto l'esercizio.",
+   "In basso, inverti il movimento distendendo fianco e ginocchio per tornare alla posizione di partenza."
+  ]
+ },
+ "Svend_Press": {
+  "steps": [
+   "Parti in piedi.",
+   "Premi tra le mani due dischi leggeri. Tienili uniti vicino al petto per contrarre i pettorali. Le dita puntano in avanti. Questa è la posizione di partenza.",
+   "Stringi i dischi tra i palmi e distendi le braccia dritte davanti a te in modo controllato.",
+   "Fai una pausa in fondo al movimento, poi torna lentamente alla posizione di partenza."
+  ]
+ },
+ "Tate_Press": {
+  "steps": [
+   "Sdraiati su una panca piana (parti da seduto) con un manubrio per mano appoggiato sulle cosce, palmi rivolti l'uno verso l'altro.",
+   "Aiutandoti con le cosce, porta su i manubri un braccio alla volta e tienili davanti a te alla larghezza delle spalle. Le braccia sono un po' più larghe delle spalle, presa prona (palmi in avanti), gomiti in fuori. Questa è la posizione di partenza.",
+   "Con le braccia ferme, inspirando porta lentamente i manubri verso l'interno e in basso con un semicerchio finché toccano la parte alta del petto. Mantieni sempre il controllo, non muovere le braccia e non appoggiare i manubri sul petto.",
+   "Espirando, riporta su i manubri con i tricipiti, con lo stesso semicerchio al contrario. Cerca di tenere i manubri uniti mentre salgono. Tieni un secondo in alto e poi scendi di nuovo lentamente. La discesa dovrebbe durare almeno il doppio della salita.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "The_Straddle": {
+  "steps": [
+   "Siediti dritto e apri le gambe davanti a te a forma di V.",
+   "Con le mani a terra, piegati in avanti il più possibile. Tieni 10-20 secondi."
+  ]
+ },
+ "Tire_Flip": {
+  "steps": [
+   "Afferra lo pneumatico dalla parte bassa del battistrada e porta i piedi un po' indietro. Il petto spinge contro lo pneumatico.",
+   "Per sollevarlo, distendi fianchi, ginocchia e caviglie spingendo lo pneumatico in avanti e in alto.",
+   "Quando lo pneumatico arriva a 45 gradi, fai un passo avanti e spingilo con un ginocchio. Intanto sposta le mani nella parte alta e spingilo in avanti più forte che puoi per ribaltarlo. Ripeti quanto serve."
+  ]
+ },
+ "Toe_Touchers": {
+  "steps": [
+   "Sdraiati a terra o su un materassino con la schiena appoggiata. Braccia lungo i fianchi, palmi verso il basso.",
+   "Gambe unite. Sollevale lentamente finché sono quasi perpendicolari al pavimento, con le ginocchia leggermente piegate. Piante dei piedi parallele al pavimento.",
+   "Porta le braccia tese a 45 gradi dal pavimento. Questa è la posizione di partenza.",
+   "Tenendo la zona lombare a terra, espirando solleva lentamente il busto e cerca di toccare le punte dei piedi con le mani.",
+   "Inspirando, riabbassa lentamente busto e braccia alla posizione di partenza. Tieni le braccia tese verso i piedi.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Torso_Rotation": {
+  "steps": [
+   "In piedi, dritto, tieni una palla da ginnastica con entrambe le mani, braccia tese davanti a te. Questa è la posizione di partenza.",
+   "Ruota il busto da un lato seguendo la palla con lo sguardo. Poi ruota dall'altro lato. Fai 10-20 ripetizioni."
+  ]
+ },
+ "Trail_Running_Walking": {
+  "steps": [
+   "Correre o camminare sui sentieri fa salire subito il battito. Usa scarpe adatte. In salita lavorano polpacci e glutei, ma in discesa ginocchia, articolazioni e caviglie assorbono gran parte dei colpi. In discesa fai passi più corti, tieni le ginocchia un po' piegate per ridurre l'impatto e rallenta per non cadere.",
+   "Una persona di 68 kg può bruciare più di 200 calorie in 30 minuti di camminata in salita, contro 175 in piano. Correndo sul sentiero, una persona di 68 kg può bruciare ben più di 500 calorie in 30 minuti."
+  ]
+ },
+ "Tricep_Side_Stretch": {
+  "steps": [
+   "Porta il braccio destro davanti al corpo e sopra la spalla sinistra, tenendo il gomito con la mano sinistra, finché senti allungare il tricipite. Poi ripeti con l'altro braccio."
+  ]
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "Single-Leg_Stride_Jump": {
+  "steps": [
+   "Mettiti di fianco a un box con il piede più vicino appoggiato sopra, vicino al bordo.",
+   "Slancia le braccia in alto mentre spingi con la gamba sul box e salta più in alto che puoi. Cerca di portare in alto il ginocchio opposto.",
+   "Atterra nella stessa posizione di partenza, usando la gamba sul box per frenare l'impatto."
+  ]
+ },
+ "Single_Dumbbell_Raise": {
+  "steps": [
+   "Con i piedi larghi, tieni un manubrio con entrambe le mani afferrandolo dalla testa, non dalla maniglia. Braccia tese e appese davanti alla vita. Questa è la posizione di partenza.",
+   "Con le braccia tese, solleva il peso finché è poco sopra l'altezza delle spalle. Busto e fianchi restano fermi per tutto il movimento.",
+   "Torna alla posizione di partenza e ripeti per le ripetizioni previste."
+  ]
+ },
+ "Single_Leg_Butt_Kick": {
+  "steps": [
+   "In piedi su una gamba, con l'altro ginocchio piegato e sollevato. Questa è la posizione di partenza.",
+   "Con un piccolo piegamento e uno slancio, salta in alto distendendo fianco, ginocchio e caviglia della gamba a terra.",
+   "Subito piega il ginocchio e cerca di toccare il sedere con il tallone della gamba che salta.",
+   "Riporta la gamba sotto i fianchi, un po' piegata, e atterra. L'altra gamba resta più o meno nella stessa posizione per tutto l'esercizio."
+  ]
+ },
+ "Single_Leg_Push-off": {
+  "steps": [
+   "In piedi a terra, con un piede appoggiato sul box e il tallone vicino al bordo.",
+   "Spingi con il piede sul box e sali più in alto possibile distendendo fianco e ginocchio.",
+   "Atterra con lo stesso piede sul box e riporta l'altro piede alla posizione di partenza."
+  ]
+ },
+ "Sit-Up": {
+  "steps": [
+   "Sdraiati a terra e metti i piedi sotto qualcosa di stabile oppure fatteli tenere da un compagno. Ginocchia piegate.",
+   "Metti le mani dietro la testa e intreccia le dita (non tirare la testa con le mani). Questa è la posizione di partenza.",
+   "Espirando, solleva la parte alta del corpo fino a formare una V con le cosce.",
+   "Dopo un secondo di contrazione, inspirando riabbassa il busto alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Sit_Squats": {
+  "steps": [
+   "In piedi con i piedi alla larghezza delle spalle. Questa è la posizione di partenza.",
+   "Piega ginocchia e fianchi e siediti indietro con i fianchi.",
+   "Scendi solo in parte, restando sopra il parallelo, poi inverti rapidamente il movimento fino alla posizione di partenza. Fai 5-10 ripetizioni."
+  ]
+ },
+ "Skating": {
+  "steps": [
+   "Pattinare a rotelle è un'attività divertente che migliora la resistenza cardiorespiratoria e muscolare. Richiede un buon equilibrio e coordinazione. Bisogna imparare le basi, come girare e fermarsi, e indossare protezioni per evitare infortuni.",
+   "Puoi pattinare a ritmo comodo per 30 minuti di fila. Per una sfida cardio, fai intervalli: ogni cinque minuti, due minuti veloci e tre per recuperare. Una persona di 68 kg brucia di solito circa 175 calorie in 30 minuti a ritmo comodo, più o meno come una camminata veloce."
+  ]
+ },
+ "Sled_Drag_-_Harness": {
+  "steps": [
+   "Carica la slitta con il peso scelto e attacca la cinghia di traino. Puoi tirare con le maniglie, con un'imbracatura o attaccando la cinghia a una cintura per pesi.",
+   "Che tiri in avanti o all'indietro, inclinati nella direzione di marcia e avanza distendendo fianchi e ginocchia."
+  ]
+ },
+ "Sled_Overhead_Backward_Walk": {
+  "steps": [
+   "Attacca due maniglie a una slitta con una corda o una catena. Carica la slitta con un peso leggero.",
+   "Rivolto verso la slitta, cammina all'indietro finché la corda è un po' in tensione. Tieni le mani proprio sopra la testa con i gomiti tesi. Questa è la posizione di partenza.",
+   "Cammina all'indietro tenendo le braccia sopra la testa. Evita movimenti bruschi."
+  ]
+ },
+ "Sled_Overhead_Triceps_Extension": {
+  "steps": [
+   "Attacca due maniglie a una slitta con una catena o una corda. Carica un peso adatto.",
+   "Dando la schiena alla slitta, allontanati finché la corda è in tensione. Porta le mani unite sopra la testa, palmi rivolti l'uno verso l'altro. Gomiti verso l'alto e piegati. Questa è la posizione di partenza.",
+   "Distendi i gomiti fino ad avere le braccia tese. Le braccia restano ferme, così lavorano solo i tricipiti.",
+   "A braccia distese, fai un passo avanti per rimettere in tensione la corda. Per più stabilità puoi tenere un piede davanti all'altro."
+  ]
+ },
+ "Sled_Push": {
+  "steps": [
+   "Carica la slitta da spinta con il peso scelto.",
+   "Mettiti in posizione atletica, inclinato verso la slitta con le braccia tese sulle maniglie. Spingi la slitta il più veloce possibile, concentrandoti sul distendere fianchi e ginocchia per rinforzare la catena posteriore."
+  ]
+ },
+ "Sled_Reverse_Flye": {
+  "steps": [
+   "Attacca due maniglie a una slitta con una corda o una catena. Carica la slitta con un peso leggero.",
+   "Rivolto verso la slitta, cammina all'indietro finché la corda è un po' in tensione. Prendi le due maniglie a braccia tese, circa all'altezza della vita. Ginocchia leggermente piegate, petto e testa alti. Questa è la posizione di partenza.",
+   "Senza piegare i gomiti, tira le maniglie in alto e verso l'esterno, come un'alzata a croce inversa con un po' di rotazione esterna. I palmi guardano avanti.",
+   "Torna alla posizione di partenza e fai un paio di passi indietro per rimettere in tensione la corda."
+  ]
+ },
+ "Sled_Row": {
+  "steps": [
+   "Attacca due maniglie a una slitta con una corda o una catena e carica un peso adatto. Rivolto verso la slitta, cammina all'indietro finché la corda è un po' in tensione.",
+   "Con una maniglia per mano, piega leggermente le ginocchia, tieni testa e petto alti e parti con le braccia tese.",
+   "Piega i gomiti mentre avvicini le scapole, tirando la slitta verso di te.",
+   "Fai uno o due passi indietro per rimettere in tensione la corda e ripeti."
+  ]
+ },
+ "Sledgehammer_Swings": {
+  "steps": [
+   "Ti servono uno pneumatico e una mazza. Mettiti a circa 60 cm dallo pneumatico, un piede davanti all'altro, e afferra la mazza.",
+   "Se sei destro, la mano sinistra è in fondo al manico e la destra più in alto, vicino alla testa della mazza.",
+   "Mentre sollevi la mazza, la mano destra scivola verso la testa; mentre scendi, la mano destra scivola giù fino alla sinistra. Colpisci lo pneumatico più forte che puoi e controlla il rimbalzo della mazza.",
+   "Ripeti dall'altro lato."
+  ]
+ },
+ "Smith_Incline_Shoulder_Raise": {
+  "steps": [
+   "Metti una panca inclinata sotto la Smith machine. Regola il bilanciere a un'altezza che raggiungi da sdraiato con le braccia quasi tese. Scelto il peso, sdraiati sulla panca con le spalle proprio sotto il bilanciere.",
+   "Con una presa prona (palmi in avanti) alla larghezza delle spalle, sblocca il bilanciere e tienilo sopra di te con i gomiti leggermente piegati. Questa è la posizione di partenza.",
+   "Espirando, spingi il bilanciere in alto finché le braccia sono tese. Dovresti sentire la contrazione attorno alle spalle.",
+   "Dopo un secondo di pausa, inspirando riporta il bilanciere alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste.",
+   "Alla fine, riaggancia il bilanciere."
+  ]
+ },
+ "Smith_Machine_Behind_the_Back_Shrug": {
+  "steps": [
+   "Con il bilanciere all'altezza delle cosce, carica un peso adatto.",
+   "In piedi con il bilanciere dietro di te, afferralo con presa prona alla larghezza delle spalle e sbloccalo. Stai dritto, testa e petto alti, braccia tese. Questa è la posizione di partenza.",
+   "Solleva le spalle dritte verso l'alto. Non piegare braccia o polsi durante il movimento.",
+   "Dopo una breve pausa, riporta il peso alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste, poi aggancia i ganci per riporre il peso."
+  ]
+ },
+ "Smith_Machine_Bent_Over_Row": {
+  "steps": [
+   "Regola il bilanciere della Smith machine circa 5 cm sotto le ginocchia.",
+   "Piega leggermente le ginocchia e porta il busto in avanti piegandoti dalla vita, con la schiena dritta, finché è quasi parallelo al pavimento. Tieni la testa alta.",
+   "Afferra il bilanciere con presa prona e sbloccalo. Lascialo pendere davanti a te con le braccia tese, perpendicolari al pavimento e al busto. Questa è la posizione di partenza.",
+   "Tenendo fermo il busto, espirando tira su il bilanciere con i gomiti vicini al corpo, usando gli avambracci solo per tenere il peso. In alto stringi i muscoli della schiena e tieni un secondo.",
+   "Inspirando, riabbassa lentamente il peso alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Smith_Machine_Calf_Raise": {
+  "steps": [
+   "Metti un rialzo o un disco sotto il bilanciere della Smith machine. Regola il bilanciere all'altezza adatta a te. Dopo averlo caricato, sali sul disco con l'avampiede e appoggia il bilanciere sulla parte alta della schiena.",
+   "Afferra il bilanciere con entrambe le mani, palmi in avanti, e ruotalo per sbloccarlo. Questa è la posizione di partenza.",
+   "Sali sulle punte più in alto che puoi spingendo con l'avampiede, contraendo i polpacci in alto. Le ginocchia restano tese. Tieni un secondo prima di scendere.",
+   "Inspirando, abbassa lentamente i talloni e torna alla posizione di partenza.",
+   "Ripeti per le ripetizioni previste."
+  ]
+ },
+ "Smith_Machine_Close-Grip_Bench_Press": {
+  "steps": [
+   "Metti una panca piana sotto la Smith machine. Regola il bilanciere a un'altezza che raggiungi da sdraiato con le braccia quasi tese. Scelto il peso, sdraiati sulla panca. Con una presa stretta e prona (palmi in avanti), circa alla larghezza delle spalle, sblocca il bilanciere e tienilo sopra di te con le braccia tese. Questa è la posizione di partenza.",
+   "Inspirando, scendi lentamente finché il bilanciere tocca il centro del petto. A differenza della panca normale, tieni sempre i gomiti vicini al corpo per lavorare di più con i tricipiti.",
+   "Dopo una pausa di un secondo, espirando spingi con i tricipiti e riporta il bilanciere alla posizione di partenza. Tieni un secondo e scendi di nuovo lentamente. La discesa dovrebbe durare almeno il doppio della salita.",
+   "Ripeti per le ripetizioni previste.",
+   "Alla fine, riaggancia il bilanciere."
+  ]
+ },
+ "Smith_Machine_Decline_Press": {
+  "steps": [
+   "Metti una panca declinata nella Smith machine in modo che il bilanciere sia sopra il petto. Carica un peso adatto e sistemati sulla panca.",
+   "Ruota il bilanciere per sganciarlo e distendi del tutto le braccia. Schiena leggermente inarcata e scapole addotte. Questa è la posizione di partenza.",
+   "Piega le braccia e abbassa il bilanciere fino al petto.",
+   "Fai una breve pausa, poi distendi le braccia per riportare il peso alla posizione di partenza.",
+   "Finite le ripetizioni, ruota il bilanciere per riagganciarlo."
+  ]
+ }
+}
