@@ -3,6 +3,8 @@
 // Work = black full screen, Rest = white full screen (the phase is visible without colour too: the word is big).
 import * as db from '../db.js';
 import * as rest from '../ui/rest.js';
+import * as data from '../data.js';
+import * as workout from './workout.js';
 
 const RUN = 'intervalRun';
 const PREP = 5; // "get ready" seconds before the first round
@@ -22,6 +24,7 @@ export const TYPES = {
   amrap: { name: 'AMRAP', blurb: 'As many rounds as possible in the time. Tap to count your rounds.', fields: [
     { k: 'minutes', l: 'Minutes', min: 1, max: 90, step: 1, d: 10, u: 'min' },
   ] },
+  mix: { name: 'Mix', blurb: 'Several timers in a row, with a rest between.', fields: [] },
   fortime: { name: 'For time', blurb: 'The clock counts up. Tap Finish when you are done.', fields: [
     { k: 'cap', l: 'Time cap', min: 0, max: 90, step: 1, d: 0, u: 'min', zero: 'None' },
   ] },
@@ -37,6 +40,14 @@ let P = [], starts = [], total = 0, lastIdx = null, lastKey = '', endArm = 0, se
 /* ---------- plan of phases ---------- */
 function phases(type, c) {
   const L = [{ kind: 'prep', dur: PREP, label: 'Get ready' }];
+  if (type === 'mix') {
+    const bl = c.blocks || [];
+    bl.forEach((b, bi) => {
+      if (bi > 0 && c.rest > 0) L.push({ kind: 'rest', dur: c.rest, label: 'Rest', bb: true, ty: 'mix', bi, bn: bl.length });
+      phases(b.type, b.cfg).slice(1).forEach(p => L.push({ ...p, ty: b.type, cfg: b.cfg, bi, bn: bl.length }));
+    });
+    return L;
+  }
   if (type === 'tabata') {
     for (let s = 1; s <= c.sets; s++) for (let r = 1; r <= c.rounds; r++) {
       L.push({ kind: 'work', dur: c.work, label: 'Work', r, s });
@@ -64,10 +75,10 @@ function say(t) {
   try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } catch (e) {}
 }
 function cueText(p) {
-  const c = st.cfg;
-  if (p.kind === 'rest') return p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest';
-  if (st.type === 'tabata') return p.r === c.rounds && p.s === c.sets ? 'Last round' : (p.r === 1 && p.s === 1 ? 'Go' : 'Work');
-  if (st.type === 'emom') return p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r;
+  const c = p.cfg || st.cfg, ty = p.ty || st.type;
+  if (p.kind === 'rest') return p.bb ? 'Rest. Next block' : p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest';
+  if (ty === 'tabata') { const m = moveAt(p, c); return p.r === c.rounds && p.s === c.sets ? 'Last round' + (m ? '. ' + m : '') : m ? (p.r === 1 && p.s === 1 ? 'Go. ' : '') + m : (p.r === 1 && p.s === 1 ? 'Go' : 'Work'); }
+  if (ty === 'emom') { const m = moveAt(p, c); return (p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r) + (m ? '. ' + m : ''); }
   return 'Go';
 }
 
@@ -84,6 +95,7 @@ export async function render(view, type) {
   const pend = await db.getSetting('intervalPending', null);
   if (pend && TYPES[pend.type]) { await db.setSetting('intervalPending', null); setup = { type: pend.type, cfg: clean(pend.type, pend.cfg), speech: pend.speech !== false }; await start(); return; }
   if (type === 'saved') return drawSaved();
+  if (type === 'mix') return drawMix();
   if (!TYPES[type]) { location.hash = '#/today'; return; }
   await drawSetup(type);
 }
@@ -93,8 +105,21 @@ export const getRun = () => db.getSetting(RUN, null);
 
 /* ---------- saved setups ---------- */
 const SAVED = 'savedTimers';
-const clean = (type, c = {}) => { const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; }); return o; };
+const MIXTYPES = ['tabata', 'emom', 'amrap'];
+const clean = (type, c = {}) => {
+  if (type === 'mix') {
+    const bl = (Array.isArray(c.blocks) ? c.blocks : []).filter(b => b && MIXTYPES.includes(b.type)).slice(0, 12).map(b => ({ type: b.type, cfg: clean(b.type, b.cfg) }));
+    return { blocks: bl, rest: Number.isFinite(c.rest) ? Math.min(300, Math.max(0, c.rest)) : 30 };
+  }
+  const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; });
+  { o.moves = (Array.isArray(c.moves) ? c.moves : []).map(s => String(s).trim().slice(0, 40)).filter(Boolean).slice(0, 12); o.note = String(c.note || '').slice(0, 200); }
+  return o;
+};
+// which move is on in a Tabata work phase (round by round, in order, repeating)
+const LISTY = ['amrap', 'fortime'];
+const moveAt = (ph, c) => ph && ph.kind === 'work' && c && c.moves && c.moves.length ? c.moves[(((ph.s || 1) - 1) * c.rounds + (ph.r || 1) - 1) % c.moves.length] : '';
 function summary(type, c) {
+  if (type === 'mix') return c.blocks.map(b => TYPES[b.type].name).join(' + ') + ' · ' + mmss(workTotal('mix', c));
   if (type === 'tabata') return c.rounds + ' × ' + c.work + ' s work / ' + c.rest + ' s rest' + (c.sets > 1 ? ', ' + c.sets + ' sets' : '');
   if (type === 'emom') return c.rounds + ' × every ' + c.every + ' min';
   if (type === 'amrap') return c.minutes + ' min';
@@ -119,14 +144,79 @@ async function drawSaved() {
   });
 }
 
+/* ---------- mix: several timers in a row ---------- */
+async function drawMix() {
+  const saved = await db.getSetting('intervalCfg-mix', null);
+  const cfg = clean('mix', saved || {});
+  if (!cfg.blocks.length) cfg.blocks = [{ type: 'tabata', cfg: clean('tabata') }, { type: 'amrap', cfg: clean('amrap') }];
+  setup = { type: 'mix', cfg, speech: await db.getSetting('timerSpeech', true), name: '' };
+  paintMix();
+}
+function paintMix(openIdx) {
+  const { cfg, speech } = setup;
+  const open = openIdx != null ? openIdx : (viewEl.querySelector('#iset details[open]') ? +viewEl.querySelector('#iset details[open]').dataset.bi : -1);
+  const val = (f, v) => v === 0 && f.zero ? f.zero : v + (f.u ? ' ' + f.u : '');
+  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>Mix</h1><p class="muted">Timers one after the other. Tap a block to change it.</p>
+    ${cfg.blocks.map((b, bi) => { const T = TYPES[b.type]; return `<details class="sec mixb" data-bi="${bi}"${bi === open ? ' open' : ''}><summary>${bi + 1}. ${esc(T.name)} <span class="muted small">· ${esc(summary(b.type, b.cfg))}</span></summary><div>
+      ${T.fields.filter(f => !f.show || f.show(b.cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f, b.cfg[f.k]))}</b><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
+      ${movesHTML(b.cfg, b.type, 'b' + bi)}
+      <div class="box-actions"><button class="btn ghost" data-up="${bi}" ${bi === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" data-down="${bi}" ${bi === cfg.blocks.length - 1 ? 'disabled' : ''}>Move down</button><button class="btn ghost" data-rm="${bi}" ${cfg.blocks.length < 2 ? 'disabled' : ''}>Remove</button></div></div></details>`; }).join('')}
+    ${cfg.blocks.length < 12 ? `<div class="chips mix-add" aria-label="Add a timer"><span class="muted small">Add:</span>${MIXTYPES.map(k => `<button class="chip" data-add="${k}">+ ${esc(TYPES[k].name)}</button>`).join('')}</div>` : ''}
+    <div class="stp"><span>Rest between</span><button class="stp-b" data-rest="-1" aria-label="Less rest">−</button><b>${cfg.rest} s</b><button class="stp-b" data-rest="1" aria-label="More rest">+</button></div>
+    <p class="itotal">Total ${mmss(workTotal('mix', cfg))}</p>
+    <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
+    <button class="btn full big" id="istart">Start</button>
+    <div class="save-row"><input class="search" id="sv-name" maxlength="40" placeholder="Name this setup" aria-label="Name this setup" value="${esc(setup.name || '')}"><button class="btn ghost" id="sv-go">Save this setup</button></div>
+    <p class="muted small" id="sv-msg"></p><p class="center"><a class="small" href="#/interval/saved">Saved timers</a></p></div>`;
+  const q = s => viewEl.querySelector(s), qa = s => viewEl.querySelectorAll(s);
+  const keep = () => { const o = q('details[open]'); return o ? +o.dataset.bi : -1; };
+  qa('.stp-b[data-k]').forEach(b => b.onclick = () => {
+    const bi = +b.dataset.bi, blk = cfg.blocks[bi], f = TYPES[blk.type].fields.find(x => x.k === b.dataset.k);
+    blk.cfg[f.k] = Math.min(f.max, Math.max(f.min, blk.cfg[f.k] + f.step * +b.dataset.d)); paintMix(bi);
+  });
+  qa('details.mixb').forEach(d => wireMoves(d, cfg.blocks[+d.dataset.bi].cfg, () => paintMix(+d.dataset.bi)));
+  qa('[data-rest]').forEach(b => b.onclick = () => { cfg.rest = Math.min(300, Math.max(0, cfg.rest + 15 * +b.dataset.rest)); paintMix(keep()); });
+  qa('[data-add]').forEach(b => b.onclick = () => { cfg.blocks.push({ type: b.dataset.add, cfg: clean(b.dataset.add) }); paintMix(cfg.blocks.length - 1); });
+  qa('[data-rm]').forEach(b => b.onclick = () => { cfg.blocks.splice(+b.dataset.rm, 1); paintMix(-1); });
+  qa('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; [cfg.blocks[i - 1], cfg.blocks[i]] = [cfg.blocks[i], cfg.blocks[i - 1]]; paintMix(i - 1); });
+  qa('[data-down]').forEach(b => b.onclick = () => { const i = +b.dataset.down; [cfg.blocks[i + 1], cfg.blocks[i]] = [cfg.blocks[i], cfg.blocks[i + 1]]; paintMix(i + 1); });
+  q('#voice').onchange = e => { setup.speech = e.target.checked; db.setSetting('timerSpeech', setup.speech); };
+  q('#istart').onclick = () => start();
+  const nm = q('#sv-name'); nm.oninput = () => { setup.name = nm.value; };
+  q('#sv-go').onclick = async () => {
+    const name = nm.value.trim() || ('Mix · ' + summary('mix', cfg));
+    const list = (await db.getSetting(SAVED, [])) || [];
+    list.push({ id: db.uid(), name, type: 'mix', cfg: JSON.parse(JSON.stringify(cfg)), createdAt: Date.now() });
+    await db.setSetting(SAVED, list); setup.name = ''; nm.value = '';
+    q('#sv-msg').textContent = 'Saved as "' + name + '". Find it under Saved on the + sheet.';
+  };
+}
+
 /* ---------- setup ---------- */
 async function drawSetup(type) {
   const T = TYPES[type];
   const saved = await db.getSetting('intervalCfg-' + type, {});
   const speech = await db.getSetting('timerSpeech', true);
-  const cfg = {}; T.fields.forEach(f => { cfg[f.k] = Number.isFinite(saved[f.k]) ? Math.min(f.max, Math.max(f.min, saved[f.k])) : f.d; });
+  const cfg = clean(type, saved);
   setup = { type, cfg, speech, name: '' };
   paintSetup();
+}
+function movesHTML(cfg, type, k) {
+  const mv = cfg.moves || [], list = LISTY.includes(type);
+  const help = list ? 'Your moves for each round, for example "10 squats". They show as a list on the timer.' : type === 'emom' ? 'One move per minute-round, in order. They repeat if there are fewer moves than rounds.' : 'One move per round, in order. They repeat if there are fewer moves than rounds.';
+  return `<div class="moves" data-mvbox="${k}"><p class="label">Moves (optional)</p><p class="muted small">${help}</p>
+    ${mv.map((m, i) => `<div class="mv-row"><span class="n">${i + 1}</span><input class="search" data-mv="${i}" maxlength="40" placeholder="Move name" aria-label="Move ${i + 1}" value="${esc(m)}"><button class="linkbtn" data-mvrm="${i}" aria-label="Remove move ${i + 1}">✕</button></div>`).join('')}
+    <div class="chips">${mv.length < 12 ? '<button class="chip" data-mvadd>+ Add move</button><button class="chip" data-mvpick>Pick from list</button>' : ''}</div>
+    <label class="note"><span class="muted small">Note (shown on the timer)</span><textarea rows="2" data-mvnote maxlength="200" placeholder="e.g. Keep your back flat">${esc(cfg.note || '')}</textarea></label></div>`;
+}
+function wireMoves(root, cfg, repaint) {
+  const box = root.querySelector('.moves'); if (!box) return;
+  cfg.moves = cfg.moves || [];
+  box.querySelectorAll('[data-mv]').forEach(i => i.oninput = () => { cfg.moves[+i.dataset.mv] = i.value; });
+  box.querySelectorAll('[data-mvrm]').forEach(b => b.onclick = () => { cfg.moves.splice(+b.dataset.mvrm, 1); repaint(); });
+  const add = box.querySelector('[data-mvadd]'); if (add) add.onclick = () => { cfg.moves.push(''); repaint(); const l = [...viewEl.querySelectorAll('[data-mvbox="' + box.dataset.mvbox + '"] [data-mv]')].pop(); if (l) l.focus(); };
+  const pick = box.querySelector('[data-mvpick]'); if (pick) pick.onclick = async () => { const d = await data.load(); workout.openPicker(d, x => { cfg.moves.push(x.name); repaint(); }); };
+  box.querySelector('[data-mvnote]').oninput = e => { cfg.note = e.target.value; };
 }
 function paintSetup() {
   const { type, cfg, speech } = setup, T = TYPES[type];
@@ -135,6 +225,7 @@ function paintSetup() {
   viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>${esc(T.name)}</h1><p class="muted">${esc(T.blurb)}</p>
     ${T.fields.filter(f => !f.show || f.show(cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span>
       <button class="stp-b" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f))}</b><button class="stp-b" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
+    ${movesHTML(cfg, type, 's')}
     <p class="itotal">${wt == null ? (cfg.cap ? 'Stops at ' + cfg.cap + ' min' : 'No time limit') : 'Total ' + mmss(wt)}</p>
     <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
     <button class="btn full big" id="istart">Start</button>
@@ -146,21 +237,22 @@ function paintSetup() {
     paintSetup();
   });
   viewEl.querySelector('#voice').onchange = e => { setup.speech = e.target.checked; db.setSetting('timerSpeech', setup.speech); };
+  wireMoves(viewEl, cfg, paintSetup);
   viewEl.querySelector('#istart').onclick = () => start();
   const nm = viewEl.querySelector('#sv-name');
   nm.oninput = () => { setup.name = nm.value; };
   viewEl.querySelector('#sv-go').onclick = async () => {
     const name = nm.value.trim() || (T.name + ' · ' + summary(type, cfg));
     const list = (await db.getSetting(SAVED, [])) || [];
-    list.push({ id: db.uid(), name, type, cfg: { ...cfg }, createdAt: Date.now() });
+    list.push({ id: db.uid(), name, type, cfg: clean(type, cfg), createdAt: Date.now() });
     await db.setSetting(SAVED, list); setup.name = '';
     viewEl.querySelector('#sv-msg').textContent = 'Saved as "' + name + '". Find it under Saved on the + sheet.'; nm.value = '';
   };
 }
 async function start() {
-  const { type, cfg, speech } = setup;
+  const { type, speech } = setup, cfg = clean(type, setup.cfg);
   await db.setSetting('intervalCfg-' + type, cfg);
-  st = { id: db.uid(), type, cfg: { ...cfg }, speech, t0: Date.now(), pauseAcc: 0, pausedAt: null, count: 0 };
+  st = { id: db.uid(), type, cfg: JSON.parse(JSON.stringify(cfg)), speech, t0: Date.now(), pauseAcc: 0, pausedAt: null, count: 0 };
   persist(); rest.unlock(); say('Get ready'); begin();
 }
 
@@ -178,6 +270,7 @@ function drawRun() {
   viewEl.innerHTML = `<div class="irun prep" id="irun">
     <div class="i-top"><span id="i-label"></span><span id="i-sub"></span></div>
     <div class="i-time" id="i-time"></div>
+    <div class="i-move" id="i-move"></div><ol class="i-list" id="i-list"></ol><div class="i-note" id="i-note"></div>
     <div class="i-next" id="i-next"></div>
     ${st.type === 'amrap' ? '<div class="i-count"><button class="i-btn" id="i-minus" aria-label="One round less">−</button><div><b id="i-rounds">0</b><span>rounds</span></div><button class="i-btn pri" id="i-plus">+1 round</button></div>' : ''}
     ${st.type === 'fortime' ? '<button class="i-btn pri i-finish" id="i-finish">Finish</button>' : ''}
@@ -215,14 +308,20 @@ function tick() {
     if (n === 10 && ph.dur >= 30) { const k = idx + ':10'; if (k !== lastKey) { lastKey = k; say('10 seconds'); } }
   }
   // paint
-  const c = st.cfg;
+  const c = ph.cfg || st.cfg, ty = ph.ty || st.type;
+  const blk = st.type === 'mix' && ph.bi != null ? 'Block ' + (ph.bi + 1) + ' of ' + ph.bn + (ph.bb ? ' next' : '') + (ph.bb ? '' : ' · ') : '';
   el.className = 'irun ' + ph.kind;
   const q = s => el.querySelector(s);
-  q('#i-label').textContent = st.pausedAt ? 'Paused' : ph.kind === 'prep' ? 'Get ready' : ph.kind === 'rest' ? (ph.brk ? 'Rest between sets' : 'Rest') : (st.type === 'tabata' ? 'Work' : TYPES[st.type].name);
-  q('#i-sub').textContent = ph.kind === 'prep' ? '' : st.type === 'tabata' ? 'Round ' + ph.r + ' of ' + c.rounds + (c.sets > 1 ? ' · Set ' + ph.s + ' of ' + c.sets : '') : st.type === 'emom' ? 'Round ' + ph.r + ' of ' + c.rounds : st.type === 'fortime' && c.cap ? 'Cap ' + mmss(c.cap * 60) : '';
+  q('#i-label').textContent = st.pausedAt ? 'Paused' : ph.kind === 'prep' ? 'Get ready' : ph.kind === 'rest' ? (ph.bb ? 'Rest between blocks' : ph.brk ? 'Rest between sets' : 'Rest') : (ty === 'tabata' ? 'Work' : TYPES[ty].name);
+  q('#i-sub').textContent = ph.kind === 'prep' ? '' : ph.bb ? blk : (blk + (ty === 'tabata' ? 'Round ' + ph.r + ' of ' + c.rounds + (c.sets > 1 ? ' · Set ' + ph.s + ' of ' + c.sets : '') : ty === 'emom' ? 'Round ' + ph.r + ' of ' + c.rounds : ty === 'fortime' && c.cap ? 'Cap ' + mmss(c.cap * 60) : '')).replace(/ · $/, '');
   q('#i-time').textContent = ph.dur == null || (st.type === 'fortime' && ph.kind !== 'prep') ? mmss(Math.floor(within)) : mmss(left);
   const nx = P[idx + 1];
-  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && st.type === 'tabata' ? 'Work ' + mmss(nx.dur) : nx.kind === 'work' && st.type === 'emom' ? 'Round ' + nx.r : TYPES[st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
+  q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'tabata' ? 'Work ' + mmss(nx.dur) + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + moveAt(nx, nx.cfg || st.cfg) : '') : nx.kind === 'work' && (nx.ty || st.type) === 'emom' ? 'Round ' + nx.r + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + moveAt(nx, nx.cfg || st.cfg) : '') : TYPES[nx.ty || st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
+  const listy = LISTY.includes(ty) ? (c.moves || []) : [];
+  const mvNow = moveAt(ph, c), mvNext = ph.kind === 'work' || LISTY.includes(ty) ? '' : moveAt(nx, nx && nx.cfg || st.cfg);
+  q('#i-move').textContent = mvNow || (mvNext ? (ph.kind === 'prep' ? 'First: ' : 'Next: ') + mvNext : '');
+  const lst = q('#i-list'), key = listy.join('\n'); if (lst.dataset.k !== key) { lst.dataset.k = key; lst.innerHTML = listy.map(m => `<li>${esc(m)}</li>`).join(''); }
+  q('#i-note').textContent = ph.kind === 'prep' ? (st.cfg.note || '') : (c.note || '');
   const rr = q('#i-rounds'); if (rr) rr.textContent = st.count;
   const pb = q('#i-pause'); if (pb) pb.textContent = st.pausedAt ? 'Resume' : 'Pause';
   const tt = q('#i-total'); if (tt) tt.textContent = total === Infinity ? '' : 'Time left ' + mmss(total - e);
@@ -238,6 +337,7 @@ async function finish(completed, late = 0) {
   await db.setSetting(RUN, null).catch(() => {});
   if (completed && late < 5) { rest.signal(); if (run.speech && 'speechSynthesis' in window) { try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance('Done')); } catch (x) {} } }
   const desc = run.type === 'tabata' ? c.rounds + ' × ' + c.work + '/' + c.rest + (c.sets > 1 ? ' × ' + c.sets + ' sets' : '')
+    : run.type === 'mix' ? c.blocks.length + ' timers'
     : run.type === 'emom' ? c.rounds + ' × ' + c.every + ' min' : run.type === 'amrap' ? c.minutes + ' min' : (c.cap ? 'cap ' + c.cap + ' min' : '');
   const name = T.name + (desc ? ' · ' + desc : '');
   if (secs >= 5 && viewEl) {
