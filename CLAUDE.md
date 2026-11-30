@@ -42,6 +42,7 @@ The full design and every decision are in `DESIGN.md`. **`DESIGN.md` is the sour
 - Base data: free-exercise-db (github.com/yuhonas/free-exercise-db). Text is public domain; photo origin is unknown ("use at your own risk") — fine for a private group of friends, must be replaced before any public release.
 - Muscle involvement: **never percentages**. Three levels only: Main / Secondary / Minor, shown as "Shoulders (side delt)".
 - Curated text (3 key cues, common mistakes, safety, setup tips, alternatives order, Easier/Harder tags, search synonyms) is written in batches. Start from the ~50 exercises in gym-plan (`exercise-library.js`, `ALTERNATIVES.md`, `img/`).
+- Drawings: `tools/add_drawings.py` (Workout Guide, CC BY-SA 4.0). Any new drawing must be listed in `img/ex/DRAWINGS.md` and keeps the same licence.
 - Safety text must be accurate and conservative. If unsure about a fitness claim, say so to Omid instead of guessing.
 
 ## Testing before each pull request

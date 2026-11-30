@@ -140,6 +140,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .link{border:0;background:none;color:var(--text);text-decoration:underline;font:inherit;padding:0;min-height:32px}
 .set{display:grid;grid-template-columns:28px 1fr 56px;gap:10px;align-items:center;margin:8px 0}
 .set:has(input + input){grid-template-columns:28px 1fr 1fr 56px}
+.assist-hint{margin:-4px 0 8px 38px}
 .set .n{color:var(--muted);text-align:center}
 .in{width:100%;min-height:52px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:18px;text-align:center}
 .in:focus{outline:2px solid var(--primary);outline-offset:1px}

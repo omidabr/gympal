@@ -14,6 +14,26 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Hold the handles lightly.
 - Alternatives: Reverse crunch (Similar), Cable crunch (Harder)
 
+## Ab wheel rollout
+
+- Equipment: Other · Level: Intermediate
+- Muscles: Abs (Main); Back (lats) (Secondary); Shoulders (Minor); Hip flexors (Minor)
+- Key cues: Ribs down, belly tight, back flat. / Roll only as far as you can control. / Pull back with the abs, not by sitting back on your heels.
+- Common mistakes: Lower back sagging. / Rolling out too far too soon.
+- Safety: This loads the lower back if your abs are not ready. Start with short rollouts, or roll toward a wall so the wheel stops. / Stop if your lower back hurts.
+- Setup: Use a mat or a folded towel under your knees.
+- Alternatives: Plank (Easier to learn), Dead bug (Easier to learn), Barbell Ab Rollout - On Knees (Similar)
+
+## Arm circles
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Shoulders (Main); Back (traps) (Minor)
+- Key cues: Relaxed neck. / Start small, grow bigger. / Smooth, controlled circles.
+- Common mistakes: Shrugging up. / Swinging wildly.
+- Safety: Keep it pain-free.
+- Setup: A good warm-up before upper-body days.
+- Alternatives: Leg swings (Similar)
+
 ## Arnold press
 
 - Equipment: Dumbbell + Bench · Level: Intermediate
@@ -44,6 +64,26 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Eyes under the bar when lying down. / Do not wrap your thumb on the same side as your fingers (use a full grip, thumbs around the bar).
 - Alternatives: Dumbbell bench press (Similar), Chest press machine (Easier to learn), Push-up, feet raised (Easier to learn)
 
+## Barbell curl
+
+- Equipment: Barbell · Level: Beginner
+- Muscles: Biceps (Main); Forearms (Secondary)
+- Key cues: Stand tall, hands shoulder width, palms up. / Curl the bar up keeping your elbows at your sides. / Lower slowly until your arms are straight.
+- Common mistakes: Leaning back and swinging. / Elbows drifting forward.
+- Safety: A straight bar can bother the wrists; switch to an EZ bar if it does.
+- Setup: Start with an empty or light fixed bar.
+- Alternatives: EZ-bar curl (Similar), Dumbbell curl (Similar), Cable curl (Similar)
+
+## Deadlift (barbell)
+
+- Equipment: Barbell · Level: Intermediate
+- Muscles: Glutes (Main); Hamstrings (Main); Back (lower) (Main); Quads (Secondary); Back (traps) (Secondary); Forearms (grip) (Secondary); Back (lats) (Minor)
+- Key cues: Bar over mid-foot and close to your legs the whole time. / Brace your belly and set a flat back before the bar leaves the floor. / Finish standing tall; do not lean back.
+- Common mistakes: Rounding the lower back. / Bar drifting away from the legs. / Jerking the bar off the floor. / Leaning back at the top.
+- Safety: Learn it with a light weight, ideally with a coach watching. Form matters more than the number. / End the set if your back starts to round. Stop and rest if you feel sharp back pain.
+- Setup: Use full-size plates (or put the bar on blocks) so the bar starts at mid-shin. / Start with a normal grip, both palms facing you.
+- Alternatives: Trap bar deadlift (Easier to learn), Romanian deadlift (barbell) (Similar), Romanian deadlift (dumbbells) (Easier to learn)
+
 ## Hip thrust
 
 - Equipment: Barbell + Bench · Level: Intermediate
@@ -52,7 +92,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Over-arching the lower back at the top. / Pushing through the toes.
 - Safety: Use a pad or towel under the bar. / Do not push higher than a straight line.
 - Setup: Bench height at the bottom of the shoulder blades.
-- Alternatives: Glute bridge (Easier to learn)
+- Alternatives: Hip thrust (dumbbell) (Easier to learn), Glute bridge (Easier to learn), Glute kickback machine (Machine)
 
 ## Incline barbell bench press
 
@@ -64,6 +104,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Check the rack hooks are at a height you can unrack from without reaching.
 - Alternatives: Incline dumbbell press (Similar), Chest press machine (Easier to learn)
 
+## Barbell shrug
+
+- Equipment: Barbell · Level: Beginner
+- Muscles: Back (traps) (Main); Forearms (grip) (Secondary); Neck (Minor)
+- Key cues: Hold the bar in front of your thighs, hands just outside your legs. / Lift your shoulders straight up toward your ears. / Pause, then lower slowly.
+- Common mistakes: Rolling the shoulders. / Leaning back. / Bouncing the bar with the legs.
+- Safety: When it is heavy, take the bar from a rack at thigh height instead of lifting it from the floor.
+- Setup: Lifting straps help if your grip gives out first.
+- Alternatives: Dumbbell shrug (Similar), Farmer's walk (Similar)
+
 ## Barbell back squat
 
 - Equipment: Barbell · Level: Beginner
@@ -72,7 +122,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Knees caving in. / Chest dropping and back rounding. / Heels lifting.
 - Safety: Use a squat rack with safety arms or pins set low. / Do not go to a depth where your lower back rounds or your knees hurt. / Learn it with an empty bar first.
 - Setup: Feet about shoulder width, toes slightly out.
-- Alternatives: Goblet squat to a bench (Easier to learn), Leg press (Easier to learn)
+- Alternatives: Goblet squat (Easier to learn), Smith machine squat (Easier to learn), Leg press (Machine)
+
+## Bench dip
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Triceps (Main); Shoulders (front delt) (Secondary); Chest (Minor)
+- Key cues: Hands on the edge of a bench behind you, fingers forward. / Bend your elbows to lower your hips, keeping your back close to the bench. / Push back up to straight arms.
+- Common mistakes: Going too low. / Elbows flaring out to the sides. / Hips drifting far from the bench.
+- Safety: This position can strain the front of the shoulder. Stop at a 90° elbow bend, or earlier if the shoulders feel pinched.
+- Setup: Bent knees = easier; straight legs = harder.
+- Alternatives: Seated dip machine (Machine), Triceps pushdown (bar) (Similar)
 
 ## Dumbbell pullover
 
@@ -103,7 +163,37 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Too heavy, so the back swings. / Shrugging up.
 - Safety: Light weights only.
 - Setup: Use an incline bench for support if you have one.
-- Alternatives: Cable reverse fly (Similar), Face pull (Similar)
+- Alternatives: Bent-over reverse fly (dumbbell) (Similar), Cable reverse fly (Similar), Rear delt fly machine (reverse pec deck) (Machine)
+
+## Exercise bike
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Secondary); Calves (Minor)
+- Key cues: Seat height: a small bend in the knee at the bottom of the pedal stroke. / Sit tall, light hands on the handles. / Pedal in smooth circles; add resistance a little at a time.
+- Common mistakes: Seat too low (knees bend too much) or too high (hips rock). / Gripping the handles hard. / Resistance so high you bounce or strain.
+- Safety: Stop if you feel sharp knee pain or dizziness. / Make sure your feet are strapped or sit firmly on the pedals.
+- Setup: Set the seat before you start; ask staff if unsure. / Easy start: 5 minutes with light resistance.
+- Alternatives: Recumbent bike (Easier to learn), Elliptical (Similar), Treadmill walk (Similar)
+
+## Bodyweight squat
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Hamstrings (Secondary); Abs (Minor)
+- Key cues: Feet about shoulder width, toes slightly out. / Sit down and back, knees following your toes. / Stand up by pushing through your whole foot.
+- Common mistakes: Knees caving in. / Heels lifting. / Rounding the back at the bottom.
+- Safety: Go only as deep as you can with heels down and no knee pain. Squatting to a bench helps.
+- Setup: Arms forward for balance.
+- Alternatives: Goblet squat (Harder), Goblet squat to a bench (Harder), Wall sit (Similar)
+
+## Walking lunge
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Hamstrings (Secondary); Calves (Minor)
+- Key cues: Step forward into a lunge, both knees bending. / Push through the front foot and bring the back foot forward into the next step. / Torso upright, steps even.
+- Common mistakes: Steps too short. / Back knee banging into the floor.
+- Safety: Make sure you have a clear path. Hold dumbbells only once your balance is steady.
+- Setup: Count each step as one rep, or each pair; just be consistent.
+- Alternatives: Forward lunge (dumbbells) (Similar), Reverse lunge (Easier to learn), Dumbbell step-up (Similar)
 
 ## Glute bridge
 
@@ -113,7 +203,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Pushing too high and arching the back. / Pushing through the toes.
 - Safety: Go to a straight line, not higher.
 - Setup: Feet about hip width, close to your butt.
-- Alternatives: Hip thrust (Harder)
+- Alternatives: Single-leg glute bridge (Harder), Hip thrust (dumbbell) (Harder), Hip thrust (Harder)
 
 ## Pec fly machine (butterfly)
 
@@ -123,7 +213,27 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Going too far back, which stretches the front of the shoulder hard. / Using the shoulders to push instead of the chest.
 - Safety: Do not let the arms go far behind your body; stop when you feel a stretch, not a pinch in the shoulder.
 - Setup: Keep your back against the pad and your chest up.
-- Alternatives: Cable fly (Similar), Dumbbell fly (Harder)
+- Alternatives: Cable crossover (high to low) (Similar), Cable fly (Similar), Dumbbell fly (Harder)
+
+## Cable chest press
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Chest (middle) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary); Abs (Minor)
+- Key cues: Split stance, belly tight, chest up. / Press forward and slightly together, elbows about 45° from your body. / Let the handles come back only until they are level with your chest.
+- Common mistakes: Leaning forward so your body weight does the work. / Letting the cables pull your arms far behind your body. / Shrugging the shoulders.
+- Safety: Step out of the stance before you let go of the handles, so they do not fly back.
+- Setup: Start light: balance is the hard part, not the chest. / Can be done one arm at a time.
+- Alternatives: Chest press machine (Machine), Dumbbell bench press (Similar), Incline cable chest press (Similar)
+
+## Cable crossover (high to low)
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Chest (middle) (Main); Shoulders (front delt) (Minor)
+- Key cues: Pulleys high, one step forward, slight lean, soft bend in the elbows. / Bring your hands down and together in a wide hug in front of your lower chest. / Return slowly until you feel a light stretch across the chest.
+- Common mistakes: Bending and straightening the elbows (it turns into a press). / Going too heavy and losing the arc. / Letting the arms go far behind the body.
+- Safety: Stop the stretch when you feel it across the chest, not as a pinch in the front of the shoulder.
+- Setup: Pulleys at shoulder height (straight across) work too.
+- Alternatives: Cable fly (Similar), Pec fly machine (butterfly) (Machine), Low-to-high cable fly (Similar)
 
 ## Cable crunch
 
@@ -153,7 +263,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Leaning away. / Swinging.
 - Safety: Light weight. Stop if you feel a pull in the groin.
 - Setup: Stand side-on to the machine.
-- Alternatives: Hip adduction machine (Machine)
+- Alternatives: Hip adduction machine (Machine), Copenhagen plank (Harder)
 
 ## Cable reverse fly
 
@@ -163,7 +273,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Using the back to heave. / Weight too heavy.
 - Safety: Light weights.
 - Setup: Pulleys at about shoulder height.
-- Alternatives: Rear delt raise (head on bench) (Similar), Face pull (Similar)
+- Alternatives: Rear delt fly machine (reverse pec deck) (Machine), Rear delt raise (head on bench) (Similar), Face pull (Similar)
 
 ## Cable overhead triceps extension
 
@@ -173,7 +283,47 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Elbows flaring out wide. / Arching the lower back.
 - Safety: Lighter weight. Stop if your elbows feel sharp pain.
 - Setup: Step forward so the cable is under tension.
-- Alternatives: Triceps pushdown (rope) (Easier to learn), EZ-bar skull crusher (Harder)
+- Alternatives: Dumbbell overhead triceps extension (Similar), Triceps pushdown (rope) (Easier to learn), EZ-bar skull crusher (Harder)
+
+## Calf press machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Calves (Main)
+- Key cues: Sit with the balls of your feet on the platform, heels free. / Push with your toes until your ankles are fully extended. / Lower slowly into a stretch.
+- Common mistakes: Bouncing. / Bending the knees.
+- Safety: Start light: the calves and Achilles tendon need time to get used to load.
+- Setup: Write your seat setting in your note.
+- Alternatives: Standing calf raise (machine) (Similar), Calf press on the leg press (Similar), Seated calf raise (Similar)
+
+## Calf press on the leg press
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Calves (Main)
+- Key cues: Sit in the leg press with the balls of your feet on the bottom edge of the platform. / Push the platform away with your toes, legs almost straight. / Lower slowly into a deep stretch.
+- Common mistakes: Bending the knees to help. / Short, bouncy reps.
+- Safety: Keep the balls of your feet firmly on the platform: if a foot slips, the platform can come down. Use the safety stops if the machine has them, and start light.
+- Setup: Shoes with a firm sole help.
+- Alternatives: Calf press machine (Machine), Standing calf raise (machine) (Similar), Seated calf raise (Similar)
+
+## Calf stretch (wall)
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Calves (Main)
+- Key cues: Hands on the wall, one foot back, heel down. / Back leg straight; lean forward until you feel a stretch in the calf. / Hold, then switch.
+- Common mistakes: Back heel lifting. / Back toes turned out.
+- Safety: Gentle stretch; no bouncing.
+- Setup: Bend the back knee a little to stretch the lower calf too.
+- Alternatives: Standing Gastrocnemius Calf Stretch (Similar)
+
+## Cat-cow
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (lower) (Main); Back (mid back) (Secondary); Abs (Minor)
+- Key cues: Move one part of the spine at a time. / Breathe with the movement. / Small, comfortable range.
+- Common mistakes: Rushing. / Forcing the end positions.
+- Safety: Stay in a pain-free range.
+- Setup: 8 to 10 slow reps make a good warm-up.
+- Alternatives: Bird dog (Similar), World's greatest stretch (Similar)
 
 ## Chin-up
 
@@ -183,7 +333,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Kicking or swinging to get up. / Only doing half reps at the top.
 - Safety: It is hard for beginners. Build up with the pulldown first. / Step down from the bar instead of dropping.
 - Setup: Use a box or a band if you cannot do one yet (ask a gym staff member where the assisted machine is).
-- Alternatives: Underhand pulldown (Easier to learn), Lat pulldown (Easier to learn)
+- Alternatives: Assisted chin-up (machine) (Easier to learn), Underhand pulldown (Easier to learn), Pull-up (Similar)
+
+## Close-grip bench press
+
+- Equipment: Barbell + Bench · Level: Beginner
+- Muscles: Triceps (Main); Chest (middle) (Secondary); Shoulders (front delt) (Secondary)
+- Key cues: Grip about shoulder width, not narrower. / Lower the bar to your lower chest, elbows close to your body. / Press up until your arms are straight.
+- Common mistakes: Hands too close, which strains the wrists. / Elbows flaring out.
+- Safety: Use safety arms or a spotter for heavy sets.
+- Setup: Thumbs wrapped around the bar.
+- Alternatives: Dip (parallel bars) (Similar), Barbell bench press (Similar), Triceps pushdown (bar) (Easier to learn)
 
 ## Close-grip lat pulldown
 
@@ -195,6 +355,36 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Use a V-handle or a close-grip bar on the high pulley.
 - Alternatives: Lat pulldown (Similar), Underhand pulldown (Easier to learn), Chin-up (Harder)
 
+## Concentration curl
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Biceps (Main); Forearms (Minor)
+- Key cues: Sit, lean forward, back of your upper arm against the inside of your thigh. / Curl the dumbbell toward your shoulder. / Lower slowly until the arm is straight.
+- Common mistakes: Lifting the elbow off the thigh. / Rocking the body.
+- Safety: Light to moderate weight.
+- Setup: Do all reps with one arm, then switch.
+- Alternatives: Dumbbell preacher curl (Similar), Dumbbell curl (Similar)
+
+## Crunch
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Main); Obliques (Minor)
+- Key cues: Lie on your back, knees bent, fingertips by your ears. / Curl your ribs toward your hips until your shoulder blades leave the floor. / Lower slowly.
+- Common mistakes: Pulling on the neck. / Sitting all the way up.
+- Safety: Sore neck? Cross your arms on your chest and look at the ceiling.
+- Setup: Breathe out as you curl up.
+- Alternatives: Reverse crunch (Similar), Cable crunch (Harder), Ab crunch machine (Machine)
+
+## Dead bug
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Main); Hip flexors (Secondary); Obliques (Secondary)
+- Key cues: Lie on your back, arms up, knees bent at 90° above your hips. / Press your lower back gently into the floor. / Slowly lower one arm and the opposite leg toward the floor, return, then switch.
+- Common mistakes: Lower back arching off the floor. / Moving fast. / Holding your breath.
+- Safety: If your lower back lifts, do not lower the leg as far.
+- Setup: Easier: move only the legs. Harder: hold a light weight in your hands.
+- Alternatives: Bird dog (Similar), Reverse crunch (Similar), Hollow hold (Harder)
+
 ## Push-up, feet raised
 
 - Equipment: Bodyweight + Bench · Level: Beginner
@@ -203,7 +393,27 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Hips sagging or sticking up. / Elbows flared straight out.
 - Safety: Wrists can feel sore: warm them up with small circles first. / Too hard? Do normal push-ups, or push-ups with hands on a bench.
 - Setup: The higher the feet, the harder it gets. Start with a low step.
-- Alternatives: Dumbbell bench press (Similar), Chest press machine (Easier to learn)
+- Alternatives: Push-up (Easier to learn), Dumbbell bench press (Similar), Chest press machine (Easier to learn)
+
+## Seated dip machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Triceps (Main); Chest (lower) (Secondary); Shoulders (front delt) (Secondary)
+- Key cues: Sit with your back on the pad, handles beside your hips. / Push the handles down until your arms are straight. / Let them come up slowly to about chest height.
+- Common mistakes: Letting the handles come up too high, which stretches the shoulders. / Leaning forward off the pad.
+- Safety: Keep the range comfortable for your shoulders.
+- Setup: Set the seat so the handles start at about the bottom of your ribs.
+- Alternatives: Dip (parallel bars) (Harder), Triceps extension machine (Similar), Triceps pushdown (bar) (Similar)
+
+## Dip (parallel bars)
+
+- Equipment: Bodyweight · Level: Intermediate
+- Muscles: Triceps (Main); Chest (lower) (Secondary); Shoulders (front delt) (Secondary)
+- Key cues: Support yourself on straight arms, shoulders down away from your ears. / Bend your elbows until your upper arms are about parallel to the floor or a little higher. / Push back up to straight arms.
+- Common mistakes: Going too deep. / Shoulders rolling forward and up. / Swinging the legs.
+- Safety: Deep dips put a lot of stress on the front of the shoulder. Go only as low as feels comfortable. / Too hard? Use the seated dip machine or bench dips first.
+- Setup: Upright torso = more triceps; leaning forward = more chest.
+- Alternatives: Seated dip machine (Machine), Bench dip (Easier to learn), Close-grip bench press (Similar)
 
 ## Dumbbell bench press
 
@@ -214,6 +424,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Picking heavy dumbbells up from the floor can strain your back: sit with them on your knees first, then lie back. / If you fail a rep, lower them to your sides and drop them safely, do not twist.
 - Setup: Start light: dumbbells are harder to balance than a machine.
 - Alternatives: Chest press machine (Easier to learn), Barbell bench press (Harder), Push-up, feet raised (Easier to learn)
+
+## Dumbbell curl
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Biceps (Main); Forearms (Secondary)
+- Key cues: Stand tall, dumbbells at your sides, palms forward. / Curl up, keeping your elbows by your sides. / Lower slowly until your arms are straight.
+- Common mistakes: Swinging the body. / Elbows moving forward. / Half reps.
+- Safety: Moderate weight; stop if you feel sharp pain in the elbow.
+- Setup: Curl both arms together or one at a time.
+- Alternatives: Hammer curl (Similar), Incline dumbbell curl (Harder), Biceps curl machine (Machine)
 
 ## Dumbbell fly
 
@@ -235,6 +455,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Bench at about 30-45°.
 - Alternatives: One-arm dumbbell row (Similar), Seated cable row (Similar), Barbell bent-over row (Harder)
 
+## Forward lunge (dumbbells)
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Hamstrings (Secondary); Inner thigh (Minor); Calves (Minor)
+- Key cues: Stand tall with dumbbells at your sides. / Step forward and lower until both knees are bent about 90°. / Push off the front foot to step back to the start.
+- Common mistakes: Short step, so the front heel lifts. / Front knee caving in. / Leaning far forward.
+- Safety: Forward lunges load the front knee more than reverse lunges. If your knee hurts, switch to the reverse lunge. / Learn it with no weight first.
+- Setup: Alternate legs, or do all reps on one side.
+- Alternatives: Reverse lunge (Easier to learn), Walking lunge (Similar), Split squat (Easier to learn)
+
 ## Reverse lunge
 
 - Equipment: Dumbbell · Level: Intermediate
@@ -243,7 +473,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Front knee caving in. / Leaning far forward.
 - Safety: Stepping back is gentler on the knees than stepping forward. / Hold a support if your balance is shaky.
 - Setup: Step long enough that your front shin stays about vertical.
-- Alternatives: Split squat (Similar), Dumbbell step-up (Similar)
+- Alternatives: Split squat (Similar), Dumbbell step-up (Similar), Forward lunge (dumbbells) (Harder)
+
+## Dumbbell shrug
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Back (traps) (Main); Forearms (grip) (Secondary); Neck (Minor)
+- Key cues: Stand tall, dumbbells at your sides, arms straight. / Lift your shoulders straight up toward your ears. / Pause, then lower slowly.
+- Common mistakes: Rolling the shoulders in circles. / Bending the elbows to help. / Short, bouncy reps.
+- Safety: Keep your neck relaxed and in line; do not push the head forward.
+- Setup: Lifting straps help if your grip gives out first.
+- Alternatives: Barbell shrug (Similar), Farmer's walk (Similar)
 
 ## Dumbbell side bend
 
@@ -263,7 +503,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Dropping onto the bench. / Knees caving in. / Heels lifting.
 - Safety: Stop above any depth that hurts your knees.
 - Setup: Feet about shoulder width.
-- Alternatives: Leg press (Easier to learn), Barbell back squat (Harder)
+- Alternatives: Goblet squat (Similar), Leg press (Easier to learn), Barbell back squat (Harder)
 
 ## Dumbbell step-up
 
@@ -283,7 +523,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Swinging the body. / Elbows drifting forward.
 - Safety: Choose a weight you can control.
 - Setup: Use the angled part of the EZ bar for wrist comfort.
-- Alternatives: Cable curl (Similar), Dumbbell preacher curl (Easier to learn)
+- Alternatives: Barbell curl (Similar), Cable curl (Similar), Dumbbell preacher curl (Easier to learn)
 
 ## EZ-bar skull crusher
 
@@ -293,7 +533,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Elbows drifting wide. / Too much weight, moving the shoulders.
 - Safety: The bar is over your face: start light and use a spotter for heavy sets. / Stop if your elbows feel sharp pain.
 - Setup: Use an EZ bar (the zigzag bar) for wrist comfort.
-- Alternatives: Cable overhead triceps extension (Easier to learn), Triceps pushdown (rope) (Easier to learn)
+- Alternatives: Dumbbell skull crusher (Similar), Cable overhead triceps extension (Easier to learn), Triceps pushdown (rope) (Easier to learn)
+
+## Elliptical
+
+- Equipment: Machine · Level: Intermediate
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Secondary); Calves (Minor)
+- Key cues: Stand tall, feet flat, light hands on the handles. / Push and pull the handles to use your arms too. / Keep your knees soft; do not lock them.
+- Common mistakes: Leaning heavily on the handles. / Bouncing or rising onto your toes.
+- Safety: Step on and off while the pedals are still, holding the handles. / Stop if you feel dizzy or have chest pain.
+- Setup: Start with 5 minutes at low resistance. / Some machines let you pedal backwards for a change.
+- Alternatives: Treadmill walk (Similar), Exercise bike (Similar)
 
 ## Face pull
 
@@ -305,6 +555,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Step back so the rope is under tension.
 - Alternatives: Cable reverse fly (Similar), Rear delt raise (head on bench) (Similar)
 
+## Farmer's walk
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Forearms (grip) (Main); Back (traps) (Secondary); Abs (Secondary); Glutes (Minor); Quads (Minor)
+- Key cues: Tall posture, shoulders down and back. / Short, quick steps. / Belly tight; do not lean.
+- Common mistakes: Rounding the back when picking up or putting down. / Shrugging or leaning to one side.
+- Safety: Plan a clear path. / Put the weights down before your grip fails; do not drop them near your feet.
+- Setup: Log the time; write the weight in your note. / One weight in one hand (suitcase carry) also works the obliques.
+- Alternatives: Dumbbell shrug (Similar), Dead hang (Similar)
+
 ## Cable fly
 
 - Equipment: Cable · Level: Intermediate
@@ -313,7 +573,57 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Turning it into a press by bending the elbows more and more. / Using too much weight and swinging.
 - Safety: Do not let the cables pull your arms far behind your body.
 - Setup: Pulleys at about chest height, one step forward from the middle.
-- Alternatives: Pec fly machine (butterfly) (Easier to learn), Dumbbell fly (Harder)
+- Alternatives: Cable crossover (high to low) (Similar), Pec fly machine (butterfly) (Easier to learn), Dumbbell fly (Harder)
+
+## Lying leg raise
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Main); Hip flexors (Secondary)
+- Key cues: Lie on your back, hands under your hips or holding the bench behind your head. / Lift your straight legs until they point up. / Lower slowly, stopping before your lower back arches.
+- Common mistakes: Lower back arching as the legs go down. / Dropping the legs fast.
+- Safety: Bend your knees if your lower back lifts off.
+- Setup: Smaller range first: lower only halfway.
+- Alternatives: Reverse crunch (Easier to learn), Captain's chair knee raise (Similar), Hanging leg raise (Harder)
+
+## Flutter kicks
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Main); Hip flexors (Secondary)
+- Key cues: Lie on your back, hands under your hips, legs straight and slightly raised. / Make small, quick up-and-down kicks. / Keep your lower back pressed down.
+- Common mistakes: Lower back arching. / Big, slow kicks.
+- Safety: Raise your legs higher if your back lifts off the floor.
+- Setup: Try 15 to 20 seconds.
+- Alternatives: Hollow hold (Similar), Lying leg raise (Similar), Dead bug (Easier to learn)
+
+## Front raise (dumbbell)
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Shoulders (front delt) (Main); Chest (upper) (Minor)
+- Key cues: Stand tall, dumbbells in front of your thighs. / Raise one or both arms in front of you to shoulder height, elbows soft. / Lower slowly.
+- Common mistakes: Swinging the body. / Lifting far above shoulder height.
+- Safety: Light weights. The front delt already works hard in every press.
+- Setup: A weight plate or a cable works too.
+- Alternatives: Front Cable Raise (Similar), Dumbbell lateral raise (Similar)
+
+## Goblet squat
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Hamstrings (Secondary); Abs (Secondary)
+- Key cues: Hold one dumbbell upright against your chest, elbows pointing down. / Sit down between your knees, chest up. / Stand up by pushing through your whole foot.
+- Common mistakes: Chest dropping forward. / Knees caving in. / Heels lifting.
+- Safety: Squat only as deep as you can with a flat back and no knee pain.
+- Setup: A kettlebell held by the handle works the same.
+- Alternatives: Goblet squat to a bench (Easier to learn), Barbell back squat (Harder), Leg press (Machine)
+
+## Hack squat machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Minor); Calves (Minor)
+- Key cues: Back flat against the pad. / Knees follow your toes. / Stop just short of locking the knees at the top.
+- Common mistakes: Heels lifting. / Knees caving in. / Locking the knees hard at the top.
+- Safety: Learn where the safety handles are before you add weight. / Go only as deep as feels comfortable for your knees.
+- Setup: Feet higher on the platform = more glutes; lower = more quads.
+- Alternatives: Leg press (Similar), Smith machine squat (Similar), Barbell back squat (Harder)
 
 ## Hammer curl
 
@@ -323,7 +633,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Swinging the body. / Elbows moving forward.
 - Safety: Choose a weight you can control; swinging can strain the lower back.
 - Setup: Stand tall, knees soft.
-- Alternatives: Cable rope hammer curl (Similar), Incline dumbbell curl (Similar)
+- Alternatives: Cable rope hammer curl (Similar), Dumbbell curl (Similar), Incline dumbbell curl (Similar)
+
+## Hanging leg raise
+
+- Equipment: Bodyweight · Level: Expert
+- Muscles: Abs (Main); Hip flexors (Secondary); Forearms (grip) (Secondary)
+- Key cues: Hang with straight arms, legs straight. / Lift your legs to at least hip height, curling your pelvis up. / Lower slowly without swinging.
+- Common mistakes: Swinging to get the legs up. / Bending the knees halfway through.
+- Safety: This is hard: master the hanging knee raise first. / Stop if your lower back hurts.
+- Setup: A slight bend in the knees makes it easier.
+- Alternatives: Hanging knee raise (Easier to learn), Captain's chair knee raise (Easier to learn), Lying leg raise (Easier to learn)
 
 ## Back extension
 
@@ -335,6 +655,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Adjust the pad so it sits at your hip crease.
 - Alternatives: Cable pull-through (Similar), Romanian deadlift (dumbbells) (Similar)
 
+## Incline cable chest press
+
+- Equipment: Cable + Bench · Level: Beginner
+- Muscles: Chest (upper) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary)
+- Key cues: Shoulder blades back and down on the bench. / Press up over your upper chest. / Lower until your hands are level with your chest.
+- Common mistakes: Bench too steep (it turns into a shoulder press). / Hands drifting far apart at the bottom.
+- Safety: Sit up and guide the handles back toward the stack slowly; do not let go while lying down.
+- Setup: No bench free? Stand and press up and forward from low pulleys.
+- Alternatives: Incline dumbbell press (Similar), Incline chest press machine (Machine), Low-to-high cable fly (Similar)
+
 ## Incline dumbbell curl
 
 - Equipment: Dumbbell + Bench · Level: Beginner
@@ -345,6 +675,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Bench at about 45-60°.
 - Alternatives: Hammer curl (Easier to learn), Cable curl (Easier to learn)
 
+## Incline dumbbell fly
+
+- Equipment: Dumbbell + Bench · Level: Beginner
+- Muscles: Chest (upper) (Main); Shoulders (front delt) (Minor)
+- Key cues: Bench at about 30°, dumbbells above your chest, soft bend in the elbows. / Open your arms in a wide arc until you feel a stretch in the chest. / Bring them back together in the same arc.
+- Common mistakes: Going heavy and turning it into a press. / Lowering the arms far below the bench.
+- Safety: Use light weights. A deep, heavy fly strains the front of the shoulder.
+- Setup: Sit with the dumbbells on your knees and lie back, then press them up to start.
+- Alternatives: Dumbbell fly (Similar), Low-to-high cable fly (Similar), Pec fly machine (butterfly) (Machine)
+
 ## Incline dumbbell press
 
 - Equipment: Dumbbell + Bench · Level: Beginner
@@ -354,6 +694,56 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Sit with the dumbbells on your knees and lie back, do not swing them up from the floor.
 - Setup: A bench angle of about 30° (low incline) is a good start.
 - Alternatives: Incline barbell bench press (Harder), Chest press machine (Easier to learn), Push-up, feet raised (Easier to learn)
+
+## Push-up, hands raised
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Chest (middle) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary); Abs (Minor)
+- Key cues: Hands on a bench or a fixed bar, body in one straight line. / Lower your chest to the edge, elbows about 45° from your body. / Push back up without letting your hips sag.
+- Common mistakes: Hips sagging. / Looking up and bending the neck.
+- Safety: Make sure the bench or bar cannot slide or tip. A bar locked in a rack or Smith machine is safest.
+- Setup: The higher your hands, the easier it is. Lower the height as you get stronger.
+- Alternatives: Push-up on knees (Similar), Push-up (Harder), Chest press machine (Machine)
+
+## Inverted row
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (mid back) (Main); Back (lats) (Secondary); Biceps (Secondary); Shoulders (rear delt) (Minor); Abs (Minor)
+- Key cues: Hang under a bar set at about waist height, body straight, heels on the floor. / Pull your chest to the bar, elbows going back. / Lower slowly until your arms are straight.
+- Common mistakes: Hips sagging. / Reaching the chin to the bar instead of the chest.
+- Safety: Use a bar locked in a rack or Smith machine that cannot move. Check it before you hang.
+- Setup: Higher bar or bent knees = easier. Lower bar = harder.
+- Alternatives: Seated cable row (Easier to learn), Chest-supported dumbbell row (Similar), Pull-up (Harder)
+
+## Treadmill jog
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Secondary); Calves (Secondary)
+- Key cues: Run tall with a slight lean from the ankles, not the waist. / Short, quick steps, landing under your body. / Keep your arms relaxed and bent about 90°.
+- Common mistakes: Taking long steps that land far in front of you. / Gripping the rails. / Going too fast too early, then having to stop.
+- Safety: Clip the safety key to your clothes if the treadmill has one, so the belt stops if you fall. / Start the belt slowly with your feet on the side rails, then step on. Slow down before you step off. / Stop and rest if you feel dizzy, get chest pain, or cannot breathe properly. / New to running? Mix jogging and walking, and build up slowly over weeks. Sore shins or knees mean you did too much.
+- Setup: Warm up with 3 to 5 minutes of walking first. / A pace where you can say a short sentence is a good easy pace.
+- Alternatives: Treadmill walk (Easier to learn), Treadmill run (Harder), Elliptical (Easier to learn)
+
+## Captain's chair knee raise
+
+- Equipment: Other · Level: Beginner
+- Muscles: Abs (Main); Hip flexors (Secondary); Forearms (Minor)
+- Key cues: Back against the pad, forearms on the arm rests, legs hanging. / Bring your knees up toward your chest, curling your pelvis up at the top. / Lower slowly without swinging.
+- Common mistakes: Swinging the legs. / Lifting the knees only to hip height without curling up.
+- Safety: Step down carefully onto the steps. / Stop if your lower back hurts.
+- Setup: Straight legs make it much harder.
+- Alternatives: Hanging knee raise (Harder), Reverse crunch (Easier to learn), Lying leg raise (Easier to learn)
+
+## Kneeling hip flexor stretch
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hip flexors (Main); Quads (rectus femoris) (Secondary)
+- Key cues: Tuck the pelvis first, then move forward. / Upper body tall. / Breathe and relax into it.
+- Common mistakes: Arching the lower back instead of stretching the hip. / Leaning far forward.
+- Safety: Use a pad under the knee. / Mild stretch only, no pain.
+- Setup: Hold 20 to 30 seconds per side.
+- Alternatives: World's greatest stretch (Similar)
 
 ## Leg extension
 
@@ -373,7 +763,67 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Lowering so far that your lower back lifts off the seat. / Locking the knees hard at the top. / Bouncing at the bottom.
 - Safety: Never lock your knees hard under a heavy load. / Set the safety stops before you load the machine. / If your lower back lifts off the pad, stop higher.
 - Setup: Feet higher on the plate = more glutes and hamstrings. Lower = more quads.
-- Alternatives: Goblet squat to a bench (Similar), Barbell back squat (Harder)
+- Alternatives: Hack squat machine (Similar), Goblet squat to a bench (Similar), Barbell back squat (Harder)
+
+## Incline chest press machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Chest (upper) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary)
+- Key cues: Back flat on the pad, shoulder blades pulled back. / Press without lifting your chest off the pad. / Return slowly; stop before the weights touch.
+- Common mistakes: Seat too low, so the shoulders take over. / Letting the stack slam between reps.
+- Safety: Set the seat and the handle start position before adding weight.
+- Setup: Some machines let you press one arm at a time: use it to check both sides are even.
+- Alternatives: Incline dumbbell press (Similar), Chest press machine (Similar), Incline cable chest press (Similar)
+
+## Machine row
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Back (mid back) (Main); Back (lats) (Secondary); Biceps (Secondary); Shoulders (rear delt) (Minor)
+- Key cues: Chest stays on the pad. / Pull with the elbows, not the hands. / Arms straight at the front, no shrugging.
+- Common mistakes: Leaning back off the pad. / Short, jerky reps.
+- Safety: Easy on the lower back because the chest pad supports you.
+- Setup: Different handles change the feel: palms facing in is a good start. / Write your seat setting in your note.
+- Alternatives: Seated cable row (Similar), Chest-supported dumbbell row (Similar), One-arm dumbbell row (Similar)
+
+## Low-to-high cable fly
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Chest (upper) (Main); Shoulders (front delt) (Secondary)
+- Key cues: Pulleys at the bottom, one step forward, soft bend in the elbows. / Sweep your hands up and together to about chin height. / Lower slowly in the same arc.
+- Common mistakes: Lifting with the shoulders (shrugging). / Bending the elbows more as you lift.
+- Safety: Use a light weight: the front of the shoulder works hard here.
+- Setup: Palms up or facing each other, whichever feels better.
+- Alternatives: Cable crossover (high to low) (Similar), Incline dumbbell fly (Similar), Incline cable chest press (Similar)
+
+## Dumbbell skull crusher
+
+- Equipment: Dumbbell + Bench · Level: Intermediate
+- Muscles: Triceps (Main)
+- Key cues: Upper arms stay still, pointing up or slightly back. / Lower to the sides of your head, not onto your face. / Straighten your arms fully at the top.
+- Common mistakes: Elbows flaring out. / Moving the upper arms so the shoulders do the work. / Lowering too fast.
+- Safety: Use a weight you can control easily: it moves next to your head. / Elbow pain: go lighter or switch to the cable pushdown.
+- Setup: Sit with the dumbbells on your knees, then lie back and press them up to start.
+- Alternatives: EZ-bar skull crusher (Similar), Dumbbell overhead triceps extension (Similar), Triceps pushdown (rope) (Easier to learn)
+
+## Lying leg curl
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Hamstrings (Main); Calves (Minor)
+- Key cues: Lie face down with the pad just above your heels and your knees just off the bench edge. / Curl your heels toward your butt. / Lower slowly until your legs are almost straight.
+- Common mistakes: Hips lifting off the pad. / Swinging the weight up.
+- Safety: Hamstring cramps are common: go lighter and stretch gently.
+- Setup: Line your knees up with the machine pivot.
+- Alternatives: Seated leg curl (Similar), Standing leg curl (machine) (Similar), Stability-ball hamstring curl (Harder)
+
+## Chest-supported T-bar row
+
+- Equipment: Machine · Level: Intermediate
+- Muscles: Back (mid back) (Main); Back (lats) (Secondary); Biceps (Secondary); Shoulders (rear delt) (Minor); Forearms (grip) (Minor)
+- Key cues: Lie face down on the pad, chest on it, and grab the handles. / Pull the handles up until your elbows are past your body. / Lower under control until your arms are straight.
+- Common mistakes: Lifting your chest off the pad to heave. / Short half reps.
+- Safety: Easier on the lower back than bent-over rows because the pad supports you.
+- Setup: Step on the foot plate and set your chest high on the pad.
+- Alternatives: Chest-supported dumbbell row (Similar), Machine row (Machine), T-bar row (landmine) (Harder)
 
 ## Chest press machine
 
@@ -393,7 +843,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Lifting your shoulders. / Dropping the weight.
 - Safety: Check the seat height before adding weight.
 - Setup: Elbows lined up with the machine axis.
-- Alternatives: EZ-bar curl (Similar), Hammer curl (Similar)
+- Alternatives: Preacher curl machine (Similar), EZ-bar curl (Similar), Dumbbell curl (Similar)
+
+## Preacher curl machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Biceps (Main)
+- Key cues: Set the seat so your upper arms lie flat on the pad, elbows in line with the pivot. / Curl the handles up without lifting your elbows. / Lower slowly.
+- Common mistakes: Seat too high or too low. / Lifting the hips off the seat to help.
+- Safety: Do not let the weight drop fast at the bottom.
+- Setup: Write your seat setting in your note.
+- Alternatives: Biceps curl machine (Similar), Preacher curl (barbell or EZ bar) (Similar), Dumbbell preacher curl (Similar)
 
 ## Shoulder press machine
 
@@ -405,6 +865,26 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Back flat on the pad.
 - Alternatives: Seated dumbbell shoulder press (Similar), Barbell overhead press (Harder)
 
+## Triceps extension machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Triceps (Main)
+- Key cues: Set the seat so your elbows line up with the machine pivot. / Push the handles until your arms are straight. / Return slowly.
+- Common mistakes: Seat set wrong, so the shoulders help. / Letting the stack slam.
+- Safety: Stop if the elbows feel sharp pain.
+- Setup: Write your seat setting in your note.
+- Alternatives: Triceps pushdown (rope) (Similar), Seated dip machine (Similar), Dumbbell overhead triceps extension (Similar)
+
+## Mountain climber
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Main); Quads (Secondary); Hip flexors (Secondary); Shoulders (Secondary)
+- Key cues: Hips low, in line with your shoulders. / Hands under your shoulders. / Steady rhythm.
+- Common mistakes: Hips sticking up. / Bouncing the hips.
+- Safety: Sore wrists: rest on your fists or on dumbbell handles. / Slow down if your lower back sags.
+- Setup: Try 20 to 30 seconds.
+- Alternatives: Plank (Easier to learn), High knees (Similar), Burpee (Harder)
+
 ## One-arm dumbbell row
 
 - Equipment: Dumbbell + Bench · Level: Beginner
@@ -415,6 +895,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Put the hand on the bench directly under your shoulder.
 - Alternatives: Chest-supported dumbbell row (Easier to learn), Seated cable row (Similar), Barbell bent-over row (Harder)
 
+## Cable glute kickback
+
+- Equipment: Cable · Level: Intermediate
+- Muscles: Glutes (Main); Hamstrings (Secondary)
+- Key cues: Ankle cuff on, face the low pulley, hold the frame. / Push the leg straight back with a slight bend in the knee. / Return slowly; do all reps, then switch.
+- Common mistakes: Arching the lower back to kick higher. / Swinging.
+- Safety: Light weight. Stop the leg when your lower back starts to arch.
+- Setup: Lean forward a little and keep your belly tight.
+- Alternatives: Glute kickback machine (Machine), Glute Kickback (Easier to learn), Hip thrust (Harder)
+
 ## Dumbbell preacher curl
 
 - Equipment: Dumbbell + Bench · Level: Beginner
@@ -424,6 +914,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Do not fully straighten the arm at the bottom with a heavy weight: that stretches the biceps hard.
 - Setup: Adjust the pad so your armpit is at the top.
 - Alternatives: Incline dumbbell curl (Similar), Hammer curl (Easier to learn)
+
+## One-arm lat pulldown
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Back (lats) (Main); Biceps (Secondary); Back (mid back) (Secondary)
+- Key cues: Sit or kneel facing the high pulley, a single handle in one hand. / Pull your elbow down to your side, a little behind you. / Let the arm go back up slowly until it is straight.
+- Common mistakes: Twisting the body to pull. / Pulling with the hand instead of driving the elbow down.
+- Safety: Moderate weight; keep the shoulder down, away from your ear.
+- Setup: Rest the free hand on your thigh or the seat.
+- Alternatives: Lat pulldown (Similar), Close-grip lat pulldown (Similar), One-arm dumbbell row (Similar)
 
 ## Pallof press
 
@@ -443,7 +943,27 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Hips sagging. / Hips too high. / Holding your breath.
 - Safety: Stop when your form breaks; a shorter good hold is better.
 - Setup: Look at a spot on the floor.
-- Alternatives: Side plank (Similar)
+- Alternatives: Side plank (Similar), Dead bug (Easier to learn), Ab wheel rollout (Harder)
+
+## Sumo squat (dumbbell)
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Inner thigh (adductors) (Secondary); Hamstrings (Minor)
+- Key cues: Wide stance, toes turned out, one dumbbell hanging between your legs. / Sit straight down, knees pushing out over your toes. / Stand up and squeeze your glutes.
+- Common mistakes: Knees caving in. / Leaning forward.
+- Safety: Go only as wide and as deep as your hips and knees allow comfortably.
+- Setup: Stand on two low steps if the dumbbell touches the floor too early.
+- Alternatives: Goblet squat (Similar), Hip adduction machine (Machine), Bodyweight squat (Easier to learn)
+
+## Preacher curl (barbell or EZ bar)
+
+- Equipment: Barbell · Level: Beginner
+- Muscles: Biceps (Main); Forearms (Minor)
+- Key cues: Sit with the backs of your upper arms flat on the pad, armpits at the top edge. / Curl the bar up without lifting your elbows. / Lower slowly, stopping just before your arms lock straight.
+- Common mistakes: Dropping fast at the bottom. / Lifting the elbows off the pad.
+- Safety: The bottom of a preacher curl stresses the elbow: lower slowly and do not bounce.
+- Setup: An EZ bar is easier on the wrists. / Set the seat so your upper arms lie fully on the pad.
+- Alternatives: Preacher curl machine (Machine), Dumbbell preacher curl (Similar), EZ-bar curl (Similar)
 
 ## Cable pull-through
 
@@ -455,6 +975,46 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Step far enough away so the cable stays tight.
 - Alternatives: Romanian deadlift (dumbbells) (Similar), Back extension (Similar)
 
+## Pull-up
+
+- Equipment: Bodyweight · Level: Intermediate
+- Muscles: Back (lats) (Main); Back (mid back) (Secondary); Biceps (Secondary); Forearms (grip) (Minor); Abs (Minor)
+- Key cues: Palms facing away, hands a little wider than your shoulders, start from a full hang. / Pull your elbows down toward your ribs until your chin is over the bar. / Lower slowly until your arms are straight.
+- Common mistakes: Kicking or swinging. / Half reps that stop before the arms are straight. / Shrugging the shoulders up to the ears at the top.
+- Safety: Step down onto a box instead of dropping. / Stop if you feel sharp pain in the shoulder or elbow.
+- Setup: Cannot do one yet? Use the assisted machine or the lat pulldown and build up.
+- Alternatives: Assisted pull-up (machine) (Easier to learn), Lat pulldown (Easier to learn), Chin-up (Similar)
+
+## Push-up
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Chest (middle) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary); Abs (Minor)
+- Key cues: Hands a little wider than your shoulders, body in one straight line from head to heels. / Lower your chest to just above the floor, elbows about 45° from your body. / Push the floor away until your arms are straight.
+- Common mistakes: Hips sagging or sticking up. / Elbows flared straight out to the sides. / Only going halfway down.
+- Safety: Sore wrists: warm them up, or hold dumbbell handles so the wrists stay straight. / Too hard? Use the knee or hands-raised version until you can do 8 to 10 good reps.
+- Setup: Squeeze your glutes and belly to keep the body straight.
+- Alternatives: Push-up on knees (Easier to learn), Push-up, hands raised (Easier to learn), Push-up, feet raised (Harder)
+
+## Recumbent bike
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Secondary)
+- Key cues: Back against the seat, small bend in the knee at the far pedal position. / Pedal in smooth circles. / Add resistance a little at a time.
+- Common mistakes: Seat too close or too far away. / Resistance so high you strain.
+- Safety: Stop if you feel sharp knee pain or dizziness.
+- Setup: Adjust the seat so your legs are almost straight at the far end.
+- Alternatives: Exercise bike (Harder), Treadmill walk (Similar)
+
+## Reverse curl
+
+- Equipment: Barbell · Level: Beginner
+- Muscles: Forearms (Main); Biceps (Secondary)
+- Key cues: Hold the bar with palms facing down, hands shoulder width. / Curl up, keeping your elbows at your sides and your wrists straight. / Lower slowly.
+- Common mistakes: Wrists bending back. / Swinging.
+- Safety: Use a light weight: this grip is weaker than a normal curl.
+- Setup: An EZ bar is easier on the wrists.
+- Alternatives: Hammer curl (Similar), Barbell curl (Similar)
+
 ## Reverse crunch
 
 - Equipment: Bodyweight · Level: Beginner
@@ -463,7 +1023,27 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Swinging the legs. / Using momentum.
 - Safety: Move slowly.
 - Setup: Hands by your sides or under your hips.
-- Alternatives: Cable crunch (Harder), Ab crunch machine (Similar)
+- Alternatives: Captain's chair knee raise (Harder), Cable crunch (Harder), Ab crunch machine (Similar)
+
+## Bent-over reverse fly (dumbbell)
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Shoulders (rear delt) (Main); Back (mid back) (Secondary); Back (lower) (Minor)
+- Key cues: Hinge forward with a flat back, light dumbbells hanging under your shoulders. / Sweep the arms out to the sides with soft elbows. / Lower slowly.
+- Common mistakes: Standing up as you lift. / Too heavy, so the body swings.
+- Safety: Your lower back holds the bent position: if it gets tired, use the head-on-bench version.
+- Setup: Can also be done seated, bent over your knees.
+- Alternatives: Rear delt raise (head on bench) (Easier to learn), Cable reverse fly (Similar), Rear delt fly machine (reverse pec deck) (Machine)
+
+## Rear delt fly machine (reverse pec deck)
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Shoulders (rear delt) (Main); Back (mid back) (Secondary)
+- Key cues: Sit facing the pad, handles at shoulder height. / Sweep your arms back and out with soft elbows. / Return slowly.
+- Common mistakes: Shrugging up. / Leaning back to pull.
+- Safety: Set the handles so the start position does not over-stretch the shoulder.
+- Setup: On many pec deck machines the arms swing round for this; ask staff if unsure.
+- Alternatives: Cable reverse fly (Similar), Rear delt raise (head on bench) (Similar), Face pull (Similar)
 
 ## Romanian deadlift (barbell)
 
@@ -473,7 +1053,47 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Rounding the lower back. / Bar drifting away from the legs. / Bending the knees a lot.
 - Safety: Start light. Stop lowering when your back starts to round. / Stop if you feel sharp pain in your lower back.
 - Setup: Hands just outside your thighs.
-- Alternatives: Romanian deadlift (dumbbells) (Easier to learn), Cable pull-through (Easier to learn), Back extension (Easier to learn)
+- Alternatives: Romanian deadlift (dumbbells) (Easier to learn), Cable pull-through (Easier to learn), Single-leg Romanian deadlift (Harder)
+
+## Jump rope
+
+- Equipment: Other · Level: Intermediate
+- Muscles: Calves (Main); Quads (Secondary); Shoulders (Minor); Forearms (Minor)
+- Key cues: Small jumps, just high enough for the rope to pass. / Turn the rope with your wrists, elbows close to your sides. / Land softly on the balls of your feet.
+- Common mistakes: Jumping too high. / Big arm circles. / Landing on flat, stiff legs.
+- Safety: Use a flat, non-slip floor. / Calves and shins get sore fast: start with short rounds (30 seconds) and rest.
+- Setup: Rope length: standing on the middle, the handles should reach about your armpits.
+- Alternatives: Treadmill walk (Easier to learn), Elliptical (Easier to learn)
+
+## Rowing machine
+
+- Equipment: Machine · Level: Intermediate
+- Muscles: Back (lats) (Main); Quads (Secondary); Glutes (Secondary); Hamstrings (Secondary); Biceps (Minor); Abs (Minor)
+- Key cues: Push with your legs first, then lean back slightly, then pull the handle to your belly. / Return in the reverse order: arms, then body, then knees. / Keep your back straight, chest up.
+- Common mistakes: Pulling with the arms first. / Rounding your back. / Leaning far back at the end.
+- Safety: If your lower back hurts, stop and ask staff to check your form. / Strap your feet in firmly.
+- Setup: Use a light resistance setting (the damper); it is not the same as "harder is better". / Try 3 to 5 easy minutes first.
+- Alternatives: Exercise bike (Easier to learn), Elliptical (Easier to learn)
+
+## Treadmill run
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Secondary); Calves (Secondary)
+- Key cues: Run tall with a slight lean from the ankles, not the waist. / Quick, light steps landing under your body. / Breathe in a steady rhythm; keep arms relaxed.
+- Common mistakes: Gripping the rails. / Over-striding (landing with a straight leg far in front). / Jumping straight to a fast speed with no warm-up.
+- Safety: Clip the safety key to your clothes if the treadmill has one, so the belt stops if you fall. / Start the belt slowly with your feet on the side rails, then step on. Slow down before you step off. / Stop and rest if you feel dizzy, get chest pain, or cannot breathe properly. / Build up speed and time slowly over weeks. Sore shins or knees mean you did too much.
+- Setup: Warm up with 3 to 5 minutes of easy walking or jogging. / A treadmill at 1% incline feels closest to running outside.
+- Alternatives: Treadmill jog (Easier to learn), Elliptical (Easier to learn), Rowing machine (Similar)
+
+## Russian twist
+
+- Equipment: Bodyweight · Level: Intermediate
+- Muscles: Obliques (Main); Abs (Secondary); Hip flexors (Minor)
+- Key cues: Sit with knees bent and lean back a little, back straight. / Turn your shoulders to one side, then the other. / Move slowly, turning from the ribs.
+- Common mistakes: Rounding the back. / Only moving the arms. / Going fast.
+- Safety: Keep your feet on the floor. Skip it if twisting bothers your lower back; the Pallof press is a gentler choice.
+- Setup: Hold a light plate or dumbbell to make it harder.
+- Alternatives: Cable woodchop (Similar), Pallof press (Easier to learn), Bicycle crunch (Similar)
 
 ## Seated cable row
 
@@ -483,7 +1103,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Leaning far back to pull the weight. / Rounding the back when you reach forward. / Shrugging the shoulders up.
 - Safety: Keep your back flat and neutral, especially at the stretched position.
 - Setup: Foot plate so that your knees are slightly bent.
-- Alternatives: Chest-supported dumbbell row (Easier to learn), One-arm dumbbell row (Similar), Barbell bent-over row (Harder)
+- Alternatives: Machine row (Machine), Chest-supported dumbbell row (Easier to learn), One-arm dumbbell row (Similar)
 
 ## Seated calf raise
 
@@ -503,7 +1123,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Arching the lower back. / Letting the dumbbells drift forward.
 - Safety: If your lower back arches a lot, lower the weight or use a back-supported bench. / Stop if you feel a pinch at the top of the shoulder.
 - Setup: Back support nearly upright (about 80-90°).
-- Alternatives: Shoulder press machine (Easier to learn), Arnold press (Similar), Barbell overhead press (Harder)
+- Alternatives: Shoulder press machine (Easier to learn), Arnold press (Similar), Standing dumbbell shoulder press (Harder)
 
 ## Seated leg curl
 
@@ -513,7 +1133,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Lifting your hips off the seat. / Jerking the weight.
 - Safety: Start light; hamstrings can cramp.
 - Setup: Line up your knee with the machine axis.
-- Alternatives: Stability-ball hamstring curl (Harder)
+- Alternatives: Lying leg curl (Similar), Standing leg curl (machine) (Similar), Stability-ball hamstring curl (Harder)
+
+## One-arm cable row
+
+- Equipment: Cable · Level: Intermediate
+- Muscles: Back (mid back) (Main); Back (lats) (Secondary); Biceps (Secondary); Obliques (Minor)
+- Key cues: Sit facing the low pulley with one handle, chest up. / Pull the handle to the side of your waist, elbow close to your body. / Let it go forward slowly with a straight arm, without twisting.
+- Common mistakes: Twisting the upper body to pull. / Rounding the back as the arm goes forward.
+- Safety: Moderate weight; keep your back straight.
+- Setup: Good for evening out a weaker side.
+- Alternatives: Seated cable row (Similar), One-arm dumbbell row (Similar), Machine row (Machine)
 
 ## Seated lateral raise
 
@@ -523,7 +1153,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Swinging with the body. / Shrugging the shoulders.
 - Safety: Use light weights.
 - Setup: Sit near the front edge so the weights clear the bench.
-- Alternatives: Dumbbell lateral raise (Similar), Cable lateral raise (Similar)
+- Alternatives: Dumbbell lateral raise (Similar), Cable lateral raise (Similar), Lateral raise machine (Machine)
 
 ## Side plank
 
@@ -543,7 +1173,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Using too much weight and swinging. / Raising above shoulder height or shrugging.
 - Safety: Light weights are enough; stop if the shoulder pinches on the way up.
 - Setup: Slight lean forward and pinky a little higher than the thumb is fine.
-- Alternatives: Seated lateral raise (Easier to learn), Cable lateral raise (Similar)
+- Alternatives: Seated lateral raise (Easier to learn), Cable lateral raise (Similar), Lateral raise machine (Machine)
 
 ## Side-lying leg raise
 
@@ -553,8 +1183,38 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Rolling the hips back. / Swinging the leg.
 - Safety: Easy movement, no special risks.
 - Setup: Rest your head on your arm.
-- Alternatives: Hip abduction machine (Machine)
+- Alternatives: Hip abduction machine (Machine), Cable hip abduction (Similar), Clamshell (Easier to learn)
 - **CHECK:** Database says this works the adductors; side-lying raises of the top leg work the outer hip/side glute. Please check.
+
+## Single-leg glute bridge
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Glutes (Main); Hamstrings (Secondary); Abs (Minor)
+- Key cues: Lie on your back, one foot flat, the other leg lifted. / Push through the heel to lift your hips into a straight line. / Lower slowly; switch sides.
+- Common mistakes: Hips tilting to one side. / Arching the lower back at the top.
+- Safety: If the hamstring cramps, bring the foot closer to your butt.
+- Setup: Master the two-leg glute bridge first.
+- Alternatives: Glute bridge (Easier to learn), Hip thrust (dumbbell) (Harder), Hip thrust (Harder)
+
+## Smith machine bench press
+
+- Equipment: Machine + Bench · Level: Beginner
+- Muscles: Chest (middle) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary)
+- Key cues: Bench placed so the bar comes down to the middle of your chest. / Shoulder blades back, feet flat on the floor. / Lower slowly to your chest and press up, elbows about 45-60° from your body.
+- Common mistakes: Bench in the wrong place, so the bar lands on the neck or belly. / Bouncing the bar off the chest.
+- Safety: Set the safety stops just below your chest before you start. / Practise unhooking and re-hooking the bar (a turn of the wrists) with no weight first.
+- Setup: The bar weight differs between machines: ask staff and write it in your note.
+- Alternatives: Barbell bench press (Harder), Chest press machine (Easier to learn), Dumbbell bench press (Similar)
+
+## Smith machine squat
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Hamstrings (Secondary); Abs (Minor)
+- Key cues: Bar on your upper back, feet slightly in front of the bar. / Sit down and back, knees following your toes. / Stand up pushing through your whole foot.
+- Common mistakes: Feet straight under the bar, which pushes the knees far forward. / Rounding the back at the bottom.
+- Safety: Set the safety stops just below your lowest squat point. / Practise unhooking and re-hooking the bar with no weight first.
+- Setup: The bar weight differs between machines: write it in your note.
+- Alternatives: Barbell back squat (Harder), Hack squat machine (Similar), Leg press (Machine)
 
 ## Split squat
 
@@ -566,6 +1226,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Stay in the same position for all reps.
 - Alternatives: Reverse lunge (Similar), Dumbbell step-up (Similar)
 
+## Stair climber
+
+- Equipment: Machine · Level: Intermediate
+- Muscles: Glutes (Main); Quads (Secondary); Calves (Secondary); Hamstrings (Secondary)
+- Key cues: Stand tall; keep your whole foot on the step. / Light hands on the rails for balance only. / Take steady steps, not too deep.
+- Common mistakes: Leaning on the rails with your arms. / Standing on your toes only. / Starting too fast.
+- Safety: Start slow; the steps keep moving and can catch you out. / Stop and hold the rails if you feel dizzy.
+- Setup: Start with 3 to 5 minutes at the lowest speed.
+- Alternatives: Treadmill walk (Easier to learn), Elliptical (Easier to learn)
+
 ## Cable curl
 
 - Equipment: Cable · Level: Beginner
@@ -576,6 +1246,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Low pulley with a straight or EZ bar.
 - Alternatives: EZ-bar curl (Similar), Cable rope hammer curl (Similar)
 
+## Cable woodchop
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Obliques (Main); Abs (Secondary); Shoulders (Minor)
+- Key cues: Arms fairly straight; the turn comes from your trunk and hips. / Belly tight. / Slow on the way back.
+- Common mistakes: Pulling only with the arms. / Twisting the lower back while the hips stay still.
+- Safety: Light to moderate weight; stop if your back hurts.
+- Setup: Low to high works too.
+- Alternatives: Pallof press (Easier to learn), Russian twist (Similar)
+
 ## Standing calf raise (machine)
 
 - Equipment: Machine · Level: Beginner
@@ -584,7 +1264,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Bouncing. / Half range of motion.
 - Safety: Go slowly, especially at the bottom stretch.
 - Setup: Keep your knees almost straight.
-- Alternatives: Seated calf raise (Similar), Dumbbell calf raise (Easier to learn)
+- Alternatives: Calf press machine (Machine), Seated calf raise (Similar), Dumbbell calf raise (Easier to learn)
 
 ## Dumbbell calf raise
 
@@ -596,6 +1276,36 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Use a step or weight plate.
 - Alternatives: Standing calf raise (machine) (Easier to learn), Seated calf raise (Similar)
 
+## Standing dumbbell shoulder press
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Shoulders (front delt) (Main); Shoulders (side delt) (Secondary); Triceps (Secondary); Abs (Minor)
+- Key cues: Stand tall, dumbbells at shoulder height, palms forward or facing each other. / Press up until your arms are straight overhead. / Lower to shoulder height under control.
+- Common mistakes: Leaning back and arching the lower back. / Bouncing the weights up with the legs.
+- Safety: Squeeze your glutes and belly so your lower back does not arch. / Stop if the shoulder pinches at the top.
+- Setup: Lift the dumbbells to your shoulders one at a time.
+- Alternatives: Seated dumbbell shoulder press (Easier to learn), Shoulder press machine (Machine), Barbell overhead press (Similar)
+
+## Dumbbell overhead triceps extension
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Triceps (long head) (Main); Abs (Minor)
+- Key cues: Elbows point forward and up, close to your head. / Only the forearms move. / Lower until you feel a stretch, then straighten fully.
+- Common mistakes: Elbows flaring wide. / Arching the lower back. / So heavy that the shoulders move.
+- Safety: Hold the dumbbell firmly: it moves over your head. / Stop if you feel sharp pain in the elbow or shoulder; a lighter weight or the cable version may feel better.
+- Setup: Sitting on a bench with back support keeps the lower back still.
+- Alternatives: Cable overhead triceps extension (Similar), Dumbbell skull crusher (Similar), Triceps extension machine (Machine)
+
+## Standing leg curl (machine)
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Hamstrings (Main); Calves (Minor)
+- Key cues: Stand facing the machine, pad just above your heel, hold the handles. / Curl one heel toward your butt. / Lower slowly; do all reps, then switch legs.
+- Common mistakes: Twisting the hips. / Leaning forward to cheat.
+- Safety: Moderate weight; stop if the knee hurts.
+- Setup: Line your knee up with the pivot.
+- Alternatives: Seated leg curl (Similar), Lying leg curl (Similar)
+
 ## Cable lateral raise
 
 - Equipment: Cable · Level: Beginner
@@ -604,7 +1314,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Leaning away to swing it up. / Shrugging.
 - Safety: Light weights.
 - Setup: Handle starts across the front of your body.
-- Alternatives: Dumbbell lateral raise (Similar), Seated lateral raise (Easier to learn)
+- Alternatives: Dumbbell lateral raise (Similar), Lateral raise machine (Machine), Seated lateral raise (Easier to learn)
 
 ## Barbell overhead press
 
@@ -624,7 +1334,37 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Rounding the lower back. / Bending the knees a lot (turns it into a squat). / Letting the weights drift away from the legs.
 - Safety: Stop lowering when your back starts to round, not at a set depth. / Stop if you feel sharp pain in your lower back.
 - Setup: Look at a spot on the floor a few steps ahead, not up at the mirror.
-- Alternatives: Romanian deadlift (barbell) (Harder), Cable pull-through (Easier to learn), Back extension (Easier to learn)
+- Alternatives: Romanian deadlift (barbell) (Harder), Single-leg Romanian deadlift (Harder), Cable pull-through (Easier to learn)
+
+## Straight-arm pulldown
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Back (lats) (Main); Triceps (long head) (Minor); Abs (Minor)
+- Key cues: Face the high pulley holding a bar or rope, arms almost straight, hinge forward a little. / Sweep the bar down in an arc to your thighs, elbows nearly straight. / Let it rise slowly back to about eye level.
+- Common mistakes: Bending the elbows so it turns into a pushdown. / Rocking the body to move the weight.
+- Safety: Light to moderate weight. Stop if the shoulders pinch at the top.
+- Setup: A rope or a straight bar both work.
+- Alternatives: Dumbbell pullover (Similar), Lat pulldown (Similar)
+
+## Superman
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (lower) (Main); Glutes (Secondary); Hamstrings (Minor); Shoulders (Minor)
+- Key cues: Lie face down, arms stretched forward. / Lift your arms, chest and legs a few centimetres off the floor. / Hold for 1 to 2 seconds, then lower slowly.
+- Common mistakes: Lifting as high as possible and cranking the lower back. / Bending the neck to look up.
+- Safety: A small lift is enough. Stop if your lower back hurts.
+- Setup: Easier: lift only the arms, or only the legs.
+- Alternatives: Bird dog (Easier to learn), Back extension (Harder)
+
+## T-bar row (landmine)
+
+- Equipment: Barbell · Level: Beginner
+- Muscles: Back (mid back) (Main); Back (lats) (Secondary); Biceps (Secondary); Back (lower) (Secondary); Forearms (grip) (Minor)
+- Key cues: Stand over the bar, hinge forward with a flat back, knees slightly bent. / Pull the handle to your chest, elbows going back. / Lower under control without rounding.
+- Common mistakes: Rounding the lower back. / Standing up more with each rep to heave the weight. / Big plates that cut the range short.
+- Safety: Your lower back holds you in position: keep it light until a flat back is easy. / Stop if you feel sharp lower-back pain.
+- Setup: Put the free end of the bar in a corner or landmine holder so it cannot slide. / Smaller plates allow a longer range.
+- Alternatives: Chest-supported T-bar row (Easier to learn), Barbell bent-over row (Similar), One-arm dumbbell row (Easier to learn)
 
 ## Hip abduction machine
 
@@ -634,7 +1374,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Using momentum. / Leaning forward.
 - Safety: Do not let the weights slam back.
 - Setup: Adjust the starting width to a range that is comfortable.
-- Alternatives: Side-lying leg raise (Harder)
+- Alternatives: Cable hip abduction (Similar), Side-lying leg raise (Harder), Clamshell (Easier to learn)
 - **CHECK:** Please check muscle names: database lists abductors/glutes.
 
 ## Hip adduction machine
@@ -645,7 +1385,37 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Using momentum. / Starting from a stretch that is too wide.
 - Safety: Start with a narrow range if you feel a pull in the groin. Never force a wide start position.
 - Setup: Adjust the starting width.
-- Alternatives: Cable hip adduction (Similar)
+- Alternatives: Cable hip adduction (Similar), Sumo squat (dumbbell) (Similar), Copenhagen plank (Harder)
+
+## Trap bar deadlift
+
+- Equipment: Barbell · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Hamstrings (Secondary); Back (lower) (Secondary); Back (traps) (Secondary); Forearms (grip) (Secondary)
+- Key cues: Stand in the middle of the bar, feet about hip width, handles beside your feet. / Hips back, knees bent, chest up; grip the handles and brace your belly. / Push the floor away and stand up tall, then lower the same way.
+- Common mistakes: Rounding the lower back. / Standing off-centre so the bar tips. / Jerking the weight up.
+- Safety: Easier on the lower back than a straight-bar deadlift, but still build up slowly. / Put the bar down under control; do not drop it.
+- Setup: If the bar has high and low handles, the high handles are easier to start with. / Ask staff how much the trap bar weighs and write it in your note.
+- Alternatives: Deadlift (barbell) (Harder), Leg press (Machine), Goblet squat to a bench (Easier to learn)
+
+## Triceps kickback
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Triceps (Main); Shoulders (rear delt) (Minor)
+- Key cues: Hinge forward with a flat back, one hand on a bench if you like. / Upper arm close to your side and parallel to the floor. / Straighten your arm back, pause, then bend it slowly.
+- Common mistakes: Upper arm dropping down. / Swinging the weight.
+- Safety: Light weight; support yourself on a bench to protect the lower back.
+- Setup: A cable with an ankle cuff or no handle also works.
+- Alternatives: Triceps pushdown (rope) (Similar), Dumbbell overhead triceps extension (Similar)
+
+## Triceps pushdown (bar)
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Triceps (Main)
+- Key cues: Face the high pulley, straight or angled bar, elbows pinned at your sides. / Push the bar down until your arms are straight. / Let it come up slowly to about chest height.
+- Common mistakes: Elbows drifting forward and up. / Leaning over the bar to push with body weight.
+- Safety: Moderate weight; keep your wrists straight.
+- Setup: Stand close to the stack with a slight forward lean.
+- Alternatives: Triceps pushdown (rope) (Similar), Triceps extension machine (Machine), Cable overhead triceps extension (Harder)
 
 ## Triceps pushdown (rope)
 
@@ -655,7 +1425,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Leaning over the weight and using body weight. / Elbows drifting forward.
 - Safety: Keep the weight moderate; elbow joints do not like sudden jerks.
 - Setup: Step back a little from the cable stack.
-- Alternatives: Cable overhead triceps extension (Harder), EZ-bar skull crusher (Harder)
+- Alternatives: Triceps pushdown (bar) (Similar), Triceps extension machine (Machine), Cable overhead triceps extension (Harder)
 
 ## Underhand pulldown
 
@@ -665,7 +1435,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Leaning back and swinging. / Pulling with your arms only.
 - Safety: The biceps work hard here: go lighter if your elbows feel sore.
 - Setup: Thigh pad set so your legs are held firmly.
-- Alternatives: Lat pulldown (Similar), Chin-up (Harder)
+- Alternatives: Assisted chin-up (machine) (Similar), Lat pulldown (Similar), Chin-up (Harder)
+
+## Treadmill walk
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Calves (Secondary); Hamstrings (Secondary)
+- Key cues: Stand tall, eyes ahead, shoulders relaxed. / Take natural steps and land under your body, not far in front. / Swing your arms, and let go of the rails once you feel steady.
+- Common mistakes: Holding the rails hard the whole time. / Looking down at your feet or leaning back. / Starting at a speed you cannot keep up with.
+- Safety: Clip the safety key to your clothes if the treadmill has one, so the belt stops if you fall. / Start the belt slowly with your feet on the side rails, then step on. Slow down before you step off. / Stop and rest if you feel dizzy, get chest pain, or cannot breathe properly.
+- Setup: Start with 5 to 10 minutes at an easy speed where you could still talk. / Change one thing at a time: speed or incline, not both together.
+- Alternatives: Treadmill walk, incline (Harder), Exercise bike (Similar), Elliptical (Similar)
 
 ## Lat pulldown
 
@@ -675,4 +1455,264 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Leaning far back and swinging the weight. / Pulling the bar behind your neck. / Shrugging the shoulders up to your ears.
 - Safety: Pull to the front, not behind the neck: behind-the-neck pulls stress the shoulders. / Do not hang off the bar at the top with fully relaxed shoulders.
 - Setup: Adjust the thigh pad so your legs are held firmly. / Hands a little wider than your shoulders.
-- Alternatives: Close-grip lat pulldown (Similar), Underhand pulldown (Easier to learn), Chin-up (Harder)
+- Alternatives: Close-grip lat pulldown (Similar), Assisted pull-up (machine) (Similar), Pull-up (Harder)
+
+## World's greatest stretch
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hip flexors (Main); Hamstrings (Secondary); Glutes (Secondary); Back (mid back) (Minor)
+- Key cues: The back knee can rest on the floor. / Follow your top hand with your eyes. / Move slowly and breathe.
+- Common mistakes: Rushing through it. / Letting the front knee cave in.
+- Safety: It should feel like a stretch, never pain.
+- Setup: 3 to 5 reps per side as a warm-up.
+- Alternatives: Kneeling hip flexor stretch (Easier to learn), Cat-cow (Similar), Leg swings (Similar)
+
+## Treadmill walk, incline
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Glutes (Main); Quads (Secondary); Calves (Secondary); Hamstrings (Secondary)
+- Key cues: Stand tall; do not lean forward or hang from the rails. / Take steady, natural steps. / Increase the incline slowly.
+- Common mistakes: Holding the rails for support. / Leaning forward or bending at the waist. / Setting a steep incline right away.
+- Safety: Clip the safety key to your clothes if the treadmill has one, so the belt stops if you fall. / Start the belt slowly with your feet on the side rails, then step on. Slow down before you step off. / Stop and rest if you feel dizzy, get chest pain, or cannot breathe properly. / Steep inclines load the calves and Achilles tendon. Build up over weeks.
+- Setup: A gentle incline (about 3 to 8%) is a good start. / Warm up with 3 minutes of flat walking.
+- Alternatives: Treadmill walk (Easier to learn), Stair climber (Similar), Treadmill jog (Harder)
+
+## Wall sit
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Calves (Minor)
+- Key cues: Back and hips flat against the wall. / Knees above your ankles, in line with your toes. / Breathe normally; do not hold your breath.
+- Common mistakes: Feet too close to the wall so the knees travel far past the toes. / Resting your hands on your thighs. / Holding your breath.
+- Safety: Burning in the thighs is normal. Sharp pain in the knees is not: stop and slide up. / Stand up slowly; your legs may feel shaky.
+- Setup: Sit higher (less bend) to make it easier. / Start with 15 to 20 seconds and add a few seconds each week.
+- Alternatives: Bodyweight squat (Similar), Goblet squat to a bench (Similar)
+
+## Bulgarian split squat
+
+- Equipment: Bodyweight + Bench · Level: Intermediate
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Minor); Inner thigh (Minor)
+- Key cues: Torso upright, most weight on your front foot. / Front knee follows the line of your toes. / Lower straight down, do not lean forward.
+- Common mistakes: Front foot too close to the bench, so the knee goes far forward. / Letting the front knee cave inwards. / Pushing off the back foot.
+- Safety: Balance is the hard part: start with no weight and hold a wall or a rack. / Add dumbbells only when you are steady. Stop if you feel knee pain.
+- Setup: Use a bench about knee height. / Do the same number of reps on both legs.
+- Alternatives: Split squat (Easier to learn), Reverse lunge (Easier to learn), Dumbbell step-up (Similar)
+
+## Bird dog
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (lower) (Main); Glutes (Secondary); Abs (Secondary); Shoulders (Minor)
+- Key cues: Keep your back flat, as if a cup of water sits on it. / Reach long instead of lifting high. / Move slowly and keep your hips level.
+- Common mistakes: Arching the lower back. / Rotating the hips as the leg lifts. / Rushing the reps.
+- Safety: Wrists sore? Rest on fists or forearms. / Stop if you feel pain in your back or shoulder.
+- Setup: Start with just the leg or just the arm if balance is hard.
+- Alternatives: Dead bug (Similar), Superman (Similar), Side plank (Similar)
+
+## Burpee
+
+- Equipment: Bodyweight · Level: Intermediate
+- Muscles: Quads (Main); Chest (Secondary); Shoulders (Secondary); Triceps (Secondary); Abs (Secondary); Glutes (Secondary)
+- Key cues: Keep your belly tight when your feet go back so your hips do not sag. / Land softly, knees bent. / Find a steady pace you can keep up.
+- Common mistakes: Hips sagging in the push-up position. / Landing hard on straight legs. / Going so fast that your form breaks.
+- Safety: This is a hard, high-impact move. Step back and forward instead of jumping if you are new. / Wrists and lower back: stop if they hurt.
+- Setup: Start with 5 reps, rest, repeat. / Skip the push-up and the jump for an easier version.
+- Alternatives: Mountain climber (Similar), Bodyweight squat (Easier to learn), Push-up (Easier to learn)
+
+## Jumping jacks
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Calves (Main); Shoulders (Secondary); Quads (Secondary); Glutes (Secondary)
+- Key cues: Land softly on the balls of your feet. / Keep your knees soft. / Breathe steadily.
+- Common mistakes: Landing on stiff, straight legs. / Going too fast with small, sloppy movements.
+- Safety: High-impact: if knees, hips or shins hurt, step side to side instead of jumping.
+- Setup: Great as a warm-up: try 30 to 60 seconds.
+- Alternatives: Jump rope (Harder), Treadmill walk (Easier to learn)
+
+## High knees
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Quads (Main); Abs (Secondary); Calves (Secondary); Hip flexors (Secondary)
+- Key cues: Stay tall, do not lean back. / Quick light steps on the balls of your feet. / Pump your arms in time with your legs.
+- Common mistakes: Leaning back. / Landing heavily.
+- Safety: High-impact: march instead of running if your knees, hips or shins hurt.
+- Setup: Try 20 to 30 seconds, rest, repeat. Good for warm-ups.
+- Alternatives: Jumping jacks (Similar), Mountain climber (Similar)
+
+## Bicycle crunch
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Main); Obliques (Secondary); Hip flexors (Minor)
+- Key cues: Turn from your ribs, not by pulling your neck. / Keep your lower back pressed toward the floor. / Move slowly.
+- Common mistakes: Pulling on your head and neck. / Moving fast and swinging the legs.
+- Safety: If your lower back lifts off the floor, raise the legs higher or bend the knees more. / Neck sore? Rest your fingertips by your ears and look at the ceiling.
+- Setup: Count each side as one rep, or count both as one; just be consistent.
+- Alternatives: Crunch (Easier to learn), Reverse crunch (Similar), Dead bug (Easier to learn)
+
+## Side lunge
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Quads (Main); Glutes (Secondary); Inner thigh (Secondary); Hamstrings (Minor)
+- Key cues: Chest up, hips back like sitting into a chair. / Knee over the middle of your foot. / Both feet flat, toes forward.
+- Common mistakes: Bending the knee inwards. / Heel of the bent leg lifting. / Leaning far forward.
+- Safety: Take a smaller step if you feel a pull in your inner thigh or pain in your knee.
+- Setup: Hold a light weight at your chest only after the bodyweight version feels easy.
+- Alternatives: Reverse lunge (Similar), Bodyweight squat (Easier to learn)
+
+## Dead hang
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Forearms (Main); Back (lats) (Secondary); Shoulders (Secondary)
+- Key cues: Hold the bar with your whole hand, thumbs around it. / Gently pull your shoulders down away from your ears. / Breathe normally.
+- Common mistakes: Swinging. / Letting your shoulders shrug up to your ears.
+- Safety: Start with 10 to 20 seconds. Stop when your grip gets weak, do not drop from height. / Shoulder pain: stop, and use a box to take some weight.
+- Setup: Chalk or straps are not needed for short holds. / Good for building grip before pull-ups.
+- Alternatives: Pull-up (Harder), Chin-up (Harder)
+
+## Swimming
+
+- Equipment: Other · Level: Beginner
+- Muscles: Back (lats) (Main); Shoulders (Secondary); Quads (Secondary); Abs (Secondary); Glutes (Secondary)
+- Key cues: Breathe out in the water and breathe in as you turn your head. / Keep a long, relaxed stroke. / Rest at the wall as often as you need.
+- Common mistakes: Going out too fast and running out of breath. / Holding your breath.
+- Safety: Never swim alone if you are not a confident swimmer. Swim in a lane with a lifeguard on duty when possible. / Stop if you feel dizzy or cramps.
+- Setup: Count lengths to log, or just log minutes.
+- Alternatives: Exercise bike (Similar), Elliptical (Similar)
+
+## Clamshell
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hips (Main); Glutes (Secondary)
+- Key cues: Keep your hips stacked and still. / Lift from the hip, not the back. / Lower slowly.
+- Common mistakes: Rolling the hips backward as you lift. / Using momentum.
+- Safety: Go gently if you feel a pinch in the hip. / Stop if your lower back hurts.
+- Setup: Add a light mini-band above the knees only once this feels easy.
+- Alternatives: Side-lying leg raise (Similar), Glute bridge (Similar)
+
+## Hollow hold
+
+- Equipment: Bodyweight · Level: Intermediate
+- Muscles: Abs (Main); Hip flexors (Secondary)
+- Key cues: Lower back stays pressed into the floor. / Ribs down, belly tight. / Legs lower = harder. Bend your knees to make it easier.
+- Common mistakes: Lower back arching off the floor. / Holding your breath. / Legs too low for your strength.
+- Safety: If your lower back lifts, bring your legs up higher or bend your knees. / Stop if your neck or lower back hurts.
+- Setup: Start with 10 to 15 seconds, knees bent.
+- Alternatives: Dead bug (Easier to learn), Flutter kicks (Similar), Reverse crunch (Similar)
+
+## Push-up on knees
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Chest (middle) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary); Abs (Minor)
+- Key cues: Straight line from head to knees. / Hands a little wider than your shoulders. / Lower your chest, not your head.
+- Common mistakes: Hips bent with the butt up. / Only going halfway down.
+- Safety: Use a mat or a folded towel under your knees.
+- Setup: When you can do 12 to 15 good reps, try full push-ups.
+- Alternatives: Push-up, hands raised (Similar), Push-up (Harder), Chest press machine (Machine)
+
+## Assisted chin-up (machine)
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Back (lats) (Main); Biceps (Secondary); Back (mid back) (Secondary); Forearms (grip) (Minor)
+- Key cues: Start from straight arms, shoulders pulled down. / Drive your elbows down to your ribs. / Lower slowly.
+- Common mistakes: Bouncing off the pad at the bottom. / Half reps.
+- Safety: Hold the handles and step down slowly: the pad springs up when you step off.
+- Setup: Log the assistance weight. As you get stronger, this number goes DOWN.
+- Alternatives: Assisted pull-up (machine) (Similar), Underhand pulldown (Similar), Chin-up (Harder)
+
+## Assisted pull-up (machine)
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Back (lats) (Main); Back (mid back) (Secondary); Biceps (Secondary); Forearms (grip) (Minor)
+- Key cues: Start from straight arms, shoulders pulled down. / Drive your elbows down and back. / Lower slowly.
+- Common mistakes: Bouncing off the pad at the bottom. / Half reps.
+- Safety: Hold the handles and step down slowly: the pad springs up when you step off.
+- Setup: Log the assistance weight. As you get stronger, this number goes DOWN.
+- Alternatives: Assisted chin-up (machine) (Similar), Lat pulldown (Similar), Pull-up (Harder)
+
+## Lateral raise machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Shoulders (side delt) (Main); Back (traps) (Minor)
+- Key cues: Shoulders level with the pivot. / Lead with the elbows. / Stop at shoulder height.
+- Common mistakes: Shrugging the shoulders up. / Letting the weight drop fast.
+- Safety: Moderate weight. Stop if the shoulder pinches at the top.
+- Setup: Write your seat setting in your note.
+- Alternatives: Dumbbell lateral raise (Similar), Cable lateral raise (Similar), Seated lateral raise (Similar)
+
+## Hip thrust (dumbbell)
+
+- Equipment: Dumbbell + Bench · Level: Beginner
+- Muscles: Glutes (Main); Hamstrings (Secondary); Quads (Minor)
+- Key cues: Chin tucked, ribs down. / Push through your heels. / Squeeze your glutes at the top.
+- Common mistakes: Over-arching the lower back at the top. / Feet too far forward or too close.
+- Safety: Put a towel or pad under the dumbbell. / Hold the dumbbell with both hands so it cannot roll.
+- Setup: Bench edge at the bottom of your shoulder blades.
+- Alternatives: Hip thrust (Harder), Glute bridge (Easier to learn), Single-leg glute bridge (Similar)
+
+## Single-leg Romanian deadlift
+
+- Equipment: Dumbbell · Level: Intermediate
+- Muscles: Hamstrings (Main); Glutes (Main); Back (lower) (Secondary); Forearms (grip) (Minor)
+- Key cues: Hips stay level, not opening to the side. / Back flat, dumbbell close to the leg. / Move slowly.
+- Common mistakes: Rounding the back to reach lower. / Hips twisting open. / Locking the standing knee.
+- Safety: Balance is the hard part: hold a rack or wall with the free hand at first. / Only go as low as you can with a flat back.
+- Setup: Start with no weight.
+- Alternatives: Romanian deadlift (dumbbells) (Easier to learn), Romanian deadlift (barbell) (Similar), Bulgarian split squat (Similar)
+
+## Glute kickback machine
+
+- Equipment: Machine · Level: Beginner
+- Muscles: Glutes (Main); Hamstrings (Secondary)
+- Key cues: Belly tight, lower back still. / Push back through the heel. / Stop when the hip is straight.
+- Common mistakes: Arching the lower back to push further. / Swinging the weight.
+- Safety: Moderate weight; stop if you feel it more in your lower back than in your glutes.
+- Setup: Write your setting in your note.
+- Alternatives: Cable glute kickback (Similar), Hip thrust (Similar), Glute Kickback (Easier to learn)
+
+## Cable hip abduction
+
+- Equipment: Cable · Level: Beginner
+- Muscles: Hips (outer) (Main); Glutes (Secondary)
+- Key cues: Stand tall; do not lean away. / Lift from the hip, toes pointing forward. / Slow on the way back.
+- Common mistakes: Leaning the body to the side. / Turning the toes up. / Swinging.
+- Safety: Light weight.
+- Setup: Stand side-on to the machine.
+- Alternatives: Hip abduction machine (Machine), Side-lying leg raise (Easier to learn), Clamshell (Easier to learn)
+
+## Hanging knee raise
+
+- Equipment: Bodyweight · Level: Intermediate
+- Muscles: Abs (Main); Hip flexors (Secondary); Forearms (grip) (Secondary)
+- Key cues: Shoulders active, pulled slightly down. / Curl the pelvis, do not just lift the knees. / Stop the swing before the next rep.
+- Common mistakes: Swinging. / Dropping the legs fast.
+- Safety: Step down onto a box instead of dropping. / Grip gives out first? Use the captain's chair.
+- Setup: Lifting straps can help your grip.
+- Alternatives: Captain's chair knee raise (Easier to learn), Hanging leg raise (Harder), Reverse crunch (Easier to learn)
+
+## Copenhagen plank
+
+- Equipment: Bodyweight + Bench · Level: Intermediate
+- Muscles: Inner thigh (adductors) (Main); Obliques (Secondary); Abs (Secondary); Hips (Minor)
+- Key cues: Elbow under your shoulder. / Body straight from head to feet. / Short holds with good form.
+- Common mistakes: Hips dropping. / Starting with the long (ankle) version.
+- Safety: Start with the knee on the bench and 10 to 15 second holds. / Stop if you feel a pull or pain in the groin or knee.
+- Setup: Use a mat under your elbow.
+- Alternatives: Side plank (Easier to learn), Hip adduction machine (Machine), Cable hip adduction (Similar)
+
+## Kettlebell swing
+
+- Equipment: Other · Level: Intermediate
+- Muscles: Glutes (Main); Hamstrings (Main); Back (lower) (Secondary); Abs (Secondary); Forearms (grip) (Secondary); Shoulders (Minor)
+- Key cues: It is a hip hinge, not a squat. / The power comes from the hips; the arms only hold on. / Stand tall and squeeze your glutes at the top.
+- Common mistakes: Squatting down instead of hinging. / Lifting with the arms. / Rounding the back at the bottom. / Leaning back at the top.
+- Safety: Learn the hip hinge (Romanian deadlift) first, and ask a coach to check your swing if you can. / Make sure nobody is in front of or behind you. When you finish, guide the bell back between your feet to the floor.
+- Setup: Start light and keep every rep crisp.
+- Alternatives: Cable pull-through (Easier to learn), Romanian deadlift (barbell) (Similar), Hip thrust (Similar)
+
+## Leg swings
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hip flexors (Main); Hamstrings (Secondary); Glutes (Secondary); Inner thigh (Minor)
+- Key cues: Stand tall; the swing comes from the hip. / Start small, then go bigger. / Relaxed, controlled rhythm.
+- Common mistakes: Bending the upper body with each swing. / Kicking hard into the end of the range.
+- Safety: Keep it smooth; do not force the range.
+- Setup: 10 to 15 swings in each direction, each leg, before leg day.
+- Alternatives: World's greatest stretch (Similar), Arm circles (Similar)

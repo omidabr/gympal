@@ -84,7 +84,7 @@ async function lastSets(exerciseId, exceptId) {
   }
   return null;
 }
-const lastLine = (sets, log) => sets.map(s => log === 'min' ? (s.min || 0) + ' min' : log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? s.kg + ' × ' : '') + (s.reps ?? '')).join(', ');
+const lastLine = (sets, log) => sets.map(s => log === 'min' ? (s.min || 0) + ' min' : log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? (log === 'assist' ? 'help ' + s.kg + ' kg × ' : s.kg + ' × ') : '') + (s.reps ?? '')).join(', ');
 
 /* ---------- page ---------- */
 export async function render(view, nav) {
@@ -123,9 +123,9 @@ export async function render(view, nav) {
     const done = s.done ? ' done' : '';
     const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${s[f] ?? ''}" ${s.done ? '' : ''}>`;
     return `<div class="set${done}"><span class="n">${i + 1}</span>
-      ${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : ''}
+      ${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : log === 'assist' ? inp('kg', 'Help in kilos', 'decimal', 'Help kg') : ''}
       ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
-      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>${log === 'wr' && hasBar(x) ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(plates.line(s.kg, plateCfg) || (i === 0 ? 'bar and plates' : ''))}</button>` : ''}</div>`;
+      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>${log === 'wr' && hasBar(x) ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(plates.line(s.kg, plateCfg) || (i === 0 ? 'bar and plates' : ''))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
   function boxesHTML() {
