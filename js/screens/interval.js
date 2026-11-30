@@ -126,12 +126,34 @@ function summary(type, c) {
   if (type === 'amrap') return c.minutes + ' min';
   return c.cap ? 'cap ' + c.cap + ' min' : 'no cap';
 }
+// Ready-made timers shown on the Saved screen and as an example in Tabata. Not deletable; "Edit" opens a copy in the setup.
+export const SUGGESTED = [
+  { id: 'sg-tabata-8', name: 'Tabata · 8 bodyweight moves', type: 'tabata', cfg: {
+    rounds: 8, work: 20, rest: 10, sets: 8, setRest: 60,
+    moves: ['Burpee', 'Push-up', 'Crunch', 'Squat', 'Mountain climbers', 'Jumping jack', 'Lunge', 'Plank'],
+    note: 'Warm up for 5 to 10 minutes first. Drink water. Keep good form.' } },
+];
 async function drawSaved() {
   const list = ((await db.getSetting(SAVED, [])) || []).filter(x => x && TYPES[x.type]);
   viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>Saved timers</h1>
+    <h2 class="label">Suggested</h2>
+    ${SUGGESTED.map(x => `<div class="card saved-t"><div><b>${esc(x.name)}</b><span class="muted small">${esc(TYPES[x.type].name)} · ${esc(summary(x.type, clean(x.type, x.cfg)))}</span></div>
+      <button class="btn" data-sgo="${x.id}">Start</button><button class="btn-text" data-sged="${x.id}">Edit a copy</button></div>`).join('')}
+    <h2 class="label">My timers</h2>
     ${list.length ? list.map(x => `<div class="card saved-t"><div><b>${esc(x.name)}</b><span class="muted small">${esc(TYPES[x.type].name)} · ${esc(summary(x.type, clean(x.type, x.cfg)))}</span></div>
       <button class="btn" data-go="${esc(x.id)}">Start</button><button class="linkbtn danger" data-del="${esc(x.id)}">Delete</button></div>`).join('')
-      : '<p class="muted">Nothing saved yet. Open Tabata, AMRAP, EMOM or For time, set it up, and tap <b>Save this setup</b>.</p>'}</div>`;
+      : '<p class="muted">Nothing of your own yet. Open Tabata, AMRAP, EMOM or For time, set it up, and tap <b>Save this setup</b>.</p>'}</div>`;
+  viewEl.querySelectorAll('[data-sgo]').forEach(b => b.onclick = async () => {
+    const x = SUGGESTED.find(y => y.id === b.dataset.sgo); if (!x) return;
+    rest.unlock();
+    await db.setSetting('intervalPending', { type: x.type, cfg: clean(x.type, x.cfg), speech: await db.getSetting('timerSpeech', true) });
+    location.hash = '#/interval/' + x.type;
+  });
+  viewEl.querySelectorAll('[data-sged]').forEach(b => b.onclick = async () => {
+    const x = SUGGESTED.find(y => y.id === b.dataset.sged); if (!x) return;
+    await db.setSetting('intervalDraft', { type: x.type, cfg: x.cfg, name: x.name });
+    location.hash = '#/interval/' + x.type;
+  });
   let arm = '';
   viewEl.querySelectorAll('[data-go]').forEach(b => b.onclick = async () => {
     const x = list.find(y => y.id === b.dataset.go); if (!x) return;
@@ -199,8 +221,11 @@ async function drawSetup(type) {
   const T = TYPES[type];
   const saved = await db.getSetting('intervalCfg-' + type, {});
   const speech = await db.getSetting('timerSpeech', true);
-  const cfg = clean(type, saved);
-  setup = { type, cfg, speech, name: '' };
+  let cfg = clean(type, saved), name = '';
+  const draft = await db.getSetting('intervalDraft', null);       // "Edit a copy" of a suggested timer
+  if (draft && draft.type === type) { cfg = clean(type, draft.cfg); name = String(draft.name || '').slice(0, 40); }
+  if (draft) await db.setSetting('intervalDraft', null);
+  setup = { type, cfg, speech, name };
   paintSetup();
 }
 function movesHTML(cfg, type, k) {
@@ -228,11 +253,14 @@ function paintSetup() {
     ${T.fields.filter(f => !f.show || f.show(cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span>
       <button class="stp-b" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f))}</b><button class="stp-b" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
     ${movesHTML(cfg, type, 's')}
+    ${type === 'tabata' ? '<button class="chip" id="ex-8" type="button">Use the 8-move example</button>' : ''}
     <p class="itotal">${wt == null ? (cfg.cap ? 'Stops at ' + cfg.cap + ' min' : 'No time limit') : 'Total ' + mmss(wt)}</p>
     <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
     <button class="btn full big" id="istart">Start</button>
     <div class="save-row"><input class="search" id="sv-name" maxlength="40" placeholder="Name this setup" aria-label="Name this setup" value="${esc(setup.name || '')}"><button class="btn ghost" id="sv-go">Save this setup</button></div>
     <p class="muted small" id="sv-msg"></p><p class="center"><a class="btn-text" href="#/interval/saved">Saved timers</a></p></div>`;
+  const ex8 = viewEl.querySelector('#ex-8');
+  if (ex8) ex8.onclick = () => { setup.cfg = clean('tabata', SUGGESTED[0].cfg); setup.name = setup.name || SUGGESTED[0].name; paintSetup(); };
   viewEl.querySelectorAll('.stp-b').forEach(b => b.onclick = () => {
     const f = T.fields.find(x => x.k === b.dataset.k);
     cfg[f.k] = Math.min(f.max, Math.max(f.min, cfg[f.k] + f.step * +b.dataset.d));
