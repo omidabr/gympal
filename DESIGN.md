@@ -172,7 +172,8 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 ## Exercise languages (Nov 30, asked by Omid)
 - Exercise names and exercise text come in **English, Farsi (فارسی) or Italian**. Everything else (menus, buttons, settings, the timer screens) stays English.
 - One language at a time. When Farsi or Italian is chosen, all exercise text is in that language only; the English name is added under (or next to) the exercise name, small and grey. Untranslated text falls back to English and is shown left-to-right.
-- The switch (EN · فا · IT) is in Settings ("Exercise language"), at the top of the Exercises list, and on every exercise page; the choice is the `exLang` setting.
+- The switch (EN · فا · IT) is in Settings ("Exercise language"), at the top of the Exercises list, on every exercise page, and on the Plans list and each plan page; the choice is the `exLang` setting.
+- Plans (asked by Omid, Nov 30): the example plans (name, description, day names, short item notes like "per arm") are shown in the chosen language, also on Today. Plans people make or copy stay as typed. Workouts are still saved under the English day name, so the next-day choice and "Add to calendar" keep working.
 - Farsi is right-to-left and uses Persian digits (۱۲۳) in the translated text.
 - Names, muscle groups, equipment, level and type are translated for all exercises; the full guide (steps, 3 key cues, common mistakes, safety, setup tips) for the 171 exercises with GymPal's own text. The database steps of the other 729 exercises are translated too (done in alphabetical batches; all 729 done).
 - Search finds an exercise by its English, Farsi or Italian name (and the search words), whatever language is chosen. People type their own plan names, notes and exercises in any language.

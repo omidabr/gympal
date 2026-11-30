@@ -5,6 +5,7 @@ import * as rest from '../ui/rest.js';
 import * as db from '../db.js';
 import * as pd from '../plans-data.js';
 import * as calendar from '../ui/calendar.js';
+import * as langSw from '../ui/lang.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -18,16 +19,19 @@ const oneLine = p => {
 
 export async function render(view) {
   const [, planId, dayIdx] = location.hash.replace(/^#\//, '').split('/');
-  const [d, { mine: own, examples, all }, active, chosen] = await Promise.all([data.load(), pd.loadAll(), workout.getActive(), db.getSetting('myPlan', 'omid-3day')]);
-  const plan = planId ? all.find(p => p.id === decodeURIComponent(planId)) : null;
-  if (planId && !plan) { location.hash = '#/plans'; return; }
-  return plan ? detail(view, plan, { d, examples, all, active, chosen, dayIdx }) : list(view, { own, examples, chosen });
+  const [d, { mine: own, examples: ex, all }, active, chosen] = await Promise.all([data.load(), pd.loadAll(), workout.getActive(), db.getSetting('myPlan', 'omid-3day')]);
+  const examples = ex.map(data.trPlan);   // example plans in the chosen language; your own plans stay as you typed them
+  const orig = planId ? all.find(p => p.id === decodeURIComponent(planId)) : null;
+  if (planId && !orig) { location.hash = '#/plans'; return; }
+  const out = orig ? detail(view, data.trPlan(orig), orig, { d, active, chosen, dayIdx }) : list(view, { own, examples, chosen });
+  langSw.wire(view, () => render(view));
+  return out;
 }
 
 /* ---- the list: only the name and one sentence, tap to open ---- */
 function list(view, { own, examples, chosen }) {
-  const row = p => `<a class="plan-row" href="#/plans/${encodeURIComponent(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(oneLine(p))}</small></span>${chosen === p.id ? '<em class="plan-mine">My plan</em>' : ''}</a>`;
-  view.innerHTML = `<div id="plans"><h1>Plans</h1>
+  const row = p => `<a class="plan-row" href="#/plans/${encodeURIComponent(p.id)}"><span${p.tr ? data.langAttr() : ''}><b>${esc(p.name)}</b><small>${esc(oneLine(p))}</small></span>${chosen === p.id ? '<em class="plan-mine">My plan</em>' : ''}</a>`;
+  view.innerHTML = `<div id="plans"><div class="lib-title"><h1>Plans</h1>${langSw.switchHTML()}</div>
     <button class="btn ghost full" id="new-plan">Create a plan</button>
     ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : '<p class="muted">Make your own plan, or open an example and copy it.</p>'}
     <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}</div></div>`;
@@ -35,18 +39,19 @@ function list(view, { own, examples, chosen }) {
 }
 
 /* ---- one plan: description, actions, days with their exercises ---- */
-function detail(view, p, { d, examples, all, active, chosen, dayIdx }) {
+function detail(view, p, orig, { d, active, chosen, dayIdx }) {
+  const L = p.tr ? data.langAttr() : '';
   const dayHTML = (day, di) => `<details class="sec day">
-      <summary>${esc(day.name)} <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}</span></summary>
+      <summary><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}</span></summary>
       <div><ol class="plan-items">${day.items.map(it => {
         const x = d.byId.get(it.id); if (!x) return '';
-        return `<li><a href="#/ex/${encodeURIComponent(it.id)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></a></li>`;
+        return `<li><a href="#/ex/${encodeURIComponent(it.id)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ` · <span${L}>${esc(it.note)}</span>` : ''}</small></a></li>`;
       }).join('')}</ol>
       ${!day.items.length ? `<p class="muted small">No exercises yet.</p>${p.example ? '' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Add exercises</a>`}`
         : active ? '<p class="muted small">You already have a workout open. Finish it first, then start this day.</p><a class="btn ghost full" href="#/workout">Continue workout</a>'
         : `<button class="btn ghost full" data-start="${di}">Start this day</button>`}</div></details>`;
-  view.innerHTML = `<div id="plans"><a href="#/plans" class="back">‹ Plans</a>
-    <h1>${esc(p.name)}</h1>${p.note ? `<p class="muted">${esc(p.note)}</p>` : `<p class="muted">${esc(oneLine(p))}</p>`}
+  view.innerHTML = `<div id="plans"><div class="lib-title"><a href="#/plans" class="back">‹ Plans</a>${langSw.switchHTML('sm')}</div>
+    <h1${L}>${esc(p.name)}</h1>${p.note ? `<p class="muted"${L}>${esc(p.note)}</p>` : `<p class="muted">${esc(oneLine(p))}</p>`}
     <button class="btn full" id="p-mine">${chosen === p.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
     ${p.example ? '<button class="btn ghost full" id="p-copy">Copy and edit</button>' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Edit plan</a>`}
     <button class="btn ghost full" id="p-cal">Add to calendar</button>
@@ -56,7 +61,7 @@ function detail(view, p, { d, examples, all, active, chosen, dayIdx }) {
   const $ = s => view.querySelector(s);
   $('#p-mine').onclick = async () => { await db.setSetting('myPlan', chosen === p.id ? null : p.id); render(view); };
   if ($('#p-copy')) $('#p-copy').onclick = async () => { const c = await pd.copyOf(p); location.hash = '#/plan/' + c.id; };
-  $('#p-cal').onclick = () => calendar.openSheet(p, d);
+  $('#p-cal').onclick = () => calendar.openSheet(orig, d);   // English day names: the calendar reads the weekday from them
   view.querySelectorAll('[data-start]').forEach(b => b.onclick = async () => {
     rest.unlock();
     await workout.startFromPlan(p, p.days[+b.dataset.start]);

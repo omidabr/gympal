@@ -1,0 +1,55 @@
+{
+ "plans": {
+  "omid-3day": {
+   "name": "Il piano di 3 giorni di Omid",
+   "note": "Lunedì parte alta, mercoledì parte bassa, venerdì soprattutto parte alta. Copiato dalla vecchia app gym-plan (solo serie, ripetizioni e recupero; niente pesi).",
+   "days": [
+    "Giorno 1 · Lunedì · Parte alta",
+    "Giorno 2 · Mercoledì · Parte bassa",
+    "Giorno 3 · Venerdì · Soprattutto parte alta"
+   ],
+   "titles": [
+    "Parte alta",
+    "Parte bassa",
+    "Soprattutto parte alta"
+   ]
+  },
+  "example-full-body": {
+   "name": "Total body A/B",
+   "note": "2-3 giorni a settimana, circa 45 minuti. Fai A, poi B, e la settimana dopo di nuovo A.",
+   "days": [
+    "Giorno A",
+    "Giorno B"
+   ],
+   "titles": [
+    "Giorno A",
+    "Giorno B"
+   ]
+  },
+  "example-machines": {
+   "name": "Solo macchine",
+   "note": "2 giorni a settimana, solo macchine e cavi.",
+   "days": [
+    "Giorno 1",
+    "Giorno 2"
+   ],
+   "titles": [
+    "Giorno 1",
+    "Giorno 2"
+   ]
+  }
+ },
+ "planNotes": {
+  "Romanian deadlift": "stacco rumeno",
+  "assisted": "assistite",
+  "chest-supported rear delt fly": "alzate per deltoide posteriore con petto appoggiato",
+  "core finisher": "finale per l'addome",
+  "dumbbell fly or pec machine": "croci con manubri o pec deck",
+  "light": "leggero",
+  "machine or side-lying": "alla macchina o sdraiato su un fianco",
+  "overhead": "sopra la testa",
+  "per arm": "per braccio",
+  "per leg": "per gamba",
+  "skull crusher": "french press"
+ }
+}
