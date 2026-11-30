@@ -394,3 +394,20 @@ svg.fill{fill:currentColor;stroke:none}
 .pg-rows{margin:4px 0 0;padding:0;list-style:none}
 .pg-row{display:grid;grid-template-columns:64px 1fr 16px;gap:8px;align-items:center;min-height:48px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);font-size:14px}
 .pg-row i{font-style:normal;color:var(--muted)}
+
+/* Weekly summary (top of History) */
+.wk-sum{touch-action:pan-y;margin-bottom:12px}
+.ws-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ws-title{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ws-head .icon-btn[disabled]{opacity:.3}
+.ws-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:10px 0}
+.ws-stats b{display:block;font-size:20px}
+.ws-cap{margin:8px 0 4px}
+.ws-list{list-style:none;margin:0;padding:0}
+.ws-row{display:grid;grid-template-columns:96px 1fr 36px;gap:10px;align-items:center;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.ws-row b{text-align:right}
+.ws-bar{display:block;height:4px;border-radius:2px;background:var(--line)}
+.ws-bar i{display:block;height:100%;border-radius:2px;background:var(--text)}
+.ws-ex{list-style:none;margin:0 0 6px;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.ws-ex li{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;font-size:14px}
+.ws-ex a{color:var(--text)}

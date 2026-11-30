@@ -3,6 +3,7 @@ import * as data from '../data.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as undo from '../ui/undo.js';
+import * as weekly from '../ui/weekly.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
@@ -12,7 +13,8 @@ const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => 
 
 export async function render(view, id) {
   if (id) return detail(view, id);
-  const all = (await db.getAll('workouts')).filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
+  const [d, every] = await Promise.all([data.load(), db.getAll('workouts')]);
+  const all = every.filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
   let month = '';
   const rows = all.map(w => {
     const m = new Date(w.startedAt).toLocaleDateString([], { month: 'long', year: 'numeric' });
@@ -21,8 +23,9 @@ export async function render(view, id) {
       : `${mins(w)} min · ${setsDone(w)} sets`;
     return head + `<a class="card hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
   }).join('');
-  view.innerHTML = `<h1>History</h1><button class="btn ghost full" id="log-past">+ Log past workout</button>
+  view.innerHTML = `<h1>History</h1><div id="wk-card"></div><button class="btn ghost full" id="log-past">+ Log past workout</button>
     ${rows || '<div class="empty"><p class="muted">Finished workouts will show up here.</p></div>'}`;
+  weekly.mount(view.querySelector('#wk-card'), all, d);
   view.querySelector('#log-past').onclick = async () => {
     const now = Date.now();
     const w = { id: db.uid(), type: 'free', name: 'Workout', startedAt: now - 3600e3, finishedAt: now, lastSetAt: now, items: [] };
