@@ -5,13 +5,15 @@
 
 (clone it first: git clone --depth 1 https://github.com/yuhonas/free-exercise-db)
 Writes data/exercises.json, data/example-plans.json, img/ex/<id>/0.jpg and 1.jpg (400 px wide).
-Drawings for the exercises in curated_batch2.DRAW are made separately by tools/add_drawings.py.
+Drawings for the exercises in curated_batch2.DRAW and drawings_swap.DRAW_SWAP are made separately by tools/add_drawings.py.
 The app itself never needs this script.
 """
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from curated_src import C, PLANS, EXTRA
 import curated_batch2 as B2  # batch 2 (Nov 30, 2026): adds to C and EXTRA, plus STEPS, ALT, DRAW
+from drawings_swap import DRAW_SWAP  # Nov 30, 2026: guided moves that use a drawing instead of their photo
+DRAW = {**B2.DRAW, **DRAW_SWAP}
 for _i, _alt in B2.ALT.items():
     C[_i]['alt'] = _alt
 
@@ -75,7 +77,7 @@ for e in db:
         'mech': e['mechanic'],
         'muscles': parse_mu(c['mu']) if c else db_muscles(e),
         'steps': (c or {}).get('steps') or B2.STEPS.get(e['id']) or e['instructions'],
-        'photos': len(B2.DRAW[e['id']][1]) if e['id'] in B2.DRAW else len(e.get('images', [])),
+        'photos': len(DRAW[e['id']][1]) if e['id'] in DRAW else len(e.get('images', [])),
     }
     if e['equipment'] == 'machine' and 'machine' not in x['name'].lower():
         pass
@@ -130,7 +132,7 @@ json.dump(plans, open(os.path.join(root, 'data', 'example-plans.json'), 'w'), in
 # photos: 400 px wide, stripped, progressive
 n = 0
 for e in db:
-    if e['id'] in B2.DRAW: continue  # drawings come from tools/add_drawings.py
+    if e['id'] in DRAW: continue  # drawings come from tools/add_drawings.py
     for i, rel in enumerate(e.get('images', [])):
         out = os.path.join(root, 'img', 'ex', e['id'], '%d.jpg' % i)
         if os.path.exists(out): continue
