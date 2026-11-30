@@ -419,3 +419,10 @@ svg.fill{fill:currentColor;stroke:none}
 .pain-b{width:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:4px 0;font-size:14px}
 .pain-first{background:var(--warn-bg);border-radius:10px;padding:10px 12px;margin:12px 0 0}
 .pdot{display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--warn);vertical-align:middle}
+
+/* Add to calendar sheet */
+.cal-day{border-top:1px solid var(--line);padding:10px 0}
+.cal-f{display:grid;grid-template-columns:1.3fr 1.15fr .85fr;gap:8px;margin-top:6px}
+.cal-f label,.cal-r{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cal select,.cal input[type=time]{min-height:48px;width:100%;padding:0 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
+.cal-r{border-top:1px solid var(--line);padding:10px 0;margin-bottom:8px}
