@@ -1,6 +1,7 @@
 import * as data from '../data.js';
 import * as db from '../db.js';
 import { bodyMapHTML } from '../ui/bodymap.js';
+import { learnMoreHTML } from '../ui/links.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TAG = { similar: 'Similar', easier: 'Easier to learn', harder: 'Harder', machine: 'Machine' };
@@ -33,7 +34,7 @@ function pageHTML(x, d) {
     <h1 class="ex-name">${esc(x.name)}</h1>
     <p class="ex-main">${esc(data.mainLine(x))}</p>
     <p class="muted small">${esc(meta)}</p>
-    ${cues}${basic}
+    ${cues}${learnMoreHTML(x)}${basic}
     <label class="note"><span class="muted small">My note (e.g. machine settings)</span>
       <textarea rows="2" data-note="${esc(x.id)}" placeholder="Only you see this"></textarea></label>
     ${sec('Steps', list(x.steps, true))}

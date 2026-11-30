@@ -10,6 +10,7 @@ import * as interval from './screens/interval.js';
 import * as planedit from './screens/planedit.js';
 import * as history from './screens/history.js';
 import * as importplan from './screens/importplan.js';
+import './ui/links.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
 document.addEventListener('error', e => {
