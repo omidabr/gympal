@@ -139,13 +139,23 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .first{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--muted);margin:8px 0}
 .first-what{font-size:14px;color:var(--muted);margin:0 0 8px}
 .link{border:0;background:none;color:var(--text);text-decoration:underline;font:inherit;padding:0;min-height:32px}
-.set{display:grid;grid-template-columns:28px 1fr 56px;gap:10px;align-items:center;margin:8px 0}
-.set:has(input + input){grid-template-columns:28px 1fr 1fr 56px}
+/* a set: number | one or two steppers (− number +) | tick; swipe right = done, left = delete */
+.set{display:grid;grid-template-columns:28px 1fr 56px;gap:10px;align-items:center;margin:10px 0;touch-action:pan-y;position:relative;transition:transform .12s}
+.set.sw-r{background:linear-gradient(90deg,var(--ok),transparent 40%);border-radius:12px}
+.set.sw-l{background:linear-gradient(270deg,#b00020,transparent 40%);border-radius:12px}
+.fields{display:flex;flex-direction:column;gap:8px;min-width:0}
+.stepper{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px;align-items:center}
+.stbtn{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.stbtn:active{background:var(--soft)}
+/* History edit page keeps the plain row */
+.hx .set{grid-template-columns:28px 1fr 56px;margin:8px 0;touch-action:auto}
+.hx .set:has(input + input){grid-template-columns:28px 1fr 1fr 56px}
+.hx .tickbtn{height:52px;align-self:auto}
 .assist-hint{margin:-4px 0 8px 38px}
 .set .n{color:var(--muted);text-align:center}
-.in{width:100%;min-height:52px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:18px;text-align:center}
+.in{width:100%;min-height:48px;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:18px;text-align:center}
 .in:focus{outline:2px solid var(--primary);outline-offset:1px}
-.tickbtn{width:56px;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.tickbtn{width:56px;height:100%;min-height:52px;align-self:stretch;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer}
 .tickbtn svg{width:26px;height:26px;stroke-width:3}
 .tickbtn.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .set.done .in{color:var(--muted)}

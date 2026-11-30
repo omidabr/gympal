@@ -109,6 +109,7 @@ export async function render(view, nav) {
   for (const it of w.items) lastCache.set(it.exerciseId, await lastSets(it.exerciseId, w.id));
 
   const save = () => db.put('workouts', w).catch(e => console.warn('save failed', e));
+  const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
     <div class="wk-top"><div><h1>${esc(w.name)}</h1><span class="muted" id="wk-time"></span> · <span class="muted" id="wk-done"></span></div></div>
@@ -132,10 +133,11 @@ export async function render(view, nav) {
   function rowHTML(it, x, s, i) {
     const log = x.log || 'wr';
     const done = s.done ? ' done' : '';
-    const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${s[f] ?? ''}" ${s.done ? '' : ''}>`;
-    return `<div class="set${done}"><span class="n">${i + 1}</span>
+    // one field = big minus, the number (tap it for the number pad), big plus
+    const inp = (f, label, mode, ph) => `<div class="stepper"><button class="stbtn" type="button" data-step="-1" data-f="${f}" data-i="${i}" aria-label="Less ${label.toLowerCase()}, set ${i + 1}">−</button><input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${s[f] ?? ''}"><button class="stbtn" type="button" data-step="1" data-f="${f}" data-i="${i}" aria-label="More ${label.toLowerCase()}, set ${i + 1}">+</button></div>`;
+    return `<div class="set${done}" data-set="${i}"><span class="n">${i + 1}</span><div class="fields">
       ${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : log === 'assist' ? inp('kg', 'Help in kilos', 'decimal', 'Help kg') : ''}
-      ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
+      ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}</div>
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>${log === 'wr' && hasBar(x) ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(plates.line(s.kg, plateCfg) || (i === 0 ? 'bar and plates' : ''))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
@@ -162,6 +164,71 @@ export async function render(view, nav) {
         <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${idx + 1}</span><span class="nm">${esc(x.name)}</span>${status}</button>${body}</section>`;
     }).join('');
   }
+  // ---- one-hand logging: tick, step, swipe ----
+  let swiped = false, stepPress = false;
+  async function toggleTick(it, i) {
+    const s = it.sets[i];
+    s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
+    if (s.done) begin(w);
+    if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(it.rest || undefined); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }
+    await save();
+    if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
+    paint();
+  }
+  const fmt = n => String(Math.round(n * 100) / 100);
+  async function stepField(it, f, i, dir) {
+    const x = d.byId.get(it.exerciseId), step = f === 'kg' ? stepFor(x) : f === 'sec' ? 5 : 1;
+    const cur = parseFloat(String(it.sets[i][f]).replace(',', '.'));
+    const prev = i > 0 ? parseFloat(String(it.sets[i - 1][f]).replace(',', '.')) : NaN;
+    const base = isNaN(cur) ? (isNaN(prev) ? 0 : prev) : cur;
+    it.sets[i][f] = fmt(Math.max(0, base + dir * step));
+    await save(); paint();
+  }
+  const stepFor = x => steps[x.id] || (x.eq === 'Dumbbell' ? 1 : 2.5);
+  function stepSheet(it) {
+    const x = d.byId.get(it.exerciseId), cur = stepFor(x), wrap = document.createElement('div');
+    wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Weight step">
+      <div class="sheet-head"><h2>Weight step</h2></div><p class="muted small">How much + and − change the weight for ${esc(x.name)}.</p>
+      <div class="chips wrap">${[0.5, 1, 1.25, 2.5, 5, 10].map(n => `<button class="chip${n === cur ? ' on' : ''}" type="button" data-n="${n}" style="min-height:48px">${n} kg</button>`).join('')}</div></section>`;
+    document.body.appendChild(wrap);
+    wrap.querySelector('.scrim').onclick = () => wrap.remove();
+    wrap.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { steps[x.id] = +b.dataset.n; await db.setSetting('weightSteps', steps); wrap.remove(); });
+  }
+  // long-press on + or − (weight only) changes the step for this exercise
+  let lpTimer = 0;
+  $('#boxes').addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-step][data-f="kg"]'); if (!b) return;
+    clearTimeout(lpTimer); lpTimer = setTimeout(() => { stepPress = true; document.addEventListener('pointerup', () => setTimeout(() => { stepPress = false; }, 60), { once: true, capture: true }); stepSheet(itemOf(b)); }, 550);
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('#boxes').addEventListener(ev, () => clearTimeout(lpTimer));
+  $('#boxes').addEventListener('contextmenu', e => { if (e.target.closest('[data-step]')) e.preventDefault(); });
+  // swipe a set row: right = done, left = delete (with Undo)
+  let sw = null;
+  $('#boxes').addEventListener('pointerdown', e => {
+    const row = e.target.closest('.set'); if (!row || e.target.closest('.plates') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    sw = { row, x: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, on: false };
+  });
+  $('#boxes').addEventListener('pointermove', e => {
+    if (!sw || e.pointerId !== sw.x) return;
+    const dx = e.clientX - sw.x0, dy = e.clientY - sw.y0;
+    if (!sw.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 14) return; sw.on = true; try { sw.row.setPointerCapture(e.pointerId); } catch (er) {} clearTimeout(lpTimer); }
+    sw.dx = dx; sw.row.style.transform = `translateX(${Math.max(-120, Math.min(120, dx))}px)`;
+    sw.row.classList.toggle('sw-r', dx > 0); sw.row.classList.toggle('sw-l', dx < 0);
+  });
+  const endSwipe = async e => {
+    if (!sw || e.pointerId !== sw.x) return;
+    const { row, dx, on } = sw; sw = null;
+    row.style.transform = ''; row.classList.remove('sw-r', 'sw-l');
+    if (!on) return;
+    swiped = true; setTimeout(() => { swiped = false; }, 400);
+    const it = itemOf(row), i = +row.dataset.set;
+    if (dx > 70 && !it.sets[i].done) return toggleTick(it, i);
+    if (dx < -70 && it.sets.length > 1) {
+      const ii = w.items.indexOf(it), [gone] = it.sets.splice(i, 1);
+      await save(); undo.show('Set deleted', () => undoSet(w.id, ii, i, gone)); paint();
+    }
+  };
+  $('#boxes').addEventListener('pointerup', endSwipe); $('#boxes').addEventListener('pointercancel', endSwipe);
   function paint() { $('#boxes').innerHTML = boxesHTML(); $('#begin').hidden = !(w.waiting && w.items.length); tick(); }
   paint();
 
@@ -173,16 +240,12 @@ export async function render(view, nav) {
     if (op) { const i = +op.dataset.open; openIdx = openIdx === i ? -1 : i; return paint(); }
     if (t.closest('[data-pl]')) { return plates.openSheet(async () => { plateCfg = await plates.load(); paint(); }); }
     if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
+    if (swiped) { swiped = false; return; }
+    if (stepPress) { stepPress = false; return; }
     const tk = t.closest('[data-tick]');
-    if (tk) {
-      const it = itemOf(tk), s = it.sets[+tk.dataset.tick];
-      s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
-      if (s.done) begin(w);
-      if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(it.rest || undefined); }
-      await save();
-      if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
-      return paint();
-    }
+    if (tk) return toggleTick(itemOf(tk), +tk.dataset.tick);
+    const sb = t.closest('[data-step]');
+    if (sb) return stepField(itemOf(sb), sb.dataset.f, +sb.dataset.i, +sb.dataset.step);
     if (t.closest('[data-addset]')) {
       const it = itemOf(t), prev = it.sets[it.sets.length - 1];
       it.sets.push(prev ? { kg: prev.kg ?? '', reps: prev.reps ?? '', sec: prev.sec ?? '', min: prev.min ?? '', done: false } : { kg: '', reps: '', sec: '', min: '', done: false });
