@@ -720,6 +720,7 @@ C['Side_Bridge']['steps'] = ['Lie on your side with your elbow under your should
 STEPS = {
     'One-Arm_Kettlebell_Swings': ['Stand with feet a bit wider than your shoulders, kettlebell in front of you.', 'Hinge at the hips and hike the bell back between your legs with one hand.', 'Snap your hips forward to swing it up to chest height, arm straight. Let it fall back and repeat; switch hands between sets.'],
     'Push_Press': ['Hold a barbell at your shoulders, hands just wider than shoulder width.', 'Dip a little by bending your knees, torso upright.', 'Drive up with your legs and press the bar overhead in one movement until your arms are straight.', 'Lower the bar back to your shoulders under control.'],
+    'Side_Leg_Raises': ['Lie on your side with your legs straight and stacked, head resting on your lower arm.', 'Keep your hips stacked and your top foot pointing forward.', 'Raise your top leg up and slightly back, without rolling your hips backwards.', 'Lower it slowly. Do all reps, then switch sides.'],
     'Side_Jackknife': ['Lie on your side with legs straight and stacked, bottom arm on the floor for support, top hand behind your head.', 'Lift your top leg and bring your top elbow toward it, crunching the side of your waist.', 'Lower slowly. Do all reps, then switch sides.'],
 }
 

@@ -1,7 +1,7 @@
 // GymPal service worker: app files + data are saved for offline; photos are saved as you view them (light offline version).
 // Bump CACHE on every release that changes a cached file.
-const CACHE = 'gympal-v22';
-const PHOTOS = 'gympal-photos-v1';
+const CACHE = 'gympal-v23';
+const PHOTOS = 'gympal-photos-v2';  // v2: photos swapped for drawings, so old saved photos are dropped
 const MAX_PHOTOS = 400;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(PHOTOS).then(async c => {
       const hit = await c.match(req);
       if (hit) return hit;
-      const res = await fetch(req);
+      const res = await fetch(req, { cache: 'no-cache' });  // ask the server, so a swapped picture is never taken from an old browser copy
       if (res.ok) { c.put(req, res.clone()); trim(c); }
       return res;
     }));
