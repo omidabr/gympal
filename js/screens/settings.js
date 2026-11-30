@@ -6,6 +6,8 @@ import * as old from '../oldimport.js';
 import { APP_VERSION } from '../version.js';
 import * as undo from '../ui/undo.js';
 import * as report from '../ui/report.js';
+import * as importcsv from '../importcsv.js';
+import * as importapp from './importapp.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -36,6 +38,12 @@ export async function render(view) {
       <label class="btn ghost full" for="old-file" id="old-file-label">Choose an old backup file</label>
       <input type="file" id="old-file" accept=".json,application/json" hidden>
       <p class="small" id="old-msg" role="status"></p></div>
+    <div class="card"><b>Import from another app</b>
+      <p class="muted">Bring your workouts from Strong or Hevy into History. Export a CSV file in that app, then choose it here. You see a preview first, and nothing you have now is changed.</p>
+      <label class="btn ghost full" for="app-file">Choose a Strong or Hevy file</label>
+      <input type="file" id="app-file" accept=".csv,text/csv,text/plain" hidden>
+      <p class="small" id="app-msg" role="status"></p>
+      <div id="app-undo"></div></div>
     <div class="card"><b>Report a problem</b><p class="muted">Something not working? Send a message with technical details (no workout data, plans or names).</p>
       <button class="btn ghost full" id="rp-open">Report a problem</button></div>
     <details class="card sec credits"><summary>Credits</summary><div class="small muted">
@@ -60,6 +68,19 @@ export async function render(view) {
   const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + new Date(t).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
   paintLast();
   view.querySelector('#bk-now').onclick = async () => { msg.textContent = ''; try { if (await backup.download()) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
+  const appMsg = view.querySelector('#app-msg');
+  view.querySelector('#app-file').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    let r; try { r = importcsv.parse(await f.text()); } catch (er) { r = { error: true }; }
+    if (r.error) { appMsg.textContent = "This file doesn't look like a Strong or Hevy export."; return; }
+    importapp.setPending(r); location.hash = '#/importapp';
+  };
+  importapp.lastImport().then(info => {
+    if (!info) return;
+    const box = view.querySelector('#app-undo');
+    box.innerHTML = `<p class="muted small">Last import: ${info.workouts.length} workout${info.workouts.length === 1 ? '' : 's'} from ${info.source === 'hevy' ? 'Hevy' : 'Strong'}, ${new Date(info.at).toLocaleDateString()}.</p><button class="btn ghost full" id="app-undo-b">Undo import</button>`;
+    box.querySelector('#app-undo-b').onclick = async () => { await importapp.undoImport(info); box.innerHTML = ''; };
+  });
   view.querySelector('#rp-open').onclick = () => report.openSheet();
   const file = view.querySelector('#bk-file');
   view.querySelector('#bk-restore').onclick = () => file.click();

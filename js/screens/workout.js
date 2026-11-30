@@ -47,7 +47,7 @@ export async function startFromPlan(plan, day) {
   if (existing) return null;
   const all = await db.getAll('workouts');
   const fin = all.filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
-  const lastFor = id => { for (const w of fin) { const it = w.items.find(i => i.exerciseId === id); const ss = it && it.sets.filter(x => x.done); if (ss && ss.length) return ss; } return null; };
+  const lastFor = id => { for (const w of fin) { const it = w.items.find(i => i.exerciseId === id); const ss = it && it.sets.filter(x => x.done && !x.warmup); if (ss && ss.length) return ss; } return null; };
   const items = day.items.map(p => {
     const last = lastFor(p.id);
     const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
@@ -91,7 +91,7 @@ async function lastSets(exerciseId, exceptId) {
   const rows = all.filter(w => w.id !== exceptId && w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
   for (const w of rows) {
     const it = w.items.find(i => i.exerciseId === exerciseId);
-    const sets = it && it.sets.filter(s => s.done);
+    const sets = it && it.sets.filter(s => s.done && !s.warmup);
     if (sets && sets.length) return sets;
   }
   return null;

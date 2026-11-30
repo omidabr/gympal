@@ -1,10 +1,15 @@
 // Loads the exercise list once and answers search / filter questions. No DOM here.
+import * as db from './db.js';
 let loaded;
+// call after exercises of your own were added or removed, so the list is read again
+export function reload() { loaded = null; }
 export function load() {
   if (!loaded) loaded = Promise.all([
     fetch('./data/exercises.json').then(r => r.json()),
     fetch('./data/synonyms.json').then(r => r.json()),
-  ]).then(([list, syn]) => {
+    db.getSetting('customExercises', []).catch(() => []),   // exercises made by an import (see js/screens/importapp.js)
+  ]).then(([list, syn, custom]) => {
+    for (const c of custom || []) list.push({ photos: 0, steps: [], muscles: [], alt: [], level: '', cat: '', mech: '', eq: 'Other', ...c, custom: 1 });
     const byId = new Map();
     for (const x of list) {
       x.main = x.muscles.filter(m => m[1] === 'M');

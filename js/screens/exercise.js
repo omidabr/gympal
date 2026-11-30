@@ -30,7 +30,7 @@ function pageHTML(x, d) {
   const type = { compound: 'Compound', isolation: 'Isolation' }[x.mech] || (x.cat ? x.cat[0].toUpperCase() + x.cat.slice(1) : '');
   const meta = [x.eq + (x.gear ? ' + ' + x.gear.join(', ') : ''), x.level, type].filter(Boolean).join(' · ');
   const cues = x.cues ? `<div class="cues"><b>3 key cues</b><ol>${x.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>` : '';
-  const basic = x.curated ? '' : '<p class="muted small">Basic info from the exercise database. Hand-written tips for this one come later.</p>';
+  const basic = x.curated ? '' : x.custom ? '<p class="muted small">Your own exercise, added when you imported workouts.</p>' : '<p class="muted small">Basic info from the exercise database. Hand-written tips for this one come later.</p>';
   return `<article class="pg" data-id="${esc(x.id)}">
     <div class="photos">${photos}</div>
     <h1 class="ex-name">${esc(x.name)}</h1>
@@ -43,7 +43,7 @@ function pageHTML(x, d) {
     ${sec('Common mistakes', list(x.mistakes))}
     ${sec('<span class="warn-i" aria-hidden="true">⚠</span> Safety', list(x.safety), 'safety')}
     ${sec('Setup tips', list(x.setup))}
-    ${sec('Muscles worked', musclesBlock(x))}
+    ${x.muscles.length ? sec('Muscles worked', musclesBlock(x)) : ''}
     ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">Do this exercise twice to see your progress.</p>`)}
   </article>`;
 }

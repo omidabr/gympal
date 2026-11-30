@@ -426,3 +426,9 @@ svg.fill{fill:currentColor;stroke:none}
 .cal-f label,.cal-r{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cal select,.cal input[type=time]{min-height:48px;width:100%;padding:0 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
 .cal-r{border-top:1px solid var(--line);padding:10px 0;margin-bottom:8px}
+
+/* Import from Strong / Hevy */
+.im-list{list-style:none;margin:0;padding:0}
+.im-row{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.im-b{display:flex;gap:8px;flex-wrap:wrap}
+.im-b .chip{min-height:44px}
