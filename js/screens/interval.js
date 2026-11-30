@@ -81,6 +81,9 @@ export async function render(view, type) {
   viewEl = view; leaveTimers();
   const run = await db.getSetting(RUN, null);
   if (run && TYPES[run.type]) { st = run; begin(); return; }
+  const pend = await db.getSetting('intervalPending', null);
+  if (pend && TYPES[pend.type]) { await db.setSetting('intervalPending', null); setup = { type: pend.type, cfg: clean(pend.type, pend.cfg), speech: pend.speech !== false }; await start(); return; }
+  if (type === 'saved') return drawSaved();
   if (!TYPES[type]) { location.hash = '#/today'; return; }
   await drawSetup(type);
 }
@@ -88,13 +91,41 @@ export function leave() { leaveTimers(); viewEl = null; }
 function leaveTimers() { clearInterval(iv); iv = null; releaseWake(); document.removeEventListener('visibilitychange', onVisible); }
 export const getRun = () => db.getSetting(RUN, null);
 
+/* ---------- saved setups ---------- */
+const SAVED = 'savedTimers';
+const clean = (type, c = {}) => { const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; }); return o; };
+function summary(type, c) {
+  if (type === 'tabata') return c.rounds + ' × ' + c.work + ' s work / ' + c.rest + ' s rest' + (c.sets > 1 ? ', ' + c.sets + ' sets' : '');
+  if (type === 'emom') return c.rounds + ' × every ' + c.every + ' min';
+  if (type === 'amrap') return c.minutes + ' min';
+  return c.cap ? 'cap ' + c.cap + ' min' : 'no cap';
+}
+async function drawSaved() {
+  const list = ((await db.getSetting(SAVED, [])) || []).filter(x => x && TYPES[x.type]);
+  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>Saved timers</h1>
+    ${list.length ? list.map(x => `<div class="card saved-t"><div><b>${esc(x.name)}</b><span class="muted small">${esc(TYPES[x.type].name)} · ${esc(summary(x.type, clean(x.type, x.cfg)))}</span></div>
+      <button class="btn" data-go="${esc(x.id)}">Start</button><button class="linkbtn danger" data-del="${esc(x.id)}">Delete</button></div>`).join('')
+      : '<p class="muted">Nothing saved yet. Open Tabata, AMRAP, EMOM or For time, set it up, and tap <b>Save this setup</b>.</p>'}</div>`;
+  let arm = '';
+  viewEl.querySelectorAll('[data-go]').forEach(b => b.onclick = async () => {
+    const x = list.find(y => y.id === b.dataset.go); if (!x) return;
+    rest.unlock();
+    await db.setSetting('intervalPending', { type: x.type, cfg: clean(x.type, x.cfg), speech: await db.getSetting('timerSpeech', true) });
+    location.hash = '#/interval/' + x.type;
+  });
+  viewEl.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (arm !== b.dataset.del) { arm = b.dataset.del; b.textContent = 'Tap again to delete'; return; }
+    await db.setSetting(SAVED, list.filter(y => y.id !== b.dataset.del)); drawSaved();
+  });
+}
+
 /* ---------- setup ---------- */
 async function drawSetup(type) {
   const T = TYPES[type];
   const saved = await db.getSetting('intervalCfg-' + type, {});
   const speech = await db.getSetting('timerSpeech', true);
   const cfg = {}; T.fields.forEach(f => { cfg[f.k] = Number.isFinite(saved[f.k]) ? Math.min(f.max, Math.max(f.min, saved[f.k])) : f.d; });
-  setup = { type, cfg, speech };
+  setup = { type, cfg, speech, name: '' };
   paintSetup();
 }
 function paintSetup() {
@@ -106,7 +137,9 @@ function paintSetup() {
       <button class="stp-b" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f))}</b><button class="stp-b" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
     <p class="itotal">${wt == null ? (cfg.cap ? 'Stops at ' + cfg.cap + ' min' : 'No time limit') : 'Total ' + mmss(wt)}</p>
     <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
-    <button class="btn full big" id="istart">Start</button></div>`;
+    <button class="btn full big" id="istart">Start</button>
+    <div class="save-row"><input class="search" id="sv-name" maxlength="40" placeholder="Name this setup" aria-label="Name this setup" value="${esc(setup.name || '')}"><button class="btn ghost" id="sv-go">Save this setup</button></div>
+    <p class="muted small" id="sv-msg"></p><p class="center"><a class="small" href="#/interval/saved">Saved timers</a></p></div>`;
   viewEl.querySelectorAll('.stp-b').forEach(b => b.onclick = () => {
     const f = T.fields.find(x => x.k === b.dataset.k);
     cfg[f.k] = Math.min(f.max, Math.max(f.min, cfg[f.k] + f.step * +b.dataset.d));
@@ -114,6 +147,15 @@ function paintSetup() {
   });
   viewEl.querySelector('#voice').onchange = e => { setup.speech = e.target.checked; db.setSetting('timerSpeech', setup.speech); };
   viewEl.querySelector('#istart').onclick = () => start();
+  const nm = viewEl.querySelector('#sv-name');
+  nm.oninput = () => { setup.name = nm.value; };
+  viewEl.querySelector('#sv-go').onclick = async () => {
+    const name = nm.value.trim() || (T.name + ' · ' + summary(type, cfg));
+    const list = (await db.getSetting(SAVED, [])) || [];
+    list.push({ id: db.uid(), name, type, cfg: { ...cfg }, createdAt: Date.now() });
+    await db.setSetting(SAVED, list); setup.name = '';
+    viewEl.querySelector('#sv-msg').textContent = 'Saved as "' + name + '". Find it under Saved on the + sheet.'; nm.value = '';
+  };
 }
 async function start() {
   const { type, cfg, speech } = setup;
