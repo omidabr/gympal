@@ -14,7 +14,7 @@ export async function render(view) {
   const set = new Set(saved);
   const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true);
   const userName = await db.getSetting('userName', '');
-  view.innerHTML = `<p><a href="#/today" class="muted">‹ Back</a></p><h1>Settings</h1>
+  view.innerHTML = `<p><a href="#/today" class="back">‹ Back</a></p><h1>Settings</h1>
     <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
       <input class="search" id="uname" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${String(userName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"></div>
     <div class="card"><b>My gym</b>

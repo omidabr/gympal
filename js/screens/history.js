@@ -17,14 +17,14 @@ export async function render(view, id) {
   const [d, every] = await Promise.all([data.load(), db.getAll('workouts')]);
   const all = every.filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
   let month = '';
-  const rows = all.map(w => {
+  const rows = all.map((w, n) => {
     const m = new Date(w.startedAt).toLocaleDateString([], { month: 'long', year: 'numeric' });
-    const head = m !== month ? `<h2 class="label">${esc(m)}</h2>` : ''; month = m;
+    const head = m !== month ? `${n ? '</div>' : ''}<h2 class="label">${esc(m)}</h2><div class="list">` : ''; month = m;
     const info = w.type === 'timer' ? `${Math.round((w.timer?.seconds || 0) / 60) || '<1'} min timer${w.timer?.rounds != null ? ' · ' + w.timer.rounds + ' rounds' : ''}`
       : `${mins(w)} min · ${setsDone(w)} sets`;
-    return head + `<a class="card hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
-  }).join('');
-  view.innerHTML = `<h1>History</h1><div id="wk-card"></div><button class="btn ghost full" id="log-past">+ Log past workout</button>
+    return head + `<a class="hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
+  }).join('') + (all.length ? '</div>' : '');
+  view.innerHTML = `<h1>History</h1><div id="wk-card"></div><button class="btn ghost full" id="log-past">Log a past workout</button>
     ${rows || '<div class="empty"><p class="muted">Finished workouts will show up here.</p></div>'}`;
   weekly.mount(view.querySelector('#wk-card'), all, d);
   view.querySelector('#log-past').onclick = async () => {
@@ -56,11 +56,11 @@ async function detail(view, id) {
       ${w.items.map((it, idx) => { const x = d.byId.get(it.exerciseId); if (!x) return '';
         return `<section class="card hx" data-idx="${idx}"><div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>${it.pain ? `<p class="pain-line small muted">${pain.ICON}<span>Felt pain: ${esc(it.pain.area)}${it.pain.note ? ' (' + esc(it.pain.note) + ')' : ''}</span></p>` : ''}
           <div class="sets">${it.sets.map((s, i) => setRow(it, x, s, i)).join('')}</div>
-          <div class="box-actions"><button class="btn ghost" data-addset>+ Add set</button><button class="btn ghost" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}>Remove last set</button><button class="btn ghost" data-rmex>Remove exercise</button></div></section>`; }).join('')}
+          <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div></section>`; }).join('')}
       ${w.items.length ? '' : '<p class="muted">No exercises yet.</p>'}
-      <button class="btn ghost full" id="h-add">+ Add exercise</button>
+      <button class="btn ghost full" id="h-add">Add exercise</button>
       <p class="muted small">How did it feel?</p><div class="chips" id="h-feel">${['Easy', 'Good', 'Hard'].map(f => `<button class="chip${w.feel === f ? ' on' : ''}" data-f="${f}">${f}</button>`).join('')}</div>`}
-      <button class="linkbtn danger" id="h-del">Delete this workout</button></div>`;
+      <button class="btn-text pe-del" id="h-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this workout</button></div>`;
     wire();
   }
   function wire() {

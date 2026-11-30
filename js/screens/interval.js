@@ -169,7 +169,7 @@ function paintMix(openIdx) {
     <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
     <button class="btn full big" id="istart">Start</button>
     <div class="save-row"><input class="search" id="sv-name" maxlength="40" placeholder="Name this setup" aria-label="Name this setup" value="${esc(setup.name || '')}"><button class="btn ghost" id="sv-go">Save this setup</button></div>
-    <p class="muted small" id="sv-msg"></p><p class="center"><a class="small" href="#/interval/saved">Saved timers</a></p></div>`;
+    <p class="muted small" id="sv-msg"></p><p class="center"><a class="btn-text" href="#/interval/saved">Saved timers</a></p></div>`;
   const q = s => viewEl.querySelector(s), qa = s => viewEl.querySelectorAll(s);
   const keep = () => { const o = q('details[open]'); return o ? +o.dataset.bi : -1; };
   qa('.stp-b[data-k]').forEach(b => b.onclick = () => {
@@ -232,7 +232,7 @@ function paintSetup() {
     <label class="voice"><input type="checkbox" id="voice" ${speech ? 'checked' : ''}> <span>Voice: says "Go", "Rest" and "10 seconds"</span></label>
     <button class="btn full big" id="istart">Start</button>
     <div class="save-row"><input class="search" id="sv-name" maxlength="40" placeholder="Name this setup" aria-label="Name this setup" value="${esc(setup.name || '')}"><button class="btn ghost" id="sv-go">Save this setup</button></div>
-    <p class="muted small" id="sv-msg"></p><p class="center"><a class="small" href="#/interval/saved">Saved timers</a></p></div>`;
+    <p class="muted small" id="sv-msg"></p><p class="center"><a class="btn-text" href="#/interval/saved">Saved timers</a></p></div>`;
   viewEl.querySelectorAll('.stp-b').forEach(b => b.onclick = () => {
     const f = T.fields.find(x => x.k === b.dataset.k);
     cfg[f.k] = Math.min(f.max, Math.max(f.min, cfg[f.k] + f.step * +b.dataset.d));

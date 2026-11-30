@@ -117,7 +117,7 @@ export async function render(view, nav) {
   view.innerHTML = `<div class="wk">
     <div class="wk-top"><div><h1>${esc(w.name)}</h1><span class="muted" id="wk-time"></span> · <span class="muted" id="wk-done"></span></div></div>
     <div id="boxes"></div>
-    <button class="btn ghost full" id="add">+ Add exercise</button>
+    <button class="btn ghost full" id="add">Add exercise</button>
     <button class="btn full" id="begin" hidden>Start timer</button>
     <button class="btn full" id="finish">Finish workout</button>
     <p class="muted small center">Your sets are saved as you tick them. You can leave and come back any time.</p>
@@ -135,17 +135,17 @@ export async function render(view, nav) {
 
   function rowHTML(it, x, s, i) {
     const log = x.log || 'wr';
-    const done = s.done ? ' done' : '';
+    const done = (s.done ? ' done' : '') + (!s.done && it.sets.findIndex(z => !z.done) === i ? ' cur' : '');
     // one field = big minus, the number (tap it for the number pad), big plus
     const inp = (f, label, mode, ph) => `<div class="stepper"><button class="stbtn" type="button" data-step="-1" data-f="${f}" data-i="${i}" aria-label="Less ${label.toLowerCase()}, set ${i + 1}">−</button><input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${s[f] ?? ''}"><button class="stbtn" type="button" data-step="1" data-f="${f}" data-i="${i}" aria-label="More ${label.toLowerCase()}, set ${i + 1}">+</button></div>`;
     return `<div class="set${done}" data-set="${i}"><span class="n">${i + 1}</span><div class="fields">
       ${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : log === 'assist' ? inp('kg', 'Help in kilos', 'decimal', 'Help kg') : ''}
       ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}</div>
-      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>${log === 'wr' && hasBar(x) ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(plates.line(s.kg, plateCfg) || (i === 0 ? 'bar and plates' : ''))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
+      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && hasBar(x) ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(plates.line(s.kg, plateCfg) || (i === 0 ? 'bar and plates' : ''))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
   function boxesHTML() {
-    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>+ Add exercise</b> and add all your exercises. Then start the timer.</div>';
+    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. Then start the timer.</div>';
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
       const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
@@ -162,7 +162,7 @@ export async function render(view, nav) {
           ${pain.lineHTML(painOf(it.exerciseId), it.exerciseId)}
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
           ${pain.buttonHTML(it)}
-          <div class="box-actions"><button class="btn ghost" data-addset>+ Add set</button><button class="btn ghost" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}>Remove last set</button><button class="btn ghost" data-rmex>Remove exercise</button></div>
+          <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div>
         </div>`;
       }
       return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}" data-idx="${idx}">
@@ -198,6 +198,23 @@ export async function render(view, nav) {
     document.body.appendChild(wrap);
     wrap.querySelector('.scrim').onclick = () => wrap.remove();
     wrap.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { steps[x.id] = +b.dataset.n; await db.setSetting('weightSteps', steps); wrap.remove(); });
+  }
+  // the ... menu on a set: the same things as the tick button and the left swipe
+  function setMenu(it, i) {
+    const s = it.sets[i], wrap = document.createElement('div');
+    wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Set ${i + 1}">
+      <div class="sheet-head"><h2>Set ${i + 1}</h2></div>
+      <button class="row" type="button" data-a="done"><span><b>${s.done ? 'Mark as not done' : 'Mark as done'}</b></span></button>
+      <button class="row" type="button" data-a="del" ${it.sets.length < 2 ? 'disabled' : ''}><span><b>Delete set</b><small>${it.sets.length < 2 ? 'A workout needs at least one set' : 'You can undo this'}</small></span></button></section>`;
+    document.body.appendChild(wrap);
+    const close = () => wrap.remove();
+    wrap.querySelector('.scrim').onclick = close;
+    wrap.querySelector('[data-a=done]').onclick = () => { close(); toggleTick(it, i); };
+    wrap.querySelector('[data-a=del]').onclick = async () => {
+      close(); if (it.sets.length < 2) return;
+      const ii = w.items.indexOf(it), [gone] = it.sets.splice(i, 1);
+      await save(); undo.show('Set deleted', () => undoSet(w.id, ii, i, gone)); paint();
+    };
   }
   // long-press on + or − (weight only) changes the step for this exercise
   let lpTimer = 0;
@@ -246,6 +263,8 @@ export async function render(view, nav) {
     if (t.closest('[data-pl]')) { return plates.openSheet(async () => { plateCfg = await plates.load(); paint(); }); }
     if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
     if (swiped) { swiped = false; return; }
+    const mo = t.closest('[data-more]');
+    if (mo) return setMenu(itemOf(mo), +mo.dataset.more);
     if (t.closest('[data-pain]')) { const it = itemOf(t); return pain.openSheet(it, d.byId.get(it.exerciseId).name, async () => { await save(); paint(); }); }
     if (stepPress) { stepPress = false; return; }
     const tk = t.closest('[data-tick]');
@@ -307,7 +326,7 @@ function finishScreen(view, w, save, d) {
     <div class="chips" id="feel">${['Easy', 'Good', 'Hard'].map(f => `<button class="chip${feel === f ? ' on' : ''}" data-f="${f}">${f}</button>`).join('')}</div>
     <button class="btn full" id="save">Save workout</button>
     <button class="btn ghost full" id="back">Back to workout</button>
-    <button class="btn ghost full" id="discard">Discard workout</button>`;
+    <button class="btn-text" id="discard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Discard workout</button>`;
   view.querySelector('#feel').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; feel = feel === b.dataset.f ? '' : b.dataset.f; view.querySelectorAll('#feel .chip').forEach(c => c.classList.toggle('on', c.dataset.f === feel)); });
   view.querySelector('#back').onclick = () => render(view);
   view.querySelector('#save').onclick = async () => {

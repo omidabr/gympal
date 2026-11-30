@@ -29,7 +29,7 @@ function pageHTML(x, d) {
     `<img src="./img/ex/${id}/${i}.jpg" alt="${esc(x.name)}, ${i ? 'end' : 'start'} position" loading="lazy">`).join('');
   const type = { compound: 'Compound', isolation: 'Isolation' }[x.mech] || (x.cat ? x.cat[0].toUpperCase() + x.cat.slice(1) : '');
   const meta = [x.eq + (x.gear ? ' + ' + x.gear.join(', ') : ''), x.level, type].filter(Boolean).join(' · ');
-  const cues = x.cues ? `<div class="cues"><b>3 key cues</b><ol>${x.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>` : '';
+  const cues = x.cues ? `<div class="cues"><b class="label-b">3 key cues</b><ol>${x.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>` : '';
   const basic = x.curated ? '' : x.custom ? '<p class="muted small">Your own exercise, added when you imported workouts.</p>' : '<p class="muted small">Basic info from the exercise database. Hand-written tips for this one come later.</p>';
   return `<article class="pg" data-id="${esc(x.id)}">
     <div class="photos">${photos}</div>
@@ -39,12 +39,12 @@ function pageHTML(x, d) {
     <div data-pain-for="${esc(x.id)}"></div>${cues}${learnMoreHTML(x)}${basic}
     <label class="note"><span class="muted small">My note (e.g. machine settings)</span>
       <textarea rows="2" data-note="${esc(x.id)}" placeholder="Only you see this"></textarea></label>
-    ${sec('Steps', list(x.steps, true))}
+    <div class="list secs">${sec('Steps', list(x.steps, true))}
     ${sec('Common mistakes', list(x.mistakes))}
     ${sec('<span class="warn-i" aria-hidden="true">⚠</span> Safety', list(x.safety), 'safety')}
     ${sec('Setup tips', list(x.setup))}
     ${x.muscles.length ? sec('Muscles worked', musclesBlock(x)) : ''}
-    ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">Do this exercise twice to see your progress.</p>`)}
+    ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">Do this exercise twice to see your progress.</p>`)}</div>
   </article>`;
 }
 

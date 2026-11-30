@@ -1,0 +1,64 @@
+/* GymPal design tokens: docs/design/DESIGN-SYSTEM.md. Only change values here, never hard-code a colour or size elsewhere. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url("../fonts/space-grotesk-latin-wght-normal.woff2") format("woff2")}
+
+:root{
+  /* colour */
+  --bg:#ffffff;
+  --surface-tap:#f2f2f2;
+  --surface-pressed:#e3e3e3;
+  --surface-elevated:#ffffff;
+  --ink:#111111;
+  --on-ink:#ffffff;
+  --muted:#5e5e5e;
+  --line:#e3e3e3;
+  --control-border:#8a8a8a;
+  --accent:#c6f432;
+  --on-accent:#111111;
+  --success:#1f8a4c;
+  --warning:#b25e00;
+  --scrim:rgba(0,0,0,.4);
+  /* shadows: float = Start button and toasts only, sheet = sheets only */
+  --shadow-float:0 6px 20px rgba(0,0,0,.18);
+  --shadow-sheet:0 -8px 32px rgba(0,0,0,.16);
+  /* space */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px;
+  /* radius */
+  --radius-sm:12px; --radius-md:16px; --radius-lg:24px; --radius-full:999px;
+  /* size */
+  --target-min:48px; --target-gym:56px; --tabbar-height:64px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  /* type */
+  --font-display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-numeric-xl:56px; --lh-numeric-xl:60px;
+  --fs-title-lg:28px; --lh-title-lg:34px;
+  --fs-title-md:20px; --lh-title-md:26px;
+  --fs-body:15px; --lh-body:22px;
+  --fs-label:13px; --lh-label:18px;
+  --fs-caption:12px; --lh-caption:16px;
+  /* motion */
+  --motion:.2s;
+
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0b0b;
+    --surface-tap:#1c1c1c;
+    --surface-pressed:#2a2a2a;
+    --surface-elevated:#1a1a1a;
+    --ink:#f5f5f5;
+    --on-ink:#111111;
+    --muted:#a3a3a3;
+    --line:#2e2e2e;
+    --control-border:#7a7a7a;
+    --success:#4cc97a;
+    --warning:#ffb547;
+    --scrim:rgba(0,0,0,.6);
+    --shadow-float:0 6px 20px rgba(0,0,0,.6);
+    --shadow-sheet:0 -8px 32px rgba(0,0,0,.6);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--motion:.01s}
+}

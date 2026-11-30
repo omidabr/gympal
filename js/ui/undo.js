@@ -3,6 +3,7 @@
 // A real confirmation dialog is kept only for deleting a whole plan and restoring a backup.
 let timer, undoFn = null;
 
+// One toast at a time (design system: Toast). With an action it stays 10 s, without 4 s.
 function bar() {
   let el = document.getElementById('utoast');
   if (!el) {
@@ -21,13 +22,17 @@ function hide() { clearTimeout(timer); undoFn = null; const el = document.getEle
 // Draw the screen again from what is saved.
 export const refresh = () => dispatchEvent(new Event('hashchange'));
 
+// "Set deleted" + Undo
 export function show(what, undo) {
   const el = bar();
-  undoFn = undo;
-  el.querySelector('#utoast-msg').textContent = (what || 'Deleted') + ' · ';
+  undoFn = undo || null;
+  el.querySelector('#utoast-msg').textContent = what || 'Deleted';
+  el.querySelector('button').hidden = !undo;
   el.hidden = false;
-  clearTimeout(timer); timer = setTimeout(hide, 6000);
+  clearTimeout(timer); timer = setTimeout(hide, undo ? 10000 : 4000);
 }
+// a message with no action (4 s)
+export const notice = msg => show(msg, null);
 
 export function confirmDialog({ title, text, ok = 'OK' }) {
   return new Promise(resolve => {

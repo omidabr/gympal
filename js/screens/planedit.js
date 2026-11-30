@@ -26,18 +26,18 @@ export async function render(view, id) {
       ${plan.days.map((day, di) => `<section class="card pe-day" data-d="${di}">
         <div class="pe-dayhead"><input class="search" data-dname="${di}" value="${esc(day.name)}" aria-label="Day name" maxlength="60">
           <button class="ic" data-dup="${di}" aria-label="Move day up" ${di === 0 ? 'disabled' : ''}>↑</button><button class="ic" data-ddown="${di}" aria-label="Move day down" ${di === plan.days.length - 1 ? 'disabled' : ''}>↓</button></div>
-        <ol class="pe-items">${day.items.map((it, ii) => {
+        <ol class="pe-items list">${day.items.map((it, ii) => {
           const x = d.byId.get(it.id);
           return `<li><button class="pe-row" data-edit="${di}:${ii}"><b>${esc(x ? x.name : it.id)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></button></li>`;
         }).join('') || '<li class="muted small pe-empty">No exercises yet.</li>'}</ol>
-        <button class="btn ghost full" data-add="${di}">+ Add exercise</button>
-        ${plan.days.length > 1 ? `<button class="linkbtn" data-ddel="${di}">Remove this day</button>` : ''}</section>`).join('')}
-      <button class="btn ghost full" id="pe-addday">+ Add day</button>
+        <button class="btn ghost full" data-add="${di}">Add exercise</button>
+        ${plan.days.length > 1 ? `<button class="btn-text" data-ddel="${di}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this day</button>` : ''}</section>`).join('')}
+      <button class="btn ghost full" id="pe-addday">Add day</button>
       <button class="btn ghost full" id="pe-share">Share this plan</button><p class="muted small" id="pe-share-msg" role="status"></p>
       <button class="btn full" id="pe-use">${chosen === plan.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
-      <details class="sec"><summary>Sets per muscle each week</summary><div>${wk.length ? `<ul class="wk-list">${wk.map(([n, v]) => `<li><span>${esc(n)}</span><b>${Math.round(v * 10) / 10}</b></li>`).join('')}</ul>
-        <p class="muted small">A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week.</p>` : '<p class="muted small">Add exercises to see this.</p>'}</div></details>
-      <button class="linkbtn danger" id="pe-del">Delete this plan</button></div>`;
+      <div class="list secs"><details class="sec"><summary>Sets per muscle each week</summary><div>${wk.length ? `<ul class="wk-list">${wk.map(([n, v]) => `<li><span>${esc(n)}</span><b>${Math.round(v * 10) / 10}</b></li>`).join('')}</ul>
+        <p class="muted small">A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week.</p>` : '<p class="muted small">Add exercises to see this.</p>'}</div></details></div>
+      <button class="btn-text pe-del" id="pe-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this plan</button></div>`;
     wire();
   }
   function wire() {
@@ -73,12 +73,12 @@ export async function render(view, id) {
     let first = true;
     const paint = () => {
       wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Edit exercise">
-        <div class="sheet-head"><h2>${esc(x ? x.name : it.id)}</h2><button class="btn ghost" id="ie-done">Done</button></div>
+        <div class="sheet-head"><h2>${esc(x ? x.name : it.id)}</h2><button class="btn ghost" id="ie-done">Close</button></div>
         <div class="stp"><span>Sets</span><button class="stp-b" data-f="sets" data-d="-1" aria-label="Fewer sets">−</button><b>${it.sets}</b><button class="stp-b" data-f="sets" data-d="1" aria-label="More sets">+</button></div>
         <div class="stp"><span>Rest</span><button class="stp-b" data-f="rest" data-d="-1" aria-label="Less rest">−</button><b>${it.rest ? it.rest + ' s' : 'None'}</b><button class="stp-b" data-f="rest" data-d="1" aria-label="More rest">+</button></div>
         <label class="ie-l">Reps <input class="search" id="ie-reps" value="${esc(it.reps)}" maxlength="12" aria-label="Reps, for example 8-12"></label>
         <label class="ie-l">Note <input class="search" id="ie-note" value="${esc(it.note || '')}" maxlength="60" placeholder="for example: per arm" aria-label="Note"></label>
-        <div class="ie-acts"><button class="btn ghost" id="ie-up" ${ii === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="ie-down" ${ii === day.items.length - 1 ? 'disabled' : ''}>Move down</button><button class="btn ghost" id="ie-rm">Remove</button></div></section>`;
+        <div class="ie-acts"><button class="btn ghost" id="ie-up" ${ii === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="ie-down" ${ii === day.items.length - 1 ? 'disabled' : ''}>Move down</button></div><button class="btn-text" id="ie-rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></section>`;
       const q = s => wrap.querySelector(s);
       if (!first) q('.sheet').style.animation = 'none';
       first = false;

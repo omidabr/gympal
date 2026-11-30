@@ -59,18 +59,18 @@ export function progressHTML(x, workouts) {
     const dots = pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" class="pg-dot"/>${showAll || i === pts.length - 1 ? `<text x="${X(i)}" y="${Y(p.v) - 9}" text-anchor="middle" class="pg-val">${fmt(p.v)}</text>` : ''}`).join('');
     const hits = pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="22" class="pg-hit" data-pt="${i}" tabindex="0" role="button" aria-label="${esc(day(p.s.w.startedAt) + ': ' + pointText(p.b, kind))}"/>`).join('');
     const last = pts[pts.length - 1];
-    chart = `<div class="pg" data-kind="${kind}"><p class="small muted pg-cap">Best set of each workout · ${UNIT[kind]}</p>
+    chart = `<div class="pgc" data-kind="${kind}"><p class="small muted pg-cap">Best set of each workout · ${UNIT[kind]}</p>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Progress line, ${pts.length} workouts">${grid}<polyline points="${line}" class="pg-line"/>${dots}
         <text x="${L}" y="${H - 6}" class="pg-ax">${esc(day(pts[0].s.w.startedAt))}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="pg-ax">${esc(day(last.s.w.startedAt))}</text>${hits}</svg>
       <p class="pg-tip" role="status" data-tip>${esc(day(last.s.w.startedAt))} · ${esc(pointText(last.b, kind))}</p></div>`;
-    chart = chart.replace('<div class="pg"', `<div class="pg" data-tips='${esc(JSON.stringify(pts.map(p => day(p.s.w.startedAt) + ' · ' + pointText(p.b, kind))))}'`);
+    chart = chart.replace('<div class="pgc"', `<div class="pgc" data-tips='${esc(JSON.stringify(pts.map(p => day(p.s.w.startedAt) + ' · ' + pointText(p.b, kind))))}'`);
   }
   const rows = ss.slice(-5).reverse().map(s => `<li><a class="pg-row" href="#/history/${esc(s.w.id)}"><span class="muted small">${esc(day(s.w.startedAt))}</span><span>${esc(s.sets.map(st => setText(st, kind)).join(', '))}</span><i aria-hidden="true">›</i></a></li>`).join('');
   return `${chart}<ul class="plain pg-rows">${rows}</ul>`;
 }
 
 export function wire(root) {
-  root.querySelectorAll('.pg[data-tips]').forEach(pg => {
+  root.querySelectorAll('.pgc[data-tips]').forEach(pg => {
     const tips = JSON.parse(pg.dataset.tips), tip = pg.querySelector('[data-tip]');
     const pick = el => { tip.textContent = tips[+el.dataset.pt]; pg.querySelectorAll('.pg-dot').forEach((d, i) => d.classList.toggle('sel', i === +el.dataset.pt)); };
     pg.querySelectorAll('[data-pt]').forEach(el => { el.addEventListener('click', () => pick(el)); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(el); } }); });
