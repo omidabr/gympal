@@ -156,3 +156,7 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 - A grey note under the row says the videos are from YouTube creators and not checked by GymPal; follow the safety notes.
 - The open exercise box on the workout page has a small "Video ›" link (YouTube only) next to "Guide ›".
 - Offline: buttons stay visible and tappable; tapping shows a toast "Needs internet — try again when you're online".
+
+## Improvements batch (Nov 30, from docs/design/IMPROVEMENTS.md)
+- **1. New version ready:** the service worker no longer takes over by itself. A new version waits; Home shows one quiet line "New version ready · Refresh" (never during a workout). Tap = activate it and reload (progress is saved after every set). The app version is `APP_VERSION` in `js/version.js` (shown at the bottom of Settings); bump it with `CACHE` in `sw.js` on every release.
+- **3. Undo instead of "Are you sure?":** deleting a set, an exercise from a workout (today's or in History), a plan day or plan exercise, a saved timer, a discarded workout or a workout in History happens at once, then a 6 s toast "Deleted · Undo" (`js/ui/undo.js`). One toast at a time: a new delete replaces it, and the older delete is final. Undo puts the thing back in the same place. A real confirmation dialog is kept only for deleting a whole plan and restoring a backup ("erase all data" does not exist in the app).

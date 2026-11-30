@@ -4,6 +4,7 @@ import * as db from '../db.js';
 import * as rest from '../ui/rest.js';
 import * as plates from '../ui/plates.js';
 import { videoLinkHTML } from '../ui/links.js';
+import * as undo from '../ui/undo.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -15,6 +16,15 @@ export async function getActive() {
   if (!id) return null;
   const w = await db.get('workouts', id);
   return w && !w.finishedAt ? w : null;
+}
+// Undo helpers: put a deleted set or exercise back in the same place, in what is saved now.
+export async function undoSet(wid, ii, si, set) {
+  const cur = await db.get('workouts', wid); if (!cur || !cur.items[ii]) return;
+  cur.items[ii].sets.splice(si, 0, set); await db.put('workouts', cur);
+}
+export async function undoItem(wid, idx, item) {
+  const cur = await db.get('workouts', wid); if (!cur) return;
+  cur.items.splice(idx, 0, item); await db.put('workouts', cur);
 }
 export async function startFree() {
   const existing = await getActive();
@@ -178,11 +188,15 @@ export async function render(view, nav) {
       it.sets.push(prev ? { kg: prev.kg ?? '', reps: prev.reps ?? '', sec: prev.sec ?? '', min: prev.min ?? '', done: false } : { kg: '', reps: '', sec: '', min: '', done: false });
       await save(); return paint();
     }
-    if (t.closest('[data-rmset]')) { const it = itemOf(t); if (it.sets.length > 1) it.sets.pop(); await save(); return paint(); }
+    if (t.closest('[data-rmset]')) {
+      const it = itemOf(t), ii = w.items.indexOf(it);
+      if (it.sets.length > 1) { const si = it.sets.length - 1, [gone] = it.sets.splice(si, 1); await save(); undo.show('Set deleted', () => undoSet(w.id, ii, si, gone)); }
+      return paint();
+    }
     const rm = t.closest('[data-rmex]');
     if (rm) {
-      if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Tap again to remove'; return; }
-      w.items.splice(+rm.closest('.box').dataset.idx, 1); openIdx = w.items.findIndex(x => !itemDone(x)); await save(); return paint();
+      const idx = +rm.closest('.box').dataset.idx, [gone] = w.items.splice(idx, 1);
+      openIdx = w.items.findIndex(x => !itemDone(x)); await save(); undo.show('Exercise deleted', () => undoItem(w.id, idx, gone)); return paint();
     }
   });
   // typing saves too (so a half-filled set is never lost)
@@ -232,10 +246,10 @@ function finishScreen(view, w, save, d) {
     sessionStorageFlash('Workout saved');
     location.hash = '#/today';
   };
-  let sure = false;
-  view.querySelector('#discard').onclick = async ev => {
-    if (!sure) { sure = true; ev.target.textContent = 'Tap again to discard for good'; return; }
+  view.querySelector('#discard').onclick = async () => {
+    const snap = JSON.parse(JSON.stringify(w));
     await db.remove('workouts', w.id); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake(); location.hash = '#/today';
+    undo.show('Workout discarded', async () => { await db.put('workouts', snap); await db.setSetting(ACTIVE, snap.id); });
   };
 }
 let flash = '';

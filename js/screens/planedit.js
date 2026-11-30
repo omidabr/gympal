@@ -4,15 +4,19 @@ import * as db from '../db.js';
 import * as pd from '../plans-data.js';
 import * as workout from './workout.js';
 import * as share from '../share.js';
+import * as undo from '../ui/undo.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function undoPlan(id, fn) {
+  const p = (await db.getAll('plans')).find(x => x.id === id); if (!p) return;
+  fn(p); await pd.save(p);
+}
 const move = (arr, i, dir) => { const j = i + dir; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; };
 
 export async function render(view, id) {
   const [d, all, chosen] = await Promise.all([data.load(), db.getAll('plans'), db.getSetting('myPlan', 'omid-3day')]);
   const plan = all.find(p => p.id === id);
   if (!plan) { view.innerHTML = '<a href="#/plans" class="back">‹ Plans</a><h1>Plan not found</h1><p class="muted">It may have been deleted.</p>'; return; }
-  let delArm = 0;
   const save = () => pd.save(plan);
 
   function draw() {
@@ -43,9 +47,8 @@ export async function render(view, id) {
     all$('[data-dup]').forEach(b => b.onclick = () => { move(plan.days, +b.dataset.dup, -1); save(); draw(); });
     all$('[data-ddown]').forEach(b => b.onclick = () => { move(plan.days, +b.dataset.ddown, 1); save(); draw(); });
     all$('[data-ddel]').forEach(b => b.onclick = () => {
-      const di = +b.dataset.ddel;
-      if (!plan.days[di].items.length || Date.now() < delArm) { plan.days.splice(di, 1); save(); draw(); }
-      else { delArm = Date.now() + 3000; b.textContent = 'Tap again to remove the day and its exercises'; }
+      const di = +b.dataset.ddel, [gone] = plan.days.splice(di, 1); save(); draw();
+      undo.show('Day deleted', () => undoPlan(plan.id, p => p.days.splice(di, 0, gone)));
     });
     all$('[data-add]').forEach(b => b.onclick = () => workout.openPicker(d, x => {
       plan.days[+b.dataset.add].items.push({ id: x.id, sets: 3, reps: '8-12', rest: 90 }); save(); draw();
@@ -59,9 +62,9 @@ export async function render(view, id) {
       catch (e) { msg.innerHTML = 'Copy this link and send it to your friend:<br><input class="search" readonly value="' + esc(link) + '" onfocus="this.select()">'; }
     };
     $('#pe-use').onclick = async () => { await db.setSetting('myPlan', plan.id); render(view, id); };
-    $('#pe-del').onclick = async e => {
-      if (Date.now() < delArm) { await pd.remove(plan.id); location.hash = '#/plans'; return; }
-      delArm = Date.now() + 3000; e.target.textContent = 'Tap again to delete the whole plan';
+    $('#pe-del').onclick = async () => {
+      if (!await undo.confirmDialog({ title: 'Delete this plan?', text: 'The whole plan, with all its days and exercises, will be deleted. Your finished workouts stay in History.', ok: 'Delete plan' })) return;
+      await pd.remove(plan.id); location.hash = '#/plans';
     };
   }
   function editItem(di, ii) {
@@ -91,7 +94,7 @@ export async function render(view, id) {
       q('.scrim').onclick = close; q('#ie-done').onclick = close;
       q('#ie-up').onclick = () => { move(day.items, ii, -1); save(); wrap.remove(); draw(); };
       q('#ie-down').onclick = () => { move(day.items, ii, 1); save(); wrap.remove(); draw(); };
-      q('#ie-rm').onclick = () => { day.items.splice(ii, 1); save(); wrap.remove(); draw(); };
+      q('#ie-rm').onclick = () => { const [gone] = day.items.splice(ii, 1); save(); wrap.remove(); draw(); undo.show('Exercise removed', () => undoPlan(plan.id, p => p.days[di] && p.days[di].items.splice(ii, 0, gone))); };
     };
     document.body.appendChild(wrap); paint();
   }

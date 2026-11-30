@@ -4,6 +4,7 @@ import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
 import * as old from '../oldimport.js';
 import { APP_VERSION } from '../version.js';
+import * as undo from '../ui/undo.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -60,6 +61,7 @@ export async function render(view) {
   view.querySelector('#bk-restore').onclick = () => file.click();
   file.onchange = async () => {
     const f = file.files[0]; file.value = ''; if (!f) return;
+    if (!await undo.confirmDialog({ title: 'Restore this backup?', text: 'Workouts, plans and notes from the file are added to what is on this phone. Newer things here are kept; nothing is deleted.', ok: 'Restore' })) return;
     try { const r = await backup.restore(f); msg.textContent = 'Restored: ' + r.workouts + ' workouts, ' + r.plans + ' plans, ' + r.notes + ' notes' + (r.skipped ? ' (' + r.skipped + ' already here and newer, left as they are)' : '') + '. Close and reopen the app to see everything.'; }
     catch (e) { msg.textContent = e.message; }
   };

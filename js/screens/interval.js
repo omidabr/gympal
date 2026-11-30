@@ -5,6 +5,7 @@ import * as db from '../db.js';
 import * as rest from '../ui/rest.js';
 import * as data from '../data.js';
 import * as workout from './workout.js';
+import * as undo from '../ui/undo.js';
 
 const RUN = 'intervalRun';
 const PREP = 5; // "get ready" seconds before the first round
@@ -139,8 +140,9 @@ async function drawSaved() {
     location.hash = '#/interval/' + x.type;
   });
   viewEl.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-    if (arm !== b.dataset.del) { arm = b.dataset.del; b.textContent = 'Tap again to delete'; return; }
+    const at = list.findIndex(y => y.id === b.dataset.del), gone = list[at];
     await db.setSetting(SAVED, list.filter(y => y.id !== b.dataset.del)); drawSaved();
+    undo.show('Timer deleted', async () => { const cur = (await db.getSetting(SAVED, [])) || []; cur.splice(at, 0, gone); await db.setSetting(SAVED, cur); });
   });
 }
 

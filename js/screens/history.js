@@ -2,6 +2,7 @@
 import * as data from '../data.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
+import * as undo from '../ui/undo.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
@@ -33,7 +34,6 @@ async function detail(view, id) {
   const [d, w] = await Promise.all([data.load(), db.get('workouts', id)]);
   if (!w || !w.finishedAt) { view.innerHTML = '<a href="#/history" class="back">‹ History</a><h1>Not found</h1><p class="muted">This workout may have been deleted.</p>'; return; }
   const save = () => db.put('workouts', w);
-  let delArm = 0;
   const isTimer = w.type === 'timer';
 
   function setRow(it, x, s, i) {
@@ -70,9 +70,10 @@ async function detail(view, id) {
       w.startedAt = nd.getTime(); w.finishedAt = w.startedAt + len; if (w.lastSetAt) w.lastSetAt = w.finishedAt; save();
     };
     $('#h-min').oninput = e => { const v = Math.max(1, Math.min(600, parseInt(e.target.value, 10) || 0)); if (!v) return; w.finishedAt = w.startedAt + v * 60000; if (w.lastSetAt) w.lastSetAt = w.finishedAt; save(); };
-    $('#h-del').onclick = async e => {
-      if (Date.now() < delArm) { await db.remove('workouts', w.id); location.hash = '#/history'; return; }
-      delArm = Date.now() + 3000; e.target.textContent = 'Tap again to delete for good';
+    $('#h-del').onclick = async () => {
+      const snap = JSON.parse(JSON.stringify(w));
+      await db.remove('workouts', w.id); location.hash = '#/history';
+      undo.show('Workout deleted', () => db.put('workouts', snap));
     };
     if (isTimer) return;
     view.querySelectorAll('.hx').forEach(box => {
@@ -82,8 +83,11 @@ async function detail(view, id) {
         const tk = e.target.closest('[data-tick]');
         if (tk) { const s = it.sets[+tk.dataset.tick]; s.done = !s.done; await save(); return draw(); }
         if (e.target.closest('[data-addset]')) { const p = it.sets[it.sets.length - 1] || {}; it.sets.push({ kg: p.kg ?? '', reps: p.reps ?? '', sec: p.sec ?? '', min: p.min ?? '', done: true }); await save(); return draw(); }
-        if (e.target.closest('[data-rmset]')) { if (it.sets.length > 1) it.sets.pop(); await save(); return draw(); }
-        if (e.target.closest('[data-rmex]')) { w.items.splice(+box.dataset.idx, 1); await save(); return draw(); }
+        if (e.target.closest('[data-rmset]')) {
+          if (it.sets.length > 1) { const ii = w.items.indexOf(it), si = it.sets.length - 1, [gone] = it.sets.splice(si, 1); await save(); undo.show('Set deleted', () => workout.undoSet(w.id, ii, si, gone)); }
+          return draw();
+        }
+        if (e.target.closest('[data-rmex]')) { const idx = +box.dataset.idx, [gone] = w.items.splice(idx, 1); await save(); undo.show('Exercise deleted', () => workout.undoItem(w.id, idx, gone)); return draw(); }
       });
     });
     $('#h-add').onclick = () => workout.openPicker(d, async x => {
