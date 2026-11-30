@@ -286,3 +286,7 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .pi::before{content:counter(pi);position:absolute;left:0;color:var(--muted)}
 .pi small{color:var(--muted)}
 #pe-share-msg .search{margin-top:6px}
+
+/* Saved timers */
+.save-row{display:flex;gap:8px;margin-top:18px}.save-row .search{flex:1;min-width:0}
+.saved-t{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:10px 0}.saved-t div{display:flex;flex-direction:column}.saved-t .linkbtn{grid-column:1/-1;justify-self:start;width:auto;min-height:32px;margin:0;padding:0}

@@ -1,6 +1,6 @@
 // GymPal service worker: app files + data are saved for offline; photos are saved as you view them (light offline version).
 // Bump CACHE on every release that changes a cached file.
-const CACHE = 'gympal-v21';
+const CACHE = 'gympal-v22';
 const PHOTOS = 'gympal-photos-v1';
 const MAX_PHOTOS = 400;
 const SHELL = [
