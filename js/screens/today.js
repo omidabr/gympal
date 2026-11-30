@@ -1,5 +1,6 @@
 // Home (Today): one main card, four tiles, two recent rows. Everything here is tappable.
 // Design: docs/design/HOME-DESIGN.md (visual reference: docs/design/home-mockup.html).
+import { notice } from '../ui/undo.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
@@ -96,16 +97,16 @@ export async function render(view) {
   const upd = update.isWaiting() && !w ? '<button class="upd" type="button" id="upd">New version ready · <b>Refresh</b></button>' : '';
   view.innerHTML = `${upd}<header class="hm-head"><div><span class="hm-date">${esc(date)}</span><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
-    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}
     <section class="hero" id="hero" aria-label="Main action"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title">${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
     <div class="hm-tiles">
-      <button class="hm-tile" type="button" id="t-free">${svg(I.plus)}<span><b>Free workout</b><small>Add exercises as you go</small></span></button>
-      <a class="hm-tile" href="#/timer">${svg(I.timer)}<span><b>Timer</b><small>Countdown · stopwatch</small></span></a>
-      <button class="hm-tile" type="button" id="t-int">${svg(I.pulse)}<span><b>Intervals</b><small>Tabata · EMOM · AMRAP</small></span></button>
-      <a class="hm-tile" href="#/exercises">${svg(I.search)}<span><b>Exercises</b><small>Find a guide</small></span></a>
+      <button class="hm-tile" type="button" id="t-free">${svg(I.plus)}<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Free workout</b><small>Add exercises as you go</small></span></button>
+      <a class="hm-tile" href="#/timer">${svg(I.timer)}<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Timer</b><small>Countdown · stopwatch</small></span></a>
+      <button class="hm-tile" type="button" id="t-int">${svg(I.pulse)}<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Intervals</b><small>Tabata · EMOM · AMRAP</small></span></button>
+      <a class="hm-tile" href="#/exercises">${svg(I.search)}<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Exercises</b><small>Find a guide</small></span></a>
     </div>
-    <div class="hm-recent"><div class="hm-rhead"><b>Recent</b><a href="#/history">See all</a></div>${rows}</div>`;
+    <div class="hm-recent"><div class="hm-rhead"><h2>Recent</h2><a href="#/history">See all</a></div><div class="list">${rows}</div></div>`;
+  if (flash) notice(flash);
 
   const go = async fn => { rest.unlock(); await fn(); location.hash = '#/workout'; };
   const hero$ = view.querySelector('#hero');

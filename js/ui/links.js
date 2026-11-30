@@ -21,13 +21,8 @@ export function learnMoreHTML(x) {
 
 export const videoLinkHTML = x => `<a class="small" href="${shortsUrl(x)}" ${OUT}>Video ›</a>`;
 
-let timer;
-export function toast(msg) {
-  let el = document.getElementById('gtoast');
-  if (!el) { el = document.createElement('div'); el.id = 'gtoast'; el.className = 'gtoast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-  el.textContent = msg; el.hidden = false;
-  clearTimeout(timer); timer = setTimeout(() => { el.hidden = true; }, 3500);
-}
+import { notice } from './undo.js';
+export const toast = notice;
 
 // Offline: the links stay visible and tappable, but we say why nothing opens.
 document.addEventListener('click', e => {
