@@ -28,7 +28,7 @@ export async function openSheet(plan, d) {
   let remind = saved.remind ?? 30;
   const wrap = document.createElement('div');
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.ics', { type: 'text/calendar' })] }));
-  wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet cal" style="z-index:41;padding-bottom:24px;max-height:88vh;overflow:auto" role="dialog" aria-modal="true" aria-label="Add to calendar">
+  wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet cal" style="z-index:41" role="dialog" aria-modal="true" aria-label="Add to calendar">
     <div class="sheet-head"><h2>Add to calendar</h2></div>
     <p class="muted small">Pick a weekday, time and length for each day. Every day becomes an event that repeats every week.</p>
     ${plan.days.map((day, i) => `<div class="cal-day"><b>${esc(ics.eventTitle(day.name, i))}</b>
@@ -37,7 +37,7 @@ export async function openSheet(plan, d) {
       <label><span class="small muted">Length</span><select data-f="mins" data-i="${i}">${LENGTHS.map(n => `<option value="${n}"${rows[i].mins === n ? ' selected' : ''}>${n} min</option>`).join('')}</select></label></div></div>`).join('')}
     <label class="cal-r"><span class="small muted">Reminder</span><select id="cal-remind">${REMIND.map(([n, t]) => `<option value="${n}"${remind === n ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
     <button class="btn full" type="button" id="cal-save">${canShare ? 'Share or save the calendar file' : 'Download the calendar file'}</button>
-    ${canShare ? '<button class="linkbtn" type="button" id="cal-dl">Download it instead</button>' : ''}
+    ${canShare ? '<button class="btn-text" type="button" id="cal-dl">Download it instead</button>' : ''}
     <p class="muted small" id="cal-msg" role="status">Open the file to add the events to Google Calendar or your phone's calendar.</p></section>`;
   document.body.appendChild(wrap);
   const $ = s => wrap.querySelector(s);

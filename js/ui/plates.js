@@ -63,7 +63,7 @@ export function openSheet(onChange) {
   const wrap = document.createElement('div');
   wrap.innerHTML = `<div class="scrim" style="z-index:40"></div>
     <section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Bar and plates">
-      <div class="sheet-head"><h2>Bar and plates</h2><button class="btn ghost" id="pl-close">Done</button></div><div id="pl-form"></div></section>`;
+      <div class="sheet-head"><h2>Bar and plates</h2><button class="btn ghost" id="pl-close">Close</button></div><div id="pl-form"></div></section>`;
   document.body.appendChild(wrap);
   const close = () => { wrap.remove(); onChange && onChange(); };
   wrap.querySelector('.scrim').onclick = close; wrap.querySelector('#pl-close').onclick = close;

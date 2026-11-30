@@ -23,9 +23,9 @@ export async function render(view) {
       <div class="chips wrap"><button class="chip${chosen === p.id ? ' on' : ''}" data-mine="${esc(p.id)}">${chosen === p.id ? 'My plan ✓' : 'Use as my plan'}</button>
       ${p.example ? `<button class="chip" data-copy="${esc(p.id)}">Copy and edit</button>` : `<a class="chip" href="#/plan/${esc(p.id)}">Edit</a>`}
       <button class="chip" data-cal="${esc(p.id)}">Add to calendar</button></div>
-      ${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</section>`;
+      <div class="list">${p.days.map((day, di) => dayHTML(p, day, di)).join('')}</div></section>`;
   view.innerHTML = `<div id="plans"><h1>Plans</h1>
-    <button class="btn full" id="new-plan">+ New plan</button>
+    <button class="btn ghost full" id="new-plan">Create a plan</button>
     ${own.length ? `<h2 class="label">My plans</h2>${own.map(card).join('')}` : '<p class="muted">Make your own plan, or copy an example and change it.</p>'}
     <h2 class="label">Examples</h2>${examples.map(card).join('')}</div>`;
   const [, hp, hd] = location.hash.replace(/^#\//, '').split('/');
