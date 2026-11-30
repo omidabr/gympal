@@ -13,7 +13,8 @@ export async function create(name = 'My plan') {
   await db.put('plans', p); return p;
 }
 export async function copyOf(example) {
-  const p = JSON.parse(JSON.stringify(example)); delete p.example;
+  const p = JSON.parse(JSON.stringify(example)); delete p.example; delete p.tr;
+  for (const d of p.days) { delete d.nameEn; delete d.title; }   // a copy keeps the language it was copied in
   p.id = db.uid(); p.name = example.name + ' (my copy)'; p.note = ''; p.createdAt = Date.now();
   await db.put('plans', p); return p;
 }

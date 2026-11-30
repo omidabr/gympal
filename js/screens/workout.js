@@ -57,7 +57,7 @@ export async function startFromPlan(plan, day) {
     const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
     return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null };
   });
-  const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
+  const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -119,7 +119,7 @@ export async function render(view, nav) {
   const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
-    <div class="wk-top"><div><h1>${esc(w.name)}</h1><span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div></div>
+    <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div></div>
     <div id="boxes"></div>
     <button class="btn ghost full" id="add">Add exercise</button>
     <button class="btn ghost full" id="begin" hidden>Start timer</button>

@@ -6,6 +6,7 @@ import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
 import * as interval from './interval.js';
 import * as pd from '../plans-data.js';
+import * as data from '../data.js';
 import * as backup from '../backup.js';
 import * as update from '../ui/update.js';
 
@@ -25,7 +26,7 @@ const I = {
 // the day to do next: the day after the last one finished from this plan
 function pickDay(plan, fin) {
   const lastDone = fin.find(x => x.planId === plan.id);
-  const lastIdx = lastDone ? plan.days.findIndex(x => x.name === lastDone.name) : -1;
+  const lastIdx = lastDone ? plan.days.findIndex(x => (x.nameEn || x.name) === lastDone.name) : -1;
   return (lastIdx + 1) % plan.days.length;
 }
 function minutes(day) {
@@ -41,8 +42,8 @@ function dayTitle(name) {
 const shortDay = day => ({ ...day, items: day.items.slice(0, Math.max(3, Math.ceil(day.items.length / 2))) });
 
 export async function todayInfo() {
-  const [pl, myPlan, all] = await Promise.all([pd.loadAll(), db.getSetting('myPlan', undefined), db.getAll('workouts')]);
-  const plan = pl.all.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan));
+  const [pl, myPlan, all] = await Promise.all([pd.loadAll(), db.getSetting('myPlan', undefined), db.getAll('workouts'), data.load()]);
+  const plan = data.trPlan(pl.all.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan)));
   if (!plan || !plan.days.length) return null;
   const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
   const idx = pickDay(plan, fin), day = plan.days[idx];
@@ -78,10 +79,10 @@ export async function render(view) {
     const { plan, idx, day } = info, multi = plan.days.length > 1;
     const label = (info.doneToday ? 'NEXT' : 'TODAY') + (multi ? ' · DAY ' + (idx + 1) : '');
     if (day.items.length) {
-      hero = { label, title: dayTitle(day.name), meta: `${day.items.length} exercise${day.items.length === 1 ? '' : 's'} · ~${info.mins} min`,
+      hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: `${day.items.length} exercise${day.items.length === 1 ? '' : 's'} · ~${info.mins} min`,
         link: day.items.length > 3 ? '<button class="h-link" type="button" id="h-short">Short version</button>' : '', pill: pill('Start', I.play, { id: 'h-go' }), go: 'start' };
     } else {
-      hero = { label, title: dayTitle(day.name), meta: 'No exercises yet', link: '', pill: pill('Add', I.plus, { href: '#/plan/' + encodeURIComponent(plan.id) }), go: '#/plan/' + encodeURIComponent(plan.id) };
+      hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: 'No exercises yet', link: '', pill: pill('Add', I.plus, { href: '#/plan/' + encodeURIComponent(plan.id) }), go: '#/plan/' + encodeURIComponent(plan.id) };
     }
   } else {
     hero = { label: 'NO PLAN YET', title: 'Build your plan', meta: 'Pick exercises, sets and rest for each day', link: '<a class="h-link" href="#/plans">or copy an example</a>', pill: pill('Build', I.plus, { id: 'h-build' }), go: 'build' };
@@ -97,7 +98,7 @@ export async function render(view) {
   const upd = update.isWaiting() && !w ? '<button class="upd" type="button" id="upd">New version ready · <b>Refresh</b></button>' : '';
   view.innerHTML = `${upd}<header class="hm-head"><div><span class="hm-date">${esc(date)}</span><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
-    <section class="hero" id="hero" aria-label="Main action"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title">${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
+    <section class="hero" id="hero" aria-label="Main action"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
     <div class="hm-tiles">
       <button class="hm-tile" type="button" id="t-free">${svg(I.plus)}<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Free workout</b><small>Add exercises as you go</small></span></button>

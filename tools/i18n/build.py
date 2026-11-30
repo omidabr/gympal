@@ -3,6 +3,7 @@ data/i18n/<lang>-text.json (steps, cues, mistakes, safety, setup) for Farsi (fa)
 
 Sources, all in this folder (edit these, not the JSON in data/i18n):
 - names.txt          English name | Farsi name | Italian name   (one line per exercise)
+- plans_<lang>.json  example plans (name, note, day names, item notes)
 - terms_<lang>.json  labels on the exercise page, muscles, equipment, level, type, search words, timer moves
 - text_<lang>_*.json {exercise id: {"cues": [...], "mistakes": [...], "safety": [...], "setup": [...], "steps": [...]}}
   Each list must have the same number of lines as the English one.
@@ -52,6 +53,22 @@ for l in LANGS:
                     print(f'{os.path.basename(f)} {i}.{k}: {len(v)} lines, English has {len(e.get(k) or [])}'); problems += 1
             text.setdefault(i, {}).update({k: v for k, v in t.items() if k in FIELDS})
     out = {'names': {i: names[l][i] for i in sorted(names[l])}, **terms}
+    # example plans: name, note, day names and short day titles, and the short notes on plan items
+    pt = json.load(open(os.path.join(HERE, f'plans_{l}.json'), encoding='utf-8'))
+    ex_plans = {p['id']: p for p in json.load(open(os.path.join(ROOT, 'data', 'example-plans.json'), encoding='utf-8'))}
+    for pid, t in pt['plans'].items():
+        p = ex_plans.get(pid)
+        if not p:
+            print(f'plans_{l}.json: unknown plan {pid}'); problems += 1; continue
+        for k in ('days', 'titles'):
+            if len(t.get(k, [])) != len(p['days']):
+                print(f'plans_{l}.json {pid}.{k}: {len(t.get(k, []))} days, the plan has {len(p["days"])}'); problems += 1
+    item_notes = {i['note'] for p in ex_plans.values() for d in p['days'] for i in d['items'] if i.get('note')}
+    for nt in sorted(item_notes - set(pt['planNotes'])):
+        print(f'plans_{l}.json: no translation for item note "{nt}"'); problems += 1
+    out['plans'], out['planNotes'] = pt['plans'], pt['planNotes']
+    # English day name -> translated, for the workout header (workouts are saved under the English name)
+    out['planDays'] = {d['name']: t['days'][i] for pid, t in pt['plans'].items() if pid in ex_plans for i, d in enumerate(ex_plans[pid]['days']) if i < len(t.get('days', []))}
     json.dump(out, open(os.path.join(ROOT, 'data', 'i18n', f'{l}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump({i: text[i] for i in sorted(text)}, open(os.path.join(ROOT, 'data', 'i18n', f'{l}-text.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     muscles = {m[0] for e in ex for m in e['muscles']}

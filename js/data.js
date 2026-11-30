@@ -25,6 +25,18 @@ export const term = (kind, s) => local((TR && TR[kind] && TR[kind][s]) || s);
 export const langAttr = () => LANG === 'fa' ? ' lang="fa" dir="rtl"' : LANG === 'it' ? ' lang="it"' : '';
 // the English name, small and grey, under a translated name ('' in English)
 export const enName = (x, tag = 'small') => LANG !== 'en' && x && x.nameEn && x.nameEn !== x.name ? `<${tag} class="en-name${LANG === 'fa' ? ' r' : ''}" lang="en" dir="ltr">${String(x.nameEn).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</${tag}>` : '';
+// an example plan in the chosen language (name, note, day names, item notes); plans people make stay as typed.
+// Each day keeps its English name in nameEn: workouts are saved under it, so the next-day choice and the calendar keep working.
+export function trPlan(p) {
+  const t = p && p.example && TR && TR.plans && TR.plans[p.id];
+  if (!t) return p;
+  const notes = TR.planNotes || {};
+  return { ...p, name: local(t.name || p.name), note: local(t.note || p.note || ''), tr: 1,
+    days: p.days.map((d, i) => ({ ...d, nameEn: d.name, name: local((t.days || [])[i] || d.name), title: (t.titles || [])[i] ? local(t.titles[i]) : '',
+      items: d.items.map(it => (it.note && notes[it.note] ? { ...it, note: local(notes[it.note]) } : it)) })) };
+}
+// the day name of a workout started from an example plan, in the chosen language ('' if there is none)
+export const planDayName = n => (TR && TR.planDays && TR.planDays[n] ? local(TR.planDays[n]) : '');
 // "Burpee" (a move typed in English, e.g. in the suggested Tabata) -> the name in the chosen language, if it is an exercise
 let moveMap = new Map();
 export const moveName = s => moveMap.get(norm(s)) || s;
