@@ -235,8 +235,15 @@ body.has-rest main{padding-bottom:calc(var(--tabbar-height) + var(--safe-b) + 12
 .plates:empty{display:none}
 
 /* plans: each day folds open inside one grey group */
-#plans .card{margin:var(--space-5) 0}
-#plans .card>b{font:700 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
+.plan-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--target-gym);padding:var(--space-3) var(--space-4);text-decoration:none;color:inherit;position:relative}
+.plan-row+.plan-row::before{content:"";position:absolute;top:0;left:var(--space-4);right:0;height:1px;background:var(--line)}
+.plan-row:active{background:var(--surface-pressed)}
+.plan-row::after{content:"›";color:var(--muted);font-size:var(--fs-title-md);line-height:1}
+.plan-row>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.plan-row b{font:600 var(--fs-body)/var(--lh-body) var(--font-body)}
+.plan-row small{color:var(--muted);font:400 var(--fs-caption)/var(--lh-caption) var(--font-body)}
+.plan-mine{font:600 var(--fs-caption)/var(--lh-caption) var(--font-body);font-style:normal;color:var(--ink)}
+#plans>.btn{margin-top:var(--space-2)}
 .day summary small,.day summary .small{color:var(--muted);font-weight:400}
 .plan-items{list-style:none;margin:0 0 var(--space-3);padding:0;counter-reset:pi}
 .plan-items li{counter-increment:pi;border-top:1px solid var(--line)}
