@@ -278,7 +278,6 @@ h2.small{font-size:14px;margin:18px 0 0}
 .laps li{display:flex;align-items:baseline;gap:12px;min-height:48px;align-items:center;border-bottom:1px solid var(--line)}
 .laps li span{color:var(--muted);flex:1}
 /* interval timers */
-a.tile{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .stp{display:flex;align-items:center;gap:10px;min-height:64px;border-bottom:1px solid var(--line)}
 .stp span{flex:1}
 .stp b{min-width:76px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
@@ -390,15 +389,25 @@ svg.fill{fill:currentColor;stroke:none}
 .hm-row b{display:block;font:600 var(--fs-body)/var(--lh-body) var(--font-body)}
 .hm-row small{display:block;font:400 var(--fs-caption)/var(--lh-caption) var(--font-body);color:var(--muted)}
 .hm-row .go{font:600 var(--fs-label)/var(--lh-label) var(--font-body);white-space:nowrap;padding-left:var(--space-3)}
-/* Start now sheet: rows with a subtitle, lime "Today's plan" */
-.sheet .row{min-height:64px;border-radius:16px}
+/* Start now sheet: one lime row at most, a ListRow group, 2-column Tiles */
+.sheet .row{min-height:var(--target-gym);margin:var(--space-2) 0;border-radius:var(--radius-md)}
 .sheet .row i{font-style:normal;font-size:22px;color:var(--muted)}
-.sheet .row b{display:block;font-size:15px}
-.sheet .row.sheet-today{background:var(--accent);border-color:var(--accent);color:#111}
-.sheet .row.sheet-today small,.sheet .row.sheet-today i{color:#111}
+.sheet .row b{display:block;font:600 var(--fs-body)/var(--lh-body) var(--font-body)}
+.sheet .row small{font:400 var(--fs-caption)/var(--lh-caption) var(--font-body)}
+.sheet .row.sheet-today{background:var(--accent);color:var(--on-accent)}
+.sheet .row.sheet-today small,.sheet .row.sheet-today i{color:var(--on-accent)}
 .sheet .row[hidden]{display:none}
-.sheet .grid .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;border-radius:16px;font-size:13px}
-.sheet .grid .tile small{font-size:11px;font-weight:400;color:var(--muted)}
+.sheet-list{margin:var(--space-2) 0}
+.sheet-list .row{margin:0;border-radius:0;background:none;position:relative}
+.sheet-list .row+.row::before{content:"";position:absolute;top:0;left:var(--space-4);right:0;height:1px;background:var(--line)}
+.sheet-list .row:active{background:var(--surface-pressed)}
+.sheet .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-2);min-height:108px;padding:var(--space-4);text-align:left;text-decoration:none}
+.tile>svg{width:24px;height:24px}
+.tile .chev{position:absolute;top:var(--space-4);right:var(--space-3);font-style:normal;color:var(--muted)}
+.tile .chev svg{width:16px;height:16px;display:block}
+.tile b{display:block;font:600 var(--fs-body)/var(--lh-body) var(--font-body)}
+.tile small{display:block;font:400 var(--fs-caption)/var(--lh-caption) var(--font-body);color:var(--muted)}
 
 /* Learn more links (exercise page) and offline toast */
 .learn{margin:var(--space-4) 0}

@@ -14,8 +14,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./css/tokens.css?v=43">
-<link rel="stylesheet" href="./css/app.css?v=43">
+<link rel="stylesheet" href="./css/tokens.css?v=44">
+<link rel="stylesheet" href="./css/app.css?v=44">
 <script src="./js/errlog.js"></script>
 </head>
 <body>
@@ -38,16 +38,18 @@
     <button class="sheet-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <button class="row sheet-today" id="today-start" type="button" hidden><span><b id="today-title">Today's plan</b><small id="today-sub"></small></span><i aria-hidden="true">›</i></button>
-  <button class="row" id="free-start" type="button"><span><b id="free-label">Free workout</b><small id="free-sub">Add exercises as you go</small></span><i aria-hidden="true">›</i></button>
-  <a class="row" id="open-timer" href="#/timer"><span><b>Timer</b><small>Stopwatch and countdown</small></span><i aria-hidden="true">›</i></a>
+  <div class="list sheet-list">
+    <button class="row" id="free-start" type="button"><span><b id="free-label">Free workout</b><small id="free-sub">Add exercises as you go</small></span><i aria-hidden="true">›</i></button>
+    <a class="row" id="open-timer" href="#/timer"><span><b>Timer</b><small>Stopwatch and countdown</small></span><i aria-hidden="true">›</i></a>
+  </div>
   <p class="label">Interval timers</p>
   <div class="grid">
-    <a class="tile" href="#/interval/tabata">Tabata<small>20 / 10</small></a>
-    <a class="tile" href="#/interval/amrap">AMRAP<small>max rounds</small></a>
-    <a class="tile" href="#/interval/emom">EMOM<small>every minute</small></a>
-    <a class="tile" href="#/interval/fortime">For time<small>count up</small></a>
-    <a class="tile" href="#/interval/mix">Mix<small>combine</small></a>
-    <a class="tile" href="#/interval/saved">Saved<small>favourites</small></a>
+    <a class="tile" href="#/interval/tabata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Tabata</b><small>20 / 10</small></span></a>
+    <a class="tile" href="#/interval/amrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>AMRAP</b><small>max rounds</small></span></a>
+    <a class="tile" href="#/interval/emom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>EMOM</b><small>every minute</small></span></a>
+    <a class="tile" href="#/interval/fortime"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>For time</b><small>count up</small></span></a>
+    <a class="tile" href="#/interval/mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l2-2.5M14 9.5L16 7h4M18 5l2 2-2 2M18 15l2 2-2 2"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Mix</b><small>combine</small></span></a>
+    <a class="tile" href="#/interval/saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Saved</b><small>favourites</small></span></a>
   </div>
 </section>
 
