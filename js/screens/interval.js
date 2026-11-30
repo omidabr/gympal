@@ -129,7 +129,7 @@ function summary(type, c) {
 // Ready-made timers shown on the Saved screen and as an example in Tabata. Not deletable; "Edit" opens a copy in the setup.
 export const SUGGESTED = [
   { id: 'sg-tabata-8', name: 'Tabata · 8 bodyweight moves', type: 'tabata', cfg: {
-    rounds: 8, work: 20, rest: 10, sets: 8, setRest: 60,
+    rounds: 8, work: 20, rest: 10, sets: 8, setRest: 90,
     moves: ['Burpee', 'Push-up', 'Crunch', 'Squat', 'Mountain climbers', 'Jumping jack', 'Lunge', 'Plank'],
     note: 'Warm up for 5 to 10 minutes first. Drink water. Keep good form.' } },
 ];
