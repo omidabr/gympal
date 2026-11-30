@@ -4,14 +4,16 @@
     git clone --depth 1 https://github.com/bryllim/workout-guide /tmp/workout-guide
     python3 tools/add_drawings.py /tmp/workout-guide
 
-For every exercise in tools/curated_batch2.py DRAW it writes img/ex/<id>/0.jpg (and 1.jpg):
+For every exercise in tools/curated_batch2.py DRAW and tools/drawings_swap.py DRAW_SWAP it writes img/ex/<id>/0.jpg (and 1.jpg):
 the white-on-transparent drawing is turned into black lines on white, fitted into the same
 400 x 267 frame as the photos, and saved as a small JPEG. It also writes img/ex/DRAWINGS.md
 (the attribution the CC BY-SA licence asks for). Needs ImageMagick (`convert`).
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from curated_batch2 import DRAW
+from curated_batch2 import DRAW as DRAW_B2
+from drawings_swap import DRAW_SWAP
+DRAW = {**DRAW_B2, **DRAW_SWAP}
 
 src = sys.argv[1] if len(sys.argv) > 1 else 'workout-guide'
 pkg = os.path.join(src, 'packages', 'workout-guide')
