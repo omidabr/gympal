@@ -1,7 +1,7 @@
 :root{
   --bg:#fff; --surface:#fff; --text:#111; --muted:#6b6b6b; --line:#e2e2e2; --soft:#f4f4f4;
   --primary:#111; --on-primary:#fff; --ok:#1e9e4a; --warn:#b26a00; --warn-bg:#fff4e0;
-  --tab-h:64px; --safe-b:env(safe-area-inset-bottom,0px);
+  --accent:#C6F432; --tab-h:64px; --safe-b:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#000;--surface:#0b0b0b;--text:#f2f2f2;--muted:#9a9a9a;--line:#2a2a2a;--soft:#161616;--primary:#f2f2f2;--on-primary:#000;--ok:#43c46f;--warn:#f0a53a;--warn-bg:#2a1d08}
@@ -298,3 +298,41 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .moves .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.moves .note{display:block}.moves textarea{width:100%}
 .i-list{list-style:decimal;text-align:left;margin:0;padding:0 0 0 1.4em;max-height:34vh;overflow:auto;font-size:20px;font-weight:600;line-height:1.35;max-width:92%}.i-list:empty{display:none}
 .mixb .moves{margin-top:8px}
+
+/* Home (docs/design/HOME-DESIGN.md): the lime is only ever a fill behind black text */
+.hm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hm-date{font-size:13px;color:var(--muted);display:block}
+.hm-hello{font-size:28px;line-height:1.15;margin:0}
+.hm-gear{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text);text-decoration:none;flex:none}
+.hm-gear svg{width:20px;height:20px}
+.hm-dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-sizing:content-box}
+.hero{background:var(--accent);color:#111;border-radius:24px;padding:20px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;cursor:pointer}
+.h-label{font-size:12px;font-weight:600;letter-spacing:.08em;display:block}
+.h-title{font-size:32px;font-weight:700;line-height:1.1;display:block;margin:2px 0 4px;overflow-wrap:anywhere}
+.h-meta{font-size:14px;display:block}
+.h-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.h-link{font:inherit;font-size:13px;color:#111;text-decoration:underline;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#111;color:#fff;border:0;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;flex:none}
+.pill svg{width:14px;height:14px}
+svg.fill{fill:currentColor;stroke:none}
+.hm-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.hm-tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:108px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.hm-tile svg{width:24px;height:24px}
+.hm-tile>span{margin-top:auto}
+.hm-tile b{display:block;font-size:15px;font-weight:600}
+.hm-tile small{display:block;font-size:12px;color:var(--muted)}
+.hm-rhead{display:flex;justify-content:space-between;align-items:center;font-size:15px;min-height:44px}
+.hm-rhead a{font-size:13px;color:var(--muted);padding:12px 0;text-decoration:none}
+.hm-row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.hm-row:last-child{border-bottom:0}
+.hm-row b{display:block;font-size:14px;font-weight:500}
+.hm-row small{display:block;font-size:12px;color:var(--muted)}
+.hm-row .go{font-size:13px;white-space:nowrap;padding-left:12px}
+/* Start now sheet: rows with a subtitle, lime "Today's plan" */
+.sheet .row i{font-style:normal;font-size:22px;color:var(--muted)}
+.sheet .row b{display:block;font-size:15px}
+.sheet .row.sheet-today{background:var(--accent);border-color:var(--accent);color:#111}
+.sheet .row.sheet-today small,.sheet .row.sheet-today i{color:#111}
+.sheet .row[hidden]{display:none}
+.sheet .grid .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;font-size:13px}
+.sheet .grid .tile small{font-size:11px;font-weight:400;color:var(--muted)}

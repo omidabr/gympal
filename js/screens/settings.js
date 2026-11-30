@@ -8,7 +8,10 @@ export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
   const set = new Set(saved);
   const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true);
+  const userName = await db.getSetting('userName', '');
   view.innerHTML = `<p><a href="#/today" class="muted">‹ Back</a></p><h1>Settings</h1>
+    <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
+      <input class="search" id="uname" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${String(userName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"></div>
     <div class="card"><b>My gym</b>
       <p class="muted">Tick what your gym has. In Exercises, the "My gym" chip shows those first. The rest stays one tap away.</p>
       <div id="eq">${EQUIPMENT.map(e => `<label class="check"><input type="checkbox" value="${e}" ${set.has(e) ? 'checked' : ''}> ${e === 'Other' ? 'Other (balls, bands, bars…)' : e}</label>`).join('')}</div>
@@ -35,6 +38,7 @@ export async function render(view) {
       <p>Most pictures are line drawings: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener">Workout Guide</a> by Bryl Lim, based on <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours inverted and resized for GymPal.</p>
       <p>Exercise guides written for GymPal.</p></div></details>
     <p class="muted small" id="off"></p>`;
+  view.querySelector('#uname').oninput = e => db.setSetting('userName', e.target.value.trim());
   plates.mount(view.querySelector('#pl'));
   view.querySelector('#rest').addEventListener('click', async e => {
     const b = e.target.closest('[data-s]'); if (!b) return;

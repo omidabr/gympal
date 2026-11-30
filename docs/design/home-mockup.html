@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymPal – Home page mockup (design A)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Design reference only – not production code. */
+  :root{
+    --bg:#FFFFFF; --text:#111111; --muted:#666666; --line:#E5E5E5; --line-soft:#EEEEEE;
+    --accent:#C6F432;           /* the one accent: always a fill behind black text */
+    --radius-card:24px; --radius-tile:20px;
+    --font-head:'Space Grotesk',sans-serif; --font-body:Inter,system-ui,sans-serif;
+  }
+  body{margin:0;background:#F2F2F2;font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  .demo-controls{display:flex;gap:8px}
+  .demo-controls button{height:36px;padding:0 14px;border-radius:18px;border:1px solid #CCC;background:#fff;cursor:pointer}
+  .demo-controls button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+
+  .phone{width:390px;height:844px;background:var(--bg);border-radius:36px;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  .content{padding:24px 20px 0;display:flex;flex-direction:column;gap:16px}
+  .header{display:flex;justify-content:space-between;align-items:center}
+  .date{font-size:13px;color:var(--muted)}
+  .hello{font-family:var(--font-head);font-size:28px;font-weight:700;display:block}
+  .icon-btn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+
+  .hero{background:var(--accent);border-radius:var(--radius-card);padding:20px;height:168px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+  .hero .label{font-size:12px;font-weight:600;letter-spacing:.08em}
+  .hero .title{font-family:var(--font-head);font-size:32px;font-weight:700;line-height:1.1;display:block}
+  .hero .meta{font-size:14px}
+  .hero .foot{display:flex;justify-content:space-between;align-items:center}
+  .hero .link{font-size:13px;text-decoration:underline}
+  .pill{background:#111;color:#fff;border-radius:999px;height:44px;padding:0 20px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tile{border:1px solid var(--line);border-radius:var(--radius-tile);padding:16px;height:108px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+  .tile b{font-size:15px;font-weight:600;display:block}
+  .tile small{font-size:12px;color:var(--muted)}
+
+  .recent-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+  .recent-head a{font-size:13px;color:var(--muted);font-weight:400;padding:8px 0}
+  .row{display:flex;justify-content:space-between;align-items:center;height:52px;border-bottom:1px solid var(--line-soft)}
+  .row:last-child{border-bottom:0}
+  .row b{font-size:14px;font-weight:500;display:block}
+  .row small{font-size:12px;color:var(--muted)}
+  .row .go{font-size:13px;display:flex;align-items:center;gap:4px}
+
+  nav{position:absolute;left:0;right:0;bottom:0;height:80px;border-top:1px solid var(--line-soft);background:var(--bg);display:flex;justify-content:space-around;align-items:center;padding-bottom:8px;box-sizing:border-box;z-index:3}
+  nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);min-width:56px}
+  nav a.active{color:var(--text);font-weight:600}
+  .plus{width:56px;height:56px;border-radius:28px;background:#111;border:0;margin-top:-18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .plus svg{transition:transform .2s}
+  .sheet-open .plus svg{transform:rotate(45deg)}
+
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);border:0;display:none;z-index:1;cursor:pointer}
+  .sheet{position:absolute;left:0;right:0;bottom:80px;background:var(--bg);border-radius:28px 28px 0 0;padding:12px 20px 20px;display:none;flex-direction:column;gap:12px;z-index:2}
+  .sheet-open .scrim{display:block}
+  .sheet-open .sheet{display:flex}
+  .grabber{width:40px;height:4px;border-radius:2px;background:#DDD;align-self:center}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center}
+  .sheet-head span{font-family:var(--font-head);font-size:24px;font-weight:700}
+  .sheet-row{display:flex;align-items:center;gap:14px;height:64px;padding:0 16px;border:1px solid var(--line);border-radius:16px}
+  .sheet-row.today{background:var(--accent);border-color:var(--accent)}
+  .sheet-row b{font-weight:600;font-size:15px;display:block}
+  .sheet-row small{font-size:12px;color:var(--muted)}
+  .sheet-row.today small{color:var(--text)}
+  .sheet-row .chev{margin-left:auto}
+  .section-label{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);padding-top:4px}
+  .timer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .timer-grid a{height:72px;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600}
+  .timer-grid small{font-size:11px;font-weight:400;color:var(--muted)}
+
+  /* plan / no-plan states */
+  .no-plan .when-plan{display:none !important}
+  .has-plan .when-noplan{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="demo-controls" role="group" aria-label="Demo state">
+  <button type="button" id="btnPlan" aria-pressed="true">With a plan</button>
+  <button type="button" id="btnNoPlan" aria-pressed="false">No plan yet</button>
+</div>
+
+<div class="phone has-plan" id="phone">
+  <div class="content">
+    <div class="header">
+      <div><span class="date">Mon 30 Nov</span><span class="hello">Hi Omid</span></div>
+      <a href="#settings" class="icon-btn" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      </a>
+    </div>
+
+    <!-- Main card: WITH a plan -->
+    <a href="#start-today" class="hero when-plan">
+      <div>
+        <span class="label">TODAY · DAY 2</span>
+        <span class="title">Lower body</span>
+        <span class="meta">7 exercises · ~70 min</span>
+      </div>
+      <div class="foot">
+        <span class="link">Short version</span>
+        <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Start</span>
+      </div>
+    </a>
+
+    <!-- Main card: NO plan -->
+    <a href="#build-plan" class="hero when-noplan">
+      <div>
+        <span class="label">NO PLAN YET</span>
+        <span class="title">Build your plan</span>
+        <span class="meta">Pick exercises, sets and rest for each day</span>
+      </div>
+      <div class="foot">
+        <span class="link">or copy an example</span>
+        <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Build</span>
+      </div>
+    </a>
+
+    <div class="tiles">
+      <a href="#free" class="tile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <div><b>Free workout</b><small>Add exercises as you go</small></div>
+      </a>
+      <a href="#timer" class="tile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+        <div><b>Timer</b><small>Countdown · stopwatch</small></div>
+      </a>
+      <a href="#intervals" class="tile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg>
+        <div><b>Intervals</b><small>Tabata · EMOM · AMRAP</small></div>
+      </a>
+      <a href="#exercises" class="tile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <div><b>Exercises</b><small>Find a guide</small></div>
+      </a>
+    </div>
+
+    <div>
+      <div class="recent-head">Recent <a href="#history">See all</a></div>
+      <a href="#repeat-1" class="row when-plan"><div><b>Day 1 · Upper body</b><small>Sat · 68 min</small></div><span class="go">Repeat ›</span></a>
+      <a href="#repeat-1b" class="row when-noplan"><div><b>Free workout · 5 exercises</b><small>Sat · 45 min</small></div><span class="go">Repeat ›</span></a>
+      <a href="#repeat-2" class="row"><div><b>Tabata 8 × 20/10</b><small>Thu · 4 min</small></div><span class="go">Repeat ›</span></a>
+    </div>
+  </div>
+
+  <!-- Start now sheet (opened by the +) -->
+  <button type="button" class="scrim" aria-label="Close" data-toggle-sheet></button>
+  <div class="sheet" role="dialog" aria-label="Start now">
+    <span class="grabber"></span>
+    <div class="sheet-head">
+      <span>Start now</span>
+      <a href="#timer" class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Timer</a>
+    </div>
+    <a href="#start-today" class="sheet-row today when-plan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      <div><b>Today's plan</b><small>Day 2 · Lower body · ~70 min</small></div><span class="chev">›</span>
+    </a>
+    <a href="#free" class="sheet-row">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <div><b>Free workout</b><small>Add exercises as you go</small></div><span class="chev">›</span>
+    </a>
+    <span class="section-label">INTERVAL TIMERS</span>
+    <div class="timer-grid">
+      <a href="#tabata">Tabata<small>20 / 10</small></a>
+      <a href="#amrap">AMRAP<small>max rounds</small></a>
+      <a href="#emom">EMOM<small>every minute</small></a>
+      <a href="#fortime">For time<small>count up</small></a>
+      <a href="#mix">Mix<small>combine</small></a>
+      <a href="#saved">Saved<small>favourites</small></a>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#today" class="active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>Today</a>
+    <a href="#lib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>Exercises</a>
+    <button type="button" class="plus" aria-label="Start now" data-toggle-sheet><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <a href="#plans"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Plans</a>
+    <a href="#hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+  </nav>
+</div>
+
+<script>
+  const phone = document.getElementById('phone');
+  document.querySelectorAll('[data-toggle-sheet]').forEach(el => el.addEventListener('click', () => {
+    const open = phone.classList.toggle('sheet-open');
+    document.querySelector('.plus').setAttribute('aria-label', open ? 'Close' : 'Start now');
+  }));
+  const setPlan = has => {
+    phone.classList.toggle('has-plan', has);
+    phone.classList.toggle('no-plan', !has);
+    document.getElementById('btnPlan').setAttribute('aria-pressed', has);
+    document.getElementById('btnNoPlan').setAttribute('aria-pressed', !has);
+  };
+  document.getElementById('btnPlan').onclick = () => setPlan(true);
+  document.getElementById('btnNoPlan').onclick = () => setPlan(false);
+</script>
+</body>
+</html>
