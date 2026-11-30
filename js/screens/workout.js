@@ -5,6 +5,7 @@ import * as rest from '../ui/rest.js';
 import * as plates from '../ui/plates.js';
 import { videoLinkHTML } from '../ui/links.js';
 import * as undo from '../ui/undo.js';
+import { MAX_MS } from '../duration.js';
 import * as pain from '../ui/pain.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -39,6 +40,8 @@ export async function startFree() {
 const hasBar = x => x.bar || x.eq === 'Barbell';
 
 export async function finishAt(w, ts) {
+  // timer never started = no time; a clock that was running never counts past 3 hours
+  if (w.waiting) { w.noTimer = true; delete w.waiting; } else ts = Math.min(ts, w.startedAt + MAX_MS);
   w.finishedAt = ts; await db.put('workouts', w); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
 }
 // start a workout from one day of a plan (sets pre-filled from last time, target and rest kept per exercise)
@@ -54,7 +57,7 @@ export async function startFromPlan(plan, day) {
     const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
     return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null };
   });
-  const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items };
+  const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -67,7 +70,7 @@ export async function startFromWorkout(src) {
     const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false }));
     return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}) };
   });
-  const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items };
+  const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -81,8 +84,9 @@ const fmtTime = ms => {
   const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0');
 };
-// a free workout's clock waits until the person taps Start (or ticks a first set)
-export const elapsed = w => w.waiting ? '0:00' : fmtTime(Date.now() - w.startedAt);
+// the clock is optional: it starts only when the person taps "Start timer", and stops at 3 hours
+export const elapsed = w => w.waiting ? '' : fmtTime(Math.min(MAX_MS, Date.now() - w.startedAt));
+const stopped = w => !w.waiting && Date.now() - w.startedAt >= MAX_MS;
 const begin = w => { if (w.waiting) { w.waiting = false; w.startedAt = Date.now(); } };
 
 // last finished workout that has done sets for this exercise
@@ -115,10 +119,10 @@ export async function render(view, nav) {
   const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
-    <div class="wk-top"><div><h1>${esc(w.name)}</h1><span class="muted" id="wk-time"></span> · <span class="muted" id="wk-done"></span></div></div>
+    <div class="wk-top"><div><h1>${esc(w.name)}</h1><span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div></div>
     <div id="boxes"></div>
     <button class="btn ghost full" id="add">Add exercise</button>
-    <button class="btn full" id="begin" hidden>Start timer</button>
+    <button class="btn ghost full" id="begin" hidden>Start timer</button>
     <button class="btn full" id="finish">Finish workout</button>
     <p class="muted small center">Your sets are saved as you tick them. You can leave and come back any time.</p>
   </div>`;
@@ -127,7 +131,8 @@ export async function render(view, nav) {
   const tick = () => {
     if (!document.body.contains($('#wk-time') || document.body)) { clearInterval(timer); return; }
     const t = $('#wk-time'); if (!t) { clearInterval(timer); return; }
-    t.textContent = elapsed(w);
+    t.textContent = elapsed(w); $('#wk-timewrap').hidden = !!w.waiting; $('#wk-stop').hidden = !stopped(w);
+    if (stopped(w)) releaseWake();
     const s = summary(w); $('#wk-done').textContent = s.exercises + ' of ' + s.total + ' done';
   };
   timer = setInterval(tick, 1000); tick();
@@ -145,7 +150,7 @@ export async function render(view, nav) {
   }
 
   function boxesHTML() {
-    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. Then start the timer.</div>';
+    if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. The timer is optional: start it when you want.</div>';
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
       const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
@@ -174,7 +179,6 @@ export async function render(view, nav) {
   async function toggleTick(it, i) {
     const s = it.sets[i];
     s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
-    if (s.done) begin(w);
     if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(it.rest || undefined); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }
     await save();
     if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
@@ -251,7 +255,7 @@ export async function render(view, nav) {
     }
   };
   $('#boxes').addEventListener('pointerup', endSwipe); $('#boxes').addEventListener('pointercancel', endSwipe);
-  function paint() { $('#boxes').innerHTML = boxesHTML(); $('#begin').hidden = !(w.waiting && w.items.length); tick(); }
+  function paint() { $('#boxes').innerHTML = boxesHTML(); $('#begin').hidden = !w.waiting; tick(); }
   paint();
 
   const itemOf = el => w.items[+el.closest('.box').dataset.idx];
@@ -308,7 +312,7 @@ export async function render(view, nav) {
   }));
 
   $('#begin').addEventListener('click', async () => { begin(w); await save(); paint(); });
-  $('#finish').addEventListener('click', () => { begin(w); finishScreen(view, w, save, d); });
+  $('#finish').addEventListener('click', () => finishScreen(view, w, save, d));
 }
 
 /* ---------- finish ---------- */
@@ -316,10 +320,10 @@ function finishScreen(view, w, save, d) {
   clearInterval(timer);
   const s = summary(w);
   const skipped = w.items.filter(it => doneCount(it) === 0).map(it => d.byId.get(it.exerciseId)?.name).filter(Boolean);
-  const dur = fmtTime((w.lastSetAt || Date.now()) - w.startedAt);
+  const dur = w.waiting ? '' : fmtTime(Math.min(MAX_MS, (w.lastSetAt || Date.now()) - w.startedAt));
   let feel = w.feel || '';
   view.innerHTML = `<h1>${s.sets ? 'Nice work' : 'Finish workout'}</h1>
-    <div class="card"><div class="stats"><div><b>${dur}</b><span class="muted small">time</span></div><div><b>${s.sets}</b><span class="muted small">sets</span></div><div><b>${s.exercises}</b><span class="muted small">exercises done</span></div></div>
+    <div class="card"><div class="stats">${dur ? `<div><b>${dur}</b><span class="muted small">time</span></div>` : ''}<div><b>${s.sets}</b><span class="muted small">sets</span></div><div><b>${s.exercises}</b><span class="muted small">exercises done</span></div></div>
       ${skipped.length ? `<p class="muted small">Not started: ${skipped.map(esc).join(', ')}</p>` : ''}
       ${s.sets ? '' : '<p class="muted">No sets were ticked. You can still save, or discard this workout.</p>'}</div>
     <p class="muted small">How did it feel? (optional)</p>

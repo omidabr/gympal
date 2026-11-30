@@ -13,7 +13,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const DAY = 24 * 3600 * 1000;
 const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
-const mins = w => Math.max(1, Math.round(((w.finishedAt || w.startedAt) - w.startedAt) / 60000));
+import { mins, hasTime } from '../duration.js';
 const svg = (d, fill) => `<svg viewBox="0 0 24 24" aria-hidden="true"${fill ? ' class="fill"' : ''}>${d}</svg>`;
 const I = {
   gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -70,7 +70,7 @@ export async function render(view) {
     if (idle > 45 * 60 * 1000 && w.lastSetAt) {
       hero = { label: 'STILL TRAINING?', title: 'Finish at ' + hm(w.lastSetAt), meta: 'Your last set was at ' + hm(w.lastSetAt) + '.', link: '<a class="h-link" href="#/workout">Continue workout</a>', pill: pill('Finish', I.play, { id: 'fin-at' }), go: 'fin' };
     } else {
-      hero = { label: 'IN PROGRESS', title: 'Continue workout', meta: `${workout.elapsed(w)} · ${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}`, link: '', pill: pill('Continue', I.play, { href: '#/workout' }), go: '#/workout' };
+      hero = { label: 'IN PROGRESS', title: 'Continue workout', meta: `${w.waiting ? '' : workout.elapsed(w) + ' · '}${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}`, link: '', pill: pill('Continue', I.play, { href: '#/workout' }), go: '#/workout' };
     }
   } else if (irun && interval.TYPES[irun.type]) {
     hero = { label: 'TIMER RUNNING', title: interval.TYPES[irun.type].name, meta: 'Tap to go back to it', link: '', pill: pill('Open', I.play, { href: '#/interval/' + irun.type }), go: '#/interval/' + irun.type };
@@ -91,7 +91,7 @@ export async function render(view) {
   const rows = recent.map(x => {
     const day = new Date(x.startedAt).toLocaleDateString([], { weekday: 'short' });
     const len = x.type === 'timer' ? Math.max(1, Math.round((x.timer?.seconds || 0) / 60)) : mins(x);
-    return `<button class="hm-row" type="button" data-repeat="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(day)} · ${len} min</small></span><span class="go">Repeat ›</span></button>`;
+    return `<button class="hm-row" type="button" data-repeat="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(day)}${x.type !== 'timer' && !hasTime(x) ? '' : ' · ' + len + ' min'}</small></span><span class="go">Repeat ›</span></button>`;
   }).join('') || '<button class="hm-row" type="button" data-free><span><b>Nothing yet</b><small>Your workouts show up here</small></span><span class="go">Start ›</span></button>';
 
   const upd = update.isWaiting() && !w ? '<button class="upd" type="button" id="upd">New version ready · <b>Refresh</b></button>' : '';
