@@ -40,15 +40,6 @@
   /* motion */
   --motion:.2s;
 
-  /* ---- legacy names used by older rules in app.css (kept as aliases, remove when unused) ---- */
-  --surface:var(--surface-tap);
-  --soft:var(--surface-tap);
-  --text:var(--ink);
-  --primary:var(--ink);
-  --on-primary:var(--on-ink);
-  --ok:var(--success);
-  --warn:var(--warning);
-  --tab-h:var(--tabbar-height);
 }
 @media (prefers-color-scheme:dark){
   :root{
