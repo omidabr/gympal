@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./css/app.css?v=25">
+<link rel="stylesheet" href="./css/app.css?v=26">
 </head>
 <body>
 <div id="banner" class="banner" hidden></div>
@@ -34,17 +34,17 @@
     <h2 id="sheet-title">Start now</h2>
     <a class="btn" href="#/timer" id="open-timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 4L3 6M19 4l2 2"/></svg>Timer</a>
   </div>
-  <button class="row" id="free-start"><span id="free-label">Free workout</span><small>Start</small></button>
+  <button class="row sheet-today" id="today-start" type="button" hidden><span><b id="today-title">Today's plan</b><small id="today-sub"></small></span><i aria-hidden="true">›</i></button>
+  <button class="row" id="free-start" type="button"><span><b id="free-label">Free workout</b><small id="free-sub">Add exercises as you go</small></span><i aria-hidden="true">›</i></button>
   <p class="label">Interval timers</p>
   <div class="grid">
-    <a class="tile" href="#/interval/tabata">Tabata</a>
-    <a class="tile" href="#/interval/amrap">AMRAP</a>
-    <a class="tile" href="#/interval/emom">EMOM</a>
-    <a class="tile" href="#/interval/fortime">For time</a>
-    <a class="tile" href="#/interval/mix">Mix</a>
-    <a class="tile" href="#/interval/saved">Saved</a>
+    <a class="tile" href="#/interval/tabata">Tabata<small>20 / 10</small></a>
+    <a class="tile" href="#/interval/amrap">AMRAP<small>max rounds</small></a>
+    <a class="tile" href="#/interval/emom">EMOM<small>every minute</small></a>
+    <a class="tile" href="#/interval/fortime">For time<small>count up</small></a>
+    <a class="tile" href="#/interval/mix">Mix<small>combine</small></a>
+    <a class="tile" href="#/interval/saved">Saved<small>favourites</small></a>
   </div>
-  <p class="hint">More options are on the way. Nothing here is lost: your plans and workouts will appear here when they are ready.</p>
 </section>
 
 <script type="module" src="./js/app.js"></script>

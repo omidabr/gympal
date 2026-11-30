@@ -67,11 +67,16 @@ const scrim = document.getElementById('scrim');
 async function openSheet() {
   const a = await workout.getActive();
   document.getElementById('free-label').textContent = a ? 'Continue workout' : 'Free workout';
+  document.getElementById('free-sub').textContent = a ? 'Back to what you started' : 'Add exercises as you go';
+  const ti = a ? null : await today.todayInfo(), tr = document.getElementById('today-start');
+  tr.hidden = !(ti && ti.day.items.length);
+  if (!tr.hidden) { document.getElementById('today-sub').textContent = (ti.plan.days.length > 1 ? 'Day ' + (ti.idx + 1) + ' · ' : '') + ti.day.name.replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '') + ' · ~' + ti.mins + ' min'; }
   sheet.hidden = scrim.hidden = false; plus.setAttribute('aria-expanded', 'true');
 }
 function closeSheet() { sheet.hidden = scrim.hidden = true; plus.setAttribute('aria-expanded', 'false'); }
 plus.addEventListener('click', () => sheet.hidden ? openSheet() : closeSheet());
 scrim.addEventListener('click', closeSheet);
+document.getElementById('today-start').addEventListener('click', async () => { await today.startToday(false); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
 document.getElementById('free-start').addEventListener('click', async () => { rest.unlock(); await workout.startFree(); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 

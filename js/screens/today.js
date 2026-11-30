@@ -1,5 +1,5 @@
-// Today: greeting, week strip, what's next from your plan, and your last workout.
-import * as data from '../data.js';
+// Home (Today): one main card, four tiles, two recent rows. Everything here is tappable.
+// Design: docs/design/HOME-DESIGN.md (visual reference: docs/design/home-mockup.html).
 import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
@@ -11,109 +11,126 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const DAY = 24 * 3600 * 1000;
 const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const mins = w => Math.max(1, Math.round(((w.finishedAt || w.startedAt) - w.startedAt) / 60000));
+const svg = (d, fill) => `<svg viewBox="0 0 24 24" aria-hidden="true"${fill ? ' class="fill"' : ''}>${d}</svg>`;
+const I = {
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  play: '<path d="M6 4l14 8-14 8z"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', pulse: '<path d="M3 12h3l3-7 4 14 3-7h5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+};
 
-function ago(ts) {
-  const days = Math.round((startOfDay(Date.now()) - startOfDay(ts)) / DAY);
-  return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days < 14 ? days + ' days ago' : Math.round(days / 7) + ' weeks ago';
-}
-function weekStrip(done) {
-  const now = new Date(), today = startOfDay(now.getTime());
-  const monday = today - ((now.getDay() + 6) % 7) * DAY;
-  const names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-  return `<div class="week" aria-label="This week">${names.map((n, i) => {
-    const t = monday + i * DAY;
-    const did = done.has(t);
-    return `<div class="wd${did ? ' did' : ''}${t === today ? ' now' : ''}"><span>${n}</span><i>${did ? '✓' : ''}</i></div>`;
-  }).join('')}</div>`;
-}
-function stats(all) {
-  const fin = all.filter(x => x.finishedAt);
-  const today = startOfDay(Date.now()), monday = today - ((new Date().getDay() + 6) % 7) * DAY;
-  const weeks = new Set(fin.map(x => { const s = startOfDay(x.startedAt); return s - ((new Date(s).getDay() + 6) % 7) * DAY; }));
-  let streak = 0, w = weeks.has(monday) ? monday : monday - 7 * DAY;
-  while (weeks.has(w)) { streak++; w -= 7 * DAY; }
-  const thisWeek = fin.filter(x => x.startedAt >= monday).length;
-  return `<div class="tiles" aria-label="Your numbers"><div><b>${thisWeek}</b><span>This week</span></div><div><b>${streak}</b><span>${streak === 1 ? 'Week' : 'Weeks'} in a row</span></div><div><b>${fin.length}</b><span>Total</span></div></div>`;
-}
-function saved(mine, favs, d) {
-  const ex = favs.map(id => d.byId.get(id)).filter(Boolean);
-  const plans = mine.length ? mine.slice(0, 3).map(p => `<a class="card hrow" href="#/plan/${esc(p.id)}"><div><b>${esc(p.name)}</b><span class="muted small">${p.days.length} day${p.days.length === 1 ? '' : 's'}</span></div><i class="chev" aria-hidden="true">›</i></a>`).join('')
-    : '<p class="muted small">Plans you make or copy show up here.</p>';
-  const exs = ex.length ? ex.slice(0, 5).map(x => `<a class="card hrow" href="#/ex/${encodeURIComponent(x.id)}"><div><b>${esc(x.name)}</b><span class="muted small">${esc(data.mainLine(x))}</span></div><i class="chev" aria-hidden="true">›</i></a>`).join('')
-    : '<p class="muted small">Tap the bookmark on an exercise to save it here.</p>';
-  return `<h2 class="label">My plans</h2>${plans}<p class="center"><a class="small" href="#/plans">${mine.length > 3 ? 'See all plans' : 'Plans'}</a></p>
-    <h2 class="label">Saved exercises</h2>${exs}<p class="center"><a class="small" href="#/exercises">${ex.length > 5 ? 'See all exercises' : 'Browse exercises'}</a></p>`;
+// the day to do next: the day after the last one finished from this plan
+function pickDay(plan, fin) {
+  const lastDone = fin.find(x => x.planId === plan.id);
+  const lastIdx = lastDone ? plan.days.findIndex(x => x.name === lastDone.name) : -1;
+  return (lastIdx + 1) % plan.days.length;
 }
 function minutes(day) {
   const secs = day.items.reduce((n, it) => n + it.sets * (40 + (it.rest || 90)), 0);
   return Math.max(5, Math.round(secs / 300) * 5);
 }
+// "Day 1 · Monday · Upper" -> "Upper"
+function dayTitle(name) {
+  const t = String(name).replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '').replace(/^(mon|tues|wednes|thurs|fri|satur|sun)day\s*[·\-–:]?\s*/i, '').trim();
+  return t || name;
+}
+// "Short version": the first half of the day's exercises (at least 3), all their sets
+const shortDay = day => ({ ...day, items: day.items.slice(0, Math.max(3, Math.ceil(day.items.length / 2))) });
 
-export async function render(view, keep) {
-  if (!keep) view.dataset.day = '';
-  const [w, flash, pl, myPlan, all, d, irun, favs] = await Promise.all([
-    workout.getActive(), Promise.resolve(workout.takeFlash()),
-    pd.loadAll(), db.getSetting('myPlan', undefined),
-    db.getAll('workouts'), data.load(), interval.getRun(), db.getSetting('bookmarks', []),
-  ]);
-  const plans = pl.all;
-  const bk = await backup.due();
+export async function todayInfo() {
+  const [pl, myPlan, all] = await Promise.all([pd.loadAll(), db.getSetting('myPlan', undefined), db.getAll('workouts')]);
+  const plan = pl.all.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan));
+  if (!plan || !plan.days.length) return null;
   const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
-  const hour = new Date().getHours();
-  const hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  const date = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-  const done = new Set(all.filter(x => x.finishedAt).map(x => startOfDay(x.startedAt)));
+  const idx = pickDay(plan, fin), day = plan.days[idx];
+  const doneToday = fin.length && startOfDay(fin[0].startedAt) === startOfDay(Date.now());
+  return { plan, idx, day, doneToday, mins: minutes(day) };
+}
+export async function startToday(short) {
+  const i = await todayInfo(); if (!i || !i.day.items.length) return false;
+  rest.unlock();
+  return !!(await workout.startFromPlan(i.plan, short ? shortDay(i.day) : i.day)) || true;
+}
 
-  let main = '';
+export async function render(view) {
+  const [w, flash, info, all, irun, bk, name] = await Promise.all([
+    workout.getActive(), Promise.resolve(workout.takeFlash()), todayInfo(), db.getAll('workouts'),
+    interval.getRun(), backup.due(), db.getSetting('userName', '')]);
+  const now = new Date();
+  const date = now.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+  const nm = String(name || '').trim();
+
+  let hero;
+  const pill = (label, ic, attrs) => `<${attrs.href ? 'a' : 'button'} class="pill" ${attrs.href ? `href="${attrs.href}"` : 'type="button"'} ${attrs.id ? `id="${attrs.id}"` : ''}>${svg(ic, true)}${label}</${attrs.href ? 'a' : 'button'}>`;
   if (w) {
-    const sm = workout.summary(w);
-    const idle = Date.now() - (w.lastSetAt || w.startedAt);
-    main = idle > 45 * 60 * 1000
-      ? `<div class="card cont"><b>Still training?</b>
-           <span class="muted">${w.lastSetAt ? 'Your last set was at ' + hm(w.lastSetAt) + '.' : 'You started at ' + hm(w.startedAt) + ' and have not ticked a set.'}</span>
-           ${w.lastSetAt ? `<button class="btn full" id="fin-at">Finish at ${hm(w.lastSetAt)}</button>` : ''}
-           <a class="btn ghost full" href="#/workout">Continue workout</a></div>`
-      : `<a class="card cont" href="#/workout"><b>Continue workout</b><span class="muted">${workout.elapsed(w)} · ${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}</span><span class="btn full">Continue</span></a>`;
-  } else {
-    const plan = plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan));
-    if (plan) {
-      const lastDone = fin.find(x => x.planId === plan.id);
-      const lastIdx = lastDone ? plan.days.findIndex(x => x.name === lastDone.name) : -1;
-      const sel = Number.isInteger(+view.dataset.day) && view.dataset.day !== '' ? +view.dataset.day : (lastIdx + 1) % plan.days.length;
-      const day = plan.days[sel] || plan.days[0];
-      main = `<div class="card next" id="next"><a class="next-link" href="#/plans/${esc(plan.id)}/${plan.days.indexOf(day)}"><span class="muted small">Up next · ${esc(plan.name)}</span>
-          <b class="big-name">${esc(day.name)}</b>
-          <span class="muted">${day.items.length} exercises · about ${minutes(day)} min</span><i class="chev" aria-hidden="true">›</i></a>
-        ${day.items.length ? `<button class="btn full" id="go" data-day="${plan.days.indexOf(day)}">Start workout</button>` : `<a class="btn full" href="#/plan/${esc(plan.id)}">Add exercises</a>`}
-        ${plan.days.length > 1 ? `<div class="chips">${plan.days.map((x, i) => `<button class="chip${x === day ? ' on' : ''}" data-pick="${i}">${esc(x.name.split('·')[0].trim())}</button>`).join('')}</div>` : ''}
-        <a class="small" href="#/plans">Change plan</a></div>`;
-    } else if (!fin.length) {
-      main = `<div class="card"><b>Welcome to GymPal</b><p class="muted">A free gym guide. No ads, no account, your data stays on your phone.</p>
-        <button class="btn full" id="free">Start a workout now</button>
-        <a class="btn ghost full" href="#/plans">Use an example plan</a>
-        <p class="center"><a class="small" href="#/exercises">Just browse exercises</a></p></div>`;
+    const sm = workout.summary(w), idle = Date.now() - (w.lastSetAt || w.startedAt);
+    if (idle > 45 * 60 * 1000 && w.lastSetAt) {
+      hero = { label: 'STILL TRAINING?', title: 'Finish at ' + hm(w.lastSetAt), meta: 'Your last set was at ' + hm(w.lastSetAt) + '.', link: '<a class="h-link" href="#/workout">Continue workout</a>', pill: pill('Finish', I.play, { id: 'fin-at' }), go: 'fin' };
     } else {
-      main = `<div class="card"><b>What are you doing today?</b>
-        <button class="btn full" id="free">Start a workout now</button>
-        <a class="btn ghost full" href="#/plans">Pick a plan</a></div>
-        <h2 class="small muted">Recent</h2>${fin.slice(0, 3).map(x => `<div class="card recent"><div><b>${esc(x.name)}</b><span class="muted small">${ago(x.startedAt)} · ${x.items.length} exercises</span></div>
-          <button class="chip" data-repeat="${esc(x.id)}">Repeat</button></div>`).join('')}`;
+      hero = { label: 'IN PROGRESS', title: 'Continue workout', meta: `${workout.elapsed(w)} · ${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}`, link: '', pill: pill('Continue', I.play, { href: '#/workout' }), go: '#/workout' };
     }
+  } else if (irun && interval.TYPES[irun.type]) {
+    hero = { label: 'TIMER RUNNING', title: interval.TYPES[irun.type].name, meta: 'Tap to go back to it', link: '', pill: pill('Open', I.play, { href: '#/interval/' + irun.type }), go: '#/interval/' + irun.type };
+  } else if (info) {
+    const { plan, idx, day } = info, multi = plan.days.length > 1;
+    const label = (info.doneToday ? 'NEXT' : 'TODAY') + (multi ? ' · DAY ' + (idx + 1) : '');
+    if (day.items.length) {
+      hero = { label, title: dayTitle(day.name), meta: `${day.items.length} exercise${day.items.length === 1 ? '' : 's'} · ~${info.mins} min`,
+        link: day.items.length > 3 ? '<button class="h-link" type="button" id="h-short">Short version</button>' : '', pill: pill('Start', I.play, { id: 'h-go' }), go: 'start' };
+    } else {
+      hero = { label, title: dayTitle(day.name), meta: 'No exercises yet', link: '', pill: pill('Add', I.plus, { href: '#/plan/' + encodeURIComponent(plan.id) }), go: '#/plan/' + encodeURIComponent(plan.id) };
+    }
+  } else {
+    hero = { label: 'NO PLAN YET', title: 'Build your plan', meta: 'Pick exercises, sets and rest for each day', link: '<a class="h-link" href="#/plans">or copy an example</a>', pill: pill('Build', I.plus, { id: 'h-build' }), go: 'build' };
   }
-  const last = fin[0];
-  const lastLine = last ? `<p class="muted small">Last workout: ${esc(last.name)}, ${ago(last.startedAt)} · ${last.items.length} exercise${last.items.length === 1 ? '' : 's'}</p>` : '';
 
-  view.innerHTML = `<a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
-    <h1>${hello}</h1><p class="muted today-date">${esc(date)}</p>
-    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}${weekStrip(done)}${stats(all)}${irun && interval.TYPES[irun.type] ? `<a class="card cont" href="#/interval/${esc(irun.type)}"><b>${esc(interval.TYPES[irun.type].name)} timer is running</b><span class="btn full">Open timer</span></a>` : ''}${main}${bk ? '<div class="card" id="bk-card"><b>Back up your workouts</b><p class="muted small">It has been a while. A backup file keeps your history safe if you lose or change your phone.</p><button class="btn full" id="bk-go">Back up now</button><button class="linkbtn" id="bk-later">Not now</button></div>' : ''}${w || !(plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan))) ? '' : lastLine}${saved(pl.mine, favs || [], d)}`;
+  const recent = all.filter(x => x.finishedAt).sort((a, b) => b.startedAt - a.startedAt).slice(0, 2);
+  const rows = recent.map(x => {
+    const day = new Date(x.startedAt).toLocaleDateString([], { weekday: 'short' });
+    const len = x.type === 'timer' ? Math.max(1, Math.round((x.timer?.seconds || 0) / 60)) : mins(x);
+    return `<button class="hm-row" type="button" data-repeat="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(day)} · ${len} min</small></span><span class="go">Repeat ›</span></button>`;
+  }).join('') || '<button class="hm-row" type="button" data-free><span><b>Nothing yet</b><small>Your workouts show up here</small></span><span class="go">Start ›</span></button>';
 
-  const bgo = view.querySelector('#bk-go');
-  if (bgo) { bgo.onclick = async () => { try { if (await backup.download()) render(view, true); } catch (e) {} }; view.querySelector('#bk-later').onclick = async () => { await backup.snooze(); render(view, true); }; }
+  view.innerHTML = `<header class="hm-head"><div><span class="hm-date">${esc(date)}</span><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
+      <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
+    ${flash ? `<p class="toast" role="status">${esc(flash)} ✓</p>` : ''}
+    <section class="hero" id="hero" aria-label="Main action"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title">${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
+      <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
+    <div class="hm-tiles">
+      <button class="hm-tile" type="button" id="t-free">${svg(I.plus)}<span><b>Free workout</b><small>Add exercises as you go</small></span></button>
+      <a class="hm-tile" href="#/timer">${svg(I.timer)}<span><b>Timer</b><small>Countdown · stopwatch</small></span></a>
+      <button class="hm-tile" type="button" id="t-int">${svg(I.pulse)}<span><b>Intervals</b><small>Tabata · EMOM · AMRAP</small></span></button>
+      <a class="hm-tile" href="#/exercises">${svg(I.search)}<span><b>Exercises</b><small>Find a guide</small></span></a>
+    </div>
+    <div class="hm-recent"><div class="hm-rhead"><b>Recent</b><a href="#/history">See all</a></div>${rows}</div>`;
+
   const go = async fn => { rest.unlock(); await fn(); location.hash = '#/workout'; };
-  view.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { view.dataset.day = b.dataset.pick; render(view, true); });
-  const goBtn = view.querySelector('#go');
-  if (goBtn) goBtn.onclick = () => { const plan = plans.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan)); go(() => workout.startFromPlan(plan, plan.days[+goBtn.dataset.day])); view.dataset.day = ''; };
-  const free = view.querySelector('#free');
-  if (free) free.onclick = () => go(() => workout.startFree());
-  view.querySelectorAll('[data-repeat]').forEach(b => b.onclick = () => go(() => workout.startFromWorkout(all.find(x => x.id === b.dataset.repeat))));
+  const hero$ = view.querySelector('#hero');
+  const act = () => {
+    if (hero.go === 'start') return go(() => startToday(false));
+    if (hero.go === 'build') return view.querySelector('#h-build').onclick();
+    if (hero.go === 'fin') return view.querySelector('#fin-at').onclick();
+    location.hash = hero.go;
+  };
+  hero$.addEventListener('click', e => { if (!e.target.closest('a,button')) act(); });
+  const q = s => view.querySelector(s);
+  if (q('#h-go')) q('#h-go').onclick = () => go(() => startToday(false));
+  if (q('#h-short')) q('#h-short').onclick = () => go(() => startToday(true));
+  if (q('#h-build')) q('#h-build').onclick = async () => { const p = await pd.create('My plan'); await db.setSetting('myPlan', p.id); location.hash = '#/plan/' + encodeURIComponent(p.id); };
+  if (q('#fin-at')) q('#fin-at').onclick = async () => { await workout.finishAt(w, w.lastSetAt); location.hash = '#/history/' + w.id; };
+  q('#t-free').onclick = () => go(() => workout.startFree());
+  q('#t-int').onclick = () => document.getElementById('plus').click();
+  view.querySelectorAll('[data-free]').forEach(b => b.onclick = () => go(() => workout.startFree()));
+  view.querySelectorAll('[data-repeat]').forEach(b => b.onclick = async () => {
+    const x = all.find(y => y.id === b.dataset.repeat); if (!x) return;
+    if (x.type === 'timer') {
+      if (irun) { location.hash = '#/interval/' + irun.type; return; }
+      const kind = x.timer && x.timer.kind;
+      if (!interval.TYPES[kind]) { location.hash = '#/history/' + x.id; return; }
+      await db.setSetting('intervalPending', { type: kind, cfg: x.timer.cfg || {}, speech: await db.getSetting('timerSpeech', true) });
+      rest.unlock(); location.hash = '#/interval/' + kind; return;
+    }
+    go(() => workout.startFromWorkout(x));
+  });
 }
