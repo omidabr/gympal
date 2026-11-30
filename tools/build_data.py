@@ -5,11 +5,15 @@
 
 (clone it first: git clone --depth 1 https://github.com/yuhonas/free-exercise-db)
 Writes data/exercises.json, data/example-plans.json, img/ex/<id>/0.jpg and 1.jpg (400 px wide).
+Drawings for the exercises in curated_batch2.DRAW are made separately by tools/add_drawings.py.
 The app itself never needs this script.
 """
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from curated_src import C, PLANS, EXTRA
+import curated_batch2 as B2  # batch 2 (Nov 30, 2026): adds to C and EXTRA, plus STEPS, ALT, DRAW
+for _i, _alt in B2.ALT.items():
+    C[_i]['alt'] = _alt
 
 src = sys.argv[1] if len(sys.argv) > 1 else 'free-exercise-db'
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,13 +69,13 @@ for e in db:
     x = {
         'id': e['id'],
         'name': (c or {}).get('n') or clean_name(e['name']),
-        'eq': EQ.get(e['equipment'], 'Other'),
-        'level': LEVEL.get(e['level'], 'Beginner'),
+        'eq': EQ.get((c or {}).get('eq') or e['equipment'], 'Other'),
+        'level': LEVEL.get((c or {}).get('level') or e['level'], 'Beginner'),
         'cat': e['category'],
         'mech': e['mechanic'],
         'muscles': parse_mu(c['mu']) if c else db_muscles(e),
-        'steps': e['instructions'],
-        'photos': len(e.get('images', [])),
+        'steps': (c or {}).get('steps') or B2.STEPS.get(e['id']) or e['instructions'],
+        'photos': len(B2.DRAW[e['id']][1]) if e['id'] in B2.DRAW else len(e.get('images', [])),
     }
     if e['equipment'] == 'machine' and 'machine' not in x['name'].lower():
         pass
@@ -126,6 +130,7 @@ json.dump(plans, open(os.path.join(root, 'data', 'example-plans.json'), 'w'), in
 # photos: 400 px wide, stripped, progressive
 n = 0
 for e in db:
+    if e['id'] in B2.DRAW: continue  # drawings come from tools/add_drawings.py
     for i, rel in enumerate(e.get('images', [])):
         out = os.path.join(root, 'img', 'ex', e['id'], '%d.jpg' % i)
         if os.path.exists(out): continue
