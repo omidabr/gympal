@@ -291,3 +291,8 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .save-row{display:flex;gap:8px;margin-top:18px}.save-row .search{flex:1;min-width:0}
 .saved-t{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:10px 0}.saved-t div{display:flex;flex-direction:column}.saved-t .linkbtn{grid-column:1/-1;justify-self:start;width:auto;min-height:32px;margin:0;padding:0}
 .mixb>div{padding:4px 0 8px}.mix-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.i-move{font-size:min(9vw,40px);font-weight:700;line-height:1.15;min-height:0;max-width:100%;overflow-wrap:anywhere}
+.i-move:empty,.i-note:empty{display:none}
+.i-note{font-size:17px;opacity:.85;max-width:92%}
+.moves{margin:16px 0 4px}.mv-row{display:flex;align-items:center;gap:8px;margin:6px 0}.mv-row .n{width:20px;color:var(--muted);text-align:right}.mv-row .search{flex:1;min-width:0}.mv-row .linkbtn{width:44px;min-height:44px;margin:0;padding:0}
+.moves .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.moves .note{display:block}.moves textarea{width:100%}
