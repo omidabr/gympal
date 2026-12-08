@@ -232,6 +232,10 @@ body.has-rest main{padding-bottom:calc(var(--tabbar-height) + var(--safe-b) + 12
 .plates{grid-column:2/4;justify-self:start;border:0;background:none;color:var(--muted);font:400 var(--fs-caption)/var(--lh-caption) var(--font-body);padding:0;min-height:var(--target-min);text-align:left;cursor:pointer;text-decoration:underline}
 .in-mini{width:52px;min-height:var(--target-min);margin-left:var(--space-2);border:0;border-bottom:1px solid var(--control-border);background:transparent;color:inherit;font:inherit;text-align:center}
 .plates:empty{display:none}
+.wgear{margin:var(--space-2) 0}
+.gear-chip{min-height:var(--target-min)}
+.gear-hint{margin:var(--space-2) 0 0;font:400 var(--fs-label)/var(--lh-label) var(--font-body)}
+.sheet .gear-hint{color:var(--ink)}
 
 /* plans: each day folds open inside one grey group */
 .plan-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--target-gym);padding:var(--space-3) var(--space-4);text-decoration:none;color:inherit;position:relative}

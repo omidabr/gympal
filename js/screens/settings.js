@@ -29,7 +29,7 @@ export async function render(view) {
     <div class="card"><b>Rest between sets</b>
       <div class="chips wrap" id="rest">${[60, 90, 120, 180].map(n => `<button class="chip${restSec === n ? ' on' : ''}" data-s="${n}">${n < 120 ? n + ' s' : n / 60 + ' min'}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" id="snd" ${sound ? 'checked' : ''}> Beep when rest is over</label></div>
-    <div class="card"><b>Bar and plates</b><div id="pl"></div></div>
+    <div class="card"><b>Plates your gym has</b><p class="muted small">Used for the "each side" line under barbell sets. The bar weight is picked on each exercise during a workout.</p><div id="pl"></div></div>
     <div class="card"><b>Backup</b>
       <p class="muted">Your workouts and plans live only on this phone. Save a backup file now and then, and keep it somewhere safe (Drive, email to yourself). You can restore it on this or a new phone.</p>
       <p class="muted small" id="bk-last"></p>
