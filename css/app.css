@@ -552,3 +552,14 @@ p.en-name{margin:2px 0 var(--space-1);font-size:var(--fs-label)}
 .en-name.r{text-align:right}
 [dir="ltr"] .plain, .plain[dir="ltr"]{padding-left:var(--space-5);padding-right:0}
 .cues ol[dir="ltr"]{padding-left:var(--space-5);padding-right:0}
+/* calories and warm-up / cool-down (js/ui/cardio.js) */
+.cal-card .cal-num{margin:var(--space-2) 0 0;font:700 var(--fs-title-lg)/var(--lh-title-lg) var(--font-display)}
+.cal-card .cal-num .muted{font:600 var(--fs-body)/var(--lh-body) var(--font-body)}
+.cal-card .label,.sheet .label{margin:var(--space-4) 0 0}
+.chips.effort .chip{min-width:var(--target-min);padding:0}
+.cal-how summary{min-height:var(--target-min);display:flex;align-items:center;cursor:pointer}
+.cal-how ul{margin:var(--space-2) 0;padding-left:var(--space-5)}
+.cd-list .row small{display:block}
+.cd-min{max-width:240px;margin-top:var(--space-2)}
+.cd-min .stbtn{background:var(--surface-tap)}
+#cardio,#fin-cardio,#h-cardio{margin:var(--space-2) 0}

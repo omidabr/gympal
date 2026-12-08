@@ -8,6 +8,8 @@ import { videoLinkHTML } from '../ui/links.js';
 import * as undo from '../ui/undo.js';
 import { MAX_MS } from '../duration.js';
 import * as pain from '../ui/pain.js';
+import * as cardio from '../ui/cardio.js';
+import * as cal from '../calories.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -130,6 +132,7 @@ export async function render(view, nav) {
     <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
     <div id="boxes"></div>
     <button class="btn ghost full" id="add">Add exercise</button>
+    <div id="cardio"></div>
     <button class="btn ghost full" id="begin" hidden>Start timer</button>
     <button class="btn full" id="finish">Finish workout</button>
     <p class="muted small center">Your sets are saved as you tick them. You can leave and come back any time.</p>
@@ -267,7 +270,8 @@ export async function render(view, nav) {
     }
   };
   $('#boxes').addEventListener('pointerup', endSwipe); $('#boxes').addEventListener('pointercancel', endSwipe);
-  function paint() { $('#boxes').innerHTML = boxesHTML(); $('#begin').hidden = !w.waiting; tick(); }
+  function paint() { $('#boxes').innerHTML = boxesHTML(); $('#cardio').innerHTML = cardio.listHTML(w); $('#begin').hidden = !w.waiting; tick(); }
+  cardio.wire($('#cardio'), w, save, () => paint());
   paint();
 
   const itemOf = el => w.items[+el.closest('.box').dataset.idx];
@@ -330,8 +334,9 @@ export async function render(view, nav) {
 }
 
 /* ---------- finish ---------- */
-function finishScreen(view, w, save, d) {
+async function finishScreen(view, w, save, d) {
   clearInterval(timer);
+  const calHTML = await cardio.cardHTML(w);
   const s = summary(w);
   const skipped = w.items.filter(it => doneCount(it) === 0).map(it => d.byId.get(it.exerciseId)?.name).filter(Boolean);
   const dur = w.waiting ? '' : fmtTime(Math.min(MAX_MS, (w.lastSetAt || Date.now()) - w.startedAt));
@@ -340,15 +345,22 @@ function finishScreen(view, w, save, d) {
     <div class="card"><div class="stats">${dur ? `<div><b>${dur}</b><span class="muted small">time</span></div>` : ''}<div><b>${s.sets}</b><span class="muted small">sets</span></div><div><b>${s.exercises}</b><span class="muted small">exercises done</span></div></div>
       ${skipped.length ? `<p class="muted small">Not started: ${skipped.map(esc).join(', ')}</p>` : ''}
       ${s.sets ? '' : '<p class="muted">No sets were ticked. You can still save, or discard this workout.</p>'}</div>
+    <div id="fin-cal">${calHTML}</div>
+    <div id="fin-cardio">${cardio.listHTML(w)}</div>
     <p class="muted small">How did it feel? (optional)</p>
     <div class="chips" id="feel">${['Easy', 'Good', 'Hard'].map(f => `<button class="chip${feel === f ? ' on' : ''}" data-f="${f}">${f}</button>`).join('')}</div>
     <button class="btn full" id="save">Save workout</button>
     <button class="btn ghost full" id="back">Back to workout</button>
     <button class="btn-text" id="discard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Discard workout</button>`;
   view.querySelector('#feel').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; feel = feel === b.dataset.f ? '' : b.dataset.f; view.querySelectorAll('#feel .chip').forEach(c => c.classList.toggle('on', c.dataset.f === feel)); });
+  const redraw = async () => { view.querySelector('#fin-cal').innerHTML = await cardio.cardHTML(w); view.querySelector('#fin-cardio').innerHTML = cardio.listHTML(w); cardio.wireKg(view.querySelector('#fin-cal'), redraw); };
+  cardio.wireCard(view.querySelector('#fin-cal'), w, save, redraw);
+  cardio.wire(view.querySelector('#fin-cardio'), w, save, redraw);
   view.querySelector('#back').onclick = () => render(view);
   view.querySelector('#save').onclick = async () => {
-    w.feel = feel; await finishAt(w, w.lastSetAt || Date.now());
+    w.feel = feel;
+    const kg = await cardio.bodyKg(); if (kg) w.bodyKg = +kg;  // kept with the workout, so History shows the same estimate later
+    await finishAt(w, w.lastSetAt || Date.now());
     sessionStorageFlash('Workout saved');
     location.hash = '#/today';
   };
