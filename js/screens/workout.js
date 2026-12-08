@@ -127,7 +127,7 @@ export async function render(view, nav) {
   const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
-    <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div></div>
+    <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
     <div id="boxes"></div>
     <button class="btn ghost full" id="add">Add exercise</button>
     <button class="btn ghost full" id="begin" hidden>Start timer</button>

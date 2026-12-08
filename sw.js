@@ -1,11 +1,11 @@
 // GymPal service worker: app files + data are saved for offline; photos are saved as you view them (light offline version).
 // Bump CACHE on every release that changes a cached file.
-const CACHE = 'gympal-v61';
+const CACHE = 'gympal-v63';
 const PHOTOS = 'gympal-photos-v2';  // v2: photos swapped for drawings, so old saved photos are dropped
 const MAX_PHOTOS = 400;
 const SHELL = [
-  './', './index.html', './manifest.webmanifest', './icons/shortcut-start.png', './icons/shortcut-free.png', './icons/shortcut-timer.png', './css/tokens.css', './css/app.css', './fonts/inter-latin-wght-normal.woff2', './fonts/space-grotesk-latin-wght-normal.woff2', './js/ui/sheet.js', './js/duration.js',
-  './js/app.js', './js/db.js', './js/data.js', './js/screens/library.js', './js/screens/settings.js', './js/screens/exercise.js', './js/screens/workout.js', './js/screens/plans.js', './js/screens/today.js', './js/screens/timer.js', './js/screens/interval.js', './js/screens/planedit.js', './js/screens/history.js', './js/screens/importplan.js', './js/backup.js', './js/oldimport.js', './js/share.js', './js/plans-data.js', './js/ui/bodymap.js', './js/ui/rest.js', './js/ui/plates.js', './js/ui/gear.js', './js/ui/links.js', './js/ui/update.js', './js/ui/undo.js', './js/errlog.js', './js/config.js', './js/ui/report.js', './js/ui/progress.js', './js/ui/weekly.js', './js/ui/pain.js', './js/ics.js', './js/importcsv.js', './js/screens/importapp.js', './js/ui/calendar.js', './js/version.js', './js/ui/lang.js',
+  './', './index.html', './manifest.webmanifest', './icons/shortcut-start.png', './icons/shortcut-free.png', './icons/shortcut-timer.png', './css/tokens.css', './css/app.css', './fonts/inter-latin-wght-normal.woff2', './fonts/space-grotesk-latin-wght-normal.woff2', './js/ui/sheet.js', './js/duration.js', './js/estimate.js',
+  './js/app.js', './js/db.js', './js/data.js', './js/screens/library.js', './js/screens/settings.js', './js/screens/exercise.js', './js/screens/workout.js', './js/screens/plans.js', './js/screens/today.js', './js/screens/timer.js', './js/screens/interval.js', './js/screens/planedit.js', './js/screens/history.js', './js/screens/importplan.js', './js/backup.js', './js/oldimport.js', './js/share.js', './js/plans-data.js', './js/ui/bodymap.js', './js/ui/rest.js', './js/ui/plates.js', './js/ui/gear.js', './js/ui/links.js', './js/ui/update.js', './js/ui/undo.js', './js/errlog.js', './js/config.js', './js/ui/report.js', './js/ui/progress.js', './js/ui/weekly.js', './js/ui/pain.js', './js/ics.js', './js/importcsv.js', './js/screens/importapp.js', './js/ui/calendar.js', './js/version.js', './js/ui/lang.js', './js/ui/timersheet.js',
   './data/exercises.json', './data/synonyms.json', './data/example-plans.json', './data/old-app-map.json', './data/i18n/fa.json', './data/i18n/it.json', './data/i18n/fa-text.json', './data/i18n/it-text.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
 ];

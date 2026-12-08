@@ -14,8 +14,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./css/tokens.css?v=54">
-<link rel="stylesheet" href="./css/app.css?v=54">
+<link rel="stylesheet" href="./css/tokens.css?v=55">
+<link rel="stylesheet" href="./css/app.css?v=55">
 <script src="./js/errlog.js"></script>
 </head>
 <body>
@@ -30,6 +30,8 @@
 </nav>
 
 <button id="plus" class="startbtn" aria-label="Start now" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="sb-t">Start</span></button>
+
+<button id="tfab" class="startbtn tfab" type="button" aria-label="Timer" data-open-timer hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg></button>
 
 <div id="scrim" class="scrim" hidden></div>
 <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
@@ -51,6 +53,12 @@
     <a class="tile" href="#/interval/mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l2-2.5M14 9.5L16 7h4M18 5l2 2-2 2M18 15l2 2-2 2"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Mix</b><small>combine</small></span></a>
     <a class="tile" href="#/interval/saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i><span><b>Saved</b><small>favourites</small></span></a>
   </div>
+</section>
+
+<div id="tscrim" class="scrim" hidden></div>
+<section id="tsheet" class="sheet tsheet" role="dialog" aria-modal="true" aria-labelledby="tsheet-title" hidden>
+  <div class="sheet-head"><h2 id="tsheet-title">Timer</h2></div>
+  <div id="tsheet-body"></div>
 </section>
 
 <script type="module" src="./js/app.js"></script>

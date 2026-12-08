@@ -1,0 +1,53 @@
+// How long a plan day will take ("~80 min" on Home and in the Start sheet).
+// 1. A base guess from the plan: getting started, setting up each exercise, doing each set, and the rests.
+// 2. Once you have timed workouts, the guess is scaled by how long your own workouts really took
+//    compared with the same guess for what you did (median of the last 5, so one odd day doesn't count much).
+import { hasTime, durationMs, MAX_MS } from './duration.js';
+
+export const START = 5 * 60;   // getting going: warm-up, first machine
+export const SETUP = 3 * 60;   // per exercise: walk over, wait for it, set up, load plates
+export const SET = 60;         // doing one set (a timed set or minutes on a machine count their own length)
+export const LATE = 30;        // people start the next set a bit after the rest timer ends
+const DEF_REST = 90;
+const twoSided = s => /\b(per|each) (arm|side|leg)\b/i.test(String(s || ''));
+
+// plan reps like "8-12", "20-40 s", "10 min" -> seconds of work for one set
+function planWork(it) {
+  const r = String(it.reps || ''), m = /(\d+)(?:\s*[-–]\s*(\d+))?\s*(min|s|sec)\b/i.exec(r);
+  let w = SET;
+  if (m) { const hi = +(m[2] || m[1]); w = Math.max(SET, /min/i.test(m[3]) ? hi * 60 : hi + 30); }
+  return twoSided(it.note) || twoSided(r) ? w * 2 : w;
+}
+
+// seconds for a list of exercises: [{ sets: number, work: seconds per set, rest: seconds }]
+const total = list => list.filter(x => x.sets > 0)
+  .reduce((n, x) => n + SETUP + x.sets * x.work + (x.sets - 1) * ((x.rest || DEF_REST) + LATE), list.some(x => x.sets > 0) ? START : 0);
+
+export const baseSeconds = day => total((day.items || []).map(it => ({ sets: +it.sets || 0, work: planWork(it), rest: it.rest })));
+
+// the same guess for a finished workout, counting only the ticked sets
+function workoutSeconds(w) {
+  return total((w.items || []).map(it => {
+    const done = (it.sets || []).filter(s => s.done), x2 = twoSided(it.target) ? 2 : 1;
+    const work = done.reduce((n, s) => n + (+s.min > 0 ? +s.min * 60 : +s.sec > 0 ? +s.sec + 30 : SET), 0) / (done.length || 1);
+    return { sets: done.length, work: work * x2, rest: it.rest };
+  }));
+}
+
+// your own pace: actual time / guessed time over your last timed workouts; 1 until there are 2 of them
+export function pace(workouts) {
+  const r = workouts
+    .filter(w => w.finishedAt && w.type !== 'timer' && hasTime(w) && durationMs(w) < MAX_MS)
+    .sort((a, b) => b.startedAt - a.startedAt)
+    .map(w => {
+      const done = (w.items || []).reduce((n, it) => n + (it.sets || []).filter(s => s.done).length, 0), g = workoutSeconds(w), a = durationMs(w) / 1000;
+      return done >= 4 && a >= 10 * 60 && g > 0 ? a / g : 0;
+    })
+    .filter(Boolean).slice(0, 5).sort((a, b) => a - b);
+  if (r.length < 2) return 1;
+  const mid = r.length % 2 ? r[(r.length - 1) / 2] : (r[r.length / 2 - 1] + r[r.length / 2]) / 2;
+  return Math.min(2.5, Math.max(0.6, mid));
+}
+
+// minutes, rounded to 5
+export const minutes = (day, p = 1) => Math.max(5, Math.round(baseSeconds(day) * p / 300) * 5);
