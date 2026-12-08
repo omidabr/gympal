@@ -33,6 +33,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 /* floating Start button (design system: StartButton), not part of the tab bar */
 .startbtn{position:fixed;right:var(--space-4);bottom:calc(var(--tabbar-height) + var(--safe-b) + var(--space-4));z-index:36;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-width:var(--target-gym);height:var(--target-gym);padding:0;border:0;border-radius:var(--radius-full);background:var(--ink);color:var(--on-ink);font:600 var(--fs-body)/var(--lh-body) var(--font-body);box-shadow:var(--shadow-float);cursor:pointer}
 .startbtn[hidden]{display:none}
+.tfab svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+body:has(.restbar:not([hidden])) .tfab{bottom:calc(var(--tabbar-height) + var(--safe-b) + 112px)}
+body:has(#tsheet:not([hidden])) .tfab{display:none}
+.tsheet #timer .bigtime{margin:var(--space-4) 0 var(--space-4)}
+.tsheet .tbtns{margin:var(--space-4) 0}
 .startbtn.long{padding:0 var(--space-5) 0 var(--space-4)}
 .startbtn svg{width:24px;height:24px;stroke-width:2.2;transition:transform var(--motion)}
 .startbtn .sb-t{display:none}
@@ -153,7 +158,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .center{text-align:center}
 
 /* workout: exercise rows (ListRow style), SetRow, 56px controls */
+.wk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)}
 .wk-top h1{margin:var(--space-2) 0 0}
+.wk-tbtn{flex:none;display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);margin-top:var(--space-2);padding:0 var(--space-4) 0 var(--space-3);border:0;border-radius:var(--radius-full);background:var(--surface-tap);color:var(--ink);font:600 var(--fs-label)/var(--lh-label) var(--font-body);cursor:pointer}
+.wk-tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wk-tbtn:active{background:var(--surface-pressed)}
 .wk-top .muted{font:400 var(--fs-label)/var(--lh-label) var(--font-body)}
 #boxes{margin-top:var(--space-3)}
 .box{margin:var(--space-2) 0}

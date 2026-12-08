@@ -13,6 +13,7 @@ import * as importplan from './screens/importplan.js';
 import * as importapp from './screens/importapp.js';
 import './ui/links.js';
 import './ui/sheet.js';
+import * as timersheet from './ui/timersheet.js';
 import * as update from './ui/update.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
@@ -41,6 +42,7 @@ async function draw() {
   const name = parts[0] || 'today';
   const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp'].includes(name)) ? name : 'today';
   const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  timersheet.close();
   if (page !== 'workout') workout.leave();
   if (page !== 'timer') timer.leave();
   if (page !== 'interval') interval.leave();
@@ -63,7 +65,10 @@ async function draw() {
   closeSheet();
   // Start button: "+ Start" on Home, just "+" elsewhere, hidden while a workout is running
   plus.classList.toggle('long', page === 'today');
-  plus.hidden = !!(await workout.getActive()) || page === 'workout';
+  const active = !!(await workout.getActive());
+  plus.hidden = active || page === 'workout';
+  // during a workout the "+" is hidden: a round Timer button takes its place (the workout page has its own in the header)
+  document.getElementById('tfab').hidden = !active || ['workout', 'timer', 'interval'].includes(page);
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
