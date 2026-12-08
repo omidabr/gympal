@@ -4,7 +4,7 @@ import * as db from '../db.js';
 import * as rest from '../ui/rest.js';
 
 const KEY = 'generalTimer';
-let st = null, iv = null, wake = null, viewEl = null;
+let st = null, iv = null, wake = null, viewEl = null, inSheet = false, bgT = null;
 const DEFAULT = { mode: 'down', set: 180, endsAt: null, pausedLeft: null, startedAt: null, acc: 0, laps: [] };
 
 const fmt = (ms, tenths) => {
@@ -19,21 +19,35 @@ const running = () => st.mode === 'down' ? !!st.endsAt : !!st.startedAt;
 async function getWake() { try { if ('wakeLock' in navigator && !wake && running()) wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
 function releaseWake() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
 
-export async function render(view) {
-  viewEl = view;
+export async function render(view, opts = {}) {
+  clearTimeout(bgT); bgT = null;
+  viewEl = view; inSheet = !!opts.sheet;
   st = Object.assign({}, DEFAULT, await db.getSetting(KEY, null) || {}, {});
   if (!Array.isArray(st.laps)) st.laps = [];
   draw();
   document.onvisibilitychange = () => { if (document.visibilityState === 'visible') { tick(); getWake(); } };
 }
-export function leave() { clearInterval(iv); iv = null; releaseWake(); document.onvisibilitychange = null; viewEl = null; }
+export function leave() { clearInterval(iv); iv = null; releaseWake(); document.onvisibilitychange = null; viewEl = null; watch(); }
+// Screen closed while the countdown runs: still beep at zero (only while the app is open, like the rest bar).
+function watch() {
+  clearTimeout(bgT); bgT = null;
+  if (!st || st.mode !== 'down' || !st.endsAt) return;
+  bgT = setTimeout(() => {
+    bgT = null;
+    if (viewEl || !st || !st.endsAt) return;
+    const late = Date.now() - st.endsAt;
+    if (late < 0) { watch(); return; }
+    Object.assign(st, { endsAt: null, pausedLeft: null }); save();
+    if (late < 5000) rest.signal();
+  }, Math.max(0, st.endsAt - Date.now()) + 50);
+}
 
 function draw() {
   const down = st.mode === 'down', run = running();
   const idle = down && !run && st.pausedLeft == null;
   view_html();
   function view_html() {
-    viewEl.innerHTML = `<div id="timer"><a href="#/today" class="back" aria-label="Back">‹ Back</a>
+    viewEl.innerHTML = `<div id="timer">${inSheet ? '' : '<a href="#/today" class="back" aria-label="Back">‹ Back</a>'}
       <div class="seg" role="tablist"><button role="tab" data-mode="down" aria-selected="${down}">Countdown</button><button role="tab" data-mode="up" aria-selected="${!down}">Stopwatch</button></div>
       <div class="bigtime" id="big" aria-live="off">${down ? fmt(downLeft()) : fmt(upTime(), true)}</div>
       ${down && idle ? `<div class="chips wrap"><button class="chip" data-add="-60">−1 min</button><button class="chip" data-add="-30">−30 s</button><button class="chip" data-add="30">+30 s</button><button class="chip" data-add="60">+1 min</button></div>

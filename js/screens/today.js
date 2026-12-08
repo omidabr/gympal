@@ -15,6 +15,7 @@ const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: 
 const DAY = 24 * 3600 * 1000;
 const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 import { mins, hasTime } from '../duration.js';
+import * as est from '../estimate.js';
 const svg = (d, fill) => `<svg viewBox="0 0 24 24" aria-hidden="true"${fill ? ' class="fill"' : ''}>${d}</svg>`;
 const I = {
   gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -28,10 +29,6 @@ function pickDay(plan, fin) {
   const lastDone = fin.find(x => x.planId === plan.id);
   const lastIdx = lastDone ? plan.days.findIndex(x => (x.nameEn || x.name) === lastDone.name) : -1;
   return (lastIdx + 1) % plan.days.length;
-}
-function minutes(day) {
-  const secs = day.items.reduce((n, it) => n + it.sets * (40 + (it.rest || 90)), 0);
-  return Math.max(5, Math.round(secs / 300) * 5);
 }
 // "Day 1 · Monday · Upper" -> "Upper"
 function dayTitle(name) {
@@ -48,7 +45,7 @@ export async function todayInfo() {
   const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
   const idx = pickDay(plan, fin), day = plan.days[idx];
   const doneToday = fin.length && startOfDay(fin[0].startedAt) === startOfDay(Date.now());
-  return { plan, idx, day, doneToday, mins: minutes(day) };
+  return { plan, idx, day, doneToday, mins: est.minutes(day, est.pace(all)) };
 }
 export async function startToday(short) {
   const i = await todayInfo(); if (!i || !i.day.items.length) return false;
