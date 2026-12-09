@@ -1,6 +1,6 @@
 # data/
 
-- `exercises.json`: 903 exercises: all 876 from free-exercise-db (public domain text) plus 27 written by hand, with the hand-written content added for the curated ones (`"curated":1`): 3 cues, mistakes, safety, setup, muscle levels (Main / Secondary / Minor), alternatives with tags, search words.
+- `exercises.json`: 906 exercises: all 876 from free-exercise-db (public domain text) plus 30 written by hand, with the hand-written content added for the curated ones (`"curated":1`): 3 cues, mistakes, safety, setup, muscle levels (Main / Secondary / Minor), alternatives with tags, search words.
 - `synonyms.json`: everyday words for search ("butt", "pull-down thing").
 - `example-plans.json`: Omid's 3-day plan and the two beginner example plans. A day can have an optional `warmup` checklist: `[{ex, name, amount, cue}]`.
 - Made by `tools/build_data.py` from `tools/curated_src.py` and `tools/curated_batch2.py` (batch 2, Nov 30: 82 guides, steps, new alternatives, which drawings to use). Edit those, not the JSON.

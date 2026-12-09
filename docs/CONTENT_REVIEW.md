@@ -545,6 +545,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Start with 5 minutes at low resistance. / Some machines let you pedal backwards for a change.
 - Alternatives: Treadmill walk (Similar), Exercise bike (Similar)
 
+## Side-lying dumbbell external rotation
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Shoulders (rotator cuff) (Main); Shoulders (rear delt) (Secondary)
+- Key cues: Elbow pinned to your side, bent 90°. / Turn the forearm up slowly, like opening a door. / Only the forearm moves; do not roll your body back.
+- Common mistakes: Going too heavy: these small muscles need a light weight. / Lifting the elbow off the towel. / Rolling the body backward to lift higher.
+- Safety: Use a light weight (2–3 kg is plenty). If you feel a pinch at the front of the shoulder, stop and do the bent-over reverse fly instead.
+- Setup: 10 to 15 slow reps per side. / No towel? A folded T-shirt works.
+- Alternatives: Bent-over reverse fly (dumbbell) (Similar), External Rotation with Cable (Similar), External Rotation with Band (Easier to learn)
+
 ## Face pull
 
 - Equipment: Cable · Level: Intermediate
@@ -733,7 +743,7 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Common mistakes: Swinging the legs. / Lifting the knees only to hip height without curling up.
 - Safety: Step down carefully onto the steps. / Stop if your lower back hurts.
 - Setup: Straight legs make it much harder.
-- Alternatives: Hanging knee raise (Harder), Reverse crunch (Easier to learn), Lying leg raise (Easier to learn)
+- Alternatives: Cable crunch (Similar), Hanging knee raise (Harder), Reverse crunch (Easier to learn)
 
 ## Kneeling hip flexor stretch
 
@@ -1726,6 +1736,36 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Stay in a range that feels comfortable. It should never hurt the knee; if it does, put your feet wider and move less far.
 - Setup: 8 to 10 slow switches as a warm-up. / Sit on a mat.
 - Alternatives: World's greatest stretch (Similar), Kneeling hip flexor stretch (Similar), Clamshell (Easier to learn)
+
+## Stick pass-through
+
+- Equipment: Other · Level: Beginner
+- Muscles: Shoulders (Main); Chest (Secondary)
+- Key cues: Wide grip, arms straight. / Ribs down: do not arch your lower back to get the stick over. / Slow and smooth. Widen the grip if it feels tight.
+- Common mistakes: Grip too narrow, so the shoulders are forced. / Bending the elbows. / Arching the lower back.
+- Safety: Never force the stick behind you. Stop if you feel a pinch or pain in the shoulder, and widen your grip.
+- Setup: 10 slow reps as a warm-up. / A broomstick, a light bar or a band all work.
+- Alternatives: Arm circles (Easier to learn), Band Pull Apart (Similar), Plate halo (Similar)
+
+## Scapular push-up
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Shoulders (Main); Chest (Minor); Abs (Minor)
+- Key cues: Arms stay straight the whole time. / Only the shoulder blades move: it is a small movement. / Body in a straight line, belly tight.
+- Common mistakes: Bending the elbows (it turns into a push-up). / Letting the hips sag. / Shrugging the shoulders up to the ears.
+- Safety: If your wrists hurt, do it with your hands on a bench. Stop if a shoulder hurts.
+- Setup: 10 slow reps as a warm-up. / Easier: on your knees or with your hands on a bench.
+- Alternatives: Push-up on knees (Easier to learn), Plank (Similar), Push-up (Harder)
+
+## Plate halo
+
+- Equipment: Other · Level: Beginner
+- Muscles: Shoulders (Main); Abs (Secondary); Back (traps) (Minor); Triceps (Minor)
+- Key cues: Ribs down, belly tight. / Keep the plate close to your head. / Move slowly; your head and hips stay still.
+- Common mistakes: Arching the lower back. / A plate so heavy that the circle gets small and jerky. / Moving the head out of the way instead of the plate.
+- Safety: Start light (about 5 kg). Stop if your shoulders or neck hurt.
+- Setup: 6 circles in each direction as a warm-up. / A kettlebell held upside down by the handle works too.
+- Alternatives: Kettlebell Halo (Similar), Stick pass-through (Similar), Arm circles (Easier to learn)
 
 ## Leg swings
 

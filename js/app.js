@@ -103,7 +103,7 @@ const standalone = navigator.standalone === true || matchMedia('(display-mode: s
 async function setupStorage() {
   try { await db.open(); } catch (e) { console.warn('IndexedDB unavailable', e); return; }
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
-  pd.fillOmidWarmup();   // one-time, see js/plans-data.js
+  pd.fillOmidWarmup().then(pd.updateOmidPlanV2);   // one-time steps, see js/plans-data.js
   if (isIOS && !standalone && !(await db.getSetting('hideSafariBanner', false))) {
     banner.innerHTML = '<span>To keep your data safe on iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open GymPal from there.</span><button id="banner-ok">Got it</button>';
     banner.hidden = false;

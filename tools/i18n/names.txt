@@ -264,7 +264,7 @@ Elliptical | الپتیکال | Ellittica
 Exercise Ball Crunch | کرانچ روی توپ پیلاتس | Crunch sulla fitball
 Exercise Ball Pull-In | جمع کردن زانو روی توپ پیلاتس | Pull-in sulla fitball
 Extended Range One-Arm Kettlebell Floor Press | پرس روی زمین تک‌دست با کتل‌بل (دامنهٔ بیشتر) | Floor press a un braccio con kettlebell
-External Rotation | چرخش خارجی شانه با دمبل | Extrarotazione della spalla con manubrio
+Side-lying dumbbell external rotation | چرخش خارجی شانه با دمبل، خوابیده به پهلو | Extrarotazione della spalla con manubrio, sul fianco
 External Rotation with Band | چرخش خارجی شانه با کش | Extrarotazione della spalla con elastico
 External Rotation with Cable | چرخش خارجی شانه با سیم‌کش | Extrarotazione della spalla al cavo
 Face pull | فیس پول | Face pull
@@ -904,3 +904,6 @@ Kettlebell swing | سوئینگ کتل‌بل | Swing con kettlebell
 Leg swings | تاب دادن پا | Slanci delle gambe
 Half-kneeling ankle rock | حرکت مچ پا در حالت نیم‌زانو | Mobilità caviglia in semi-ginocchio
 90/90 hip switch | چرخش لگن ۹۰/۹۰ | Rotazioni d'anca 90/90
+Stick pass-through | عبور چوب از بالای سر | Pass-through con bastone
+Scapular push-up | شنای کتف | Push-up scapolare
+Plate halo | هاله با صفحهٔ وزنه | Halo con disco
