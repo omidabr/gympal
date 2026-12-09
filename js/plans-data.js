@@ -23,6 +23,14 @@ export async function remove(id) {
   await db.remove('plans', id);
   if ((await db.getSetting('myPlan', undefined)) === id) await db.remove('settings', 'myPlan');
 }
+// the warm-up of a plan day as the plan has it now (for a repeated workout, or one started before the day had a warm-up)
+export async function dayWarmup(planId, dayName, tr = p => p) {
+  if (!planId) return null;
+  const { all } = await loadAll();
+  const p = all.find(x => x.id === planId); if (!p) return null;
+  const day = tr(p).days.find(d => (d.nameEn || d.name) === dayName);
+  return day && day.warmup && day.warmup.length ? day.warmup : null;
+}
 // rough sets per muscle per week: Main = 1 set, Secondary = half a set, Minor not counted (DESIGN.md)
 export function weekly(plan, d) {
   const m = new Map();

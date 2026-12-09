@@ -76,7 +76,7 @@ export async function render(view) {
     const { plan, idx, day } = info, multi = plan.days.length > 1;
     const label = (info.doneToday ? 'NEXT' : 'TODAY') + (multi ? ' · DAY ' + (idx + 1) : '');
     if (day.items.length) {
-      hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: `${day.items.length} exercise${day.items.length === 1 ? '' : 's'} · ~${info.mins} min`,
+      hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: `${(day.warmup || []).length ? 'Warm-up + ' : ''}${day.items.length} exercise${day.items.length === 1 ? '' : 's'} · ~${info.mins} min`,
         link: day.items.length > 3 ? '<button class="h-link" type="button" id="h-short">Short version</button>' : '', pill: pill('Start', I.play, { id: 'h-go' }), go: 'start' };
     } else {
       hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: 'No exercises yet', link: '', pill: pill('Add', I.plus, { href: '#/plan/' + encodeURIComponent(plan.id) }), go: '#/plan/' + encodeURIComponent(plan.id) };
