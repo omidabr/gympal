@@ -6,6 +6,7 @@ import * as db from '../db.js';
 import * as pd from '../plans-data.js';
 import * as calendar from '../ui/calendar.js';
 import * as langSw from '../ui/lang.js';
+import * as wu from '../ui/warmup.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -43,7 +44,7 @@ function detail(view, p, orig, { d, active, chosen, dayIdx }) {
   const L = p.tr ? data.langAttr() : '';
   const dayHTML = (day, di) => `<details class="sec day">
       <summary><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}</span></summary>
-      <div><ol class="plan-items">${day.items.map(it => {
+      <div>${wu.planHTML(day.warmup, d, L)}<ol class="plan-items">${day.items.map(it => {
         const x = d.byId.get(it.id); if (!x) return '';
         return `<li><a href="#/ex/${encodeURIComponent(it.id)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ` · <span${L}>${esc(it.note)}</span>` : ''}</small></a></li>`;
       }).join('')}</ol>

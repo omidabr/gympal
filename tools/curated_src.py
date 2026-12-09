@@ -771,7 +771,19 @@ PLANS = [
        dict(name='Day 2 · Wednesday · Lower', items=[
          ('Stiff-Legged_Dumbbell_Deadlift',3,'6-10',90,'Romanian deadlift'),('Leg_Press',3,'6-10',90),('Seated_Leg_Curl',3,'10-15',60),
          ('Barbell_Hip_Thrust',2,'8-12',75),('Leg_Extensions',2,'10-15',60,'light'),('Standing_Calf_Raises',4,'10-15',60),
-         ('Thigh_Abductor',3,'12-15',45,'machine or side-lying'),('Thigh_Adductor',3,'12-15',45)]),
+         ('Thigh_Abductor',3,'12-15',45,'machine or side-lying'),('Thigh_Adductor',3,'12-15',45)],
+         # Omid's leg-day warm-up (Dec 9, 2026), about 15 min, then plank and side planks before the first lift
+         warmup=[
+         ('Bicycling_Stationary', '8 min · easy to moderate', 'You should be able to talk. The last 1–2 min can be a bit faster.', 'Bike'),
+         ('Half_Kneeling_Ankle_Rock', '10 per side', 'Kneel on one knee, front foot flat. Rock the front knee forward past the toes without the heel lifting, then back. Optional: rest a light dumbbell on the knee.'),
+         ('Hip_90_90_Switch', '8–10 reps', 'Sit with both knees bent at 90°, turn both knees to the other side. Slow, sit tall.'),
+         ('Worlds_Greatest_Stretch', '5 per side', 'Lunge forward, hand inside the front foot, turn the chest and reach up. Hold the lunge about 2 s each rep.'),
+         ('Butt_Lift_Bridge', '10 reps', '2 s squeeze at the top.'),
+         ('Goblet_Squat', '8 reps · light dumbbell, about 8–12 kg', '3 s down, 2 s pause at the bottom, normal speed up. Knees follow the toes; only as deep as is pain-free.'),
+         ('Leg_Extensions', '2 × 30 s · optional', 'For days the knee feels cranky. Light-to-moderate weight, knee bent about halfway, just hold.', 'Leg extension hold'),
+         ('Plank', '2 min', ''),
+         ('Side_Bridge', '45 s each side', ''),
+         ]),
        dict(name='Day 3 · Friday · Upper focus', items=[
          ('Dumbbell_Rear_Lunge',3,'6-10',90,'per leg'),('Incline_Dumbbell_Press',3,'8-12',75),('Chin-Up',3,'6-10',90,'assisted'),
          ('Lying_Dumbbell_Tricep_Extension',3,'10-15',60,'skull crusher'),('Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench',2,'12-15',60,'chest-supported rear delt fly'),

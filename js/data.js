@@ -33,7 +33,8 @@ export function trPlan(p) {
   const notes = TR.planNotes || {};
   return { ...p, name: local(t.name || p.name), note: local(t.note || p.note || ''), tr: 1,
     days: p.days.map((d, i) => ({ ...d, nameEn: d.name, name: local((t.days || [])[i] || d.name), title: (t.titles || [])[i] ? local(t.titles[i]) : '',
-      items: d.items.map(it => (it.note && notes[it.note] ? { ...it, note: local(notes[it.note]) } : it)) })) };
+      items: d.items.map(it => (it.note && notes[it.note] ? { ...it, note: local(notes[it.note]) } : it)),
+      ...(d.warmup ? { warmup: d.warmup.map(w => { const o = { ...w }; for (const k of ['name', 'amount', 'cue']) if (o[k] && notes[o[k]]) o[k] = local(notes[o[k]]); return o; }) } : {}) })) };
 }
 // the day name of a workout started from an example plan, in the chosen language ('' if there is none)
 export const planDayName = n => (TR && TR.planDays && TR.planDays[n] ? local(TR.planDays[n]) : '');

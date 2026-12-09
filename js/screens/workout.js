@@ -10,6 +10,7 @@ import { MAX_MS } from '../duration.js';
 import * as pain from '../ui/pain.js';
 import * as cardio from '../ui/cardio.js';
 import * as cal from '../calories.js';
+import * as wu from '../ui/warmup.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -60,6 +61,7 @@ export async function startFromPlan(plan, day) {
     return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null };
   });
   const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
+  if (day.warmup && day.warmup.length) w.warmup = wu.forWorkout(day.warmup);   // the optional checklist, never logged as sets
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -73,6 +75,7 @@ export async function startFromWorkout(src) {
     return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}) };
   });
   const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
+  if (src.warmup && src.warmup.length) w.warmup = wu.forWorkout(src.warmup);
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -118,6 +121,7 @@ export async function render(view, nav) {
   if (!w) { location.hash = '#/today'; return; }
   const d = await data.load();
   let openIdx = w.items.findIndex(it => !itemDone(it));
+  let wuOpen = false;   // the warm-up box starts closed (it is optional)
   let plateCfg = await plates.load();
   if (await gear.resolveAll(w.items, d.byId)) await db.put('workouts', w);
   const lastCache = new Map();
@@ -160,7 +164,8 @@ export async function render(view, nav) {
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && it.equip === 'barbell' ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(gear.totalLine(it, s.kg, plateCfg))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
-  function boxesHTML() {
+  function boxesHTML() { return wu.boxHTML(w, d, wuOpen) + exBoxesHTML(); }
+  function exBoxesHTML() {
     if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. The timer is optional: start it when you want.</div>';
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
@@ -278,8 +283,11 @@ export async function render(view, nav) {
 
   $('#boxes').addEventListener('click', async e => {
     const t = e.target;
+    if (t.closest('[data-wuopen]')) { wuOpen = !wuOpen; if (wuOpen) openIdx = -1; return paint(); }   // one box open at a time
+    const wt = t.closest('[data-wu]');
+    if (wt) { const x = w.warmup[+wt.dataset.wu]; x.done = !x.done; await save(); return paint(); }   // a tick only: no set, no rest timer
     const op = t.closest('[data-open]');
-    if (op) { const i = +op.dataset.open; openIdx = openIdx === i ? -1 : i; return paint(); }
+    if (op) { const i = +op.dataset.open; openIdx = openIdx === i ? -1 : i; if (openIdx >= 0) wuOpen = false; return paint(); }
     if (t.closest('[data-pl]') || t.closest('[data-gear]')) { const it = itemOf(t); return gear.openSheet(it, d.byId.get(it.exerciseId), async () => { plateCfg = await plates.load(); await save(); paint(); }); }
     if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
     if (swiped) { swiped = false; return; }
@@ -324,7 +332,7 @@ export async function render(view, nav) {
     const sets = last ? last.sets.map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false })) : [blank(), blank(), blank()];
     w.items.push({ exerciseId: x.id, sets });
     await gear.resolveAll(w.items, d.byId);
-    openIdx = w.items.length - 1;
+    openIdx = w.items.length - 1; wuOpen = false;
     await save(); paint();
     setTimeout(() => $('#boxes .box.open')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   }));
@@ -375,12 +383,13 @@ function sessionStorageFlash(t) { flash = t; }
 export function takeFlash() { const f = flash; flash = ''; return f; }
 
 /* ---------- exercise picker ---------- */
-export function openPicker(d, onPick) {
+export function openPicker(d, onPick, opts = {}) {
   const wrap = document.createElement('div');
   wrap.innerHTML = `<div class="scrim" style="z-index:40"></div>
-    <section class="sheet picker" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Add exercise">
-      <div class="sheet-head"><h2>Add exercise</h2><button class="btn ghost" id="pk-close">Close</button></div>
+    <section class="sheet picker" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="${esc(opts.title || 'Add exercise')}">
+      <div class="sheet-head"><h2>${esc(opts.title || 'Add exercise')}</h2><button class="btn ghost" id="pk-close">Close</button></div>
       <input class="search" id="pk-q" type="search" placeholder="Search, e.g. chest, squat, butt" autocomplete="off">
+      ${opts.own ? '<button class="btn ghost full" id="pk-own" type="button">Not in the list? Type your own</button>' : ''}
       <ul class="exlist pk-list" id="pk-list"></ul></section>`;
   document.body.appendChild(wrap);
   const close = () => wrap.remove();
@@ -391,6 +400,7 @@ export function openPicker(d, onPick) {
   };
   q.addEventListener('input', paint); paint();
   wrap.querySelector('.scrim').onclick = close; wrap.querySelector('#pk-close').onclick = close;
+  if (opts.own) wrap.querySelector('#pk-own').onclick = () => { close(); opts.own(); };
   list.addEventListener('click', e => { const b = e.target.closest('.pick'); if (!b) return; close(); onPick(d.byId.get(b.dataset.id)); });
   setTimeout(() => q.focus(), 50);
 }

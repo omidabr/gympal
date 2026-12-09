@@ -1,0 +1,36 @@
+// Warm-up checklist for a plan day (DESIGN.md "Workout page"): optional, collapsed, ticking blocks nothing,
+// and nothing here is logged as a set. A plan day may have `warmup: [{ ex?, name?, amount?, cue? }]`
+// (ex = exercise id for the Guide link, name = own name instead of the exercise name).
+// A workout started from that day gets a copy as `w.warmup`, each with `done: true|false`.
+import * as data from '../data.js';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export const nameOf = (w, d) => w.name || (w.ex && d.byId.get(w.ex)?.name) || 'Warm-up item';
+export const doneOf = list => (list || []).filter(w => w.done).length;
+// a fresh copy for a new workout (nothing ticked)
+export const forWorkout = list => (list || []).map(w => ({ ...(w.ex ? { ex: w.ex } : {}), ...(w.name ? { name: w.name } : {}), ...(w.amount ? { amount: w.amount } : {}), ...(w.cue ? { cue: w.cue } : {}), done: false }));
+
+// read-only list for the Plans tab (inside a day)
+export function planHTML(list, d, L = '') {
+  if (!list || !list.length) return '';
+  return `<details class="wu-plan"><summary>Warm-up <span class="muted small">· ${list.length} item${list.length === 1 ? '' : 's'} · optional</span></summary>
+    <ol class="plan-items">${list.map(w => {
+      const inner = `<b${w.name ? L : (w.ex ? data.langAttr() : '')}>${esc(nameOf(w, d))}</b>${w.amount ? `<small${L}>${esc(w.amount)}</small>` : ''}${w.cue ? `<small${L}>${esc(w.cue)}</small>` : ''}`;
+      return `<li>${w.ex && d.byId.get(w.ex) ? `<a href="#/ex/${encodeURIComponent(w.ex)}">${inner}</a>` : `<span class="wu-nolink">${inner}</span>`}</li>`;
+    }).join('')}</ol></details>`;
+}
+
+// the box at the top of the workout page
+export function boxHTML(w, d, open) {
+  const list = w.warmup || [];
+  if (!list.length) return '';
+  const n = doneOf(list), all = n === list.length;
+  const status = all ? '<span class="chk" aria-label="Done">✓</span>' : `<span class="muted small">${n ? n + ' of ' + list.length : 'optional'}</span>`;
+  const rows = open ? `<div class="box-body"><p class="muted small">Optional. Tick what you did; nothing is logged and nothing is blocked.</p><ul class="wu-list">${list.map((x, i) => {
+    const has = x.ex && d.byId.get(x.ex);
+    return `<li class="wu-row${x.done ? ' done' : ''}"><button class="tickbtn${x.done ? ' on' : ''}" type="button" data-wu="${i}" aria-pressed="${!!x.done}" aria-label="${x.done ? 'Undo: ' : 'Done: '}${esc(nameOf(x, d))}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
+      <div class="wu-t"><b${!x.name && x.ex ? data.langAttr() : ''}>${esc(nameOf(x, d))}</b>${x.amount ? `<span class="wu-amt">${esc(x.amount)}</span>` : ''}${x.cue ? `<small>${esc(x.cue)}</small>` : ''}${has ? `<a class="small" href="#/ex/${encodeURIComponent(x.ex)}">Guide ›</a>` : ''}</div></li>`;
+  }).join('')}</ul></div>` : '';
+  return `<section class="box wu${open ? ' open' : ''}${all ? ' isdone' : ''}"><button class="box-head" type="button" data-wuopen aria-expanded="${open}"><span class="num" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/></svg></span><span class="nm">Warm-up</span>${status}</button>${rows}</section>`;
+}

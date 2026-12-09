@@ -676,6 +676,25 @@ ex('Worlds_Greatest_Stretch', n="World's greatest stretch", log='reps', level='b
    setup=['3 to 5 reps per side as a warm-up.'],
    alt=[('Kneeling_Hip_Flexor','easier'), ('Cat_Stretch','similar'), ('Leg_Swings','similar')],
    syn=['worlds greatest stretch', 'wgs', 'warm up', 'mobility', 'hip stretch'])
+# Added Dec 9, 2026 for Omid's leg-day warm-up (no drawing exists for these two yet)
+extra('Half_Kneeling_Ankle_Rock', 'Half-kneeling ankle rock', 'body only', 'beginner', 'stretching', None,
+   ['Kneel on one knee with the other foot flat on the floor in front of you, like a lunge. Put a pad under the knee on the floor.', 'Keep the front heel down and slowly rock the front knee forward, past your toes, as far as is comfortable.', 'Rock back to the start. Do all reps, then switch sides.'],
+   log='reps', mu='Calves:M',
+   cues=['The front heel stays flat on the floor.', 'The knee moves forward over the middle of your foot.', 'Slow and smooth: rock forward, pause a moment, rock back.'],
+   mist=['Letting the front heel lift.', 'Letting the knee fall inward.', 'Bouncing at the end.'],
+   safe=['You should feel a stretch in the calf or the ankle. Stop if you feel a pinch at the front of the ankle or pain in the knee.'],
+   setup=['10 slow rocks per side as a warm-up.', 'For a bit more stretch, rest a light dumbbell on the front knee.'],
+   alt=[('Calf_Stretch_Hands_Against_Wall','similar'), ('Ankle_Circles','easier')],
+   syn=['ankle rocks', 'ankle rock', 'ankle mobility', 'knee to wall', 'ankle stretch', 'warm up', 'mobility'])
+extra('Hip_90_90_Switch', '90/90 hip switch', 'body only', 'beginner', 'stretching', None,
+   ['Sit on the floor with both knees bent at about 90°: one leg in front of you, the other out to the side behind you.', 'Sit tall. Put your hands on the floor behind you if you need support.', 'Keep your feet on the floor and slowly turn both knees over to the other side, so the legs swap places. That is one rep.'],
+   log='reps', mu='Hips:M; Glutes:S; Inner thigh:m',
+   cues=['Sit tall; hands behind you are fine.', 'Move slowly from side to side.', 'Feet stay on the floor, a bit wider than your hips.'],
+   mist=['Rushing or letting the knees drop down hard.', 'Slumping the back.', 'Forcing the knees to the floor.'],
+   safe=['Stay in a range that feels comfortable. It should never hurt the knee; if it does, put your feet wider and move less far.'],
+   setup=['8 to 10 slow switches as a warm-up.', 'Sit on a mat.'],
+   alt=[('Worlds_Greatest_Stretch','similar'), ('Kneeling_Hip_Flexor','similar'), ('Clamshell','easier')],
+   syn=['90 90', '90/90', 'hip switch', 'hip switches', 'windshield wipers', 'hip mobility', 'warm up', 'mobility'])
 ex('Kneeling_Hip_Flexor', n='Kneeling hip flexor stretch', log='time',
    mu='Hip flexors:M; Quads (rectus femoris):S',
    steps=['Kneel on one knee with the other foot flat in front of you, like a lunge.', 'Tuck your tailbone under and squeeze the glute of the back leg.', 'Shift your hips gently forward until you feel a stretch at the front of the back hip. Hold, then switch sides.'],

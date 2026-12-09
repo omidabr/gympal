@@ -5,6 +5,7 @@ import * as pd from '../plans-data.js';
 import * as workout from './workout.js';
 import * as share from '../share.js';
 import * as undo from '../ui/undo.js';
+import * as wu from '../ui/warmup.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function undoPlan(id, fn) {
@@ -26,11 +27,13 @@ export async function render(view, id) {
       ${plan.days.map((day, di) => `<section class="card pe-day" data-d="${di}">
         <div class="pe-dayhead"><input class="search" data-dname="${di}" value="${esc(day.name)}" aria-label="Day name" maxlength="60">
           <button class="ic" data-dup="${di}" aria-label="Move day up" ${di === 0 ? 'disabled' : ''}>↑</button><button class="ic" data-ddown="${di}" aria-label="Move day down" ${di === plan.days.length - 1 ? 'disabled' : ''}>↓</button></div>
+        ${(day.warmup || []).length ? `<p class="label pe-wulabel">Warm-up · optional</p><ol class="pe-items list pe-wu">${day.warmup.map((w, wi) => `<li><button class="pe-row" data-wedit="${di}:${wi}"><b>${esc(wu.nameOf(w, d))}</b><small>${esc(w.amount || '')}${w.amount && w.cue ? ' · ' : ''}${esc(w.cue || '')}</small></button></li>`).join('')}</ol><p class="label pe-wulabel">Exercises</p>` : ''}
         <ol class="pe-items list">${day.items.map((it, ii) => {
           const x = d.byId.get(it.id);
           return `<li><button class="pe-row" data-edit="${di}:${ii}"><b>${esc(x ? x.name : it.id)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></button></li>`;
         }).join('') || '<li class="muted small pe-empty">No exercises yet.</li>'}</ol>
         <button class="btn ghost full" data-add="${di}">Add exercise</button>
+        <button class="btn ghost full" data-wadd="${di}">Add warm-up item</button>
         ${plan.days.length > 1 ? `<button class="btn-text" data-ddel="${di}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this day</button>` : ''}</section>`).join('')}
       <button class="btn ghost full" id="pe-addday">Add day</button>
       <button class="btn ghost full" id="pe-share">Share this plan</button><p class="muted small" id="pe-share-msg" role="status"></p>
@@ -53,6 +56,12 @@ export async function render(view, id) {
     all$('[data-add]').forEach(b => b.onclick = () => workout.openPicker(d, x => {
       plan.days[+b.dataset.add].items.push({ id: x.id, sets: 3, reps: '8-12', rest: 90 }); save(); draw();
     }));
+    all$('[data-wadd]').forEach(b => b.onclick = () => {
+      const day = plan.days[+b.dataset.wadd];
+      const add = w => { (day.warmup = day.warmup || []).push(w); save(); draw(); editWarm(+b.dataset.wadd, day.warmup.length - 1); };
+      workout.openPicker(d, x => add({ ex: x.id }), { title: 'Add warm-up item', own: () => add({ name: 'Warm-up item' }) });
+    });
+    all$('[data-wedit]').forEach(b => b.onclick = () => { const [di, wi] = b.dataset.wedit.split(':').map(Number); editWarm(di, wi); });
     all$('[data-edit]').forEach(b => b.onclick = () => { const [di, ii] = b.dataset.edit.split(':').map(Number); editItem(di, ii); });
     $('#pe-addday').onclick = () => { plan.days.push({ name: 'Day ' + (plan.days.length + 1), items: [] }); save(); draw(); };
     $('#pe-share').onclick = async () => {
@@ -95,6 +104,36 @@ export async function render(view, id) {
       q('#ie-up').onclick = () => { move(day.items, ii, -1); save(); wrap.remove(); draw(); };
       q('#ie-down').onclick = () => { move(day.items, ii, 1); save(); wrap.remove(); draw(); };
       q('#ie-rm').onclick = () => { const [gone] = day.items.splice(ii, 1); save(); wrap.remove(); draw(); undo.show('Exercise removed', () => undoPlan(plan.id, p => p.days[di] && p.days[di].items.splice(ii, 0, gone))); };
+    };
+    document.body.appendChild(wrap); paint();
+  }
+  // one warm-up item: own name, amount, short cue, the exercise its Guide link opens
+  function editWarm(di, wi) {
+    const day = plan.days[di], w = day.warmup[wi], wrap = document.createElement('div');
+    let first = true;
+    const paint = () => {
+      const x = w.ex && d.byId.get(w.ex);
+      wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Edit warm-up item">
+        <div class="sheet-head"><h2>Warm-up item</h2><button class="btn ghost" id="we-done">Close</button></div>
+        <p class="muted small">Warm-up items are an optional checklist on the workout page. They are ticked, not logged as sets.</p>
+        <label class="ie-l">Name <input class="search" id="we-name" value="${esc(w.name || '')}" maxlength="60" placeholder="${esc(x ? x.name : 'for example: Easy bike')}" aria-label="Name"></label>
+        <label class="ie-l">How much <input class="search" id="we-amt" value="${esc(w.amount || '')}" maxlength="60" placeholder="for example: 8 min, 10 per side" aria-label="How much"></label>
+        <label class="ie-l">Short tip <input class="search" id="we-cue" value="${esc(w.cue || '')}" maxlength="240" placeholder="for example: easy pace, you can talk" aria-label="Short tip"></label>
+        <p class="ie-l">Guide opens: <b>${x ? esc(x.name) : 'nothing'}</b></p>
+        <div class="ie-acts"><button class="btn ghost" id="we-ex" type="button">${x ? 'Change exercise' : 'Pick exercise'}</button>${x ? '<button class="btn ghost" id="we-unex" type="button">No guide</button>' : ''}</div>
+        <div class="ie-acts"><button class="btn ghost" id="we-up" ${wi === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="we-down" ${wi === day.warmup.length - 1 ? 'disabled' : ''}>Move down</button></div><button class="btn-text" id="we-rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete warm-up item</button></section>`;
+      const q = s => wrap.querySelector(s);
+      if (!first) q('.sheet').style.animation = 'none';
+      first = false;
+      const field = (sel, k) => { q(sel).oninput = e => { const v = e.target.value.trim(); if (v) w[k] = v; else delete w[k]; save(); }; };
+      field('#we-name', 'name'); field('#we-amt', 'amount'); field('#we-cue', 'cue');
+      const close = () => { if (!w.name && !w.ex) w.name = 'Warm-up item'; save(); wrap.remove(); draw(); };
+      q('.scrim').onclick = close; q('#we-done').onclick = close;
+      q('#we-ex').onclick = () => workout.openPicker(d, y => { w.ex = y.id; save(); paint(); }, { title: 'Exercise for the Guide' });
+      if (q('#we-unex')) q('#we-unex').onclick = () => { if (!w.name) w.name = x.name; delete w.ex; save(); paint(); };
+      q('#we-up').onclick = () => { move(day.warmup, wi, -1); save(); wrap.remove(); draw(); };
+      q('#we-down').onclick = () => { move(day.warmup, wi, 1); save(); wrap.remove(); draw(); };
+      q('#we-rm').onclick = () => { const [gone] = day.warmup.splice(wi, 1); save(); wrap.remove(); draw(); undo.show('Warm-up item removed', () => undoPlan(plan.id, p => { if (p.days[di]) (p.days[di].warmup = p.days[di].warmup || []).splice(wi, 0, gone); })); };
     };
     document.body.appendChild(wrap); paint();
   }

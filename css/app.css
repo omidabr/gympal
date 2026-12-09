@@ -563,3 +563,25 @@ p.en-name{margin:2px 0 var(--space-1);font-size:var(--fs-label)}
 .cd-min{max-width:240px;margin-top:var(--space-2)}
 .cd-min .stbtn{background:var(--surface-tap)}
 #cardio,#fin-cardio,#h-cardio{margin:var(--space-2) 0}
+/* warm-up checklist (optional; ticked, never logged) */
+.wu-list{list-style:none;margin:var(--space-2) 0 0;padding:0}
+.wu-row{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-2) 0;border-top:1px solid var(--line)}
+.wu-row .tickbtn{height:var(--target-gym);align-self:flex-start;background:var(--surface-tap)}
+.wu-row .tickbtn.on{background:var(--success)}
+.wu-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wu-t b{font:600 var(--fs-body)/var(--lh-body) var(--font-body)}
+.wu-t .wu-amt{font:500 var(--fs-label)/var(--lh-caption) var(--font-body)}
+.wu-t small{color:var(--muted);font:400 var(--fs-caption)/var(--lh-caption) var(--font-body)}
+.wu-t a{align-self:flex-start;display:inline-flex;align-items:center;min-height:var(--target-min)}
+.wu-row.done .wu-t b{color:var(--muted)}
+.box.wu .num{color:var(--ink)}
+.wu-plan{margin:0 0 var(--space-3)}
+.wu-plan summary{display:flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);cursor:pointer;list-style:none;font-weight:600}
+.wu-plan summary::-webkit-details-marker{display:none}
+.wu-plan summary::after{content:"›";margin-left:auto;color:var(--muted);font-size:var(--fs-title-md);line-height:1}
+.wu-plan[open] summary::after{transform:rotate(90deg)}
+.wu-plan .plan-items{margin-bottom:0}
+.wu-plan .plan-items small+small{margin-top:2px}
+.wu-nolink{display:flex;flex-direction:column;min-height:var(--target-gym);justify-content:center;padding-left:var(--space-6);position:relative}
+.wu-nolink::before{content:counter(pi);position:absolute;left:0;color:var(--muted)}
+.pe-wulabel{margin:var(--space-3) var(--space-4) 0}

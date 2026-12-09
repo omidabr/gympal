@@ -1707,6 +1707,26 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Start light and keep every rep crisp.
 - Alternatives: Cable pull-through (Easier to learn), Romanian deadlift (barbell) (Similar), Hip thrust (Similar)
 
+## Half-kneeling ankle rock
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Calves (Main)
+- Key cues: The front heel stays flat on the floor. / The knee moves forward over the middle of your foot. / Slow and smooth: rock forward, pause a moment, rock back.
+- Common mistakes: Letting the front heel lift. / Letting the knee fall inward. / Bouncing at the end.
+- Safety: You should feel a stretch in the calf or the ankle. Stop if you feel a pinch at the front of the ankle or pain in the knee.
+- Setup: 10 slow rocks per side as a warm-up. / For a bit more stretch, rest a light dumbbell on the front knee.
+- Alternatives: Calf stretch (wall) (Similar), Ankle Circles (Easier to learn)
+
+## 90/90 hip switch
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hips (Main); Glutes (Secondary); Inner thigh (Minor)
+- Key cues: Sit tall; hands behind you are fine. / Move slowly from side to side. / Feet stay on the floor, a bit wider than your hips.
+- Common mistakes: Rushing or letting the knees drop down hard. / Slumping the back. / Forcing the knees to the floor.
+- Safety: Stay in a range that feels comfortable. It should never hurt the knee; if it does, put your feet wider and move less far.
+- Setup: 8 to 10 slow switches as a warm-up. / Sit on a mat.
+- Alternatives: World's greatest stretch (Similar), Kneeling hip flexor stretch (Similar), Clamshell (Easier to learn)
+
 ## Leg swings
 
 - Equipment: Bodyweight · Level: Beginner
