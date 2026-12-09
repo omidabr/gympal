@@ -203,6 +203,7 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Running_Treadmill | running frame 3 | Bryl Lim |
 | Russian_Twist | russian-twist frame 1 | Bryl Lim |
 | Russian_Twist | russian-twist frame 3 | Bryl Lim |
+| Scapular_Push_Up | scapular-push-up frame 1 | Bryl Lim |
 | Seated_Cable_Rows | seated-row frame 3 | Bryl Lim |
 | Seated_Cable_Rows | seated-row frame 1 | Bryl Lim (based on Everkinetic) |
 | Seated_Calf_Raise | seated-calf-raise frame 1 | Bryl Lim (based on Everkinetic) |

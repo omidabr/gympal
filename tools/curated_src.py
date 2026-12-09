@@ -761,13 +761,33 @@ extra('Hollow_Hold', 'Hollow hold', 'body only', 'intermediate', 'strength', Non
 
 # ---------------- BEGINNER EXAMPLE PLANS (data only, shown in step 5) ----------------
 # items: (exercise id, sets, reps, rest seconds, note)   note and rest are optional
+# the 4 plank holds that close Omid's warm-ups (Day 1 and Day 2), right before the first lift
+CORE_WARMUP = [
+ ('Side_Bridge', '50 s', '', 'Side plank – left'),
+ ('Plank', '50 s', ''),
+ ('Side_Bridge', '50 s', '', 'Side plank – right'),
+ ('Plank', '60–90 s (cap)', 'Stop with a little left in the tank, not to failure.', 'Plank – final hold'),
+]
 PLANS = [
  dict(id='omid-3day', name="Omid's 3-day plan", note='Monday upper, Wednesday lower, Friday upper-focused. Copied from the old gym-plan app (sets, reps and rest only; no weights).',
       days=[
        dict(name='Day 1 · Monday · Upper', items=[
          ('Barbell_Bench_Press_-_Medium_Grip',3,'6-10',90),('Wide-Grip_Lat_Pulldown',3,'8-12',75),('Seated_Dumbbell_Press',3,'8-12',75),
          ('One-Arm_Dumbbell_Row',3,'8-12',75,'per arm'),('Butterfly',2,'10-15',60,'dumbbell fly or pec machine'),('Side_Lateral_Raise',3,'10-15',60),
-         ('Standing_Dumbbell_Triceps_Extension',3,'10-15',60,'overhead'),('Hammer_Curls',3,'10-15',60)]),
+         ('Standing_Dumbbell_Triceps_Extension',3,'10-15',60,'overhead'),('Hammer_Curls',3,'10-15',60),
+         ('Knee_Hip_Raise_On_Parallel_Bars',2,'10-15',45,'core finisher · cable crunch if busy')],
+         # Omid's upper-day warm-up (Dec 9, 2026); GymPal makes no automatic warm-up sets yet, so the bench ramp-up is listed here
+         warmup=[
+         ('Elliptical_Trainer', '8 min · easy to moderate', 'Push and pull the handles actively so the upper body warms up too.', 'Elliptical with arms'),
+         ('Stick_Pass_Through', '10 reps · wooden stick', "Wide grip, arms straight. Raise the stick slowly overhead and down behind you, then back to the front. Widen the grip if it's tight."),
+         ('Scapular_Push_Up', '10 reps', 'Push-up position, arms straight. Let the shoulder blades sink together, then push the floor away to spread them.'),
+         ('External_Rotation', '10 per side · 2–3 kg', 'Elbow pinned to the ribs, bent 90°, towel under the elbow. Rotate the dumbbell up slowly. Pinching at the front of the shoulder → use the rear delt fly instead.', 'Side-lying dumbbell external rotation'),
+         ('Plate_Halo', '6 each direction · 5 kg plate', 'Circle the plate slowly around the head, ribs down, core tight.', 'Plate halo'),
+         ('Cat_Stretch', '8 slow reps', 'Breathe in: let the belly drop and look up. Breathe out: round the back and tuck the chin. Smooth, comfortable range.'),
+         ('Bird_Dog', '6 per side · 2 s hold', "Reach the opposite arm and leg long. Hips stay square, back doesn't arch."),
+         ] + CORE_WARMUP + [
+         ('Barbell_Bench_Press_-_Medium_Grip', 'Bar ×10 · ~50% ×5 · ~75% ×3', 'Warm-up only, not logged.', 'Bench ramp-up sets'),
+         ]),
        dict(name='Day 2 · Wednesday · Lower', items=[
          ('Stiff-Legged_Dumbbell_Deadlift',3,'6-10',90,'Romanian deadlift'),('Leg_Press',3,'6-10',90),('Seated_Leg_Curl',3,'10-15',60),
          ('Barbell_Hip_Thrust',2,'8-12',75),('Leg_Extensions',2,'10-15',60,'light'),('Standing_Calf_Raises',4,'10-15',60),
@@ -781,9 +801,7 @@ PLANS = [
          ('Butt_Lift_Bridge', '10 reps', '2 s squeeze at the top.'),
          ('Goblet_Squat', '8 reps · light dumbbell, about 8–12 kg', '3 s down, 2 s pause at the bottom, normal speed up. Knees follow the toes; only as deep as is pain-free.'),
          ('Leg_Extensions', '2 × 30 s · optional', 'For days the knee feels cranky. Light-to-moderate weight, knee bent about halfway, just hold.', 'Leg extension hold'),
-         ('Plank', '2 min', ''),
-         ('Side_Bridge', '45 s each side', ''),
-         ]),
+         ] + CORE_WARMUP),
        dict(name='Day 3 · Friday · Upper focus', items=[
          ('Dumbbell_Rear_Lunge',3,'6-10',90,'per leg'),('Incline_Dumbbell_Press',3,'8-12',75),('Chin-Up',3,'6-10',90,'assisted'),
          ('Lying_Dumbbell_Tricep_Extension',3,'10-15',60,'skull crusher'),('Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench',2,'12-15',60,'chest-supported rear delt fly'),

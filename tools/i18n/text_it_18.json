@@ -1,0 +1,98 @@
+{
+ "Stick_Pass_Through": {
+  "steps": [
+   "In piedi, dritto, tieni un bastone davanti alle anche con presa larga, palmi verso il basso.",
+   "Tieni le braccia tese e porta lentamente il bastone sopra la testa e dietro di te, fin dove è comodo.",
+   "Riportalo davanti facendo lo stesso percorso. Questa è una ripetizione."
+  ],
+  "cues": [
+   "Presa larga, braccia tese.",
+   "Costole giù: non inarcare la zona lombare per far passare il bastone.",
+   "Lento e fluido. Se è rigido, allarga la presa."
+  ],
+  "mistakes": [
+   "Presa troppo stretta, che forza le spalle.",
+   "Piegare i gomiti.",
+   "Inarcare la zona lombare."
+  ],
+  "safety": [
+   "Non forzare mai il bastone dietro di te. Fermati se senti un pizzicore o dolore alla spalla e allarga la presa."
+  ],
+  "setup": [
+   "10 ripetizioni lente come riscaldamento.",
+   "Va bene un manico di scopa, un bilanciere leggero o un elastico."
+  ]
+ },
+ "Scapular_Push_Up": {
+  "steps": [
+   "Mettiti in posizione di push-up, mani sotto le spalle, braccia tese.",
+   "Tieni le braccia tese e lascia scendere un po' il petto, così le scapole si avvicinano.",
+   "Spingi via il pavimento così la parte alta della schiena si arrotonda un po' e le scapole si allargano. Questa è una ripetizione."
+  ],
+  "cues": [
+   "Le braccia restano tese per tutto il tempo.",
+   "Si muovono solo le scapole: è un movimento piccolo.",
+   "Corpo in linea retta, addome contratto."
+  ],
+  "mistakes": [
+   "Piegare i gomiti (diventa un push-up).",
+   "Lasciar cadere i fianchi.",
+   "Alzare le spalle verso le orecchie."
+  ],
+  "safety": [
+   "Se ti fanno male i polsi, appoggia le mani su una panca. Fermati se ti fa male una spalla."
+  ],
+  "setup": [
+   "10 ripetizioni lente come riscaldamento.",
+   "Più facile: sulle ginocchia o con le mani su una panca."
+  ]
+ },
+ "Plate_Halo": {
+  "steps": [
+   "In piedi, dritto, piedi alla larghezza delle anche. Tieni un disco leggero ai lati, davanti al petto.",
+   "Fai girare lentamente il disco intorno alla testa: vicino a un orecchio, dietro la testa, vicino all'altro orecchio e di nuovo davanti.",
+   "Fai tutti i giri in una direzione, poi lo stesso numero nell'altra."
+  ],
+  "cues": [
+   "Costole giù, addome contratto.",
+   "Tieni il disco vicino alla testa.",
+   "Muoviti lentamente; testa e anche restano ferme."
+  ],
+  "mistakes": [
+   "Inarcare la zona lombare.",
+   "Un disco così pesante che il cerchio diventa piccolo e a scatti.",
+   "Spostare la testa invece del disco."
+  ],
+  "safety": [
+   "Inizia leggero (circa 5 kg). Fermati se ti fanno male le spalle o il collo."
+  ],
+  "setup": [
+   "6 giri per direzione come riscaldamento.",
+   "Va bene anche un kettlebell capovolto tenuto per la maniglia."
+  ]
+ },
+ "External_Rotation": {
+  "steps": [
+   "Sdraiati su un fianco su una panca o un tappetino, testa appoggiata sul braccio di sotto. Tieni un manubrio leggero nella mano di sopra.",
+   "Metti un asciugamano arrotolato sotto il gomito di sopra, tra il gomito e le costole. Piega quel gomito a 90°, avambraccio davanti alla pancia.",
+   "Tieni il gomito sull'asciugamano e ruota lentamente l'avambraccio verso il soffitto, fin dove è comodo. Scendi lentamente. Fai tutte le ripetizioni, poi cambia lato."
+  ],
+  "cues": [
+   "Gomito incollato al fianco, piegato a 90°.",
+   "Ruota l'avambraccio in su lentamente, come aprire una porta.",
+   "Si muove solo l'avambraccio; non ruotare il corpo indietro."
+  ],
+  "mistakes": [
+   "Usare troppo peso: questi piccoli muscoli vogliono un peso leggero.",
+   "Staccare il gomito dall'asciugamano.",
+   "Ruotare il corpo indietro per salire di più."
+  ],
+  "safety": [
+   "Usa un peso leggero (2–3 kg bastano). Se senti un pizzicore davanti alla spalla, fermati e fai invece le alzate posteriori a busto flesso."
+  ],
+  "setup": [
+   "10–15 ripetizioni lente per lato.",
+   "Niente asciugamano? Va bene una maglietta piegata."
+  ]
+ }
+}

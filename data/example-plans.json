@@ -57,6 +57,79 @@
       "sets": 3,
       "reps": "10-15",
       "rest": 60
+     },
+     {
+      "id": "Knee_Hip_Raise_On_Parallel_Bars",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": 45,
+      "note": "core finisher \u00b7 cable crunch if busy"
+     }
+    ],
+    "warmup": [
+     {
+      "ex": "Elliptical_Trainer",
+      "name": "Elliptical with arms",
+      "amount": "8 min \u00b7 easy to moderate",
+      "cue": "Push and pull the handles actively so the upper body warms up too."
+     },
+     {
+      "ex": "Stick_Pass_Through",
+      "amount": "10 reps \u00b7 wooden stick",
+      "cue": "Wide grip, arms straight. Raise the stick slowly overhead and down behind you, then back to the front. Widen the grip if it's tight."
+     },
+     {
+      "ex": "Scapular_Push_Up",
+      "amount": "10 reps",
+      "cue": "Push-up position, arms straight. Let the shoulder blades sink together, then push the floor away to spread them."
+     },
+     {
+      "ex": "External_Rotation",
+      "name": "Side-lying dumbbell external rotation",
+      "amount": "10 per side \u00b7 2\u20133 kg",
+      "cue": "Elbow pinned to the ribs, bent 90\u00b0, towel under the elbow. Rotate the dumbbell up slowly. Pinching at the front of the shoulder \u2192 use the rear delt fly instead."
+     },
+     {
+      "ex": "Plate_Halo",
+      "name": "Plate halo",
+      "amount": "6 each direction \u00b7 5 kg plate",
+      "cue": "Circle the plate slowly around the head, ribs down, core tight."
+     },
+     {
+      "ex": "Cat_Stretch",
+      "amount": "8 slow reps",
+      "cue": "Breathe in: let the belly drop and look up. Breathe out: round the back and tuck the chin. Smooth, comfortable range."
+     },
+     {
+      "ex": "Bird_Dog",
+      "amount": "6 per side \u00b7 2 s hold",
+      "cue": "Reach the opposite arm and leg long. Hips stay square, back doesn't arch."
+     },
+     {
+      "ex": "Side_Bridge",
+      "name": "Side plank \u2013 left",
+      "amount": "50 s"
+     },
+     {
+      "ex": "Plank",
+      "amount": "50 s"
+     },
+     {
+      "ex": "Side_Bridge",
+      "name": "Side plank \u2013 right",
+      "amount": "50 s"
+     },
+     {
+      "ex": "Plank",
+      "name": "Plank \u2013 final hold",
+      "amount": "60\u201390 s (cap)",
+      "cue": "Stop with a little left in the tank, not to failure."
+     },
+     {
+      "ex": "Barbell_Bench_Press_-_Medium_Grip",
+      "name": "Bench ramp-up sets",
+      "amount": "Bar \u00d710 \u00b7 ~50% \u00d75 \u00b7 ~75% \u00d73",
+      "cue": "Warm-up only, not logged."
      }
     ]
    },
@@ -154,12 +227,24 @@
       "cue": "For days the knee feels cranky. Light-to-moderate weight, knee bent about halfway, just hold."
      },
      {
+      "ex": "Side_Bridge",
+      "name": "Side plank \u2013 left",
+      "amount": "50 s"
+     },
+     {
       "ex": "Plank",
-      "amount": "2 min"
+      "amount": "50 s"
      },
      {
       "ex": "Side_Bridge",
-      "amount": "45 s each side"
+      "name": "Side plank \u2013 right",
+      "amount": "50 s"
+     },
+     {
+      "ex": "Plank",
+      "name": "Plank \u2013 final hold",
+      "amount": "60\u201390 s (cap)",
+      "cue": "Stop with a little left in the tank, not to failure."
      }
     ]
    },

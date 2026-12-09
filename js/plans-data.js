@@ -40,26 +40,71 @@ export function weekly(plan, d) {
 // - only to plans named like his ("Omid…"), only to the day that still has at least 4 of Day 2's exercises,
 //   and only if that day has no warm-up yet. Exercises, other days, other plans and workouts are never changed.
 const FILL_WARMUP = 'once-omid-day2-warmup';
+async function isOmidPhone() {
+  try { for (let i = 0; i < localStorage.length; i++) if (String(localStorage.key(i)).startsWith('omid')) return true; } catch (e) {}
+  return (await db.getAll('workouts')).some(w => String(w.id).startsWith('old-'));
+}
+const isOmidPlan = p => /omid|امید/i.test(p.name || '');
+// the day of a plan that still has the most of these exercises (at least 4)
+function dayLike(p, ids) {
+  let best = null, most = 0;
+  for (const day of p.days || []) { const n = (day.items || []).filter(i => ids.has(i.id)).length; if (n > most) { best = day; most = n; } }
+  return most >= 4 ? best : null;
+}
 export async function fillOmidWarmup() {
   try {
     if (await db.getSetting(FILL_WARMUP, null)) return;
-    let omid = false;
-    try { for (let i = 0; i < localStorage.length; i++) if (String(localStorage.key(i)).startsWith('omid')) { omid = true; break; } } catch (e) {}
-    if (!omid) omid = (await db.getAll('workouts')).some(w => String(w.id).startsWith('old-'));
-    if (omid) {
+    if (await isOmidPhone()) {
       const ex = await fetch('./data/example-plans.json').then(r => r.json());
       const seed = (ex.find(p => p.id === 'omid-3day') || { days: [] }).days[1];
       if (!seed || !seed.warmup || !seed.warmup.length) return;   // an older saved copy of the file: try again next time
       const ids = new Set(seed.items.map(i => i.id));
       for (const p of await db.getAll('plans')) {
-        if (!/omid|امید/i.test(p.name || '')) continue;
-        let best = null, most = 0;
-        for (const day of p.days || []) { const n = (day.items || []).filter(i => ids.has(i.id)).length; if (n > most) { best = day; most = n; } }
-        if (!best || most < 4 || (best.warmup && best.warmup.length)) continue;
+        if (!isOmidPlan(p)) continue;
+        const best = dayLike(p, ids);
+        if (!best || (best.warmup && best.warmup.length)) continue;
         best.warmup = JSON.parse(JSON.stringify(seed.warmup));
         await db.put('plans', p);
       }
     }
     await db.setSetting(FILL_WARMUP, Date.now());
   } catch (e) { console.warn('warm-up fill skipped, will try again', e); }
+}
+
+// One-time step 2 (Dec 9, 2026): Omid's upper-day warm-up and core finisher, and the 4 plank holds that now end the Day 2 warm-up.
+// Same rules as above (only Omid's phone, only plans named like his). In that copy:
+// - Day 1: warm-up filled only if empty; the captain's chair knee raise added at the end only if the day doesn't have it yet;
+// - Day 2: warm-up filled if empty, or replaced only if it is still exactly the list the first step put there
+//   (so a warm-up Omid changed himself is left alone). Workouts are never touched.
+const FILL_V2 = 'once-omid-plan-v2';
+const OLD_DAY2_PLANKS = [{ ex: 'Plank', amount: '2 min' }, { ex: 'Side_Bridge', amount: '45 s each side' }];
+const same = (a, b) => JSON.stringify((a || []).map(x => ({ ex: x.ex || '', name: x.name || '', amount: x.amount || '', cue: x.cue || '' })))
+  === JSON.stringify((b || []).map(x => ({ ex: x.ex || '', name: x.name || '', amount: x.amount || '', cue: x.cue || '' })));
+const FINISHER = 'Knee_Hip_Raise_On_Parallel_Bars';
+export async function updateOmidPlanV2() {
+  try {
+    if (await db.getSetting(FILL_V2, null)) return;
+    if (await isOmidPhone()) {
+      const ex = await fetch('./data/example-plans.json').then(r => r.json());
+      const seed = ex.find(p => p.id === 'omid-3day');
+      const d1 = seed && seed.days[0], d2 = seed && seed.days[1];
+      const fin = d1 && d1.items.find(i => i.id === FINISHER);
+      if (!d1 || !d2 || !(d1.warmup || []).length || !(d2.warmup || []).length || !fin) return;   // an older saved copy of the file: try again next time
+      const copy = o => JSON.parse(JSON.stringify(o));
+      const ids1 = new Set(d1.items.filter(i => i.id !== FINISHER).map(i => i.id)), ids2 = new Set(d2.items.map(i => i.id));
+      const oldD2 = [...d2.warmup.filter(w => w.ex !== 'Plank' && w.ex !== 'Side_Bridge'), ...OLD_DAY2_PLANKS];
+      for (const p of await db.getAll('plans')) {
+        if (!isOmidPlan(p)) continue;
+        let changed = false;
+        const day1 = dayLike(p, ids1), day2 = dayLike(p, ids2);
+        if (day1) {
+          if (!(day1.warmup || []).length) { day1.warmup = copy(d1.warmup); changed = true; }
+          if (!day1.items.some(i => i.id === FINISHER)) { day1.items.push(copy(fin)); changed = true; }
+        }
+        if (day2 && day2 !== day1 && (!(day2.warmup || []).length || same(day2.warmup, oldD2))) { day2.warmup = copy(d2.warmup); changed = true; }
+        if (changed) await db.put('plans', p);
+      }
+    }
+    await db.setSetting(FILL_V2, Date.now());
+  } catch (e) { console.warn('plan update skipped, will try again', e); }
 }
