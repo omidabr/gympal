@@ -12,6 +12,7 @@ import * as cardio from '../ui/cardio.js';
 import * as cal from '../calories.js';
 import * as wu from '../ui/warmup.js';
 import * as pd from '../plans-data.js';
+import * as ht from '../ui/holdtimer.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -169,7 +170,7 @@ export async function render(view, nav) {
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && it.equip === 'barbell' ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(gear.totalLine(it, s.kg, plateCfg))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
-  function boxesHTML() { return wu.boxHTML(w, d, wuOpen) + exBoxesHTML(); }
+  function boxesHTML() { return wu.boxHTML(w, d, wuOpen, ht) + exBoxesHTML(); }
   function exBoxesHTML() {
     if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. The timer is optional: start it when you want.</div>';
     return w.items.map((it, idx) => {
@@ -284,11 +285,23 @@ export async function render(view, nav) {
   cardio.wire($('#cardio'), w, save, () => paint());
   paint();
 
+  // the running hold timer's time on its button (without redrawing the page)
+  function holdTick() {
+    view.querySelectorAll('.wu-timer').forEach(b => { const on = ht.runningIndex() === +b.dataset.hold; b.classList.toggle('run', on); b.querySelector('span').textContent = on ? ht.leftText() : b.dataset.t; });
+  }
   const itemOf = el => w.items[+el.closest('.box').dataset.idx];
 
   $('#boxes').addEventListener('click', async e => {
     const t = e.target;
     if (t.closest('[data-wuopen]')) { wuOpen = !wuOpen; if (wuOpen) openIdx = -1; return paint(); }   // one box open at a time
+    const hb = t.closest('[data-hold]');
+    if (hb) {   // timer for a hold; in a plank block the timer steps through the block's holds
+      const i = +hb.dataset.hold, g = wu.groups(w.warmup).find(x => x.idx.includes(i));
+      const holds = g.idx.map(j => ({ i: j, name: wu.nameOf(w.warmup[j], d), secs: ht.secondsOf(w.warmup[j].amount), cue: w.warmup[j].cue || '', isDone: () => !!w.warmup[j].done })).filter(h => h.secs);
+      const k = Math.max(0, holds.findIndex(h => h.i === i));
+      if (holds.length) ht.open({ holds, start: k, onDone: async j => { w.warmup[j].done = true; await save(); paint(); }, onChange: holdTick });
+      return;
+    }
     const wt = t.closest('[data-wu]');
     if (wt) { const x = w.warmup[+wt.dataset.wu]; x.done = !x.done; await save(); return paint(); }   // a tick only: no set, no rest timer
     const op = t.closest('[data-open]');
@@ -416,4 +429,4 @@ async function keepAwake() {
 }
 function releaseWake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && timer) keepAwake(); });
-export function leave() { clearInterval(timer); timer = null; releaseWake(); }
+export function leave() { clearInterval(timer); timer = null; releaseWake(); ht.stop(); }
