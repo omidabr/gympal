@@ -126,7 +126,20 @@ for p in PLANS:
             if len(t) > 3 and t[3]: it['rest'] = t[3]
             if len(t) > 4 and t[4]: it['note'] = t[4]
             items.append(it)
-        q['days'].append({'name': d['name'], 'items': items})
+        day = {'name': d['name'], 'items': items}
+        # optional warm-up checklist: (exercise id or None, amount, short cue, own name or None); ticked, never logged
+        if d.get('warmup'):
+            day['warmup'] = []
+            for t in d['warmup']:
+                i, amount, cue = t[:3]
+                if i and i not in ids_ok: raise SystemExit('bad warm-up id ' + i)
+                w = {}
+                if i: w['ex'] = i
+                if len(t) > 3 and t[3]: w['name'] = t[3]
+                w['amount'] = amount
+                if cue: w['cue'] = cue
+                day['warmup'].append(w)
+        q['days'].append(day)
     plans.append(q)
 json.dump(plans, open(os.path.join(root, 'data', 'example-plans.json'), 'w'), indent=1)
 

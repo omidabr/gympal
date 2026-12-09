@@ -1,0 +1,50 @@
+{
+ "Half_Kneeling_Ankle_Rock": {
+  "steps": [
+   "Mettiti in ginocchio su un ginocchio, con l'altro piede appoggiato a terra davanti a te, come in un affondo. Metti un cuscinetto sotto il ginocchio a terra.",
+   "Tieni il tallone anteriore a terra e porta lentamente il ginocchio anteriore in avanti, oltre le dita del piede, fin dove è comodo.",
+   "Torna all'inizio. Fai tutte le ripetizioni, poi cambia lato."
+  ],
+  "cues": [
+   "Il tallone anteriore resta appoggiato a terra.",
+   "Il ginocchio va in avanti sopra il centro del piede.",
+   "Lento e fluido: avanti, una breve pausa, indietro."
+  ],
+  "mistakes": [
+   "Sollevare il tallone anteriore.",
+   "Lasciare che il ginocchio cada verso l'interno.",
+   "Molleggiare alla fine."
+  ],
+  "safety": [
+   "Devi sentire un allungamento nel polpaccio o nella caviglia. Fermati se senti un pizzicore davanti alla caviglia o dolore al ginocchio."
+  ],
+  "setup": [
+   "10 oscillazioni lente per lato come riscaldamento.",
+   "Per allungare un po' di più, appoggia un manubrio leggero sul ginocchio anteriore."
+  ]
+ },
+ "Hip_90_90_Switch": {
+  "steps": [
+   "Siediti a terra con entrambe le ginocchia piegate a circa 90°: una gamba davanti a te, l'altra di lato dietro di te.",
+   "Siediti dritto. Se ti serve appoggio, metti le mani a terra dietro di te.",
+   "Tieni i piedi a terra e ruota lentamente entrambe le ginocchia dall'altra parte, così le gambe si scambiano di posto. Questa è una ripetizione."
+  ],
+  "cues": [
+   "Siediti dritto; le mani dietro vanno bene.",
+   "Muoviti lentamente da un lato all'altro.",
+   "Piedi a terra, un po' più larghi delle anche."
+  ],
+  "mistakes": [
+   "Andare di fretta o lasciar cadere le ginocchia di colpo.",
+   "Ingobbire la schiena.",
+   "Forzare le ginocchia fino a terra."
+  ],
+  "safety": [
+   "Resta in un movimento comodo. Il ginocchio non deve mai fare male; se succede, allarga i piedi e ruota di meno."
+  ],
+  "setup": [
+   "8–10 rotazioni lente come riscaldamento.",
+   "Siediti su un tappetino."
+  ]
+ }
+}

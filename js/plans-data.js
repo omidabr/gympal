@@ -32,3 +32,34 @@ export function weekly(plan, d) {
   }
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
+
+// One-time step (Dec 9, 2026): Omid's leg-day warm-up. The example "Omid's 3-day plan" has it in data/example-plans.json,
+// but a copy Omid made earlier ("Copy and edit") is saved on his phone and would not get it. This adds it to that copy:
+// - only on Omid's phone: the old gym-plan app's omid… keys exist on this site (only their names are looked at; they are never read or changed),
+//   or old-app workouts were imported into GymPal;
+// - only to plans named like his ("Omid…"), only to the day that still has at least 4 of Day 2's exercises,
+//   and only if that day has no warm-up yet. Exercises, other days, other plans and workouts are never changed.
+const FILL_WARMUP = 'once-omid-day2-warmup';
+export async function fillOmidWarmup() {
+  try {
+    if (await db.getSetting(FILL_WARMUP, null)) return;
+    let omid = false;
+    try { for (let i = 0; i < localStorage.length; i++) if (String(localStorage.key(i)).startsWith('omid')) { omid = true; break; } } catch (e) {}
+    if (!omid) omid = (await db.getAll('workouts')).some(w => String(w.id).startsWith('old-'));
+    if (omid) {
+      const ex = await fetch('./data/example-plans.json').then(r => r.json());
+      const seed = (ex.find(p => p.id === 'omid-3day') || { days: [] }).days[1];
+      if (!seed || !seed.warmup || !seed.warmup.length) return;   // an older saved copy of the file: try again next time
+      const ids = new Set(seed.items.map(i => i.id));
+      for (const p of await db.getAll('plans')) {
+        if (!/omid|امید/i.test(p.name || '')) continue;
+        let best = null, most = 0;
+        for (const day of p.days || []) { const n = (day.items || []).filter(i => ids.has(i.id)).length; if (n > most) { best = day; most = n; } }
+        if (!best || most < 4 || (best.warmup && best.warmup.length)) continue;
+        best.warmup = JSON.parse(JSON.stringify(seed.warmup));
+        await db.put('plans', p);
+      }
+    }
+    await db.setSetting(FILL_WARMUP, Date.now());
+  } catch (e) { console.warn('warm-up fill skipped, will try again', e); }
+}

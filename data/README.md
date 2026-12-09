@@ -1,8 +1,8 @@
 # data/
 
-- `exercises.json`: 901 exercises: all 876 from free-exercise-db (public domain text) plus 25 written by hand, with the hand-written content added for the curated ones (`"curated":1`): 3 cues, mistakes, safety, setup, muscle levels (Main / Secondary / Minor), alternatives with tags, search words.
+- `exercises.json`: 903 exercises: all 876 from free-exercise-db (public domain text) plus 27 written by hand, with the hand-written content added for the curated ones (`"curated":1`): 3 cues, mistakes, safety, setup, muscle levels (Main / Secondary / Minor), alternatives with tags, search words.
 - `synonyms.json`: everyday words for search ("butt", "pull-down thing").
-- `example-plans.json`: the two beginner example plans (used in a later step).
+- `example-plans.json`: Omid's 3-day plan and the two beginner example plans. A day can have an optional `warmup` checklist: `[{ex, name, amount, cue}]`.
 - Made by `tools/build_data.py` from `tools/curated_src.py` and `tools/curated_batch2.py` (batch 2, Nov 30: 82 guides, steps, new alternatives, which drawings to use). Edit those, not the JSON.
 - Photos are in `img/ex/<id>/0.jpg` and `1.jpg` (400 px). Photo origin is unknown (see CLAUDE.md): fine for friends, must be replaced before any public release.
 - Line drawings (for moves with no photo, and since Nov 30 for most guided moves instead of their photo, see `tools/drawings_swap.py`) are made by `tools/add_drawings.py` from Workout Guide (CC BY-SA 4.0); every one is listed in `img/ex/DRAWINGS.md`.
