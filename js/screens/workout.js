@@ -11,6 +11,7 @@ import * as pain from '../ui/pain.js';
 import * as cardio from '../ui/cardio.js';
 import * as cal from '../calories.js';
 import * as wu from '../ui/warmup.js';
+import * as pd from '../plans-data.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -75,7 +76,9 @@ export async function startFromWorkout(src) {
     return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}) };
   });
   const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
-  if (src.warmup && src.warmup.length) w.warmup = wu.forWorkout(src.warmup);
+  // a plan workout gets the day's warm-up as the plan has it now (older workouts have none)
+  const planWu = src.type === 'plan' ? await pd.dayWarmup(src.planId, src.name, data.trPlan).catch(() => null) : null;
+  if (planWu || (src.warmup && src.warmup.length)) w.warmup = wu.forWorkout(planWu || src.warmup);
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -120,6 +123,8 @@ export async function render(view, nav) {
   const w = await getActive();
   if (!w) { location.hash = '#/today'; return; }
   const d = await data.load();
+  // a plan workout started before its day had a warm-up: add the warm-up now (unticked; it is never logged)
+  if (w.type === 'plan' && !w.warmup) { const pw = await pd.dayWarmup(w.planId, w.name, data.trPlan).catch(() => null); if (pw) { w.warmup = wu.forWorkout(pw); await db.put('workouts', w); } }
   let openIdx = w.items.findIndex(it => !itemDone(it));
   let wuOpen = false;   // the warm-up box starts closed (it is optional)
   let plateCfg = await plates.load();
