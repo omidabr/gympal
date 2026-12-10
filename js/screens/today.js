@@ -1,5 +1,5 @@
-// Home (Today): "Your plan" (the suggested day big, the other days below), two tiles, two recent rows.
-// Design: DESIGN.md "Home (simplified Dec 10)". Exercises are only in the bottom bar.
+// Home (Today): "Your plan" (the suggested day big, the other days below) and two tiles. Nothing else.
+// Design: DESIGN.md "Home (simplified Dec 10)" and "Home, second cut". Exercises and History are in the bottom bar.
 import { notice } from '../ui/undo.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
@@ -15,7 +15,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const DAY = 24 * 3600 * 1000;
 const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
-import { mins, hasTime } from '../duration.js';
 import * as est from '../estimate.js';
 const svg = (d, fill) => `<svg viewBox="0 0 24 24" aria-hidden="true"${fill ? ' class="fill"' : ''}>${d}</svg>`;
 const I = {
@@ -59,8 +58,6 @@ export async function render(view) {
   const [w, flash, info, all, irun, bk, name] = await Promise.all([
     workout.getActive(), Promise.resolve(workout.takeFlash()), todayInfo(), db.getAll('workouts'),
     interval.getRun(), backup.due(), db.getSetting('userName', '')]);
-  const now = new Date();
-  const date = now.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
   const nm = String(name || '').trim();
 
   let hero, yourPlan = false;
@@ -79,7 +76,7 @@ export async function render(view) {
     const label = 'UP NEXT' + (multi ? ' · DAY ' + (idx + 1) : '');
     if (day.items.length) {
       hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: `${(day.warmup || []).length ? 'Warm-up + ' : ''}${day.items.length} exercise${day.items.length === 1 ? '' : 's'} · ~${info.mins} min`,
-        link: day.items.length > 3 ? '<button class="h-link" type="button" id="h-short">Short version</button>' : '', pill: pill('Start', I.play, { id: 'h-go' }), go: 'start' };
+        link: '', pill: pill('Open', I.play, { id: 'h-go' }), go: 'start' };
     } else {
       hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: 'No exercises yet', link: '', pill: pill('Add', I.plus, { href: '#/plan/' + encodeURIComponent(plan.id) }), go: '#/plan/' + encodeURIComponent(plan.id) };
     }
@@ -87,13 +84,6 @@ export async function render(view) {
   } else {
     hero = { label: 'NO PLAN YET', title: 'Build your plan', meta: 'Pick exercises, sets and rest for each day', link: '<a class="h-link" href="#/plans">or copy an example</a>', pill: pill('Build', I.plus, { id: 'h-build' }), go: 'build' };
   }
-
-  const recent = all.filter(x => x.finishedAt).sort((a, b) => b.startedAt - a.startedAt).slice(0, 2);
-  const rows = recent.map(x => {
-    const day = new Date(x.startedAt).toLocaleDateString([], { weekday: 'short' });
-    const len = x.type === 'timer' ? Math.max(1, Math.round((x.timer?.seconds || 0) / 60)) : mins(x);
-    return `<button class="hm-row" type="button" data-repeat="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(day)}${x.type !== 'timer' && !hasTime(x) ? '' : ' · ' + len + ' min'}</small></span><span class="go">Repeat ›</span></button>`;
-  }).join('') || '<button class="hm-row" type="button" data-free><span><b>Nothing yet</b><small>Your workouts show up here</small></span><span class="go">Start ›</span></button>';
 
   // the other days of your plan: smaller rows under the suggested one, any of them can be started
   let others = '';
@@ -105,14 +95,14 @@ export async function render(view) {
       const head = plan.days.length > 1 ? `Day ${i + 1} · <span${L}>${t}</span>` : `<span${L}>${t}</span>`;
       if (!day.items.length) return `<a class="hm-row" href="#/plan/${encodeURIComponent(plan.id)}"><span><b>${head}</b><small>No exercises yet</small></span><span class="go">Add ›</span></a>`;
       const n = day.items.length, m = est.minutes(day, info.pace);
-      return `<button class="hm-row" type="button" data-day="${i}"><span><b>${head}</b><small>${n} exercise${n === 1 ? '' : 's'} · ~${m} min</small></span><span class="go">Start ›</span></button>`;
+      return `<button class="hm-row" type="button" data-day="${i}"><span><b>${head}</b><small>${n} exercise${n === 1 ? '' : 's'} · ~${m} min</small></span><span class="go" aria-hidden="true">›</span></button>`;
     }).join('');
   }
-  const planHead = yourPlan ? `<div class="hm-rhead hm-phead"><h2>Your plan <small${info.plan.tr ? data.langAttr() : ''}>${esc(info.plan.name)}</small></h2><a href="#/plans">Change</a></div>` : '';
+  const planHead = yourPlan ? '<div class="hm-rhead"><h2>Your plan</h2><a href="#/plans">Change</a></div>' : '';
 
   const upd = update.isWaiting() && !w ? '<button class="upd" type="button" id="upd">New version ready · <b>Refresh</b></button>' : '';
   const chev = '<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i>';
-  view.innerHTML = `${upd}<header class="hm-head"><div><span class="hm-date">${esc(date)}</span><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
+  view.innerHTML = `${upd}<header class="hm-head"><div><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
     ${planHead}<section class="hero" id="hero" aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
@@ -120,8 +110,7 @@ export async function render(view) {
     <div class="hm-tiles">
       <button class="hm-tile" type="button" id="t-free">${svg(I.plus)}${chev}<span><b>Free workout</b><small>Pick your moves</small></span></button>
       <button class="hm-tile" type="button" id="t-int">${svg(I.timer)}${chev}<span><b>Timer & intervals</b><small>Stopwatch · Tabata · EMOM</small></span></button>
-    </div>
-    <div class="hm-recent"><div class="hm-rhead"><h2>Recent</h2><a href="#/history">See all</a></div><div class="list">${rows}</div></div>`;
+    </div>`;
   if (flash) notice(flash);
 
   const go = async fn => { rest.unlock(); await fn(); location.hash = '#/workout'; };
@@ -136,22 +125,27 @@ export async function render(view) {
   const q = s => view.querySelector(s);
   if (q('#upd')) q('#upd').onclick = () => update.apply();
   if (q('#h-go')) q('#h-go').onclick = () => go(() => startToday(false));
-  if (q('#h-short')) q('#h-short').onclick = () => go(() => startToday(true));
   if (q('#h-build')) q('#h-build').onclick = async () => { const p = await pd.create('My plan'); await db.setSetting('myPlan', p.id); location.hash = '#/plan/' + encodeURIComponent(p.id); };
   if (q('#fin-at')) q('#fin-at').onclick = async () => { await workout.finishAt(w, w.lastSetAt); location.hash = '#/history/' + w.id; };
   q('#t-free').onclick = () => freeWorkout();
   q('#t-int').onclick = () => document.dispatchEvent(new CustomEvent('gp-timers'));
-  view.querySelectorAll('[data-free]').forEach(b => b.onclick = () => freeWorkout());
   view.querySelectorAll('[data-day]').forEach(b => b.onclick = () => go(() => workout.startFromPlan(info.plan, info.plan.days[+b.dataset.day])));
-  view.querySelectorAll('[data-repeat]').forEach(b => b.onclick = async () => {
-    const x = all.find(y => y.id === b.dataset.repeat); if (!x) return;
-    if (x.type === 'timer') {
-      if (irun) { location.hash = '#/interval/' + irun.type; return; }
-      const kind = x.timer && x.timer.kind;
-      if (!interval.TYPES[kind]) { location.hash = '#/history/' + x.id; return; }
-      await db.setSetting('intervalPending', { type: kind, cfg: x.timer.cfg || {}, speech: await db.getSetting('timerSpeech', true) });
-      rest.unlock(); location.hash = '#/interval/' + kind; return;
-    }
-    go(() => workout.startFromWorkout(x));
-  });
+}
+
+// "Do it again" (History): the same exercises and sets as a finished workout, or the same interval timer
+export async function repeat(x) {
+  if (!x) return;
+  if (x.type === 'timer') {
+    const irun = await interval.getRun();
+    if (irun) { location.hash = '#/interval/' + irun.type; return; }
+    const kind = x.timer && x.timer.kind;
+    if (!interval.TYPES[kind]) return;
+    await db.setSetting('intervalPending', { type: kind, cfg: x.timer.cfg || {}, speech: await db.getSetting('timerSpeech', true) });
+    rest.unlock(); location.hash = '#/interval/' + kind; return;
+  }
+  rest.unlock();
+  if (await workout.getActive()) notice('You already have a workout open. Finish it first.');
+  else await workout.startFromWorkout(x);
+  location.hash = '#/workout';
+
 }
