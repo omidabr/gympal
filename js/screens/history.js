@@ -7,6 +7,7 @@ import * as weekly from '../ui/weekly.js';
 import * as pain from '../ui/pain.js';
 import * as cardio from '../ui/cardio.js';
 import * as cal from '../calories.js';
+import * as today from './today.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
@@ -56,6 +57,7 @@ async function detail(view, id) {
       <input class="search pe-name" id="h-name" value="${esc(w.name)}" aria-label="Workout name" maxlength="60">
       <div class="hmeta"><label>Date <input class="search" type="date" id="h-date" value="${dateVal(w.startedAt)}" max="${dateVal(Date.now())}"></label>
         <label>Minutes <input class="search" id="h-min" inputmode="numeric" value="${hasTime(w) ? mins(w) : ''}" placeholder="–" aria-label="Minutes"></label></div>
+      ${isTimer && !(w.timer && w.timer.kind) ? '' : '<button class="btn ghost full" id="h-again" type="button">Do it again</button>'}
       ${isTimer ? `<div class="card"><b>${esc(w.name)}</b><p class="muted">Time ${Math.floor((t?.seconds || 0) / 60)}:${String((t?.seconds || 0) % 60).padStart(2, '0')}${t?.rounds != null ? ' · ' + t.rounds + ' rounds' : ''}${t && !t.completed ? ' · stopped early' : ''}</p></div>` : `
       ${w.items.map((it, idx) => { const x = d.byId.get(it.exerciseId); if (!x) return '';
         return `<section class="card hx" data-idx="${idx}"><div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>${it.pain ? `<p class="pain-line small muted">${pain.ICON}<span>Felt pain: ${esc(it.pain.area)}${it.pain.note ? ' (' + esc(it.pain.note) + ')' : ''}</span></p>` : ''}
@@ -70,6 +72,7 @@ async function detail(view, id) {
   }
   function wire() {
     const $ = s => view.querySelector(s);
+    if ($('#h-again')) $('#h-again').onclick = () => today.repeat(w);
     $('#h-name').oninput = e => { w.name = e.target.value.trim() || 'Workout'; save(); };
     $('#h-date').onchange = e => {
       if (!e.target.value) return;

@@ -49,7 +49,7 @@ export async function startFree(picked = []) {
   const items = [];
   for (const x of picked) items.push((await freshItem(x)).item);
   if (items.length) { const d = await data.load(); await gear.resolveAll(items, d.byId); }
-  const w = { id: db.uid(), type: 'free', name: 'Free workout', startedAt: now, finishedAt: null, lastSetAt: null, items, waiting: true };
+  const w = { id: db.uid(), type: 'free', name: 'Free workout', startedAt: now, finishedAt: null, lastSetAt: null, items, waiting: true, ...(items.length ? { overview: true } : {}) };
   await db.put('workouts', w);
   await db.setSetting(ACTIVE, w.id);
   return w;
@@ -78,7 +78,7 @@ export async function startFromPlan(plan, day) {
     const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
     return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null };
   });
-  const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
+  const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
   if (day.warmup && day.warmup.length) w.warmup = wu.forWorkout(day.warmup);   // the optional checklist, never logged as sets
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
@@ -92,7 +92,7 @@ export async function startFromWorkout(src) {
     const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false }));
     return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}) };
   });
-  const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true };
+  const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
   // a plan workout gets the day's warm-up as the plan has it now (older workouts have none)
   const planWu = src.type === 'plan' ? await pd.dayWarmup(src.planId, src.name, data.trPlan).catch(() => null) : null;
   if (planWu || (src.warmup && src.warmup.length)) w.warmup = wu.forWorkout(planWu || src.warmup);
@@ -142,8 +142,10 @@ export async function render(view, nav) {
   const d = await data.load();
   // a plan workout started before its day had a warm-up: add the warm-up now (unticked; it is never logged)
   if (w.type === 'plan' && !w.warmup) { const pw = await pd.dayWarmup(w.planId, w.name, data.trPlan).catch(() => null); if (pw) { w.warmup = wu.forWorkout(pw); await db.put('workouts', w); } }
-  let openIdx = w.items.findIndex(it => !itemDone(it));
-  let wuOpen = false;   // the warm-up box starts closed (it is optional)
+  // a new workout opens as an overview: every exercise closed, a big Start on top (DESIGN.md "Workout overview")
+  if (w.overview && (!w.items.length || w.items.some(it => it.sets.some(x => x.done)))) delete w.overview;
+  let openIdx = w.overview ? -1 : w.items.findIndex(it => !itemDone(it));
+  let wuOpen = false, ordering = false;   // the warm-up box starts closed (it is optional)
   let plateCfg = await plates.load();
   if (await gear.resolveAll(w.items, d.byId)) await db.put('workouts', w);
   const lastCache = new Map();
@@ -156,12 +158,15 @@ export async function render(view, nav) {
 
   view.innerHTML = `<div class="wk">
     <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
+    <div id="ov"></div>
     <div id="boxes"></div>
+    <div class="wk-tools"><button class="h-link" type="button" id="order" hidden>Change order</button></div>
     <button class="btn ghost full" id="add">Add exercise</button>
     <div id="cardio"></div>
     <button class="btn ghost full" id="begin" hidden>Start timer</button>
     <button class="btn full" id="finish">Finish workout</button>
-    <p class="muted small center">Your sets are saved as you tick them. You can leave and come back any time.</p>
+    <button class="btn ghost full" id="notnow" hidden>Not now</button>
+    <p class="muted small center" id="wk-foot">Your sets are saved as you tick them. You can leave and come back any time.</p>
   </div>`;
   const $ = s => view.querySelector(s);
 
@@ -189,6 +194,12 @@ export async function render(view, nav) {
   function boxesHTML() { return wu.boxHTML(w, d, wuOpen, ht) + exBoxesHTML(); }
   function exBoxesHTML() {
     if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. The timer is optional: start it when you want.</div>';
+    if (ordering) return '<p class="muted small">Move an exercise up or down. Only for this workout: your plan stays the same.</p>' + w.items.map((it, idx) => {
+      const x = d.byId.get(it.exerciseId), last = idx === w.items.length - 1;
+      return `<div class="ord-row" data-idx="${idx}"><span class="num">${idx + 1}</span><span class="nm"${data.langAttr()}>${esc(x ? x.name : it.exerciseId)}</span>
+        <button class="ord-btn" type="button" data-mv="-1" ${idx ? '' : 'disabled'} aria-label="Move ${esc(x ? x.name : '')} up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="ord-btn" type="button" data-mv="1" ${last ? 'disabled' : ''} aria-label="Move ${esc(x ? x.name : '')} down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`;
+    }).join('');
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
       const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
@@ -297,7 +308,39 @@ export async function render(view, nav) {
     }
   };
   $('#boxes').addEventListener('pointerup', endSwipe); $('#boxes').addEventListener('pointercancel', endSwipe);
-  function paint() { $('#boxes').innerHTML = boxesHTML(); $('#cardio').innerHTML = cardio.listHTML(w); $('#begin').hidden = !w.waiting; tick(); }
+  function ovHTML() {
+    if (!w.overview || ordering) return '';
+    const n = w.items.length, wuN = (w.warmup || []).length;
+    const canShort = w.type === 'plan' && (w.fullItems || n > 3);
+    return `<div class="ov"><p class="muted">${wuN ? 'Warm-up + ' : ''}${n} exercise${n === 1 ? '' : 's'}. Tap one to start with it, or Start to go in order.</p>
+      <button class="btn full ov-go" type="button" id="ov-go"><svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Start</button>
+      ${canShort ? `<button class="h-link" type="button" id="ov-short">${w.fullItems ? 'Back to the full version' : 'Short version (first ' + Math.max(3, Math.ceil(n / 2)) + ')'}</button>` : ''}</div>`;
+  }
+  function paint() {
+    $('#ov').innerHTML = ovHTML(); $('#boxes').innerHTML = boxesHTML(); $('#cardio').innerHTML = cardio.listHTML(w);
+    const ov = !!w.overview && !ordering;
+    $('#begin').hidden = !w.waiting || ov || ordering;
+    $('#order').hidden = w.items.length < 2; $('#order').textContent = ordering ? 'Done' : 'Change order';
+    $('#add').hidden = ordering; $('#finish').hidden = ov || ordering; $('#notnow').hidden = !ov; $('#wk-foot').hidden = ov || ordering;
+    $('#cardio').hidden = ordering;
+    tick();
+  }
+  // leave the overview: with Start (clock on, first exercise open) or by opening one exercise
+  async function leaveOverview(idx, clock) {
+    if (!w.overview) return;
+    delete w.overview; if (clock) begin(w);
+    openIdx = idx; wuOpen = false; await save();
+  }
+  $('#ov').addEventListener('click', async e => {
+    if (e.target.closest('#ov-go')) { rest.unlock(); await leaveOverview(w.items.findIndex(it => !itemDone(it)), true); paint(); return; }
+    if (e.target.closest('#ov-short')) {
+      if (w.fullItems) { w.items = w.fullItems; delete w.fullItems; }
+      else { w.fullItems = w.items; w.items = w.items.slice(0, Math.max(3, Math.ceil(w.items.length / 2))); }
+      await save(); paint();
+    }
+  });
+  $('#order').addEventListener('click', () => { ordering = !ordering; if (ordering) openIdx = -1; paint(); });
+  $('#notnow').addEventListener('click', async () => { await closeForNew(w); location.hash = '#/today'; });
   cardio.wire($('#cardio'), w, save, () => paint());
   paint();
 
@@ -320,8 +363,18 @@ export async function render(view, nav) {
     }
     const wt = t.closest('[data-wu]');
     if (wt) { const x = w.warmup[+wt.dataset.wu]; x.done = !x.done; await save(); return paint(); }   // a tick only: no set, no rest timer
+    const mv = t.closest('[data-mv]');
+    if (mv) {
+      const i = +mv.closest('.ord-row').dataset.idx, j = i + +mv.dataset.mv;
+      if (j < 0 || j >= w.items.length) return;
+      [w.items[i], w.items[j]] = [w.items[j], w.items[i]];
+      if (w.fullItems) delete w.fullItems;   // the short version can't be undone after a move
+      await save(); paint();
+      view.querySelector(`.ord-row[data-idx="${j}"] [data-mv="${mv.dataset.mv}"]`)?.focus();
+      return;
+    }
     const op = t.closest('[data-open]');
-    if (op) { const i = +op.dataset.open; openIdx = openIdx === i ? -1 : i; if (openIdx >= 0) wuOpen = false; return paint(); }
+    if (op) { const i = +op.dataset.open; if (w.overview) { await leaveOverview(i, false); return paint(); } openIdx = openIdx === i ? -1 : i; if (openIdx >= 0) wuOpen = false; return paint(); }
     if (t.closest('[data-pl]') || t.closest('[data-gear]')) { const it = itemOf(t); return gear.openSheet(it, d.byId.get(it.exerciseId), async () => { plateCfg = await plates.load(); await save(); paint(); }); }
     if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
     if (swiped) { swiped = false; return; }
