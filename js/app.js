@@ -27,6 +27,7 @@ document.addEventListener('error', e => {
 import * as rest from './ui/rest.js';
 import * as data from './data.js';
 import * as pd from './plans-data.js';
+import { freeWorkout } from './ui/freestart.js';
 
 const view = document.getElementById('view');
 const tabs = [...document.querySelectorAll('.tabbar a')];
@@ -67,7 +68,7 @@ async function draw() {
   // Start button: "+ Start" on Home, just "+" elsewhere, hidden while a workout is running
   plus.classList.toggle('long', page === 'today');
   const active = !!(await workout.getActive());
-  plus.hidden = active || page === 'workout';
+  plus.hidden = active || page === 'workout' || page === 'today';   // Home has everything the sheet offers
   // during a workout the "+" is hidden: a round Timer button takes its place (the workout page has its own in the header)
   document.getElementById('tfab').hidden = !active || ['workout', 'timer', 'interval'].includes(page);
   window.scrollTo(0, 0);
@@ -78,20 +79,24 @@ addEventListener('hashchange', route);
 const plus = document.getElementById('plus');
 const sheet = document.getElementById('sheet');
 const scrim = document.getElementById('scrim');
-async function openSheet() {
-  const a = await workout.getActive();
+// mode "timers" (the Home tile "Timer & intervals"): only the timer and the interval types
+async function openSheet(mode) {
+  const a = await workout.getActive(), tOnly = mode === 'timers';
+  document.getElementById('sheet-title').textContent = tOnly ? 'Timer & intervals' : 'Start now';
+  document.getElementById('free-start').hidden = tOnly;
   document.getElementById('free-label').textContent = a ? 'Continue workout' : 'Free workout';
-  document.getElementById('free-sub').textContent = a ? 'Back to what you started' : 'Add exercises as you go';
+  document.getElementById('free-sub').textContent = a ? 'Back to what you started' : 'Pick your moves';
   const ti = a ? null : await today.todayInfo(), tr = document.getElementById('today-start');
-  tr.hidden = !(ti && ti.day.items.length);
+  tr.hidden = tOnly || !(ti && ti.day.items.length);
   if (!tr.hidden) { document.getElementById('today-sub').textContent = (ti.plan.days.length > 1 ? 'Day ' + (ti.idx + 1) + ' · ' : '') + ti.day.name.replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '') + ' · ~' + ti.mins + ' min'; }
   sheet.hidden = scrim.hidden = false; plus.setAttribute('aria-expanded', 'true');
 }
 function closeSheet() { sheet.hidden = scrim.hidden = true; plus.setAttribute('aria-expanded', 'false'); }
 plus.addEventListener('click', () => sheet.hidden ? openSheet() : closeSheet());
+document.addEventListener('gp-timers', () => openSheet('timers'));
 scrim.addEventListener('click', closeSheet);
 document.getElementById('today-start').addEventListener('click', async () => { await today.startToday(false); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
-document.getElementById('free-start').addEventListener('click', async () => { rest.unlock(); await workout.startFree(); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
+document.getElementById('free-start').addEventListener('click', () => { closeSheet(); freeWorkout(); });
 // tapping the tab you are on scrolls to the top
 tabs.forEach(a => a.addEventListener('click', () => { if (a.getAttribute('aria-current') === 'page' && (location.hash || '#/today').replace(/\/.*$/, '') === new URL(a.href).hash.replace(/\/.*$/, '')) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
 
@@ -125,7 +130,7 @@ async function shortcut() {
   window.history.replaceState(null, '', location.pathname + location.hash);  // so a reload doesn't do it again
   try { await db.open(); } catch (e) { return; }
   if (action === 'timer') { location.hash = '#/timer'; return; }
-  if (action === 'free') { await workout.startFree(); location.hash = '#/workout'; return; }
+  if (action === 'free') { location.hash = '#/today'; setTimeout(freeWorkout, 400); return; }
   if (action === 'start-today') {
     if (await workout.getActive()) { location.hash = '#/workout'; return; }
     const info = await today.todayInfo();

@@ -34,16 +34,32 @@ export async function undoItem(wid, idx, item) {
   const cur = await db.get('workouts', wid); if (!cur) return;
   cur.items.splice(idx, 0, item); await db.put('workouts', cur);
 }
-export async function startFree() {
+// sets for a newly added exercise: last time's numbers, else 3 empty sets
+async function freshItem(x, exceptId) {
+  const last = await lastSets(x.id, exceptId);
+  const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
+  const sets = last ? last.sets.map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false })) : [blank(), blank(), blank()];
+  return { item: { exerciseId: x.id, sets }, last };
+}
+// a free workout with the moves picked in the Free workout picker (or none)
+export async function startFree(picked = []) {
   const existing = await getActive();
   if (existing) return existing;
   const now = Date.now();
-  const w = { id: db.uid(), type: 'free', name: 'Free workout', startedAt: now, finishedAt: null, lastSetAt: null, items: [], waiting: true };
+  const items = [];
+  for (const x of picked) items.push((await freshItem(x)).item);
+  if (items.length) { const d = await data.load(); await gear.resolveAll(items, d.byId); }
+  const w = { id: db.uid(), type: 'free', name: 'Free workout', startedAt: now, finishedAt: null, lastSetAt: null, items, waiting: true };
   await db.put('workouts', w);
   await db.setSetting(ACTIVE, w.id);
   return w;
 }
 
+// close the open workout to start a new one: saved to History if a set was ticked, else dropped (nothing to keep)
+export async function closeForNew(w) {
+  if (summary(w).sets) return finishAt(w, w.lastSetAt || Date.now());
+  await db.remove('workouts', w.id); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
+}
 export async function finishAt(w, ts) {
   // timer never started = no time; a clock that was running never counts past 3 hours
   if (w.waiting) { w.noTimer = true; delete w.waiting; } else ts = Math.min(ts, w.startedAt + MAX_MS);
@@ -344,11 +360,9 @@ export async function render(view, nav) {
   addEventListener('pagehide', save, { once: true });
 
   $('#add').addEventListener('click', () => openPicker(d, async x => {
-    const last = await lastSets(x.id, w.id);
+    const { item, last } = await freshItem(x, w.id);
     lastCache.set(x.id, last);
-    const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
-    const sets = last ? last.sets.map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false })) : [blank(), blank(), blank()];
-    w.items.push({ exerciseId: x.id, sets });
+    w.items.push(item);
     await gear.resolveAll(w.items, d.byId);
     openIdx = w.items.length - 1; wuOpen = false;
     await save(); paint();
@@ -421,6 +435,54 @@ export function openPicker(d, onPick, opts = {}) {
   if (opts.own) wrap.querySelector('#pk-own').onclick = () => { close(); opts.own(); };
   list.addEventListener('click', e => { const b = e.target.closest('.pick'); if (!b) return; close(); onPick(d.byId.get(b.dataset.id)); });
   setTimeout(() => q.focus(), 50);
+}
+
+/* ---------- Free workout picker: tick several moves, then start ---------- */
+// onDone(list of exercises in the order they were ticked); an empty list = start empty
+export function openMultiPicker(d, onDone, opts = {}) {
+  const picked = [];   // exercise ids, in tick order
+  let group = '', shown = 40;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div class="scrim" style="z-index:40"></div>
+    <section class="sheet picker mpick" style="z-index:41;padding-bottom:0" role="dialog" aria-modal="true" aria-label="Pick your moves">
+      <div class="sheet-head"><h2>Pick your moves</h2><button class="btn ghost" id="pk-close">Close</button></div>
+      ${opts.note ? `<p class="muted small">${esc(opts.note)}</p>` : ''}
+      <input class="search" id="pk-q" type="search" placeholder="Search, e.g. chest, squat, butt" autocomplete="off">
+      <div class="chips" id="pk-chips"></div>
+      <ul class="exlist pk-list" id="pk-list"></ul>
+      <div class="mp-foot"><button class="btn full" id="pk-go" type="button"></button><button class="h-link mp-empty" id="pk-empty" type="button">Start empty, add moves later</button></div></section>`;
+  document.body.appendChild(wrap);
+  const close = () => wrap.remove();
+  const $ = s => wrap.querySelector(s);
+  const q = $('#pk-q'), list = $('#pk-list');
+  const chip = (g, label) => `<button class="chip${group === g ? ' on' : ''}" type="button" data-g="${g}" aria-pressed="${group === g}">${esc(label)}</button>`;
+  const paintChips = () => { $('#pk-chips').innerHTML = chip('', 'All') + Object.entries(data.GROUPS).map(([g, l]) => chip(g, l)).join(''); };
+  const paintFoot = () => {
+    const n = picked.length, b = $('#pk-go');
+    b.disabled = !n; b.textContent = n ? `Start with ${n} move${n === 1 ? '' : 's'}` : 'Tick the moves you want';
+  };
+  const paint = () => {
+    const all = data.search(d, { q: q.value, group: group || null }).list;
+    list.innerHTML = all.slice(0, shown).map(x => {
+      const on = picked.includes(x.id);
+      return `<li><button class="exrow pick mp-row${on ? ' on' : ''}" type="button" data-id="${esc(x.id)}" aria-pressed="${on}"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" loading="lazy" width="64" height="64"><span class="t"${data.langAttr()}><b>${esc(x.name)}</b>${data.enName(x)}<small>${esc(data.mainLine(x))}</small></span><i class="mp-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i></button></li>`;
+    }).join('') + (all.length > shown ? '<li><button class="btn ghost full" id="pk-more" type="button">Show more</button></li>' : '')
+      || '<li class="empty muted">Nothing found. Try another word, or tap All.</li>';
+  };
+  q.addEventListener('input', () => { shown = 40; paint(); });
+  $('#pk-chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; group = b.dataset.g; shown = 40; paintChips(); paint(); });
+  list.addEventListener('click', e => {
+    if (e.target.closest('#pk-more')) { shown += 40; paint(); return; }
+    const b = e.target.closest('.pick'); if (!b) return;
+    const id = b.dataset.id, i = picked.indexOf(id);
+    if (i < 0) picked.push(id); else picked.splice(i, 1);
+    b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', String(i < 0));
+    paintFoot();
+  });
+  $('.scrim').onclick = close; $('#pk-close').onclick = close;
+  $('#pk-go').onclick = () => { close(); onDone(picked.map(id => d.byId.get(id)).filter(Boolean)); };
+  $('#pk-empty').onclick = () => { close(); onDone([]); };
+  paintChips(); paint(); paintFoot();
 }
 
 /* ---------- screen stays on ---------- */
