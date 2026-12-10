@@ -11,6 +11,7 @@ import * as planedit from './screens/planedit.js';
 import * as history from './screens/history.js';
 import * as importplan from './screens/importplan.js';
 import * as importapp from './screens/importapp.js';
+import * as welcome from './screens/welcome.js';
 import './ui/links.js';
 import './ui/sheet.js';
 import * as timersheet from './ui/timersheet.js';
@@ -39,11 +40,17 @@ async function route() {
   routing = true;
   try { do { again = false; await draw(); } while (again); } finally { routing = false; }
 }
+let welcomeChecked = false;
 async function draw() {
+  // a brand-new phone opening Home gets the welcome once (not a shared-plan link or a shortcut)
+  if (!welcomeChecked && ['', '#', '#/', '#/today'].includes(location.hash)) {
+    welcomeChecked = true;
+    try { if (await welcome.shouldShow()) { window.history.replaceState(null, '', '#/welcome/0'); } } catch (e) {}
+  }
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp', 'welcome'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
   if (page !== 'timer') timer.leave();
@@ -59,7 +66,9 @@ async function draw() {
   else if (page === 'import') await importplan.render(view, parts[1] || '');
   else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
+  else if (page === 'welcome') await welcome.render(view, parts[1]);
   else if (page === 'today') await today.render(view);
+  document.body.classList.toggle('wl-on', page === 'welcome');   // the welcome is full screen: no bottom bar
   const fin = document.getElementById('fin-at');
   if (fin) fin.onclick = async () => { const a = await workout.getActive(); if (a && a.lastSetAt) { await workout.finishAt(a, a.lastSetAt); route(); } };
   document.title = (page === 'today') ? 'GymPal' : 'GymPal · ' + page[0].toUpperCase() + page.slice(1);
@@ -70,7 +79,8 @@ async function draw() {
   const active = !!(await workout.getActive());
   plus.hidden = active || page === 'workout' || page === 'today';   // Home has everything the sheet offers
   // during a workout the "+" is hidden: a round Timer button takes its place (the workout page has its own in the header)
-  document.getElementById('tfab').hidden = !active || ['workout', 'timer', 'interval'].includes(page);
+  document.getElementById('tfab').hidden = !active || ['workout', 'timer', 'interval', 'welcome'].includes(page);
+  if (page === 'welcome') plus.hidden = true;
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);

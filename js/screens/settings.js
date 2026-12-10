@@ -10,6 +10,7 @@ import * as report from '../ui/report.js';
 import * as importcsv from '../importcsv.js';
 import * as importapp from './importapp.js';
 import * as langSw from '../ui/lang.js';
+import * as welcome from './welcome.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -52,6 +53,8 @@ export async function render(view) {
       <input type="file" id="app-file" accept=".csv,text/csv,text/plain" hidden>
       <p class="small" id="app-msg" role="status"></p>
       <div id="app-undo"></div></div>
+    <div class="card"><b>Welcome</b><p class="muted">The short tour and first questions from the first time you opened GymPal.</p>
+      <button class="btn ghost full" id="wl-again">Show welcome again</button></div>
     <div class="card"><b>Report a problem</b><p class="muted">Something not working? Send a message with technical details (no workout data, plans or names).</p>
       <button class="btn ghost full" id="rp-open">Report a problem</button></div>
     <details class="card sec credits"><summary>Credits</summary><div class="small muted">
@@ -95,6 +98,7 @@ export async function render(view) {
     box.innerHTML = `<p class="muted small">Last import: ${info.workouts.length} workout${info.workouts.length === 1 ? '' : 's'} from ${info.source === 'hevy' ? 'Hevy' : 'Strong'}, ${new Date(info.at).toLocaleDateString()}.</p><button class="btn ghost full" id="app-undo-b">Undo import</button>`;
     box.querySelector('#app-undo-b').onclick = async () => { await importapp.undoImport(info); box.innerHTML = ''; };
   });
+  view.querySelector('#wl-again').onclick = () => welcome.reopen();
   view.querySelector('#rp-open').onclick = () => report.openSheet();
   const file = view.querySelector('#bk-file');
   view.querySelector('#bk-restore').onclick = () => file.click();

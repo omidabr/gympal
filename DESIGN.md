@@ -101,7 +101,7 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 - Data: local-first (stored on each phone), built so sync can be added later
 - Users: mostly beginners; guided by default, "advanced" switch hides hints
 - Phones: Android + iPhone (iPhone users told to Add to Home Screen)
-- Start: the "+" button, blank plan, or edit an example plan (Omid's plan becomes the first one; plus two beginner examples, see Additions 7); no onboarding questionnaire
+- Start: the "+" button, blank plan, or edit an example plan (Omid's plan becomes the first one; plus two beginner examples, see Additions 7). **Changed Dec 10:** a short welcome with a few questions on a brand-new phone, see "Welcome (first time, Dec 10)"
 - Exercise library: as many exercises as possible, with full details; photos are the hard part, so find a token-efficient source
 - Plan entry: simple sets (sets x rep range, rest, RIR, notes) + supersets in v1; per-set variations later
 - Warm-up: both a general checklist (optional) and auto-calculated warm-up sets (first exercise per muscle group; ticked, not logged)
@@ -241,4 +241,17 @@ Home was too crowded: Free workout, Timer and Intervals showed twice (tiles + th
 - **Free workout picks moves first:** a sheet "Pick your moves" with search and muscle chips (All, Chest, Shoulders, …); tap rows to tick several (black check), the button says "Start with 3 moves"; "Start empty, add moves later" starts an empty one. Sets are pre-filled from last time like "Add exercise". Same flow from the Home tile, the Start now sheet and the phone's "Free workout" shortcut.
 - **A workout already open:** tapping Free workout no longer opens it quietly. A sheet says "You have <name> open" with "Continue <name>" and "Finish it and start a new one" (saved to History with its ticked sets; if no set was ticked it says "Close it…" and nothing is saved). The old workout is closed only when the new one really starts, so closing the picker keeps it.
 - **Intervals stay separate** from Free workout for now. Adding a Tabata/EMOM block inside a workout ("+ Add" → Timer, in "Workout page" above) is still a later step.
+
+## Welcome (first time, Dec 10, asked by Omid)
+A short tour plus a few questions, only for things the app already uses. Full screen, one step per page (`#/welcome/0` … `5`, so the phone's Back goes back a step), dots on top, **Skip** on every step, every answer changeable later in Settings. Code: `js/screens/welcome.js`.
+1. **Welcome:** "Your guide in the gym" + three lines (plan or pick on the spot; every exercise has a guide, safety notes and similar moves; free, no account, stays on this phone) + "guide, not a coach" line. "Get started".
+2. **Your name** (optional, `userName`).
+3. **Exercise language** English / فارسی / Italiano (`exLang`); pre-picked from the phone's language, else English.
+4. **How do you want to train?** Full body A/B (pre-picked, Omid: "yes but ask"), Machines only, Omid's 3-day plan, No plan (`myPlan` = null), Build my own (an empty plan is made at the end and the editor opens). Opened again with a plan of their own in use: "Keep “name”" is first and pre-picked.
+5. **Body weight** (optional, kg, `bodyKg`, only for the calorie estimate). **Height is not asked** (Omid: "maybe also height"): the calorie method (MET × weight × hours) doesn't use it, so it would change nothing.
+6. **You're ready:** 4 tips (Home / Start button, tick a set = rest timer, Felt pain?, back up). iPhone in Safari: how to Add to Home Screen; Android with Chrome's install offer: an Install button. Buttons: "Start my first workout" (day 1 of the plan; "Pick my moves" for No plan, "Build my plan" for Build my own) and "Go to Home".
+- **Not asked:** kg/lb (the app is kg only), experience level (nothing uses it), days per week (the plan sets it; Add to calendar asks weekdays), age/sex/height (the calorie method doesn't use them).
+- **Who sees it:** only when Home opens on a phone with nothing in it (no workouts, no own plans, no name, no language or plan chosen, no old gym-plan `omid…` keys — key names only are looked at). Anyone else is marked as seen (`welcomeSeen`) and never sees it on its own. A shared-plan link or a phone shortcut opens normally; the welcome comes the next time Home opens.
+- **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language, Full body A/B). New phones now start on Full body A/B instead of quietly on Omid's plan; phones that never chose a plan keep the old default.
+- **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
 
