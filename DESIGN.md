@@ -266,6 +266,7 @@ Hold a row about half a second and a small sheet of options slides up (Android a
 ## Seasonal look: Christmas (Dec 11, asked by Omid)
 A Christmas mood that turns itself on from **December 1 to January 31** every year and off the rest of the year (date on the phone; nothing to remove later). Code: `js/ui/season.js` (adds `xmas` to `<html>`), styles at the end of `css/app.css`.
 - **Colour:** the lime accent becomes a Christmas red `#b3122e` with white text (main card, active tab, Undo pill, backup dot, Today row in the Start sheet). The interval timer's phase colours do **not** change (they carry meaning).
+- **Christmas green** `#17683a` (Dec 11, Omid: "also add the christmas green, maybe a ribbon"): the active tab in the bottom bar is green, and the main card on Home has a green ribbon with gold edges and a bow, like a wrapped present (behind the text and buttons; taps on it still open the card).
 - **Home only:** a thin drawn string of lights (red, green, gold bulbs) along the top, and light snow behind the cards (small dots, taps go through). No snow with the phone's "reduce motion" setting. Workouts, timers and every other screen stay plain.
 - **Greeting:** "Merry Christmas, <name>" Dec 24–26, "Happy holidays, <name>" Dec 27–30, "Happy New Year, <name>" Dec 31–Jan 6; "Hi <name>" on other days.
 - **Off switch:** Settings → "Christmas look" (only shown in Dec and Jan), setting `seasonLook`, on by default.

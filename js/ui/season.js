@@ -46,3 +46,9 @@ export function snow() {
   }
   return `<div class="xm-snow" aria-hidden="true">${s}</div>`;
 }
+
+// a green ribbon with a bow down the main card, like a wrapped present (sits behind the text and buttons)
+export function ribbon() {
+  if (!on) return '';
+  return `<span class="xm-ribbon" aria-hidden="true"><svg class="xm-bow" viewBox="0 0 64 40"><path d="M32 20 C 22 4, 4 2, 6 14 C 8 24, 22 24, 32 20 Z M32 20 C 42 4, 60 2, 58 14 C 56 24, 42 24, 32 20 Z" class="loop"/><path d="M28 22 L 20 38 L 26 35 L 29 39 L 31 23 Z M36 22 L 44 38 L 38 35 L 35 39 L 33 23 Z" class="tail"/><rect x="27" y="15" width="10" height="10" rx="3" class="knot"/></svg></span>`;
+}

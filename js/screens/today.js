@@ -106,7 +106,7 @@ export async function render(view) {
   await season.apply();
   view.innerHTML = `${season.snow()}${season.garland()}${upd}<header class="hm-head"><div><h1 class="hm-hello">${esc(season.greeting(nm || 'there'))}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
-    ${planHead}<section class="hero" id="hero" aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
+    ${planHead}<section class="hero" id="hero" aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}">${season.ribbon()}<div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
     ${others ? `<div class="list hm-days">${others}</div>` : ''}
     <div class="hm-tiles">
