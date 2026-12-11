@@ -40,8 +40,8 @@ function dayTitle(name) {
 const shortDay = day => ({ ...day, items: day.items.slice(0, Math.max(3, Math.ceil(day.items.length / 2))) });
 
 export async function todayInfo() {
-  const [pl, myPlan, all] = await Promise.all([pd.loadAll(), db.getSetting('myPlan', undefined), db.getAll('workouts'), data.load()]);
-  const plan = data.trPlan(pl.all.find(p => p.id === (myPlan === undefined ? 'omid-3day' : myPlan)));
+  const [pl, myPlan, all] = await Promise.all([pd.loadAll(), pd.myPlanId(), db.getAll('workouts'), data.load()]);
+  const plan = myPlan ? data.trPlan(pl.all.find(p => p.id === myPlan)) : null;
   if (!plan || !plan.days.length) return null;
   const fin = all.filter(x => x.finishedAt && x.type !== 'timer').sort((a, b) => b.startedAt - a.startedAt);
   const idx = pickDay(plan, fin), day = plan.days[idx];
@@ -83,7 +83,7 @@ export async function render(view) {
     }
     yourPlan = true;
   } else {
-    hero = { label: 'NO PLAN YET', title: 'Build your plan', meta: 'Pick exercises, sets and rest for each day', link: '<a class="h-link" href="#/plans">or copy an example</a>', pill: pill('Build', I.plus, { id: 'h-build' }), go: 'build' };
+    hero = { label: 'NO PLAN YET', title: 'Make your plan', meta: 'Choose exercises for each day. Or just tap Free workout.', link: '<a class="h-link" href="#/plans">or pick a ready-made plan</a>', pill: pill('Make', I.plus, { id: 'h-build' }), go: 'build' };
   }
 
   // the other days of your plan: smaller rows under the suggested one, any of them can be started

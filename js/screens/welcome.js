@@ -17,7 +17,6 @@ const PLANS = [
   ['none', 'No plan', "I'll pick my moves each time"],
   ['build', 'Build my own', 'Make your own plan, day by day'],
 ];
-const DEFAULT_PLAN = 'example-full-body';
 
 // Android (Chrome) offers its own install prompt: keep it for the last step
 let installPrompt = null;
@@ -32,22 +31,26 @@ export async function shouldShow() {
     db.getSetting('userName', ''), db.getSetting('exLang', undefined), db.getSetting('myPlan', undefined)]);
   let old = false;   // the old gym-plan app on this site: only the key names are looked at, never read or changed
   try { for (let i = 0; i < localStorage.length; i++) if (String(localStorage.key(i)).indexOf('omid') === 0) { old = true; break; } } catch (e) {}
-  if (w.length || p.length || name || lang !== undefined || plan !== undefined || old) { await db.setSetting('welcomeSeen', true); return false; }
+  if (w.length || p.length || name || lang !== undefined || plan !== undefined || old) {
+    // never chose a plan: a phone that was really used before keeps Omid's plan as it always had; a welcome left halfway gets no plan
+    if (plan === undefined) await db.setSetting('myPlan', w.length || p.length || old ? 'omid-3day' : null);
+    await db.setSetting('welcomeSeen', true); return false;
+  }
   return true;
 }
 
-let pick = null;   // the plan choice on screen (saved when leaving that step)
+let pick = null;   // the plan choice on screen (saved when leaving that step); '' = nothing picked, which means no plan
 const phoneLang = () => { const l = (navigator.language || '').slice(0, 2).toLowerCase(); return ['fa', 'it'].includes(l) ? l : 'en'; };
 
 async function savePlan(choice) {
   if (choice === 'build' || choice === 'keep') return;   // made at the end, so going back and forth doesn't make empty plans
-  await db.setSetting('myPlan', choice === 'none' ? null : choice);
+  await db.setSetting('myPlan', !choice || choice === 'none' ? null : choice);
 }
-// Skip (or the last step): what isn't answered yet keeps the pre-picked choice
+// Skip (or the last step): what isn't answered yet keeps the pre-picked choice; no plan is ever picked for them
 async function finish(step) {
   if (await db.getSetting('welcomeSeen', false)) return;   // opened again from Settings: Skip changes nothing more
   if (step <= 2 && await db.getSetting('exLang', undefined) === undefined) { await data.setLang(phoneLang()); await data.load(); }
-  if (step <= 3) await savePlan(pick || DEFAULT_PLAN);
+  if (step <= 3) await savePlan(pick);
   await db.setSetting('welcomeSeen', true);
 }
 
@@ -65,7 +68,7 @@ export async function render(view, stepArg) {
   // a plan of their own in use (welcome opened again from Settings): offer to keep it, pre-picked
   let own = null;
   if (myPlan && !PLANS.some(p => p[0] === myPlan)) own = (await pd.loadAll()).mine.find(p => p.id === myPlan) || null;
-  if (pick === null) pick = myPlan === undefined ? DEFAULT_PLAN : myPlan === null ? 'none' : own ? 'keep' : PLANS.some(p => p[0] === myPlan) ? myPlan : DEFAULT_PLAN;
+  if (pick === null) pick = myPlan === undefined ? '' : myPlan === null ? 'none' : own ? 'keep' : PLANS.some(p => p[0] === myPlan) ? myPlan : '';
   const plans = own ? [['keep', 'Keep “' + own.name + '”', 'The plan you use now'], ...PLANS] : PLANS;
 
   if (step === 0) {
@@ -84,7 +87,7 @@ export async function render(view, stepArg) {
       <div class="wl-opts" role="radiogroup" aria-label="Exercise language">${data.LANGS.map(([k, , full]) =>
         `<button type="button" class="wl-opt${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-v="${k}" lang="${k}"><b>${full}</b></button>`).join('')}</div>`);
   } else if (step === 3) {
-    view.innerHTML = frame(3, `<h1 class="wl-h">How do you want to train?</h1><p class="muted">You can change this any time in Plans.</p>
+    view.innerHTML = frame(3, `<h1 class="wl-h">How do you want to train?</h1><p class="muted">Not sure yet? Tap Next. You can make or pick a plan any time in Plans.</p>
       <div class="wl-opts" role="radiogroup" aria-label="Plan">${plans.map(([k, t, s]) =>
         `<button type="button" class="wl-opt${pick === k ? ' on' : ''}" role="radio" aria-checked="${pick === k}" data-v="${k}"><b>${esc(t)}</b><small>${s}</small></button>`).join('')}</div>`);
   } else if (step === 4) {
@@ -94,7 +97,7 @@ export async function render(view, stepArg) {
     const how = standalone() ? '' : isIOS
       ? `<div class="wl-box"><b>Add GymPal to your Home Screen</b><p class="muted small">In Safari tap <b>Share</b>, then <b>Add to Home Screen</b>, and open GymPal from there. Otherwise Safari can delete your data after 7 days without a visit.</p></div>`
       : installPrompt ? `<div class="wl-box"><b>Install GymPal</b><p class="muted small">Opens like an app and works without internet.</p><button class="btn ghost full" type="button" id="wl-inst">Install</button></div>` : '';
-    const first = pick === 'build' ? 'Build my plan' : pick === 'none' ? 'Pick my moves' : seen ? 'Start a workout' : 'Start my first workout';
+    const first = pick === 'build' ? 'Build my plan' : !pick || pick === 'none' ? 'Pick my moves' : seen ? 'Start a workout' : 'Start my first workout';
     view.innerHTML = frame(5, `<h1 class="wl-h">You're ready</h1>
       <ul class="wl-list">
         <li><b>Home</b> shows your plan's next day and Free workout. On other pages, the round <b>Start</b> button at the bottom has the same.</li>
@@ -131,7 +134,7 @@ export async function render(view, stepArg) {
     if (step < LAST) return go(step + 1);
     const p = await end();
     if (p) { location.hash = '#/plan/' + encodeURIComponent(p.id); return; }
-    if (pick === 'none') { location.hash = '#/today'; setTimeout(freeWorkout, 300); return; }
+    if (!pick || pick === 'none') { location.hash = '#/today'; setTimeout(freeWorkout, 300); return; }
     rest.unlock();
     if (await today.startToday(false)) location.hash = '#/workout'; else location.hash = '#/today';
   };

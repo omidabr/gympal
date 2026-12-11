@@ -21,7 +21,17 @@ export async function copyOf(example) {
 export const save = p => db.put('plans', p);
 export async function remove(id) {
   await db.remove('plans', id);
-  if ((await db.getSetting('myPlan', undefined)) === id) await db.remove('settings', 'myPlan');
+  if ((await myPlanId()) === id) await db.setSetting('myPlan', null);
+}
+// The plan in use (its id), or null for no plan. Nothing is ever picked for the user (Omid, Dec 11: "if there is no plan, then there is no plan").
+// Only phones from before the welcome existed never saved a choice and quietly used Omid's plan: they keep it, now saved for good.
+// New phones always save a choice (or null) when the welcome ends, before welcomeSeen.
+export async function myPlanId() {
+  const v = await db.getSetting('myPlan', undefined);
+  if (v !== undefined) return v;
+  if (!(await db.getSetting('welcomeSeen', false))) return null;
+  await db.setSetting('myPlan', 'omid-3day');
+  return 'omid-3day';
 }
 // the warm-up of a plan day as the plan has it now (for a repeated workout, or one started before the day had a warm-up)
 export async function dayWarmup(planId, dayName, tr = p => p) {
