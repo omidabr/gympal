@@ -681,3 +681,13 @@ html.xmas body{background:transparent}   /* lets the snow sit behind the cards *
 @media (prefers-color-scheme:dark){.xm-snow i{background:#ffffff;opacity:.55}}
 @keyframes xm-fall{from{transform:translate3d(0,-10px,0)}50%{transform:translate3d(12px,50vh,0)}to{transform:translate3d(-6px,105vh,0)}}
 @media (prefers-reduced-motion:reduce){.xm-snow{display:none}}
+/* Christmas green: the active tab, and a ribbon with a bow on the main card */
+html.xmas{--xm-green:#17683a;--xm-gold:#e8b100}
+html.xmas .tabbar a[aria-current="page"] .tb-pill,html.xmas .tabbar a[aria-current="page"]:active .tb-pill{background:var(--xm-green);color:#fff}
+html.xmas .tabbar .i-fill .cut{stroke:var(--xm-green)}
+html.xmas .hero{position:relative;overflow:hidden}
+html.xmas .hero>:not(.xm-ribbon){position:relative;z-index:1}
+.xm-ribbon{position:absolute;top:0;bottom:0;right:40px;width:20px;background:var(--xm-green);border-left:2px solid var(--xm-gold);border-right:2px solid var(--xm-gold)}
+.xm-bow{position:absolute;top:2px;left:50%;width:64px;height:40px;transform:translateX(-50%)}
+.xm-bow .loop,.xm-bow .tail{fill:var(--xm-green);stroke:var(--xm-gold);stroke-width:1.5;stroke-linejoin:round}
+.xm-bow .knot{fill:var(--xm-green);stroke:var(--xm-gold);stroke-width:1.5}
