@@ -667,3 +667,17 @@ body.wl-on main{padding-bottom:0}
 .hold-menu .hold-t p{margin:2px 0 0}
 .hold-menu .sheet-list .row{justify-content:flex-start;text-align:left}
 .hold-menu .sheet-list .row small{display:block}
+
+/* Christmas look (DESIGN.md "Seasonal look", js/ui/season.js): html.xmas from Dec 1 to Jan 31 */
+html.xmas{--accent:#b3122e;--on-accent:#ffffff}
+html.xmas .irun{--accent:#c6f432;--on-accent:#111111}   /* timer phase colours keep their meaning */
+.xm-garland{display:block;width:calc(100% + 2*var(--space-5));height:30px;margin:calc(-1*var(--space-3)) calc(-1*var(--space-5)) var(--space-1);overflow:visible}
+.xm-garland .wire{fill:none;stroke:var(--muted);stroke-width:1.2}
+.xm-garland .cap{fill:var(--muted)}
+.xm-garland .b-r{fill:#d0283c}.xm-garland .b-g{fill:#1f8a4c}.xm-garland .b-y{fill:#e8b100}
+html.xmas body{background:transparent}   /* lets the snow sit behind the cards */
+.xm-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.xm-snow i{position:absolute;top:-10px;border-radius:50%;background:#b9c6d3;opacity:.7;animation:xm-fall linear infinite}
+@media (prefers-color-scheme:dark){.xm-snow i{background:#ffffff;opacity:.55}}
+@keyframes xm-fall{from{transform:translate3d(0,-10px,0)}50%{transform:translate3d(12px,50vh,0)}to{transform:translate3d(-6px,105vh,0)}}
+@media (prefers-reduced-motion:reduce){.xm-snow{display:none}}

@@ -11,6 +11,7 @@ import * as importcsv from '../importcsv.js';
 import * as importapp from './importapp.js';
 import * as langSw from '../ui/lang.js';
 import * as welcome from './welcome.js';
+import * as season from '../ui/season.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -18,6 +19,7 @@ export async function render(view) {
   const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true);
   const userName = await db.getSetting('userName', '');
   const bodyKg = await db.getSetting('bodyKg', '');
+  const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
   view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>Settings</h1>
     <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
       <input class="search" id="uname" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${String(userName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"></div>
@@ -53,6 +55,8 @@ export async function render(view) {
       <input type="file" id="app-file" accept=".csv,text/csv,text/plain" hidden>
       <p class="small" id="app-msg" role="status"></p>
       <div id="app-undo"></div></div>
+    ${xmas === null ? '' : `<div class="card"><b>Christmas look</b><p class="muted">Red instead of lime, plus lights and light snow on Home, until January 31. Workouts and timers stay plain.</p>
+      <label class="check"><input type="checkbox" id="xmas" ${xmas ? 'checked' : ''}> Show the Christmas look</label></div>`}
     <div class="card"><b>Welcome</b><p class="muted">The short tour and first questions from the first time you opened GymPal.</p>
       <button class="btn ghost full" id="wl-again">Show welcome again</button></div>
     <div class="card"><b>Report a problem</b><p class="muted">Something not working? Send a message with technical details (no workout data, plans or names).</p>
@@ -98,6 +102,7 @@ export async function render(view) {
     box.innerHTML = `<p class="muted small">Last import: ${info.workouts.length} workout${info.workouts.length === 1 ? '' : 's'} from ${info.source === 'hevy' ? 'Hevy' : 'Strong'}, ${new Date(info.at).toLocaleDateString()}.</p><button class="btn ghost full" id="app-undo-b">Undo import</button>`;
     box.querySelector('#app-undo-b').onclick = async () => { await importapp.undoImport(info); box.innerHTML = ''; };
   });
+  if (view.querySelector('#xmas')) view.querySelector('#xmas').addEventListener('change', async e => { await db.setSetting('seasonLook', e.target.checked); season.apply(); });
   view.querySelector('#wl-again').onclick = () => welcome.reopen();
   view.querySelector('#rp-open').onclick = () => report.openSheet();
   const file = view.querySelector('#bk-file');

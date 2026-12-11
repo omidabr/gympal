@@ -262,3 +262,11 @@ Hold a row about half a second and a small sheet of options slides up (Android a
 - **Exercise** (Exercises list, and the exercises of a day on a plan's page): Add to a plan (a list of every day of your own plans; added as 3 × 8–12, rest 90 s, like "Add exercise" in the editor; with no plan of your own, "Make a new plan with it") · Add to my workout (only while one is open; added at the end with last time's numbers) · Save / Remove from Saved (the bookmark) · Share (a link that opens the exercise in GymPal) · See similar exercises (only when it has some).
 - **Finished workout** (History list, an extra suggested with the plan): Repeat · Share as text (name, date, and each exercise's done sets, e.g. "Barbell bench press: 60 kg × 8, 60 kg × 7"; exercise names in English) · Open · Delete (with Undo). Timers only have Open and Delete.
 - Share uses the phone's share sheet; where there is none, the link or text is copied and a short message says so.
+
+## Seasonal look: Christmas (Dec 11, asked by Omid)
+A Christmas mood that turns itself on from **December 1 to January 31** every year and off the rest of the year (date on the phone; nothing to remove later). Code: `js/ui/season.js` (adds `xmas` to `<html>`), styles at the end of `css/app.css`.
+- **Colour:** the lime accent becomes a Christmas red `#b3122e` with white text (main card, active tab, Undo pill, backup dot, Today row in the Start sheet). The interval timer's phase colours do **not** change (they carry meaning).
+- **Home only:** a thin drawn string of lights (red, green, gold bulbs) along the top, and light snow behind the cards (small dots, taps go through). No snow with the phone's "reduce motion" setting. Workouts, timers and every other screen stay plain.
+- **Greeting:** "Merry Christmas, <name>" Dec 24–26, "Happy holidays, <name>" Dec 27–30, "Happy New Year, <name>" Dec 31–Jan 6; "Hi <name>" on other days.
+- **Off switch:** Settings → "Christmas look" (only shown in Dec and Jan), setting `seasonLook`, on by default.
+- Everything is drawn in code (no picture files, no characters), so it works offline.

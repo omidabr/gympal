@@ -17,6 +17,7 @@ import './ui/sheet.js';
 import './ui/menus.js';   // hold a plan, an exercise or a workout for options
 import * as timersheet from './ui/timersheet.js';
 import * as update from './ui/update.js';
+import * as season from './ui/season.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
 document.addEventListener('error', e => {
@@ -175,5 +176,5 @@ async function shortcut() {
 }
 
 shortcut().then(route, route);
-setupStorage();
+setupStorage().then(() => season.apply()).catch(() => {});
 rest.init();
