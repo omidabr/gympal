@@ -1,4 +1,5 @@
 // Hold timer for warm-up items with a time (plank 50 s, bike 8 min ...). Opens in a sheet set to the item's time.
+// −/+ buttons change it by 10 s, or by 5 s for plank holds (a hold's `step`).
 // Runs on an end time (right after a phone lock), beeps at zero (iPhone: beep + full-screen flash, Android: vibrate),
 // then ticks the item and offers the next hold of the same block. Nothing is logged; it blocks nothing.
 // Closing the sheet keeps it running while the workout page is open; leaving the workout page stops it.
@@ -40,14 +41,14 @@ function show() {
 }
 function draw(first) {
   if (!wrap || !st) return;
-  const h = st.holds[st.k], run = !!st.endsAt, many = st.holds.length > 1, next = st.holds[st.k + 1];
+  const h = st.holds[st.k], step = h.step || 10, run = !!st.endsAt, many = st.holds.length > 1, next = st.holds[st.k + 1];
   const left = run ? st.endsAt - Date.now() : (st.pausedLeft ?? st.set * 1000);
   wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet ht" style="z-index:41;padding-bottom:24px${first ? '' : ';animation:none'}" role="dialog" aria-modal="true" aria-label="Hold timer">
     <div class="sheet-head"><h2>${esc(h.name)}</h2></div>
     ${many ? `<ol class="ht-list">${st.holds.map((x, j) => `<li class="${j === st.k ? 'on' : ''}${x.isDone() ? ' ok' : ''}"><button type="button" data-k="${j}" ${run ? 'disabled' : ''}>${esc(x.name)} · ${fmt(x.secs * 1000)}${x.isDone() ? ' ✓' : ''}</button></li>`).join('')}</ol>` : ''}
     <div class="bigtime${st.done ? ' done' : ''}" id="ht-big" aria-live="off">${st.done ? 'Done ✓' : fmt(left)}</div>
     ${h.cue ? `<p class="muted small center">${esc(h.cue)}</p>` : ''}
-    ${!run && !st.done ? `<div class="chips wrap center"><button class="chip" type="button" data-add="-10">−10 s</button><button class="chip" type="button" data-add="10">+10 s</button></div>` : ''}
+    ${!run && !st.done ? `<div class="chips wrap center"><button class="chip" type="button" data-add="-${step}">−${step} s</button><button class="chip" type="button" data-add="${step}">+${step} s</button></div>` : ''}
     <div class="tbtns">
       ${st.done ? (next ? `<button class="btn" type="button" id="ht-next">Next: ${esc(next.name)} · ${fmt(next.secs * 1000)}</button>` : '')
         : run ? '<button class="btn" type="button" id="ht-pause">Pause</button>' : `<button class="btn" type="button" id="ht-go">${st.pausedLeft != null ? 'Resume' : 'Start'}</button>`}
