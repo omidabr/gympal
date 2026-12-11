@@ -55,7 +55,7 @@ export async function render(view) {
       <input type="file" id="app-file" accept=".csv,text/csv,text/plain" hidden>
       <p class="small" id="app-msg" role="status"></p>
       <div id="app-undo"></div></div>
-    ${xmas === null ? '' : `<div class="card"><b>Christmas look</b><p class="muted">Red and green instead of lime, plus lights, a ribbon and light snow on Home, until January 31. Workouts and timers stay plain.</p>
+    ${xmas === null ? '' : `<div class="card"><b>Christmas look</b><p class="muted">Red and green instead of lime, light snow on every page, and lights and a ribbon on Home, until January 31.</p>
       <label class="check"><input type="checkbox" id="xmas" ${xmas ? 'checked' : ''}> Show the Christmas look</label></div>`}
     <div class="card"><b>Welcome</b><p class="muted">The short tour and first questions from the first time you opened GymPal.</p>
       <button class="btn ghost full" id="wl-again">Show welcome again</button></div>

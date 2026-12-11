@@ -10,6 +10,7 @@ export const active = () => on;
 export async function apply() {
   on = inSeason() && await db.getSetting('seasonLook', true) !== false;
   document.documentElement.classList.toggle('xmas', on);
+  placeSnow();
   return on;
 }
 
@@ -35,16 +36,21 @@ export function garland() {
   return `<svg class="xm-garland" viewBox="0 0 340 34" preserveAspectRatio="none" aria-hidden="true"><path d="${wire}" class="wire"/>${bulbs}</svg>`;
 }
 
-// light snow on Home only, behind nothing (taps go through), none with "reduce motion"
-export function snow() {
-  if (!on) return '';
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
+// light snow on every page, behind the cards (taps go through), none with "reduce motion"
+function placeSnow() {
+  let el = document.getElementById('xm-snow');
+  const want = on && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!want) { if (el) el.remove(); return; }
+  if (el) return;
+  document.body.insertAdjacentHTML('afterbegin', snow());
+}
+function snow() {
   let s = '';
   for (let i = 0; i < 22; i++) {
     const left = (i * 37 + 11) % 100, size = 3 + (i % 4), dur = 9 + (i * 7) % 9, delay = -((i * 13) % 17);
     s += `<i style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s"></i>`;
   }
-  return `<div class="xm-snow" aria-hidden="true">${s}</div>`;
+  return `<div class="xm-snow" id="xm-snow" aria-hidden="true">${s}</div>`;
 }
 
 // a green ribbon with a bow down the main card, like a wrapped present (sits behind the text and buttons)

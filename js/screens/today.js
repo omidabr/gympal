@@ -104,7 +104,7 @@ export async function render(view) {
   const upd = update.isWaiting() && !w ? '<button class="upd" type="button" id="upd">New version ready · <b>Refresh</b></button>' : '';
   const chev = '<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i>';
   await season.apply();
-  view.innerHTML = `${season.snow()}${season.garland()}${upd}<header class="hm-head"><div><h1 class="hm-hello">${esc(season.greeting(nm || 'there'))}</h1></div>
+  view.innerHTML = `${season.garland()}${upd}<header class="hm-head"><div><h1 class="hm-hello">${esc(season.greeting(nm || 'there'))}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
     ${planHead}<section class="hero" id="hero" aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}">${season.ribbon()}<div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
