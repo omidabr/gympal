@@ -356,7 +356,7 @@ export async function render(view, nav) {
     const hb = t.closest('[data-hold]');
     if (hb) {   // timer for a hold; in a plank block the timer steps through the block's holds
       const i = +hb.dataset.hold, g = wu.groups(w.warmup).find(x => x.idx.includes(i));
-      const holds = g.idx.map(j => ({ i: j, name: wu.nameOf(w.warmup[j], d), secs: ht.secondsOf(w.warmup[j].amount), cue: w.warmup[j].cue || '', isDone: () => !!w.warmup[j].done })).filter(h => h.secs);
+      const holds = g.idx.map(j => ({ i: j, name: wu.nameOf(w.warmup[j], d), secs: ht.secondsOf(w.warmup[j].amount), cue: w.warmup[j].cue || '', step: wu.PLANKS.has(w.warmup[j].ex) ? 5 : 10, isDone: () => !!w.warmup[j].done })).filter(h => h.secs);
       const k = Math.max(0, holds.findIndex(h => h.i === i));
       if (holds.length) ht.open({ holds, start: k, onDone: async j => { w.warmup[j].done = true; await save(); paint(); }, onChange: holdTick });
       return;
