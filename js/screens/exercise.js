@@ -53,13 +53,13 @@ function pageHTML(x, d) {
 export async function render(view, id, alt) {
   const d = await data.load();
   const x = d.byId.get(id);
-  if (!x) { view.innerHTML = '<p><a href="#/exercises">‹ Exercises</a></p><p>Exercise not found.</p>'; return; }
+  if (!x) { view.innerHTML = '<p><a href="#/exercises" data-back>‹ Back</a></p><p>Exercise not found.</p>'; return; }
   const alts = (x.alt || []).map(([aid, tag]) => ({ x: d.byId.get(aid), tag })).filter(a => a.x);
   const pages = [{ x, tag: '' }, ...alts];
   const bookmarks = new Set((await db.getSetting('bookmarks', [])) || []);
 
   view.innerHTML = `<div class="ex-top">
-      <a href="#/exercises" class="icon-btn" aria-label="Back to exercises"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a href="#/exercises" class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
       <span class="ex-count" id="count">1 of ${pages.length}</span>
       ${langSw.switchHTML('sm')}
       <button class="icon-btn" id="bm" aria-label="Save exercise" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>

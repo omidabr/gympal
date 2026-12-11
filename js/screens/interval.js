@@ -143,7 +143,7 @@ export const SUGGESTED = [
 ];
 async function drawSaved() {
   const list = ((await db.getSetting(SAVED, [])) || []).filter(x => x && TYPES[x.type]);
-  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>Saved timers</h1>
+  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back" data-back>‹ Back</a><h1>Saved timers</h1>
     <h2 class="label">Suggested</h2>
     ${SUGGESTED.map(x => `<div class="card saved-t"><div><b>${esc(x.name)}</b><span class="muted small">${esc(TYPES[x.type].name)} · ${esc(summary(x.type, clean(x.type, x.cfg)))}</span></div>
       <button class="btn" data-sgo="${x.id}">Start</button><button class="btn-text" data-sged="${x.id}">Edit a copy</button></div>`).join('')}
@@ -188,7 +188,7 @@ function paintMix(openIdx) {
   const { cfg, speech } = setup;
   const open = openIdx != null ? openIdx : (viewEl.querySelector('#iset details[open]') ? +viewEl.querySelector('#iset details[open]').dataset.bi : -1);
   const val = (f, v) => v === 0 && f.zero ? f.zero : v + (f.u ? ' ' + f.u : '');
-  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>Mix</h1><p class="muted">Timers one after the other. Tap a block to change it.</p>
+  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back" data-back>‹ Back</a><h1>Mix</h1><p class="muted">Timers one after the other. Tap a block to change it.</p>
     ${cfg.blocks.map((b, bi) => { const T = TYPES[b.type]; return `<details class="sec mixb" data-bi="${bi}"${bi === open ? ' open' : ''}><summary>${bi + 1}. ${esc(T.name)} <span class="muted small">· ${esc(summary(b.type, b.cfg))}</span></summary><div>
       ${T.fields.filter(f => !f.show || f.show(b.cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f, b.cfg[f.k]))}</b><button class="stp-b" data-bi="${bi}" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
       ${movesHTML(b.cfg, b.type, 'b' + bi)}
@@ -257,7 +257,7 @@ function paintSetup() {
   const { type, cfg, speech } = setup, T = TYPES[type];
   const val = f => { const v = cfg[f.k]; return v === 0 && f.zero ? f.zero : v + (f.u ? ' ' + f.u : ''); };
   const wt = workTotal(type, cfg);
-  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back">‹ Back</a><h1>${esc(T.name)}</h1><p class="muted">${esc(T.blurb)}</p>
+  viewEl.innerHTML = `<div id="iset"><a href="#/today" class="back" data-back>‹ Back</a><h1>${esc(T.name)}</h1><p class="muted">${esc(T.blurb)}</p>
     ${T.fields.filter(f => !f.show || f.show(cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span>
       <button class="stp-b" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f))}</b><button class="stp-b" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
     ${movesHTML(cfg, type, 's')}

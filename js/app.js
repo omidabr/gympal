@@ -48,6 +48,7 @@ async function draw() {
     welcomeChecked = true;
     try { if (await welcome.shouldShow()) { window.history.replaceState(null, '', '#/welcome/0'); } } catch (e) {}
   }
+  const keepScroll = markStep();
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
   const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp', 'welcome'].includes(name)) ? name : 'today';
@@ -82,9 +83,31 @@ async function draw() {
   // during a workout the "+" is hidden: a round Timer button takes its place (the workout page has its own in the header)
   document.getElementById('tfab').hidden = !active || ['workout', 'timer', 'interval', 'welcome'].includes(page);
   if (page === 'welcome') plus.hidden = true;
-  window.scrollTo(0, 0);
+  window.scrollTo(0, keepScroll || 0);
 }
 addEventListener('hashchange', route);
+
+/* ---------- Back (DESIGN.md "Back goes where you came from") ---------- */
+// Every screen's history entry gets a step number, and each step keeps its scroll position. So the phone's Back
+// and the in-app back arrows (links with data-back) return to the screen you came from, at the same place.
+let step = 0;
+const scrolls = new Map();
+function markStep() {
+  const st = window.history.state;
+  if (st && st.gpSheet) return 0;                                   // a sheet's own entry (js/ui/sheet.js)
+  if (st && st.gpN) { step = st.gpN; return scrolls.get(step) || 0; }   // came back to a screen: same place
+  step++;
+  try { window.history.replaceState({ ...(st || {}), gpN: step }, ''); } catch (e) {}
+  return 0;
+}
+addEventListener('scroll', () => { if (!routing) scrolls.set(step, window.scrollY); }, { passive: true });
+// an in-app back arrow: go back if you came from another GymPal screen, otherwise (a shared link) follow its link
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-back]');
+  if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const st = window.history.state;
+  if (st && st.gpN > 1) { e.preventDefault(); window.history.back(); }
+});
 
 /* ---------- "+" sheet ---------- */
 const plus = document.getElementById('plus');
