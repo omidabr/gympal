@@ -23,7 +23,7 @@ export function planHTML(list, d, L = '') {
 
 // the box at the top of the workout page: one row per item, photo on the left, tick on the right.
 // Items with a time ("50 s", "8 min") get a timer button; plank holds next to each other form one "Plank block".
-const PLANKS = new Set(['Plank', 'Side_Bridge']);
+export const PLANKS = new Set(['Plank', 'Side_Bridge']);   // also: their hold timer moves in 5 s steps
 export function groups(list) {
   const out = [];
   (list || []).forEach((x, i) => {
