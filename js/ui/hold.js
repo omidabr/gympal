@@ -1,5 +1,6 @@
 // Hold to open options (DESIGN.md "Hold for options"): hold a row about half a second and a small sheet of
 // actions slides up. A normal tap still does what it always did. Right-click opens the same sheet on a computer.
+import { closed } from './sheet.js';
 const HOLD_MS = 500, SLOP = 10;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -57,7 +58,8 @@ export function menu({ title, sub, actions }) {
   wrap.querySelector('.sheet-head .btn').onclick = close;
   wrap.querySelector('.sheet-list').addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
-    close(); list[+b.dataset.act].run();
+    // wait until the sheet's Back step is gone, so an action that opens a screen doesn't leave an extra Back step
+    close(); closed().then(() => list[+b.dataset.act].run());
   });
   const first = wrap.querySelector('[data-act]'); if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
   return close;

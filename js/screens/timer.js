@@ -47,7 +47,7 @@ function draw() {
   const idle = down && !run && st.pausedLeft == null;
   view_html();
   function view_html() {
-    viewEl.innerHTML = `<div id="timer">${inSheet ? '' : '<a href="#/today" class="back" aria-label="Back">‹ Back</a>'}
+    viewEl.innerHTML = `<div id="timer">${inSheet ? '' : '<a href="#/today" class="back" data-back aria-label="Back">‹ Back</a>'}
       <div class="seg" role="tablist"><button role="tab" data-mode="down" aria-selected="${down}">Countdown</button><button role="tab" data-mode="up" aria-selected="${!down}">Stopwatch</button></div>
       <div class="bigtime" id="big" aria-live="off">${down ? fmt(downLeft()) : fmt(upTime(), true)}</div>
       ${down && idle ? `<div class="chips wrap"><button class="chip" data-add="-60">−1 min</button><button class="chip" data-add="-30">−30 s</button><button class="chip" data-add="30">+30 s</button><button class="chip" data-add="60">+1 min</button></div>

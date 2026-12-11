@@ -67,9 +67,14 @@ function sync() {
     if (history.state && history.state.gpSheet) { skipPop = true; try { history.back(); } catch (e) {} }
   }
 }
-let skipPop = false;
+let skipPop = false, waiting = [];
+const done = () => { const w = waiting; waiting = []; w.forEach(f => f()); };
+// resolves once a sheet that just closed has taken its Back step away (at most half a second)
+export function closed() {
+  return new Promise(res => setTimeout(() => { if (!skipPop) return res(); waiting.push(res); setTimeout(done, 500); }, 0));
+}
 addEventListener('popstate', () => {
-  if (skipPop) { skipPop = false; return; }
+  if (skipPop) { skipPop = false; done(); return; }
   if (pushed) { pushed = false; tracking = null; closeTop(); }
 });
 
