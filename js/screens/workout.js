@@ -55,6 +55,13 @@ export async function startFree(picked = []) {
   return w;
 }
 
+// add one exercise to the open workout from outside the workout page (hold an exercise > "Add to my workout")
+export async function addToActive(x) {
+  const w = await getActive(); if (!w || !x) return false;
+  w.items.push((await freshItem(x, w.id)).item);
+  const d = await data.load(); await gear.resolveAll(w.items, d.byId);
+  await db.put('workouts', w); return true;
+}
 // close the open workout to start a new one: saved to History if a set was ticked, else dropped (nothing to keep)
 export async function closeForNew(w) {
   if (summary(w).sets) return finishAt(w, w.lastSetAt || Date.now());

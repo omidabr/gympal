@@ -660,3 +660,10 @@ body.wl-on main{padding-bottom:0}
 .ord-btn{width:var(--target-min);height:var(--target-min);flex:none;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .ord-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .ord-btn:disabled{opacity:.3;cursor:default}
+/* Hold for options: rows you can hold don't show the phone's own link or picture menu */
+[data-hold],[data-hold] img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+[data-hold].holding{background:var(--surface-pressed)}
+.hold-menu .hold-t{min-width:0}
+.hold-menu .hold-t p{margin:2px 0 0}
+.hold-menu .sheet-list .row{justify-content:flex-start;text-align:left}
+.hold-menu .sheet-list .row small{display:block}

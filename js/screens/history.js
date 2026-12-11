@@ -27,7 +27,7 @@ export async function render(view, id) {
     const head = m !== month ? `${n ? '</div>' : ''}<h2 class="label">${esc(m)}</h2><div class="list">` : ''; month = m;
     const info = w.type === 'timer' ? `${Math.round((w.timer?.seconds || 0) / 60) || '<1'} min timer${w.timer?.rounds != null ? ' · ' + w.timer.rounds + ' rounds' : ''}`
       : `${hasTime(w) ? mins(w) + ' min · ' : ''}${setsDone(w)} sets${kcal(w)}`;
-    return head + `<a class="hrow" href="#/history/${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
+    return head + `<a class="hrow" href="#/history/${esc(w.id)}" data-hold="workout" data-id="${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
   }).join('') + (all.length ? '</div>' : '');
   view.innerHTML = `<h1>History</h1><div id="wk-card"></div><button class="btn ghost full" id="log-past">Log a past workout</button>
     ${rows || '<div class="empty"><p class="muted">Finished workouts will show up here.</p></div>'}`;
