@@ -10,6 +10,7 @@ import * as data from '../data.js';
 import * as backup from '../backup.js';
 import * as update from '../ui/update.js';
 import { freeWorkout } from '../ui/freestart.js';
+import * as season from '../ui/season.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -102,7 +103,8 @@ export async function render(view) {
 
   const upd = update.isWaiting() && !w ? '<button class="upd" type="button" id="upd">New version ready · <b>Refresh</b></button>' : '';
   const chev = '<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i>';
-  view.innerHTML = `${upd}<header class="hm-head"><div><h1 class="hm-hello">Hi ${esc(nm || 'there')}</h1></div>
+  await season.apply();
+  view.innerHTML = `${season.snow()}${season.garland()}${upd}<header class="hm-head"><div><h1 class="hm-hello">${esc(season.greeting(nm || 'there'))}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
     ${planHead}<section class="hero" id="hero" aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}"><div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
