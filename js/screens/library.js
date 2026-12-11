@@ -69,7 +69,7 @@ export async function render(view) {
     wrap.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Enter') { const t = e.target.closest('[data-g]'); if (t) pick(t.dataset.g); } });
   }
 
-  const row = x => `<li><a class="exrow" href="#/ex/${encodeURIComponent(x.id)}">
+  const row = x => `<li><a class="exrow" href="#/ex/${encodeURIComponent(x.id)}" data-hold="ex" data-id="${esc(x.id)}">
       <img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" loading="lazy" width="64" height="64">
       <span class="t"${data.langAttr()}><b>${esc(x.name)}</b>${data.enName(x)}<small>${esc(data.mainLine(x))}</small></span></a></li>`;
 
@@ -78,7 +78,7 @@ export async function render(view) {
     const res = data.search(d, { q: state.q, group: state.group, eq: state.eq ? [state.eq] : null, mine: state.mine && mineSet ? mineSet : null });
     if (state.saved) { res.list = res.list.filter(x => bookmarks.has(x.id)); res.rest = res.rest.filter(x => bookmarks.has(x.id)); }
     const shownList = state.showAll ? res.list.concat(res.rest) : res.list;
-    $('count').textContent = state.q || state.group || state.eq || state.mine || state.saved ? shownList.length + ' found' : 'Common exercises first · ' + d.list.length + ' in total';
+    $('count').textContent = state.q || state.group || state.eq || state.mine || state.saved ? shownList.length + ' found' : 'Common exercises first · ' + d.list.length + ' in total · hold one for options';
     $('list').innerHTML = shownList.slice(0, state.shown).map(row).join('') || '<li class="empty muted">Nothing found. Try another word, or clear a filter.</li>';
     let more = '';
     if (shownList.length > state.shown) more += `<button class="btn ghost full" id="more-btn">Show more</button>`;

@@ -31,11 +31,12 @@ export async function render(view) {
 
 /* ---- the list: only the name and one sentence, tap to open ---- */
 function list(view, { own, examples, chosen }) {
-  const row = p => `<a class="plan-row" href="#/plans/${encodeURIComponent(p.id)}"><span${p.tr ? data.langAttr() : ''}><b>${esc(p.name)}</b><small>${esc(oneLine(p))}</small></span>${chosen === p.id ? '<em class="plan-mine">My plan</em>' : ''}</a>`;
+  const row = p => `<a class="plan-row" href="#/plans/${encodeURIComponent(p.id)}" data-hold="plan" data-id="${esc(p.id)}"><span${p.tr ? data.langAttr() : ''}><b>${esc(p.name)}</b><small>${esc(oneLine(p))}</small></span>${chosen === p.id ? '<em class="plan-mine">My plan</em>' : ''}</a>`;
   view.innerHTML = `<div id="plans"><div class="lib-title"><h1>Plans</h1>${langSw.switchHTML()}</div>
     <button class="btn ghost full" id="new-plan">Create a plan</button>
     ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : '<p class="muted">Make your own plan, or open an example and copy it.</p>'}
-    <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}</div></div>`;
+    <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}</div>
+    <p class="muted small center">Hold a plan for more options: share, copy, delete.</p></div>`;
   view.querySelector('#new-plan').onclick = async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; };
 }
 
@@ -46,7 +47,7 @@ function detail(view, p, orig, { d, active, chosen, dayIdx }) {
       <summary><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}</span></summary>
       <div>${wu.planHTML(day.warmup, d, L)}<ol class="plan-items">${day.items.map(it => {
         const x = d.byId.get(it.id); if (!x) return '';
-        return `<li><a href="#/ex/${encodeURIComponent(it.id)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ` · <span${L}>${esc(it.note)}</span>` : ''}</small></a></li>`;
+        return `<li><a href="#/ex/${encodeURIComponent(it.id)}" data-hold="ex" data-id="${esc(it.id)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ` · <span${L}>${esc(it.note)}</span>` : ''}</small></a></li>`;
       }).join('')}</ol>
       ${!day.items.length ? `<p class="muted small">No exercises yet.</p>${p.example ? '' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Add exercises</a>`}`
         : active ? '<p class="muted small">You already have a workout open. Finish it first, then start this day.</p><a class="btn ghost full" href="#/workout">Continue workout</a>'

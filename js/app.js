@@ -14,6 +14,7 @@ import * as importapp from './screens/importapp.js';
 import * as welcome from './screens/welcome.js';
 import './ui/links.js';
 import './ui/sheet.js';
+import './ui/menus.js';   // hold a plan, an exercise or a workout for options
 import * as timersheet from './ui/timersheet.js';
 import * as update from './ui/update.js';
 
