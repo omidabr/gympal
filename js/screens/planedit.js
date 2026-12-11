@@ -15,7 +15,7 @@ async function undoPlan(id, fn) {
 const move = (arr, i, dir) => { const j = i + dir; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; };
 
 export async function render(view, id) {
-  const [d, all, chosen] = await Promise.all([data.load(), db.getAll('plans'), db.getSetting('myPlan', 'omid-3day')]);
+  const [d, all, chosen] = await Promise.all([data.load(), db.getAll('plans'), pd.myPlanId()]);
   const plan = all.find(p => p.id === id);
   if (!plan) { view.innerHTML = '<a href="#/plans" class="back">‹ Plans</a><h1>Plan not found</h1><p class="muted">It may have been deleted.</p>'; return; }
   const save = () => pd.save(plan);

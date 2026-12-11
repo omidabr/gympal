@@ -17,7 +17,7 @@ on('workout', id => workoutMenu(id));
 
 /* ---- a plan (orig = the plan as saved, with English day names for the calendar) ---- */
 export async function planMenu(id) {
-  const [d, chosen, { all }] = await Promise.all([data.load(), db.getSetting('myPlan', 'omid-3day'), pd.loadAll()]);
+  const [d, chosen, { all }] = await Promise.all([data.load(), pd.myPlanId(), pd.loadAll()]);
   const orig = all.find(x => x.id === id); if (!orig) return;
   const p = data.trPlan(orig), mine = !orig.example, isMine = chosen === orig.id;
   menu({ title: p.name, sub: mine ? '' : 'Example plan', actions: [

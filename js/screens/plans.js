@@ -20,7 +20,7 @@ const oneLine = p => {
 
 export async function render(view) {
   const [, planId, dayIdx] = location.hash.replace(/^#\//, '').split('/');
-  const [d, { mine: own, examples: ex, all }, active, chosen] = await Promise.all([data.load(), pd.loadAll(), workout.getActive(), db.getSetting('myPlan', 'omid-3day')]);
+  const [d, { mine: own, examples: ex, all }, active, chosen] = await Promise.all([data.load(), pd.loadAll(), workout.getActive(), pd.myPlanId()]);
   const examples = ex.map(data.trPlan);   // example plans in the chosen language; your own plans stay as you typed them
   const orig = planId ? all.find(p => p.id === decodeURIComponent(planId)) : null;
   if (planId && !orig) { location.hash = '#/plans'; return; }
@@ -33,8 +33,9 @@ export async function render(view) {
 function list(view, { own, examples, chosen }) {
   const row = p => `<a class="plan-row" href="#/plans/${encodeURIComponent(p.id)}" data-hold="plan" data-id="${esc(p.id)}"><span${p.tr ? data.langAttr() : ''}><b>${esc(p.name)}</b><small>${esc(oneLine(p))}</small></span>${chosen === p.id ? '<em class="plan-mine">My plan</em>' : ''}</a>`;
   view.innerHTML = `<div id="plans"><div class="lib-title"><h1>Plans</h1>${langSw.switchHTML()}</div>
-    <button class="btn ghost full" id="new-plan">Create a plan</button>
-    ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : '<p class="muted">Make your own plan, or open an example and copy it.</p>'}
+    ${chosen ? '' : '<p class="muted">No plan yet. Make your own, or open a ready-made plan below and tap “Use as my plan”.</p>'}
+    <button class="btn ghost full" id="new-plan">${chosen ? 'Create a plan' : 'Make your plan'}</button>
+    ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : chosen ? '<p class="muted">Make your own plan, or open an example and copy it.</p>' : ''}
     <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}</div>
     <p class="muted small center">Hold a plan for more options: share, copy, delete.</p></div>`;
   view.querySelector('#new-plan').onclick = async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; };
