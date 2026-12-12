@@ -41,6 +41,13 @@ function list(view, { own, examples, chosen }) {
   view.querySelector('#new-plan').onclick = async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; };
 }
 
+// the plan's note keeps its lines: the first paragraph shows, the rest (rules, tips) is one tap away
+function noteHTML(note, L) {
+  const n = String(note).trim(), i = n.indexOf('\n');
+  const lead = i < 0 ? n : n.slice(0, i).trim(), more = i < 0 ? '' : n.slice(i).trim();
+  return `<p class="muted pl-note"${L}>${esc(lead)}</p>` + (more ? `<details class="sec pl-more"><summary>More about this plan</summary><div class="muted pl-note"${L}>${esc(more)}</div></details>` : '');
+}
+
 /* ---- one plan: description, actions, days with their exercises ---- */
 function detail(view, p, orig, { d, active, chosen, dayIdx }) {
   const L = p.tr ? data.langAttr() : '';
@@ -54,7 +61,7 @@ function detail(view, p, orig, { d, active, chosen, dayIdx }) {
         : active ? '<p class="muted small">You already have a workout open. Finish it first, then start this day.</p><a class="btn ghost full" href="#/workout">Continue workout</a>'
         : `<button class="btn ghost full" data-start="${di}">Start this day</button>`}</div></details>`;
   view.innerHTML = `<div id="plans"><div class="lib-title"><a href="#/plans" class="back">‹ Plans</a>${langSw.switchHTML('sm')}</div>
-    <h1${L}>${esc(p.name)}</h1>${p.note ? `<p class="muted"${L}>${esc(p.note)}</p>` : `<p class="muted">${esc(oneLine(p))}</p>`}
+    <h1${L}>${esc(p.name)}</h1>${p.note ? noteHTML(p.note, L) : `<p class="muted">${esc(oneLine(p))}</p>`}
     <button class="btn full" id="p-mine">${chosen === p.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
     ${p.example ? '<button class="btn ghost full" id="p-copy">Copy and edit</button>' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Edit plan</a>`}
     <button class="btn ghost full" id="p-cal">Add to calendar</button>

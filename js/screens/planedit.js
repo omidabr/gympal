@@ -24,6 +24,7 @@ export async function render(view, id) {
     const wk = pd.weekly(plan, d);
     view.innerHTML = `<div id="pe"><a href="#/plans" class="back">‹ Plans</a>
       <input class="search pe-name" id="pe-name" value="${esc(plan.name)}" aria-label="Plan name" maxlength="60">
+      <textarea class="search pe-note" id="pe-note" rows="3" maxlength="3000" aria-label="Notes for this plan" placeholder="Notes for this plan (optional): rules, tips, which day is which">${esc(plan.note || '')}</textarea>
       ${plan.days.map((day, di) => `<section class="card pe-day" data-d="${di}">
         <div class="pe-dayhead"><input class="search" data-dname="${di}" value="${esc(day.name)}" aria-label="Day name" maxlength="60">
           <button class="ic" data-dup="${di}" aria-label="Move day up" ${di === 0 ? 'disabled' : ''}>↑</button><button class="ic" data-ddown="${di}" aria-label="Move day down" ${di === plan.days.length - 1 ? 'disabled' : ''}>↓</button></div>
@@ -46,6 +47,7 @@ export async function render(view, id) {
   function wire() {
     const $ = s => view.querySelector(s), all$ = s => view.querySelectorAll(s);
     $('#pe-name').oninput = e => { plan.name = e.target.value.trim() || 'My plan'; save(); };
+    $('#pe-note').oninput = e => { plan.note = e.target.value.replace(/\s+$/, ''); save(); };
     all$('[data-dname]').forEach(i => i.oninput = () => { plan.days[+i.dataset.dname].name = i.value.trim() || 'Day ' + (+i.dataset.dname + 1); save(); });
     all$('[data-dup]').forEach(b => b.onclick = () => { move(plan.days, +b.dataset.dup, -1); save(); draw(); });
     all$('[data-ddown]').forEach(b => b.onclick = () => { move(plan.days, +b.dataset.ddown, 1); save(); draw(); });
