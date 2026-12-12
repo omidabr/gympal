@@ -126,6 +126,7 @@ for p in PLANS:
             if len(t) > 3 and t[3]: it['rest'] = t[3]
             if len(t) > 4 and t[4]: it['note'] = t[4]
             if len(t) > 5 and t[5] is not None: it['short'] = t[5]   # sets in the short version (0 = left out)
+            if len(t) > 6 and t[6]: it['ss'] = True   # back to back with the next item (superset); rest only after the group
             items.append(it)
         day = {'name': d['name'], 'items': items}
         # optional warm-up checklist: (exercise id or None, amount, short cue, own name or None); ticked, never logged

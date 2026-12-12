@@ -83,7 +83,7 @@ export async function startFromPlan(plan, day) {
     const last = lastFor(p.id);
     const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
     const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
-    return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null, ...(typeof p.short === 'number' ? { short: p.short } : {}) };
+    return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null, ...(typeof p.short === 'number' ? { short: p.short } : {}), ...(p.ss ? { ss: true } : {}) };
   });
   const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
   if (day.warmup && day.warmup.length) w.warmup = wu.forWorkout(day.warmup);   // the optional checklist, never logged as sets
@@ -97,7 +97,7 @@ export async function startFromWorkout(src) {
   const items = src.items.map(it => {
     const ss = it.sets.filter(s => s.done);
     const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false }));
-    return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}) };
+    return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}), ...(it.ss ? { ss: true } : {}) };
   });
   const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
   // a plan workout gets the day's warm-up as the plan has it now (older workouts have none)
@@ -207,8 +207,10 @@ export async function render(view, nav) {
         <button class="ord-btn" type="button" data-mv="-1" ${idx ? '' : 'disabled'} aria-label="Move ${esc(x ? x.name : '')} up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
         <button class="ord-btn" type="button" data-mv="1" ${last ? 'disabled' : ''} aria-label="Move ${esc(x ? x.name : '')} down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`;
     }).join('');
+    const lab = pd.labels(w.items);
     return w.items.map((it, idx) => {
       const x = d.byId.get(it.exerciseId); if (!x) return '';
+      const [gs, ge] = pd.groupOf(w.items, idx), grp = ge > gs ? ' grp' + (idx === gs ? ' g-first' : '') + (idx === ge ? ' g-last' : '') : '';
       const open = idx === openIdx, dn = doneCount(it), log = x.log || 'wr';
       const status = itemDone(it) ? '<span class="chk" aria-label="Done">✓</span>' : `<span class="muted small">${dn ? dn + ' of ' + it.sets.length + ' sets' : (it.target || it.sets.length + ' sets')}</span>`;
       let body = '';
@@ -217,9 +219,10 @@ export async function render(view, nav) {
         const first = !last && dn === 0 && !it.sets.some(s => s.kg || s.reps || s.sec || s.min);
         body = `<div class="box-body">
           <div class="box-photo"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" width="96" height="96"><div>
-            <div class="small muted">${it.target ? 'Plan: ' + esc(it.target) + (it.rest ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? lastText(last, it, log) : 'No history yet'}</div>
+            <div class="small muted">${it.target ? 'Plan: ' + esc(it.target) + (it.rest && !(ge > gs && idx < ge) ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? lastText(last, it, log) : 'No history yet'}</div>
             <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a> · ${videoLinkHTML(x)}</div></div>
           ${first ? `<p class="first">First time? Start light – stop with 3–4 reps still in the tank. <button class="link" data-what>What?</button></p><p class="first-what" hidden>"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start.</p>` : ''}
+          ${ge > gs ? `<p class="small muted grp-line">${idx < ge ? 'Back to back: then ' + esc(lab[idx + 1]) + ', no rest' : 'Last of the group: rest' + (it.rest ? ' ' + it.rest + ' s' : '') + ' after it, then back to ' + esc(lab[gs])}</p>` : ''}
           ${pain.lineHTML(painOf(it.exerciseId), it.exerciseId)}
           ${log === 'wr' ? gear.headHTML(it) : ''}
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
@@ -227,8 +230,8 @@ export async function render(view, nav) {
           <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div>
         </div>`;
       }
-      return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}" data-idx="${idx}">
-        <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${idx + 1}</span><span class="nm"${data.langAttr()}>${esc(x.name)}</span>${status}</button>${body}</section>`;
+      return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}${grp}" data-idx="${idx}">
+        <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${lab[idx]}</span><span class="nm"${data.langAttr()}>${esc(x.name)}</span>${status}</button>${body}</section>`;
     }).join('');
   }
   // ---- one-hand logging: tick, step, swipe ----
@@ -236,9 +239,17 @@ export async function render(view, nav) {
   async function toggleTick(it, i) {
     const s = it.sets[i];
     s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
-    if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); rest.start(it.rest || undefined); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }
+    // in a group (superset): go straight to the next exercise of the group; rest only after the group's last one
+    const idx = w.items.indexOf(it), [gs, ge] = pd.groupOf(w.items, idx);
+    let go = -1, rested = true;
+    if (s.done && ge > gs) {
+      for (let k = 1; k <= ge - gs; k++) { const j = gs + (idx - gs + k) % (ge - gs + 1); if (!itemDone(w.items[j])) { go = j; break; } }
+      if (go > idx) rested = false;   // the next exercise of this round: no rest yet
+    }
+    if (s.done) { w.lastSetAt = Date.now(); rest.unlock(); if (rested) rest.start((ge > gs ? w.items[ge].rest : it.rest) || undefined); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }
     await save();
-    if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
+    if (s.done && go >= 0) openIdx = go;
+    else if (s.done && itemDone(it)) { const next = w.items.findIndex(x => !itemDone(x)); openIdx = next; }
     paint();
   }
   const fmt = n => String(Math.round(n * 100) / 100);

@@ -41,6 +41,25 @@ export async function dayWarmup(planId, dayName, tr = p => p) {
   const day = tr(p).days.find(d => (d.nameEn || d.name) === dayName);
   return day && day.warmup && day.warmup.length ? day.warmup : null;
 }
+// Supersets / groups (Dec 12, 2026): an item with ss: true is done back to back with the next one.
+// A run of joined items is one group: rest only after the last one of the group.
+// groupOf(items, i) -> [first, last] index of i's group; labels(items) -> ['1', '2a', '2b', '3', ...]
+export function groupOf(items, i) {
+  let s = i, e = i;
+  while (s > 0 && items[s - 1] && items[s - 1].ss) s--;
+  while (e < items.length - 1 && items[e].ss) e++;
+  return [s, e];
+}
+export function labels(items) {
+  const out = []; let n = 0;
+  for (let i = 0; i < items.length; i++) {
+    const [s, e] = groupOf(items, i);
+    if (i === s) n++;
+    out.push(e > s ? n + 'abcdefgh'[i - s] : String(n));
+  }
+  return out;
+}
+export const hasGroups = items => (items || []).some((it, i) => it.ss && i < items.length - 1);
 // The short version of a plan day (Dec 12, 2026). If any exercise of the day says how many sets it has in the short version
 // (item.short; 0 = left out), the short version is exactly those exercises with those sets. Otherwise the old rule:
 // the first half of the day's exercises (at least 3), all their sets.
