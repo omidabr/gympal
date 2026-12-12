@@ -31,7 +31,7 @@ export async function render(view, id) {
         ${(day.warmup || []).length ? `<p class="label pe-wulabel">Warm-up · optional</p><ol class="pe-items list pe-wu">${day.warmup.map((w, wi) => `<li><button class="pe-row" data-wedit="${di}:${wi}"><b>${esc(wu.nameOf(w, d))}</b><small>${esc(w.amount || '')}${w.amount && w.cue ? ' · ' : ''}${esc(w.cue || '')}</small></button></li>`).join('')}</ol><p class="label pe-wulabel">Exercises</p>` : ''}
         <ol class="pe-items list">${day.items.map((it, ii) => {
           const x = d.byId.get(it.id);
-          return `<li><button class="pe-row" data-edit="${di}:${ii}"><b>${esc(x ? x.name : it.id)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></button></li>`;
+          return `<li><button class="pe-row" data-edit="${di}:${ii}"><b>${esc(x ? x.name : it.id)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest && !it.ss ? ' · rest ' + it.rest + ' s' : ''}${it.ss ? ' · back to back with the next' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></button></li>`;
         }).join('') || '<li class="muted small pe-empty">No exercises yet.</li>'}</ol>
         <button class="btn ghost full" data-add="${di}">Add exercise</button>
         <button class="btn ghost full" data-wadd="${di}">Add warm-up item</button>
@@ -87,6 +87,7 @@ export async function render(view, id) {
         <div class="sheet-head"><h2>${esc(x ? x.name : it.id)}</h2><button class="btn ghost" id="ie-done">Close</button></div>
         <div class="stp"><span>Sets</span><button class="stp-b" data-f="sets" data-d="-1" aria-label="Fewer sets">−</button><b>${it.sets}</b><button class="stp-b" data-f="sets" data-d="1" aria-label="More sets">+</button></div>
         <div class="stp"><span>Rest</span><button class="stp-b" data-f="rest" data-d="-1" aria-label="Less rest">−</button><b>${it.rest ? it.rest + ' s' : 'None'}</b><button class="stp-b" data-f="rest" data-d="1" aria-label="More rest">+</button></div>
+        ${ii < day.items.length - 1 ? `<button class="btn ghost full${it.ss ? ' on' : ''}" id="ie-ss" aria-pressed="${!!it.ss}">${it.ss ? '✓ Back to back with the next exercise' : 'Back to back with the next exercise (superset)'}</button>` : ''}
         <div class="stp"><span>Short version</span><button class="stp-b" data-f="short" data-d="-1" aria-label="Fewer sets in the short version">−</button><b>${it.short === undefined ? 'Auto' : it.short ? it.short + ' set' + (it.short === 1 ? '' : 's') : 'Left out'}</b><button class="stp-b" data-f="short" data-d="1" aria-label="More sets in the short version">+</button></div>
         <p class="muted small">Auto on every exercise of the day = the first half of the day. Once one exercise has sets here, the short version is only the exercises with sets here.</p>
         <label class="ie-l">Reps <input class="search" id="ie-reps" value="${esc(it.reps)}" maxlength="12" aria-label="Reps, for example 8-12"></label>
@@ -105,6 +106,7 @@ export async function render(view, id) {
         else it.rest = Math.min(300, Math.max(0, (it.rest || 0) + 15 * dir));
         save(); paint();
       });
+      if (q('#ie-ss')) q('#ie-ss').onclick = () => { if (it.ss) delete it.ss; else it.ss = true; save(); paint(); };   // superset: rest only after the last of the group
       q('#ie-reps').oninput = e => { it.reps = e.target.value.trim() || '8-12'; save(); };
       q('#ie-note').oninput = e => { const v = e.target.value.trim(); if (v) it.note = v; else delete it.note; save(); };
       const close = () => { wrap.remove(); draw(); };

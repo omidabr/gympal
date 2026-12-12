@@ -53,9 +53,10 @@ function detail(view, p, orig, { d, active, chosen, dayIdx }) {
   const L = p.tr ? data.langAttr() : '';
   const dayHTML = (day, di) => `<details class="sec day">
       <summary><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}</span></summary>
-      <div>${wu.planHTML(day.warmup, d, L)}<ol class="plan-items">${day.items.map(it => {
+      <div>${wu.planHTML(day.warmup, d, L)}<ol class="plan-items">${day.items.map((it, ii) => {
         const x = d.byId.get(it.id); if (!x) return '';
-        return `<li><a href="#/ex/${encodeURIComponent(it.id)}" data-hold="ex" data-id="${esc(it.id)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest ? ' · rest ' + it.rest + ' s' : ''}${it.note ? ` · <span${L}>${esc(it.note)}</span>` : ''}</small></a></li>`;
+        const lab = pd.labels(day.items)[ii];   // 1, 2a, 2b, 3 … (2a and 2b are done back to back)
+        return `<li><a href="#/ex/${encodeURIComponent(it.id)}" data-hold="ex" data-id="${esc(it.id)}" data-l="${esc(lab)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest && !it.ss ? ' · rest ' + it.rest + ' s' : ''}${it.ss ? ' · then the next one, no rest' : ''}${it.note ? ` · <span${L}>${esc(it.note)}</span>` : ''}</small></a></li>`;
       }).join('')}</ol>
       ${!day.items.length ? `<p class="muted small">No exercises yet.</p>${p.example ? '' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Add exercises</a>`}`
         : active ? '<p class="muted small">You already have a workout open. Finish it first, then start this day.</p><a class="btn ghost full" href="#/workout">Continue workout</a>'
