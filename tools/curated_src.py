@@ -830,21 +830,30 @@ PLANS = [
  # Pegah's home plan (Dec 12, 2026, written by Omid). Group labels (2a → 2b) are in the notes until GymPal has supersets;
  # the first exercises of a group get a 15 s rest (time to switch), the last one the group's rest.
  dict(id='pegah-home', name='Pegah · Home plan',
-      note=('Three home workouts a week: Monday A, Wednesday B, Friday C, about 55 minutes each. If you miss one, do it the next day and keep the order A → B → C. '
-            'Tuesday and Thursday: the rest-day yoga plan. '
-            'Groups: exercises with the same number (2a, 2b) are done back to back, then rest. '
-            'Short version (about 35 min, for low-energy days): exercises 1 to 3 with 2 sets each, plus Dead bug (A) or Pallof press (B) for 2 sets, no finisher; in C add the Tabata finisher. '
-            'Finishers, from Timer & intervals: A = AMRAP 8 min: 8 light dumbbell thrusters, 10 mini-band side steps each way, 10 mountain climbers per side. '
-            'B = EMOM 10 min: odd minutes 8 push-ups (on your knees if needed), even minutes 10 jump squats. '
-            'C = Tabata 8 rounds of 20 s on, 10 s off: bicycle crunches and plank shoulder taps, alternating. '
-            'Training rules: End each set with 1 to 3 good reps left. Week 1: choose weights that leave about 3 reps. '
-            'Light sets (15+ reps): take the last set of presses, rows, raises, curls and calf raises to 0 to 1 reps left. Never on Romanian deadlifts, lunges or split squats. '
-            'When all sets reach the top of the rep range, use the next weight up. '
-            'Dumbbells go up to 15 kg. When 15 kg feels light: more reps (up to 20), then slower lowering (3 to 4 s), then a 2 s pause at the bottom, then the single-leg version. '
-            'Lighter week every 6 to 8 weeks or during exams: 2 sets per exercise. '
-            'Low-energy days: use the short version or do yoga instead. '
-            'Stop immediately with pain, dizziness, chest discomfort or unusual shortness of breath. '
-            'Daily walking: a brisk walk home on work days (about 5,000 steps), 30 to 45 min on Saturday, at least 20 min on other days.'),
+      # lines are kept: the first paragraph shows on the plan page, the rest under "More about this plan"
+      note='\n'.join([
+        'Home workouts: Monday A, Wednesday B, Friday C. Yoga on Tuesday and Thursday.',
+        'Each workout takes about 55 minutes. If you miss one, do it the next day and keep the order A → B → C. Yoga is in the plan "Pegah · Rest-day yoga".',
+        '',
+        'Groups: exercises with the same number (2a, 2b) are done back to back, then rest.',
+        '',
+        'Short version (about 35 min, for low-energy days): exercises 1 to 3 with 2 sets each, plus Dead bug (A) or Pallof press (B) for 2 sets, no finisher. In C, add the Tabata finisher.',
+        '',
+        'Finishers (start them from Timer & intervals):',
+        'A = AMRAP 8 min: 8 light dumbbell thrusters, 10 mini-band side steps each way, 10 mountain climbers per side.',
+        'B = EMOM 10 min: odd minutes 8 push-ups (on your knees if needed), even minutes 10 jump squats.',
+        'C = Tabata 8 rounds of 20 s on, 10 s off: bicycle crunches and plank shoulder taps, alternating.',
+        '',
+        'Training rules:',
+        '• End each set with 1 to 3 good reps left. Week 1: choose weights that leave about 3 reps.',
+        '• Light sets (15+ reps): take the last set of presses, rows, raises, curls and calf raises to 0 to 1 reps left. Never on Romanian deadlifts, lunges or split squats.',
+        '• When all sets reach the top of the rep range, use the next weight up.',
+        '• Dumbbells go up to 15 kg. When 15 kg feels light: more reps (up to 20), then slower lowering (3 to 4 s), then a 2 s pause at the bottom, then the single-leg version.',
+        '• Lighter week every 6 to 8 weeks or during exams: 2 sets per exercise.',
+        '• Low-energy days: use the short version or do yoga instead.',
+        '• Stop immediately with pain, dizziness, chest discomfort or unusual shortness of breath.',
+        '',
+        'Daily walking: a brisk walk home on work days (about 5,000 steps), 30 to 45 min on Saturday, at least 20 min on other days.']),
       days=[
        dict(name='Day 1 · Monday · Workout A · Squat & push', items=[
          ('Goblet_Squat',3,'8-12',120,'main lift'),
@@ -880,7 +889,7 @@ PLANS = [
          warmup=PEGAH_WARMUP),
       ]),
  dict(id='pegah-yoga', name='Pegah · Rest-day yoga',
-      note='Tuesday and Thursday, about 25 minutes. Gentle: slow breathing, no pain, nothing forced. Each pose is timed: one set per side where there are two. The timer button at the top helps with the holds.',
+      note='Tuesday and Thursday, about 25 minutes.\nGentle: slow breathing, no pain, nothing forced. Each pose is timed: one set per side where there are two. The timer button at the top helps with the holds.',
       days=[
        dict(name='Yoga · Tuesday & Thursday', items=[
          ('Belly_Breathing',1,'3 min',10),
