@@ -459,7 +459,7 @@
  {
   "id": "pegah-home",
   "name": "Pegah \u00b7 Home plan",
-  "note": "Home workouts: Monday A, Wednesday B, Friday C. Yoga on Tuesday and Thursday.\nEach workout takes about 55 minutes. If you miss one, do it the next day and keep the order A \u2192 B \u2192 C. Yoga is in the plan \"Pegah \u00b7 Rest-day yoga\".\n\nGroups: exercises with the same number (2a, 2b) are done back to back, then rest.\n\nShort version (about 35 min, for low-energy days): exercises 1 to 3 with 2 sets each, plus Dead bug (A) or Pallof press (B) for 2 sets, no finisher. In C, add the Tabata finisher.\n\nFinishers (start them from Timer & intervals):\nA = AMRAP 8 min: 8 light dumbbell thrusters, 10 mini-band side steps each way, 10 mountain climbers per side.\nB = EMOM 10 min: odd minutes 8 push-ups (on your knees if needed), even minutes 10 jump squats.\nC = Tabata 8 rounds of 20 s on, 10 s off: bicycle crunches and plank shoulder taps, alternating.\n\nTraining rules:\n\u2022 End each set with 1 to 3 good reps left. Week 1: choose weights that leave about 3 reps.\n\u2022 Light sets (15+ reps): take the last set of presses, rows, raises, curls and calf raises to 0 to 1 reps left. Never on Romanian deadlifts, lunges or split squats.\n\u2022 When all sets reach the top of the rep range, use the next weight up.\n\u2022 Dumbbells go up to 15 kg. When 15 kg feels light: more reps (up to 20), then slower lowering (3 to 4 s), then a 2 s pause at the bottom, then the single-leg version.\n\u2022 Lighter week every 6 to 8 weeks or during exams: 2 sets per exercise.\n\u2022 Low-energy days: use the short version or do yoga instead.\n\u2022 Stop immediately with pain, dizziness, chest discomfort or unusual shortness of breath.\n\nDaily walking: a brisk walk home on work days (about 5,000 steps), 30 to 45 min on Saturday, at least 20 min on other days.",
+  "note": "Home workouts: Monday A, Wednesday B, Friday C. Yoga on Tuesday and Thursday.\nEach workout takes about 55 minutes. If you miss one, do it the next day and keep the order A \u2192 B \u2192 C. Yoga is in the plan \"Pegah \u00b7 Rest-day yoga\".\n\nGroups: exercises with the same number (2a, 2b) are done back to back, then rest.\n\nShort version (about 35 min, for low-energy days): tap \"Short version\" when you start. It keeps exercises 1 to 3 with 2 sets each, plus Dead bug (A) or Pallof press (B) for 2 sets. Only C keeps its finisher.\n\nFinisher: the timer at the end of each workout. Open it and tap \"Start this timer\".\n\nTraining rules:\n\u2022 End each set with 1 to 3 good reps left. Week 1: choose weights that leave about 3 reps.\n\u2022 Light sets (15+ reps): take the last set of presses, rows, raises, curls and calf raises to 0 to 1 reps left. Never on Romanian deadlifts, lunges or split squats.\n\u2022 When all sets reach the top of the rep range, use the next weight up.\n\u2022 Dumbbells go up to 15 kg. When 15 kg feels light: more reps (up to 20), then slower lowering (3 to 4 s), then a 2 s pause at the bottom, then the single-leg version.\n\u2022 Lighter week every 6 to 8 weeks or during exams: 2 sets per exercise.\n\u2022 Low-energy days: use the short version or do yoga instead.\n\u2022 Stop immediately with pain, dizziness, chest discomfort or unusual shortness of breath.\n\nDaily walking: a brisk walk home on work days (about 5,000 steps), 30 to 45 min on Saturday, at least 20 min on other days.",
   "days": [
    {
     "name": "Day 1 \u00b7 Monday \u00b7 Workout A \u00b7 Squat & push",
@@ -562,6 +562,21 @@
       "ex": "Inchworm",
       "amount": "4 reps",
       "cue": "Walk the hands out to a push-up position and back; bend the knees as much as you need."
+     }
+    ],
+    "timers": [
+     {
+      "name": "Finisher",
+      "type": "amrap",
+      "cfg": {
+       "minutes": 8,
+       "moves": [
+        "8 light dumbbell thrusters",
+        "10 mini-band side steps each way",
+        "10 mountain climbers per side"
+       ],
+       "note": "As many rounds as you can in 8 minutes. Tap +1 round after each round."
+      }
      }
     ]
    },
@@ -676,6 +691,21 @@
       "amount": "4 reps",
       "cue": "Walk the hands out to a push-up position and back; bend the knees as much as you need."
      }
+    ],
+    "timers": [
+     {
+      "name": "Finisher",
+      "type": "emom",
+      "cfg": {
+       "every": 1,
+       "rounds": 10,
+       "moves": [
+        "8 push-ups (on your knees if needed)",
+        "10 jump squats"
+       ],
+       "note": "At the start of each minute do the move, then rest until the next minute."
+      }
+     }
     ]
    },
    {
@@ -782,6 +812,25 @@
       "ex": "Inchworm",
       "amount": "4 reps",
       "cue": "Walk the hands out to a push-up position and back; bend the knees as much as you need."
+     }
+    ],
+    "timers": [
+     {
+      "name": "Finisher",
+      "type": "tabata",
+      "cfg": {
+       "rounds": 8,
+       "work": 20,
+       "rest": 10,
+       "sets": 1,
+       "setRest": 60,
+       "moves": [
+        "Bicycle crunches",
+        "Plank shoulder taps"
+       ],
+       "note": "20 s work, 10 s rest. The two moves take turns."
+      },
+      "short": true
      }
     ]
    }

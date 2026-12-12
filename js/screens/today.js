@@ -37,7 +37,7 @@ function dayTitle(name) {
   return t || name;
 }
 // "Short version": what the plan says (item.short), else the first half of the day's exercises (see pd.shortItems)
-const shortDay = day => ({ ...day, items: pd.shortItems(day.items) });
+const shortDay = day => ({ ...day, items: pd.shortItems(day.items), ...(day.timers ? { timers: pd.shortTimers(day.timers) } : {}) });
 
 export async function todayInfo() {
   const [pl, myPlan, all] = await Promise.all([pd.loadAll(), pd.myPlanId(), db.getAll('workouts'), data.load()]);

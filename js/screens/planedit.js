@@ -6,6 +6,7 @@ import * as workout from './workout.js';
 import * as share from '../share.js';
 import * as undo from '../ui/undo.js';
 import * as wu from '../ui/warmup.js';
+import { TYPES } from './interval.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function undoPlan(id, fn) {
@@ -33,8 +34,10 @@ export async function render(view, id) {
           const x = d.byId.get(it.id);
           return `<li><button class="pe-row" data-edit="${di}:${ii}"><b>${esc(x ? x.name : it.id)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest && !it.ss ? ' · rest ' + it.rest + ' s' : ''}${it.ss ? ' · back to back with the next' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></button></li>`;
         }).join('') || '<li class="muted small pe-empty">No exercises yet.</li>'}</ol>
+        ${(day.timers || []).length ? `<p class="label pe-wulabel">Timers · after the exercises</p><ol class="pe-items list pe-wu">${day.timers.map((t, ti) => `<li><button class="pe-row" data-tedit="${di}:${ti}"><b>⏱ ${esc(t.name || 'Timer')}</b><small>${esc(pd.timerLine(t))}${t.short ? ' · in the short version' : ''}</small></button></li>`).join('')}</ol>` : ''}
         <button class="btn ghost full" data-add="${di}">Add exercise</button>
         <button class="btn ghost full" data-wadd="${di}">Add warm-up item</button>
+        <button class="btn ghost full" data-tadd="${di}">Add timer (Tabata, EMOM, AMRAP)</button>
         ${plan.days.length > 1 ? `<button class="btn-text" data-ddel="${di}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this day</button>` : ''}</section>`).join('')}
       <button class="btn ghost full" id="pe-addday">Add day</button>
       <button class="btn ghost full" id="pe-share">Share this plan</button><p class="muted small" id="pe-share-msg" role="status"></p>
@@ -63,6 +66,11 @@ export async function render(view, id) {
       const add = w => { (day.warmup = day.warmup || []).push(w); save(); draw(); editWarm(+b.dataset.wadd, day.warmup.length - 1); };
       workout.openPicker(d, x => add({ ex: x.id }), { title: 'Add warm-up item', own: () => add({ name: 'Warm-up item' }) });
     });
+    all$('[data-tadd]').forEach(b => b.onclick = () => {
+      const di = +b.dataset.tadd, day = plan.days[di];
+      (day.timers = day.timers || []).push({ name: 'Finisher', type: 'tabata', cfg: tCfg('tabata', {}) }); save(); draw(); editTimer(di, day.timers.length - 1);
+    });
+    all$('[data-tedit]').forEach(b => b.onclick = () => { const [di, ti] = b.dataset.tedit.split(':').map(Number); editTimer(di, ti); });
     all$('[data-wedit]').forEach(b => b.onclick = () => { const [di, wi] = b.dataset.wedit.split(':').map(Number); editWarm(di, wi); });
     all$('[data-edit]').forEach(b => b.onclick = () => { const [di, ii] = b.dataset.edit.split(':').map(Number); editItem(di, ii); });
     $('#pe-addday').onclick = () => { plan.days.push({ name: 'Day ' + (plan.days.length + 1), items: [] }); save(); draw(); };
@@ -114,6 +122,45 @@ export async function render(view, id) {
       q('#ie-up').onclick = () => { move(day.items, ii, -1); save(); wrap.remove(); draw(); };
       q('#ie-down').onclick = () => { move(day.items, ii, 1); save(); wrap.remove(); draw(); };
       q('#ie-rm').onclick = () => { const [gone] = day.items.splice(ii, 1); save(); wrap.remove(); draw(); undo.show('Exercise removed', () => undoPlan(plan.id, p => p.days[di] && p.days[di].items.splice(ii, 0, gone))); };
+    };
+    document.body.appendChild(wrap); paint();
+  }
+  // a timer block's setup: the interval timer's own fields, with moves and a note
+  const TT = ['tabata', 'emom', 'amrap'];
+  function tCfg(type, c) {
+    const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; });
+    if (c.moves && c.moves.length) o.moves = c.moves; if (c.note) o.note = c.note; return o;
+  }
+  function editTimer(di, ti) {
+    const day = plan.days[di], t = day.timers[ti], wrap = document.createElement('div');
+    let first = true;
+    const paint = () => {
+      const T = TYPES[t.type], val = f => t.cfg[f.k] + (f.u ? ' ' + f.u : '');
+      wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Edit timer">
+        <div class="sheet-head"><h2>Timer</h2><button class="btn ghost" id="te-done">Close</button></div>
+        <p class="muted small">A timer comes after the exercises of this day, for example a finisher. In the workout, open it and tap "Start this timer".</p>
+        <label class="ie-l">Name <input class="search" id="te-name" value="${esc(t.name || '')}" maxlength="40" placeholder="for example: Finisher" aria-label="Name"></label>
+        <div class="chips">${TT.map(k => `<button class="chip${k === t.type ? ' on' : ''}" data-tt="${k}" aria-pressed="${k === t.type}">${esc(TYPES[k].name)}</button>`).join('')}</div>
+        <p class="muted small">${esc(T.blurb)}</p>
+        ${T.fields.filter(f => !f.show || f.show(t.cfg)).map(f => `<div class="stp"><span>${esc(f.l)}</span><button class="stp-b" data-k="${f.k}" data-d="-1" aria-label="Less ${esc(f.l)}">−</button><b>${esc(val(f))}</b><button class="stp-b" data-k="${f.k}" data-d="1" aria-label="More ${esc(f.l)}">+</button></div>`).join('')}
+        <label class="ie-l">Moves, one per line <textarea class="search" id="te-moves" rows="3" maxlength="500" placeholder="for example:&#10;10 squats&#10;10 push-ups">${esc((t.cfg.moves || []).join('\n'))}</textarea></label>
+        <label class="ie-l">Note <input class="search" id="te-note" value="${esc(t.cfg.note || '')}" maxlength="200" placeholder="for example: keep your back flat" aria-label="Note"></label>
+        <button class="btn ghost full${t.short ? ' on' : ''}" id="te-short" aria-pressed="${!!t.short}">${t.short ? '✓ Also in the short version' : 'Also in the short version'}</button>
+        <div class="ie-acts"><button class="btn ghost" id="te-up" ${ti === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="te-down" ${ti === day.timers.length - 1 ? 'disabled' : ''}>Move down</button></div><button class="btn-text" id="te-rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete timer</button></section>`;
+      const q = s => wrap.querySelector(s);
+      if (!first) q('.sheet').style.animation = 'none';
+      first = false;
+      q('#te-name').oninput = e => { t.name = e.target.value.trim(); save(); };
+      wrap.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => { t.type = b.dataset.tt; t.cfg = tCfg(t.type, t.cfg); save(); paint(); });
+      wrap.querySelectorAll('.stp-b').forEach(b => b.onclick = () => { const f = T.fields.find(x => x.k === b.dataset.k); t.cfg[f.k] = Math.min(f.max, Math.max(f.min, t.cfg[f.k] + f.step * +b.dataset.d)); save(); paint(); });
+      q('#te-moves').oninput = e => { const m = e.target.value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 12); if (m.length) t.cfg.moves = m; else delete t.cfg.moves; save(); };
+      q('#te-note').oninput = e => { const v = e.target.value.trim(); if (v) t.cfg.note = v; else delete t.cfg.note; save(); };
+      q('#te-short').onclick = () => { if (t.short) delete t.short; else t.short = true; save(); paint(); };
+      const close = () => { if (!t.name) t.name = 'Timer'; save(); wrap.remove(); draw(); };
+      q('.scrim').onclick = close; q('#te-done').onclick = close;
+      q('#te-up').onclick = () => { move(day.timers, ti, -1); save(); wrap.remove(); draw(); };
+      q('#te-down').onclick = () => { move(day.timers, ti, 1); save(); wrap.remove(); draw(); };
+      q('#te-rm').onclick = () => { const [gone] = day.timers.splice(ti, 1); if (!day.timers.length) delete day.timers; save(); wrap.remove(); draw(); undo.show('Timer removed', () => undoPlan(plan.id, p => { if (p.days[di]) (p.days[di].timers = p.days[di].timers || []).splice(ti, 0, gone); })); };
     };
     document.body.appendChild(wrap); paint();
   }

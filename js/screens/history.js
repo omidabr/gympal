@@ -12,6 +12,8 @@ import * as today from './today.js';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
 import { mins, hasTime } from '../duration.js';
+import * as pd from '../plans-data.js';
+import * as tb from '../ui/tblock.js';
 const dateVal = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => s.done && !s.warmup).length, 0);
 
@@ -64,6 +66,7 @@ async function detail(view, id) {
           <div class="sets">${it.sets.map((s, i) => setRow(it, x, s, i)).join('')}</div>
           <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div></section>`; }).join('')}
       ${w.items.length ? '' : '<p class="muted">No exercises yet.</p>'}
+      ${(w.timers || []).filter(t => t.result).map(t => `<div class="card"><b>${esc(t.name || 'Timer')}</b><p class="muted">${esc(pd.timerLine(t))} · ${esc(tb.resultText(t))}</p></div>`).join('')}
       <button class="btn ghost full" id="h-add">Add exercise</button>
       <p class="muted small">How did it feel?</p><div class="chips" id="h-feel">${['Easy', 'Good', 'Hard'].map(f => `<button class="chip${w.feel === f ? ' on' : ''}" data-f="${f}">${f}</button>`).join('')}</div>
       <div id="h-cal"></div><div id="h-cardio">${cardio.listHTML(w)}</div>`}

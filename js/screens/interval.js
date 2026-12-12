@@ -6,6 +6,7 @@ import * as rest from '../ui/rest.js';
 import * as data from '../data.js';
 import * as workout from './workout.js';
 import * as undo from '../ui/undo.js';
+import * as tb from '../ui/tblock.js';
 
 const RUN = 'intervalRun';
 const PREP = 5; // "get ready" seconds before the first round
@@ -76,8 +77,9 @@ function say(t, m) {
   if (!st || !st.speech || !('speechSynthesis' in window)) return;
   try {
     speechSynthesis.cancel();
-    const l = data.lang(), voice = l !== 'en' && m && data.moveName(m) !== m ? speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(l)) : null;
-    const u = new SpeechSynthesisUtterance(voice ? t : t + (m ? (t ? '. ' : '') + m : '')); u.lang = 'en'; if (u.text) speechSynthesis.speak(u);
+    const l = data.lang(), own = l !== 'en' && m && (data.moveName(m) !== m || st.trMoves);   // a translated move: say it in that language
+    const voice = own ? speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(l)) : null;
+    const u = new SpeechSynthesisUtterance(voice || st.trMoves ? t : t + (m ? (t ? '. ' : '') + m : '')); u.lang = 'en'; if (u.text) speechSynthesis.speak(u);
     if (voice) { const v = new SpeechSynthesisUtterance(data.moveName(m)); v.voice = voice; v.lang = voice.lang; speechSynthesis.speak(v); }
   } catch (e) {}
 }
@@ -102,7 +104,7 @@ export async function render(view, type) {
   const run = await db.getSetting(RUN, null);
   if (run && TYPES[run.type]) { st = run; begin(); return; }
   const pend = await db.getSetting('intervalPending', null);
-  if (pend && TYPES[pend.type]) { await db.setSetting('intervalPending', null); setup = { type: pend.type, cfg: clean(pend.type, pend.cfg), speech: pend.speech !== false }; await start(); return; }
+  if (pend && TYPES[pend.type]) { await db.setSetting('intervalPending', null); setup = { type: pend.type, cfg: clean(pend.type, pend.cfg), speech: pend.speech !== false, ...(pend.from ? { from: pend.from, blockName: String(pend.name || ''), trMoves: !!pend.trMoves } : {}) }; await start(); return; }
   if (type === 'saved') return drawSaved();
   if (type === 'mix') return drawMix();
   if (!TYPES[type]) { location.hash = '#/today'; return; }
@@ -289,8 +291,9 @@ function paintSetup() {
 }
 async function start() {
   const { type, speech } = setup, cfg = clean(type, setup.cfg);
-  await db.setSetting('intervalCfg-' + type, cfg);
-  st = { id: db.uid(), type, cfg: JSON.parse(JSON.stringify(cfg)), speech, t0: Date.now(), pauseAcc: 0, pausedAt: null, count: 0 };
+  if (!setup.from) await db.setSetting('intervalCfg-' + type, cfg);   // a workout's timer block doesn't change your own setup
+  st = { id: db.uid(), type, cfg: JSON.parse(JSON.stringify(cfg)), speech, t0: Date.now(), pauseAcc: 0, pausedAt: null, count: 0,
+    ...(setup.from ? { from: setup.from, blockName: setup.blockName, trMoves: setup.trMoves } : {}) };
   persist(); rest.unlock(); say('Get ready'); begin();
 }
 
@@ -378,14 +381,15 @@ async function finish(completed, late = 0) {
     : run.type === 'mix' ? c.blocks.length + ' timers'
     : run.type === 'emom' ? c.rounds + ' × ' + c.every + ' min' : run.type === 'amrap' ? c.minutes + ' min' : (c.cap ? 'cap ' + c.cap + ' min' : '');
   const name = T.name + (desc ? ' · ' + desc : '');
-  if (secs >= 5 && viewEl) {
+  const fromW = run.from ? await tb.saveResult(run.from, { seconds: secs, rounds: run.type === 'amrap' ? run.count : null, completed: !!completed, at: Date.now() }).catch(() => false) : false;
+  if (secs >= 5 && viewEl && !fromW) {
     const now = Date.now();
     await db.put('workouts', { id: run.id, type: 'timer', name, startedAt: run.t0, finishedAt: now, lastSetAt: null, items: [],
       timer: { kind: run.type, cfg: c, seconds: secs, rounds: run.type === 'amrap' ? run.count : null, completed: !!completed } }).catch(() => {});
   }
   if (!viewEl) return;
-  viewEl.innerHTML = `<div id="idone"><h1>${completed ? 'Done' : 'Stopped'}</h1><div class="card"><b>${esc(name)}</b>
+  viewEl.innerHTML = `<div id="idone"><h1>${completed ? 'Done' : 'Stopped'}</h1><div class="card"><b>${esc(run.blockName ? run.blockName + ' · ' + name : name)}</b>
     <p class="muted">Time ${mmss(secs)}${run.type === 'amrap' ? ' · ' + run.count + ' round' + (run.count === 1 ? '' : 's') : ''}</p></div>
-    <button class="btn full" id="again">Do it again</button><a class="btn ghost full" href="#/today">Back to Today</a></div>`;
-  viewEl.querySelector('#again').onclick = () => drawSetup(run.type);
+    ${fromW ? '<a class="btn full" href="#/workout">Back to the workout</a>' : '<button class="btn full" id="again">Do it again</button><a class="btn ghost full" href="#/today">Back to Today</a>'}</div>`;
+  const ag = viewEl.querySelector('#again'); if (ag) ag.onclick = () => drawSetup(run.type);
 }
