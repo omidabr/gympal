@@ -230,6 +230,7 @@ export async function render(view, nav) {
           ${pain.lineHTML(painOf(it.exerciseId), it.exerciseId)}
           ${log === 'wr' ? gear.headHTML(it) : ''}
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
+          ${log === 'time' ? holdBtnHTML(it) : ''}
           ${pain.buttonHTML(it)}
           <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div>
         </div>`;
@@ -237,6 +238,27 @@ export async function render(view, nav) {
       return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}${grp}" data-idx="${idx}">
         <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${lab[idx]}</span><span class="nm"${data.langAttr()}>${esc(x.name)}</span>${status}</button>${body}</section>`;
     }).join('');
+  }
+  // ---- countdown for a timed set (plank, yoga pose): the hold timer, set to the set's seconds; "per side" = two holds.
+  // At zero the set is ticked (and its seconds filled in if empty), so the rest timer starts as usual.
+  const fmtS = n => n >= 60 && n % 60 === 0 ? n / 60 + ' min' : n >= 60 ? Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0') : n + ' s';
+  const twoSides = it => /\bper (side|leg|arm)\b/i.test(it.target || '') && !/\bsets? per side\b/i.test(it.target || '');
+  const holdSecs = (it, si) => +it.sets[si].sec > 0 ? Math.round(+it.sets[si].sec) : (ht.secondsOf(String(it.target || '').replace(/^\d+\s*×\s*/, '')) || 30);
+  function holdBtnHTML(it) {
+    const si = it.sets.findIndex(z => !z.done); if (si < 0) return '';
+    return `<button class="btn ghost full set-hold" type="button" data-sethold="${si}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Timer for set ${si + 1} · ${fmtS(holdSecs(it, si))}${twoSides(it) ? ' per side' : ''}</button>`;
+  }
+  function openSetHold(it, si) {
+    const x = d.byId.get(it.exerciseId), secs = holdSecs(it, si), two = twoSides(it), key = w.items.indexOf(it) + ':' + si;
+    const step = /plank|bridge/i.test(it.exerciseId) ? 5 : 10;
+    const holds = (two ? ['first side', 'other side'] : ['']).map((side, k) => ({ i: 'set:' + key + ':' + k, name: x.name + ' · set ' + (si + 1) + (side ? ' · ' + side : ''), secs, step, isDone: () => sides.has('set:' + key + ':' + k) || !!it.sets[si].done }));
+    const sides = new Set();
+    ht.open({ holds, start: 0, onChange: holdTick, onDone: async id => {
+      sides.add(id);
+      if (sides.size < holds.length || it.sets[si].done) return;
+      if (!(+it.sets[si].sec > 0)) it.sets[si].sec = String(secs);
+      await toggleTick(it, si);
+    } });
   }
   // ---- one-hand logging: tick, step, swipe ----
   let swiped = false, stepPress = false;
@@ -410,6 +432,8 @@ export async function render(view, nav) {
     if (mo) return setMenu(itemOf(mo), +mo.dataset.more);
     if (t.closest('[data-pain]')) { const it = itemOf(t); return pain.openSheet(it, d.byId.get(it.exerciseId).name, async () => { await save(); paint(); }); }
     if (stepPress) { stepPress = false; return; }
+    const sh = t.closest('[data-sethold]');
+    if (sh) return openSetHold(itemOf(sh), +sh.dataset.sethold);
     const tk = t.closest('[data-tick]');
     if (tk) return toggleTick(itemOf(tk), +tk.dataset.tick);
     const sb = t.closest('[data-step]');
