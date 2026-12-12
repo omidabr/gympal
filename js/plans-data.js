@@ -41,6 +41,14 @@ export async function dayWarmup(planId, dayName, tr = p => p) {
   const day = tr(p).days.find(d => (d.nameEn || d.name) === dayName);
   return day && day.warmup && day.warmup.length ? day.warmup : null;
 }
+// The short version of a plan day (Dec 12, 2026). If any exercise of the day says how many sets it has in the short version
+// (item.short; 0 = left out), the short version is exactly those exercises with those sets. Otherwise the old rule:
+// the first half of the day's exercises (at least 3), all their sets.
+export const hasShort = items => (items || []).some(i => typeof i.short === 'number');
+export function shortItems(items, sets = i => i.sets, setSets = (i, n) => ({ ...i, sets: n })) {
+  if (!hasShort(items)) return items.slice(0, Math.max(3, Math.ceil(items.length / 2)));
+  return items.filter(i => i.short > 0).map(i => setSets(i, Math.min(i.short, sets(i))));
+}
 // rough sets per muscle per week: Main = 1 set, Secondary = half a set, Minor not counted (DESIGN.md)
 export function weekly(plan, d) {
   const m = new Map();

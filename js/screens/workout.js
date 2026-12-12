@@ -83,7 +83,7 @@ export async function startFromPlan(plan, day) {
     const last = lastFor(p.id);
     const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
     const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
-    return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null };
+    return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null, ...(typeof p.short === 'number' ? { short: p.short } : {}) };
   });
   const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
   if (day.warmup && day.warmup.length) w.warmup = wu.forWorkout(day.warmup);   // the optional checklist, never logged as sets
@@ -318,10 +318,11 @@ export async function render(view, nav) {
   function ovHTML() {
     if (!w.overview || ordering) return '';
     const n = w.items.length, wuN = (w.warmup || []).length;
-    const canShort = w.type === 'plan' && (w.fullItems || n > 3);
+    const own = pd.hasShort(w.fullItems || w.items), nShort = own ? (w.fullItems || w.items).filter(it => it.short > 0).length : Math.max(3, Math.ceil(n / 2));
+    const canShort = w.type === 'plan' && (w.fullItems || n > 3 || own);
     return `<div class="ov"><p class="muted">${wuN ? 'Warm-up + ' : ''}${n} exercise${n === 1 ? '' : 's'}. Tap one to start with it, or Start to go in order.</p>
       <button class="btn full ov-go" type="button" id="ov-go"><svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Start</button>
-      ${canShort ? `<button class="h-link" type="button" id="ov-short">${w.fullItems ? 'Back to the full version' : 'Short version (first ' + Math.max(3, Math.ceil(n / 2)) + ')'}</button>` : ''}</div>`;
+      ${canShort ? `<button class="h-link" type="button" id="ov-short">${w.fullItems ? 'Back to the full version' : (own ? 'Short version (' + nShort + ' exercises, fewer sets)' : 'Short version (first ' + nShort + ')')}</button>` : ''}</div>`;
   }
   function paint() {
     $('#ov').innerHTML = ovHTML(); $('#boxes').innerHTML = boxesHTML(); $('#cardio').innerHTML = cardio.listHTML(w);
@@ -342,7 +343,7 @@ export async function render(view, nav) {
     if (e.target.closest('#ov-go')) { rest.unlock(); await leaveOverview(w.items.findIndex(it => !itemDone(it)), true); paint(); return; }
     if (e.target.closest('#ov-short')) {
       if (w.fullItems) { w.items = w.fullItems; delete w.fullItems; }
-      else { w.fullItems = w.items; w.items = w.items.slice(0, Math.max(3, Math.ceil(w.items.length / 2))); }
+      else { w.fullItems = w.items; w.items = pd.shortItems(w.items, it => it.sets.length, (it, k) => ({ ...it, sets: it.sets.slice(0, k), ...(it.target ? { target: it.target.replace(/^\d+ ×/, k + ' ×') } : {}) })); }
       await save(); paint();
     }
   });
