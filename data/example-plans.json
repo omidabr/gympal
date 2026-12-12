@@ -469,35 +469,40 @@
       "sets": 3,
       "reps": "8-12",
       "rest": 120,
-      "note": "main lift"
+      "note": "main lift",
+      "short": 2
      },
      {
       "id": "Dumbbell_Floor_Press",
       "sets": 3,
       "reps": "8-12",
       "rest": 15,
-      "note": "2a \u2192 2b \u00b7 lying on the mat"
+      "note": "2a \u2192 2b \u00b7 lying on the mat",
+      "short": 2
      },
      {
       "id": "One-Arm_Dumbbell_Row",
       "sets": 3,
       "reps": "10-12",
       "rest": 90,
-      "note": "2b \u00b7 per side \u00b7 free hand on a chair"
+      "note": "2b \u00b7 per side \u00b7 free hand on a chair",
+      "short": 2
      },
      {
       "id": "Dumbbell_Hip_Thrust",
       "sets": 3,
       "reps": "10-15",
       "rest": 15,
-      "note": "3a \u2192 3b \u00b7 shoulders on the sofa or bed edge"
+      "note": "3a \u2192 3b \u00b7 shoulders on the sofa or bed edge",
+      "short": 2
      },
      {
       "id": "Seated_Dumbbell_Press",
       "sets": 3,
       "reps": "8-12",
       "rest": 90,
-      "note": "3b \u00b7 seated on a chair"
+      "note": "3b \u00b7 seated on a chair",
+      "short": 2
      },
      {
       "id": "Side_Lateral_Raise",
@@ -511,7 +516,8 @@
       "sets": 3,
       "reps": "8",
       "rest": 15,
-      "note": "4b \u2192 4c \u00b7 per side \u00b7 lower back stays on the floor"
+      "note": "4b \u2192 4c \u00b7 per side \u00b7 lower back stays on the floor",
+      "short": 2
      },
      {
       "id": "Single_Leg_Calf_Raise_Step",
@@ -568,49 +574,56 @@
       "sets": 3,
       "reps": "8-12",
       "rest": 120,
-      "note": "main lift \u00b7 start light and learn the movement"
+      "note": "main lift \u00b7 start light and learn the movement",
+      "short": 2
      },
      {
       "id": "Decline_Push-Up",
       "sets": 3,
       "reps": "6-12",
       "rest": 15,
-      "note": "2a \u2192 2b \u00b7 feet on the bed or a chair; on the floor if too hard"
+      "note": "2a \u2192 2b \u00b7 feet on the bed or a chair; on the floor if too hard",
+      "short": 2
      },
      {
       "id": "Band_Row",
       "sets": 3,
       "reps": "12-15",
       "rest": 90,
-      "note": "2b \u00b7 band anchored in a door"
+      "note": "2b \u00b7 band anchored in a door",
+      "short": 2
      },
      {
       "id": "Bulgarian_Split_Squat_Dumbbell",
       "sets": 3,
       "reps": "8-10",
       "rest": 15,
-      "note": "3a \u2192 3b \u2192 3c \u00b7 per leg \u00b7 back foot on a chair"
+      "note": "3a \u2192 3b \u2192 3c \u00b7 per leg \u00b7 back foot on a chair",
+      "short": 2
      },
      {
       "id": "Half_Kneeling_Band_Pulldown",
       "sets": 3,
       "reps": "12-15",
       "rest": 15,
-      "note": "3b \u2192 3c \u00b7 band at the top of a door"
+      "note": "3b \u2192 3c \u00b7 band at the top of a door",
+      "short": 2
      },
      {
       "id": "Face_Pull",
       "sets": 3,
       "reps": "15",
       "rest": 90,
-      "note": "3c \u00b7 band anchored at face height"
+      "note": "3c \u00b7 band anchored at face height",
+      "short": 2
      },
      {
       "id": "Pallof_Press",
       "sets": 3,
       "reps": "10",
       "rest": 15,
-      "note": "4a \u2192 4b \u2192 4c \u00b7 per side \u00b7 band"
+      "note": "4a \u2192 4b \u2192 4c \u00b7 per side \u00b7 band",
+      "short": 2
      },
      {
       "id": "Side_Bridge",
@@ -674,35 +687,40 @@
       "sets": 3,
       "reps": "8-10",
       "rest": 120,
-      "note": "main lift \u00b7 per leg"
+      "note": "main lift \u00b7 per leg",
+      "short": 2
      },
      {
       "id": "Pushups",
       "sets": 3,
       "reps": "8-15",
       "rest": 15,
-      "note": "2a \u2192 2b \u00b7 more than 15 reps \u2192 feet on a chair"
+      "note": "2a \u2192 2b \u00b7 more than 15 reps \u2192 feet on a chair",
+      "short": 2
      },
      {
       "id": "Bent_Over_Two-Dumbbell_Row",
       "sets": 3,
       "reps": "10-12",
       "rest": 90,
-      "note": "2b"
+      "note": "2b",
+      "short": 2
      },
      {
       "id": "Platform_Hamstring_Slides",
       "sets": 4,
       "reps": "8-12",
       "rest": 15,
-      "note": "3a \u2192 3b \u00b7 per leg \u00b7 on a smooth floor"
+      "note": "3a \u2192 3b \u00b7 per leg \u00b7 on a smooth floor",
+      "short": 2
      },
      {
       "id": "Arnold_Dumbbell_Press",
       "sets": 3,
       "reps": "10-12",
       "rest": 90,
-      "note": "3b \u00b7 seated on a chair"
+      "note": "3b \u00b7 seated on a chair",
+      "short": 2
      },
      {
       "id": "Dumbbell_Bicep_Curl",

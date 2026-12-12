@@ -36,8 +36,8 @@ function dayTitle(name) {
   const t = String(name).replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '').replace(/^(mon|tues|wednes|thurs|fri|satur|sun)day\s*[·\-–:]?\s*/i, '').trim();
   return t || name;
 }
-// "Short version": the first half of the day's exercises (at least 3), all their sets
-const shortDay = day => ({ ...day, items: day.items.slice(0, Math.max(3, Math.ceil(day.items.length / 2))) });
+// "Short version": what the plan says (item.short), else the first half of the day's exercises (see pd.shortItems)
+const shortDay = day => ({ ...day, items: pd.shortItems(day.items) });
 
 export async function todayInfo() {
   const [pl, myPlan, all] = await Promise.all([pd.loadAll(), pd.myPlanId(), db.getAll('workouts'), data.load()]);

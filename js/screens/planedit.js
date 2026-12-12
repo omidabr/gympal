@@ -87,6 +87,8 @@ export async function render(view, id) {
         <div class="sheet-head"><h2>${esc(x ? x.name : it.id)}</h2><button class="btn ghost" id="ie-done">Close</button></div>
         <div class="stp"><span>Sets</span><button class="stp-b" data-f="sets" data-d="-1" aria-label="Fewer sets">−</button><b>${it.sets}</b><button class="stp-b" data-f="sets" data-d="1" aria-label="More sets">+</button></div>
         <div class="stp"><span>Rest</span><button class="stp-b" data-f="rest" data-d="-1" aria-label="Less rest">−</button><b>${it.rest ? it.rest + ' s' : 'None'}</b><button class="stp-b" data-f="rest" data-d="1" aria-label="More rest">+</button></div>
+        <div class="stp"><span>Short version</span><button class="stp-b" data-f="short" data-d="-1" aria-label="Fewer sets in the short version">−</button><b>${it.short === undefined ? 'Auto' : it.short ? it.short + ' set' + (it.short === 1 ? '' : 's') : 'Left out'}</b><button class="stp-b" data-f="short" data-d="1" aria-label="More sets in the short version">+</button></div>
+        <p class="muted small">Auto on every exercise of the day = the first half of the day. Once one exercise has sets here, the short version is only the exercises with sets here.</p>
         <label class="ie-l">Reps <input class="search" id="ie-reps" value="${esc(it.reps)}" maxlength="12" aria-label="Reps, for example 8-12"></label>
         <label class="ie-l">Note <input class="search" id="ie-note" value="${esc(it.note || '')}" maxlength="60" placeholder="for example: per arm" aria-label="Note"></label>
         <div class="ie-acts"><button class="btn ghost" id="ie-up" ${ii === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="ie-down" ${ii === day.items.length - 1 ? 'disabled' : ''}>Move down</button></div><button class="btn-text" id="ie-rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></section>`;
@@ -96,6 +98,10 @@ export async function render(view, id) {
       wrap.querySelectorAll('.stp-b').forEach(b => b.onclick = () => {
         const dir = +b.dataset.d;
         if (b.dataset.f === 'sets') it.sets = Math.min(12, Math.max(1, it.sets + dir));
+        else if (b.dataset.f === 'short') {   // Auto (no value) → Left out (0) → 1, 2 … sets
+          const v = it.short === undefined ? -1 : it.short, n = Math.min(it.sets, Math.max(-1, v + dir));
+          if (n < 0) delete it.short; else it.short = n;
+        }
         else it.rest = Math.min(300, Math.max(0, (it.rest || 0) + 15 * dir));
         save(); paint();
       });
