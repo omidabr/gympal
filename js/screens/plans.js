@@ -41,11 +41,11 @@ function list(view, { own, examples, chosen }) {
   view.querySelector('#new-plan').onclick = async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; };
 }
 
-// the plan's note keeps its lines: the first paragraph shows, the rest (rules, tips) is one tap away
+// the plan's note keeps its lines: only its first line shows; the rest (rules, safety, tips) is behind "Read before you start" (Omid, Dec 12: keep the page clean)
 function noteHTML(note, L) {
   const n = String(note).trim(), i = n.indexOf('\n');
   const lead = i < 0 ? n : n.slice(0, i).trim(), more = i < 0 ? '' : n.slice(i).trim();
-  return `<p class="muted pl-note"${L}>${esc(lead)}</p>` + (more ? `<details class="sec pl-more"><summary>More about this plan</summary><div class="muted pl-note"${L}>${esc(more)}</div></details>` : '');
+  return `<p class="muted pl-note"${L}>${esc(lead)}</p>` + (more ? `<details class="sec pl-more"><summary><span class="warn-i" aria-hidden="true">⚠</span>&nbsp;Read before you start</summary><div class="muted pl-note"${L}>${esc(more)}</div></details>` : '');
 }
 
 /* ---- one plan: description, actions, days with their exercises ---- */

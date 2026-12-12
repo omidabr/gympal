@@ -832,7 +832,8 @@ PLANS = [
  dict(id='pegah-home', name='Pegah · Home plan',
       # lines are kept: the first paragraph shows on the plan page, the rest under "More about this plan"
       note='\n'.join([
-        'Three home workouts a week: Monday A, Wednesday B, Friday C, about 55 minutes each. If you miss one, do it the next day and keep the order A → B → C. Tuesday and Thursday: the rest-day yoga plan.',
+        'Home workouts: Monday A, Wednesday B, Friday C. Yoga on Tuesday and Thursday.',
+        'Each workout takes about 55 minutes. If you miss one, do it the next day and keep the order A → B → C. Yoga is in the plan "Pegah · Rest-day yoga".',
         '',
         'Groups: exercises with the same number (2a, 2b) are done back to back, then rest.',
         '',
@@ -888,7 +889,7 @@ PLANS = [
          warmup=PEGAH_WARMUP),
       ]),
  dict(id='pegah-yoga', name='Pegah · Rest-day yoga',
-      note='Tuesday and Thursday, about 25 minutes. Gentle: slow breathing, no pain, nothing forced. Each pose is timed: one set per side where there are two. The timer button at the top helps with the holds.',
+      note='Tuesday and Thursday, about 25 minutes.\nGentle: slow breathing, no pain, nothing forced. Each pose is timed: one set per side where there are two. The timer button at the top helps with the holds.',
       days=[
        dict(name='Yoga · Tuesday & Thursday', items=[
          ('Belly_Breathing',1,'3 min',10),
