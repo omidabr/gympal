@@ -159,7 +159,7 @@ Chest Push (multiple response) | پرتاب توپ طبی از جلوی سینه
 Chest Push (single response) | پرتاب توپ طبی از جلوی سینه (تکی) | Lancio dal petto (singolo)
 Chest Push with Run Release | پرتاب توپ طبی از جلوی سینه و دویدن | Lancio dal petto con scatto
 Chest Stretch on Stability Ball | کشش سینه روی توپ پیلاتس | Allungamento del petto sulla fitball
-Child's Pose | حالت کودک | Posizione del bambino
+Child's pose | حالت کودک | Posizione del bambino
 Chin-up | بارفیکس دست جمع (کف دست رو به صورت) | Trazioni a presa supina (chin-up)
 Chin To Chest Stretch | کشش گردن (چانه به سینه) | Allungamento del collo (mento al petto)
 Circus Bell | دمبل سیرک | Circus bell
@@ -312,7 +312,7 @@ Hack squat machine | دستگاه هاک اسکوات | Hack squat alla macchina
 Hammer curl | جلو بازو چکشی دمبل | Curl a martello
 Hammer Grip Incline DB Bench Press | پرس بالا سینه دمبل با دست موازی | Panca inclinata con manubri a presa neutra
 Hamstring-SMR | ماساژ پشت ران با فوم‌رولر | Foam roller sui femorali
-Hamstring Stretch | کشش پشت ران | Allungamento femorali
+Lying hamstring stretch (towel) | کشش پشت ران به پشت خوابیده (با حوله) | Allungamento femorali da sdraiati (con asciugamano)
 Handstand Push-Ups | شنای بالانس (دست‌ها روی زمین، پاها بالا) | Piegamenti in verticale
 Hang Clean | کلین از حالت آویزان | Hang clean (girata dall'alto)
 Hang Clean - Below the Knees | کلین آویزان از زیر زانو | Hang clean sotto le ginocchia
@@ -391,7 +391,7 @@ Kettlebell Turkish Get-Up (Lunge style) | ترکیش گت‌آپ با کتل‌�
 Kettlebell Turkish Get-Up (Squat style) | ترکیش گت‌آپ با کتل‌بل (سبک اسکوات) | Turkish get-up con kettlebell (stile squat)
 Kettlebell Windmill | آسیاب بادی با کتل‌بل | Windmill con kettlebell
 Kipping Muscle Up | ماسل‌آپ با تاب (کیپینگ) | Muscle-up con kipping
-Knee Across The Body | کشش زانو به سمت مخالف بدن | Ginocchio attraverso il corpo
+Lying twist | پیچش به پشت خوابیده | Torsione da sdraiati
 Knee Circles | چرخش زانو | Circonduzioni delle ginocchia
 Captain's chair knee raise | زیرشکم با صندلی کاپیتان (بالا آوردن زانو) | Sollevamento ginocchia alla sedia romana
 Knee Tuck Jump | پرش با جمع کردن زانو | Salto raccolto
@@ -545,7 +545,7 @@ Piriformis-SMR | ماساژ عضلهٔ گلابی‌شکل (باسن) با فو�
 Plank | پلانک | Plank
 Plate Pinch | نگه داشتن صفحهٔ وزنه با انگشتان | Presa a pinza dei dischi
 Plate Twist | چرخش با صفحهٔ وزنه | Torsione con disco
-Platform Hamstring Slides | سُر دادن پا روی سکو (پشت ران) | Scivolamenti per femorali
+Towel hamstring curl | پشت ران با حوله روی زمین | Leg curl con asciugamano
 Sumo squat (dumbbell) | اسکوات سومو با دمبل | Squat sumo con manubrio
 Plyo Kettlebell Pushups | شنای پرشی با کتل‌بل | Piegamenti pliometrici su kettlebell
 Plyo Push-up | شنای پرشی | Piegamenti pliometrici
@@ -907,3 +907,15 @@ Half-kneeling ankle rock | حرکت مچ پا در حالت نیم‌زانو | 
 Stick pass-through | عبور چوب از بالای سر | Pass-through con bastone
 Scapular push-up | شنای کتف | Push-up scapolare
 Plate halo | هاله با صفحهٔ وزنه | Halo con disco
+Mini-band lateral walk | راه رفتن جانبی با مینی‌بند | Camminata laterale con mini band
+Single-leg calf raise (step) | ساق پا تک‌پا روی پله | Calf raise su una gamba (gradino)
+Band row (door anchor) | قایقی با کش (گیره در) | Rematore con elastico (ancoraggio alla porta)
+Bulgarian split squat (dumbbells) | اسکوات بلغاری با دمبل | Squat bulgaro con manubri
+Half-kneeling band pull-down | زیربغل با کش در حالت نیم‌زانو | Lat pulldown con elastico in semi-ginocchio
+Belly breathing (lying down) | تنفس شکمی (به پشت خوابیده) | Respirazione addominale (da sdraiati)
+Thread the needle | نخ کردن سوزن | Infila l'ago
+Seated forward fold | خم شدن به جلو در حالت نشسته | Piegamento in avanti da seduti
+Supported bridge (pillow under hips) | پل با تکیه‌گاه (بالش زیر لگن) | Ponte sostenuto (cuscino sotto il bacino)
+Reclined butterfly | پروانهٔ خوابیده | Farfalla da sdraiati
+Legs up the wall | پاها روی دیوار | Gambe al muro
+Relaxation with slow breathing | آرام‌سازی با تنفس آهسته | Rilassamento con respiro lento

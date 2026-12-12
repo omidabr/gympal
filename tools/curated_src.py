@@ -768,6 +768,16 @@ CORE_WARMUP = [
  ('Side_Bridge', '50 s', '', 'Side plank – right'),
  ('Plank', '60–90 s (cap)', 'Stop with a little left in the tank, not to failure.', 'Plank – final hold'),
 ]
+# Pegah's warm-up, the same before all three workouts (optional checklist, ticked, never logged)
+PEGAH_WARMUP = [
+ ('Cat_Stretch', '8 reps', 'Slow: belly drops as you breathe in, back rounds as you breathe out.'),
+ ('Worlds_Greatest_Stretch', '3 per side', 'Lunge, hand inside the front foot, turn the chest and reach up.'),
+ ('Butt_Lift_Bridge', '12 reps', 'Mini band above the knees; push the knees out and squeeze at the top.', 'Mini-band glute bridge'),
+ ('Mini_Band_Lateral_Walk', '10 steps each way', 'Stay low, knees push out against the band.'),
+ ('Bodyweight_Squat', '10 reps', 'Sit back and down, knees follow the toes.'),
+ ('Band_Pull_Apart', '15 reps', 'Arms straight, pull the band to the chest, shoulders down.'),
+ ('Inchworm', '4 reps', 'Walk the hands out to a push-up position and back; bend the knees as much as you need.'),
+]
 PLANS = [
  dict(id='omid-3day', name="Omid's 3-day plan", note='Monday upper, Wednesday lower, Friday upper-focused. Copied from the old gym-plan app (sets, reps and rest only; no weights).',
       days=[
@@ -816,5 +826,74 @@ PLANS = [
       days=[
        dict(name='Day 1', items=[('Leg_Press',3,'10-12',90),('Machine_Bench_Press',3,'10-12',90),('Seated_Cable_Rows',3,'10-12',90),('Seated_Leg_Curl',2,'10-12',75),('Ab_Crunch_Machine',2,'12-15',60)]),
        dict(name='Day 2', items=[('Leg_Extensions',3,'10-12',75),('Machine_Shoulder_Military_Press',3,'10-12',75),('Wide-Grip_Lat_Pulldown',3,'10-12',90),('Seated_Calf_Raise',2,'12-15',60),('Triceps_Pushdown_-_Rope_Attachment',2,'10-12',60)]),
+      ]),
+ # Pegah's home plan (Dec 12, 2026, written by Omid). Group labels (2a → 2b) are in the notes until GymPal has supersets;
+ # the first exercises of a group get a 15 s rest (time to switch), the last one the group's rest.
+ dict(id='pegah-home', name='Pegah · Home plan',
+      note=('Three home workouts a week: Monday A, Wednesday B, Friday C, about 55 minutes each. If you miss one, do it the next day and keep the order A → B → C. '
+            'Tuesday and Thursday: the rest-day yoga plan. '
+            'Groups: exercises with the same number (2a, 2b) are done back to back, then rest. '
+            'Short version (about 35 min, for low-energy days): exercises 1 to 3 with 2 sets each, plus Dead bug (A) or Pallof press (B) for 2 sets, no finisher; in C add the Tabata finisher. '
+            'Finishers, from Timer & intervals: A = AMRAP 8 min: 8 light dumbbell thrusters, 10 mini-band side steps each way, 10 mountain climbers per side. '
+            'B = EMOM 10 min: odd minutes 8 push-ups (on your knees if needed), even minutes 10 jump squats. '
+            'C = Tabata 8 rounds of 20 s on, 10 s off: bicycle crunches and plank shoulder taps, alternating. '
+            'Training rules: End each set with 1 to 3 good reps left. Week 1: choose weights that leave about 3 reps. '
+            'Light sets (15+ reps): take the last set of presses, rows, raises, curls and calf raises to 0 to 1 reps left. Never on Romanian deadlifts, lunges or split squats. '
+            'When all sets reach the top of the rep range, use the next weight up. '
+            'Dumbbells go up to 15 kg. When 15 kg feels light: more reps (up to 20), then slower lowering (3 to 4 s), then a 2 s pause at the bottom, then the single-leg version. '
+            'Lighter week every 6 to 8 weeks or during exams: 2 sets per exercise. '
+            'Low-energy days: use the short version or do yoga instead. '
+            'Stop immediately with pain, dizziness, chest discomfort or unusual shortness of breath. '
+            'Daily walking: a brisk walk home on work days (about 5,000 steps), 30 to 45 min on Saturday, at least 20 min on other days.'),
+      days=[
+       dict(name='Day 1 · Monday · Workout A · Squat & push', items=[
+         ('Goblet_Squat',3,'8-12',120,'main lift'),
+         ('Dumbbell_Floor_Press',3,'8-12',15,'2a → 2b · lying on the mat'),
+         ('One-Arm_Dumbbell_Row',3,'10-12',90,'2b · per side · free hand on a chair'),
+         ('Dumbbell_Hip_Thrust',3,'10-15',15,'3a → 3b · shoulders on the sofa or bed edge'),
+         ('Seated_Dumbbell_Press',3,'8-12',90,'3b · seated on a chair'),
+         ('Side_Lateral_Raise',2,'12-15',15,'4a → 4b → 4c'),
+         ('Dead_Bug',3,'8',15,'4b → 4c · per side · lower back stays on the floor'),
+         ('Single_Leg_Calf_Raise_Step',3,'10-15',60,'4c · per leg · dumbbell in one hand, other hand on the wall')],
+         warmup=PEGAH_WARMUP),
+       dict(name='Day 2 · Wednesday · Workout B · Hinge & pull', items=[
+         ('Stiff-Legged_Dumbbell_Deadlift',3,'8-12',120,'main lift · start light and learn the movement'),
+         ('Decline_Push-Up',3,'6-12',15,'2a → 2b · feet on the bed or a chair; on the floor if too hard'),
+         ('Band_Row',3,'12-15',90,'2b · band anchored in a door'),
+         ('Bulgarian_Split_Squat_Dumbbell',3,'8-10',15,'3a → 3b → 3c · per leg · back foot on a chair'),
+         ('Half_Kneeling_Band_Pulldown',3,'12-15',15,'3b → 3c · band at the top of a door'),
+         ('Face_Pull',3,'15',90,'3c · band anchored at face height'),
+         ('Pallof_Press',3,'10',15,'4a → 4b → 4c · per side · band'),
+         ('Side_Bridge',2,'30 s',15,'4b → 4c · per side'),
+         ('Copenhagen_Plank',2,'20-30 s',60,'4c · per side · top knee on a chair')],
+         warmup=PEGAH_WARMUP),
+       dict(name='Day 3 · Friday · Workout C · Single-leg & core', items=[
+         ('Dumbbell_Rear_Lunge',3,'8-10',120,'main lift · per leg'),
+         ('Pushups',3,'8-15',15,'2a → 2b · more than 15 reps → feet on a chair'),
+         ('Bent_Over_Two-Dumbbell_Row',3,'10-12',90,'2b'),
+         ('Platform_Hamstring_Slides',4,'8-12',15,'3a → 3b · per leg · on a smooth floor'),
+         ('Arnold_Dumbbell_Press',3,'10-12',90,'3b · seated on a chair'),
+         ('Dumbbell_Bicep_Curl',2,'10-15',15,'4a → 4b'),
+         ('Standing_Dumbbell_Triceps_Extension',2,'10-15',60,'4b'),
+         ('Side_Lateral_Raise',2,'12-15',15,'5a → 5b'),
+         ('Single_Leg_Calf_Raise_Step',3,'10-15',60,'5b · per leg · dumbbell in one hand, other hand on the wall')],
+         warmup=PEGAH_WARMUP),
+      ]),
+ dict(id='pegah-yoga', name='Pegah · Rest-day yoga',
+      note='Tuesday and Thursday, about 25 minutes. Gentle: slow breathing, no pain, nothing forced. Each pose is timed: one set per side where there are two. The timer button at the top helps with the holds.',
+      days=[
+       dict(name='Yoga · Tuesday & Thursday', items=[
+         ('Belly_Breathing',1,'3 min',10),
+         ('Cat_Stretch',1,'8',10,'slow rounds'),
+         ('Childs_Pose',1,'2 min',10,'pillow under the chest'),
+         ('Thread_The_Needle',2,'1 min',10,'1 set per side'),
+         ('Kneeling_Hip_Flexor',2,'45 s',10,'low lunge, back knee down, hands on a chair · 1 set per side'),
+         ('Hamstring_Stretch',2,'1 min',10,'with a towel · 1 set per side'),
+         ('Seated_Forward_Fold',1,'2 min',10,'knees soft'),
+         ('Supported_Bridge',1,'2 min',10,'pillow under the hips'),
+         ('Reclined_Butterfly',1,'2 min',10,'pillows under the knees'),
+         ('Knee_Across_The_Body',2,'1 min',10,'1 set per side'),
+         ('Legs_Up_The_Wall',1,'3 min',10),
+         ('Relaxation_Breathing',1,'3-5 min')]),
       ]),
 ]

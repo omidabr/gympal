@@ -37,6 +37,30 @@
     "Giorno 1",
     "Giorno 2"
    ]
+  },
+  "pegah-home": {
+   "name": "Pegah · Piano a casa",
+   "note": "Tre allenamenti a casa a settimana: lunedì A, mercoledì B, venerdì C, circa 55 minuti ciascuno. Se ne salti uno, fallo il giorno dopo e mantieni l'ordine A → B → C. Martedì e giovedì: il piano di yoga per i giorni di riposo. Gruppi: gli esercizi con lo stesso numero (2a, 2b) si fanno uno dopo l'altro, poi recupero. Versione corta (circa 35 min, per i giorni con poca energia): esercizi da 1 a 3 con 2 serie ciascuno, più Dead bug (A) o Pallof press (B) per 2 serie, senza finisher; in C aggiungi il finisher Tabata. Finisher, da Timer & intervals: A = AMRAP 8 min: 8 thruster leggeri con manubri, 10 passi laterali con mini band per lato, 10 mountain climber per lato. B = EMOM 10 min: minuti dispari 8 piegamenti (sulle ginocchia se serve), minuti pari 10 squat jump. C = Tabata 8 round da 20 s di lavoro e 10 s di pausa: bicycle crunch e plank con tocco alle spalle, alternati. Regole: chiudi ogni serie con 1-3 buone ripetizioni ancora in riserva. Settimana 1: scegli pesi che lascino circa 3 ripetizioni. Serie leggere (15+ ripetizioni): porta l'ultima serie di spinte, rematori, alzate, curl e calf raise a 0-1 ripetizioni in riserva. Mai negli stacchi rumeni, negli affondi o negli split squat. Quando tutte le serie arrivano in cima al range di ripetizioni, passa al peso successivo. I manubri arrivano a 15 kg. Quando 15 kg sembrano leggeri: più ripetizioni (fino a 20), poi discesa più lenta (3-4 s), poi pausa di 2 s in basso, poi la versione su una gamba. Settimana leggera ogni 6-8 settimane o durante gli esami: 2 serie per esercizio. Giorni con poca energia: fai la versione corta oppure yoga. Fermati subito in caso di dolore, giramento di testa, fastidio al petto o fiato corto insolito. Camminata quotidiana: camminata veloce verso casa nei giorni di lavoro (circa 5.000 passi), 30-45 min il sabato, almeno 20 min negli altri giorni.",
+   "days": [
+    "Giorno 1 · Lunedì · Allenamento A · Squat e spinta",
+    "Giorno 2 · Mercoledì · Allenamento B · Stacco e tirata",
+    "Giorno 3 · Venerdì · Allenamento C · Una gamba e core"
+   ],
+   "titles": [
+    "Allenamento A · Squat e spinta",
+    "Allenamento B · Stacco e tirata",
+    "Allenamento C · Una gamba e core"
+   ]
+  },
+  "pegah-yoga": {
+   "name": "Pegah · Yoga nei giorni di riposo",
+   "note": "Martedì e giovedì, circa 25 minuti. Dolce: respiro lento, niente dolore, niente forzato. Ogni posizione è a tempo: una serie per lato dove ce ne sono due. Il pulsante del timer in alto aiuta con le tenute.",
+   "days": [
+    "Yoga · Martedì e giovedì"
+   ],
+   "titles": [
+    "Yoga"
+   ]
   }
  },
  "planNotes": {
@@ -91,6 +115,53 @@
   "Stop with a little left in the tank, not to failure.": "Fermati quando hai ancora un po' di energia, non fino all'esaurimento.",
   "Bench ramp-up sets": "Serie di avvicinamento alla panca",
   "Bar ×10 · ~50% ×5 · ~75% ×3": "Bilanciere ×10 · ~50% ×5 · ~75% ×3",
-  "Warm-up only, not logged.": "Solo riscaldamento, non registrato."
+  "Warm-up only, not logged.": "Solo riscaldamento, non registrato.",
+  "1 set per side": "1 serie per lato",
+  "10 steps each way": "10 passi per lato",
+  "12 reps": "12 ripetizioni",
+  "15 reps": "15 ripetizioni",
+  "4 reps": "4 ripetizioni",
+  "8 reps": "8 ripetizioni",
+  "3 per side": "3 per lato",
+  "2a → 2b · feet on the bed or a chair; on the floor if too hard": "2a → 2b · piedi sul letto o su una sedia; a terra se è troppo difficile",
+  "2a → 2b · lying on the mat": "2a → 2b · sdraiati sul tappetino",
+  "2a → 2b · more than 15 reps → feet on a chair": "2a → 2b · più di 15 ripetizioni → piedi su una sedia",
+  "2b": "2b",
+  "4b": "4b",
+  "4a → 4b": "4a → 4b",
+  "4a → 4b → 4c": "4a → 4b → 4c",
+  "5a → 5b": "5a → 5b",
+  "2b · band anchored in a door": "2b · elastico fissato in una porta",
+  "2b · per side · free hand on a chair": "2b · per lato · mano libera su una sedia",
+  "3a → 3b · per leg · on a smooth floor": "3a → 3b · per gamba · su un pavimento liscio",
+  "3a → 3b · shoulders on the sofa or bed edge": "3a → 3b · spalle sul divano o sul bordo del letto",
+  "3a → 3b → 3c · per leg · back foot on a chair": "3a → 3b → 3c · per gamba · piede dietro su una sedia",
+  "3b · seated on a chair": "3b · seduti su una sedia",
+  "3b → 3c · band at the top of a door": "3b → 3c · elastico in cima a una porta",
+  "3c · band anchored at face height": "3c · elastico fissato all'altezza del viso",
+  "4a → 4b → 4c · per side · band": "4a → 4b → 4c · per lato · elastico",
+  "4b → 4c · per side": "4b → 4c · per lato",
+  "4b → 4c · per side · lower back stays on the floor": "4b → 4c · per lato · la zona lombare resta a terra",
+  "4c · per leg · dumbbell in one hand, other hand on the wall": "4c · per gamba · manubrio in una mano, l'altra mano sul muro",
+  "4c · per side · top knee on a chair": "4c · per lato · ginocchio sopra su una sedia",
+  "5b · per leg · dumbbell in one hand, other hand on the wall": "5b · per gamba · manubrio in una mano, l'altra mano sul muro",
+  "Arms straight, pull the band to the chest, shoulders down.": "Braccia tese, porta l'elastico al petto, spalle basse.",
+  "Lunge, hand inside the front foot, turn the chest and reach up.": "Affondo, mano all'interno del piede davanti, ruota il petto e allunga il braccio in alto.",
+  "Mini band above the knees; push the knees out and squeeze at the top.": "Mini band sopra le ginocchia; spingi le ginocchia in fuori e stringi in alto.",
+  "Mini-band glute bridge": "Ponte glutei con mini band",
+  "Sit back and down, knees follow the toes.": "Siediti indietro e in basso, le ginocchia seguono le dita dei piedi.",
+  "Slow: belly drops as you breathe in, back rounds as you breathe out.": "Lento: la pancia scende quando inspiri, la schiena si arrotonda quando espiri.",
+  "Stay low, knees push out against the band.": "Resta basso, le ginocchia spingono in fuori contro l'elastico.",
+  "Walk the hands out to a push-up position and back; bend the knees as much as you need.": "Cammina con le mani fino alla posizione di piegamento e torna indietro; piega le ginocchia quanto serve.",
+  "knees soft": "ginocchia morbide",
+  "low lunge, back knee down, hands on a chair · 1 set per side": "affondo basso, ginocchio dietro a terra, mani su una sedia · 1 serie per lato",
+  "main lift": "esercizio principale",
+  "main lift · per leg": "esercizio principale · per gamba",
+  "main lift · start light and learn the movement": "esercizio principale · inizia leggero e impara il movimento",
+  "pillow under the chest": "cuscino sotto il petto",
+  "pillow under the hips": "cuscino sotto il bacino",
+  "pillows under the knees": "cuscini sotto le ginocchia",
+  "slow rounds": "giri lenti",
+  "with a towel · 1 set per side": "con un asciugamano · 1 serie per lato"
  }
 }
