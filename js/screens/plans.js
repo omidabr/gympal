@@ -58,6 +58,7 @@ function detail(view, p, orig, { d, active, chosen, dayIdx }) {
         const lab = pd.labels(day.items)[ii];   // 1, 2a, 2b, 3 … (2a and 2b are done back to back)
         return `<li><a href="#/ex/${encodeURIComponent(it.id)}" data-hold="ex" data-id="${esc(it.id)}" data-l="${esc(lab)}"><b>${esc(x.name)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest && !it.ss ? ' · rest ' + it.rest + ' s' : ''}${it.ss ? ' · then the next one, no rest' : ''}${it.note ? ` · <span${L}>${esc(it.note)}</span>` : ''}</small></a></li>`;
       }).join('')}</ol>
+      ${(day.timers || []).map(t => `<p class="pl-timer"><span class="pl-ti" aria-hidden="true">⏱</span><span><b${L}>${esc(t.name || 'Timer')}</b> <small class="muted">${esc(pd.timerLine(t))}${t.short ? ' · also in the short version' : ''}</small>${(t.cfg && t.cfg.moves || []).length ? `<small class="muted"${L}>${t.cfg.moves.map(m => esc(data.moveName(m))).join(' · ')}</small>` : ''}</span></p>`).join('')}
       ${!day.items.length ? `<p class="muted small">No exercises yet.</p>${p.example ? '' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Add exercises</a>`}`
         : active ? '<p class="muted small">You already have a workout open. Finish it first, then start this day.</p><a class="btn ghost full" href="#/workout">Continue workout</a>'
         : `<button class="btn ghost full" data-start="${di}">Start this day</button>`}</div></details>`;

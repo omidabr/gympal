@@ -66,6 +66,11 @@ for l in LANGS:
     item_notes = {i['note'] for p in ex_plans.values() for d in p['days'] for i in d['items'] if i.get('note')}
     # warm-up items: own name, amount and cue are translated the same way as item notes
     item_notes |= {w[k] for p in ex_plans.values() for d in p['days'] for w in d.get('warmup', []) for k in ('name', 'amount', 'cue') if w.get(k)}
+    # timer blocks: name, moves and note
+    for p in ex_plans.values():
+        for d in p['days']:
+            for t in d.get('timers', []):
+                item_notes |= {x for x in [t.get('name'), t['cfg'].get('note')] + t['cfg'].get('moves', []) if x}
     for nt in sorted(item_notes - set(pt['planNotes'])):
         print(f'plans_{l}.json: no translation for item note "{nt}"'); problems += 1
     out['plans'], out['planNotes'] = pt['plans'], pt['planNotes']

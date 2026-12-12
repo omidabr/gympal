@@ -13,6 +13,7 @@ import * as cal from '../calories.js';
 import * as wu from '../ui/warmup.js';
 import * as pd from '../plans-data.js';
 import * as ht from '../ui/holdtimer.js';
+import * as tb from '../ui/tblock.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -87,6 +88,7 @@ export async function startFromPlan(plan, day) {
   });
   const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
   if (day.warmup && day.warmup.length) w.warmup = wu.forWorkout(day.warmup);   // the optional checklist, never logged as sets
+  if (day.timers && day.timers.length) w.timers = JSON.parse(JSON.stringify(day.timers));   // finishers: timer blocks after the exercises
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -103,6 +105,7 @@ export async function startFromWorkout(src) {
   // a plan workout gets the day's warm-up as the plan has it now (older workouts have none)
   const planWu = src.type === 'plan' ? await pd.dayWarmup(src.planId, src.name, data.trPlan).catch(() => null) : null;
   if (planWu || (src.warmup && src.warmup.length)) w.warmup = wu.forWorkout(planWu || src.warmup);
+  if (src.timers && src.timers.length) { w.timers = src.timers.map(({ result, ...t }) => JSON.parse(JSON.stringify(t))); if (src.tShort) w.tShort = true; }
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -152,7 +155,8 @@ export async function render(view, nav) {
   // a new workout opens as an overview: every exercise closed, a big Start on top (DESIGN.md "Workout overview")
   if (w.overview && (!w.items.length || w.items.some(it => it.sets.some(x => x.done)))) delete w.overview;
   let openIdx = w.overview ? -1 : w.items.findIndex(it => !itemDone(it));
-  let wuOpen = false, ordering = false;   // the warm-up box starts closed (it is optional)
+  let wuOpen = false, ordering = false, tOpen = -1;   // tOpen: the open timer block
+  const irun = await db.getSetting('intervalRun', null);   // the warm-up box starts closed (it is optional)
   let plateCfg = await plates.load();
   if (await gear.resolveAll(w.items, d.byId)) await db.put('workouts', w);
   const lastCache = new Map();
@@ -198,7 +202,7 @@ export async function render(view, nav) {
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && it.equip === 'barbell' ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(gear.totalLine(it, s.kg, plateCfg))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
-  function boxesHTML() { return wu.boxHTML(w, d, wuOpen, ht) + exBoxesHTML(); }
+  function boxesHTML() { return wu.boxHTML(w, d, wuOpen, ht) + exBoxesHTML() + (ordering ? '' : tb.boxesHTML(w, tOpen, irun)); }
   function exBoxesHTML() {
     if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. The timer is optional: start it when you want.</div>';
     if (ordering) return '<p class="muted small">Move an exercise up or down. Only for this workout: your plan stays the same.</p>' + w.items.map((it, idx) => {
@@ -331,7 +335,8 @@ export async function render(view, nav) {
     const n = w.items.length, wuN = (w.warmup || []).length;
     const own = pd.hasShort(w.fullItems || w.items), nShort = own ? (w.fullItems || w.items).filter(it => it.short > 0).length : Math.max(3, Math.ceil(n / 2));
     const canShort = w.type === 'plan' && (w.fullItems || n > 3 || own);
-    return `<div class="ov"><p class="muted">${wuN ? 'Warm-up + ' : ''}${n} exercise${n === 1 ? '' : 's'}. Tap one to start with it, or Start to go in order.</p>
+    const tN = tb.visible(w).length;
+    return `<div class="ov"><p class="muted">${wuN ? 'Warm-up + ' : ''}${n} exercise${n === 1 ? '' : 's'}${tN ? ' + ' + (tN === 1 ? 'a timer' : tN + ' timers') : ''}. Tap one to start with it, or Start to go in order.</p>
       <button class="btn full ov-go" type="button" id="ov-go"><svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Start</button>
       ${canShort ? `<button class="h-link" type="button" id="ov-short">${w.fullItems ? 'Back to the full version' : (own ? 'Short version (' + nShort + ' exercises, fewer sets)' : 'Short version (first ' + nShort + ')')}</button>` : ''}</div>`;
   }
@@ -353,8 +358,8 @@ export async function render(view, nav) {
   $('#ov').addEventListener('click', async e => {
     if (e.target.closest('#ov-go')) { rest.unlock(); await leaveOverview(w.items.findIndex(it => !itemDone(it)), true); paint(); return; }
     if (e.target.closest('#ov-short')) {
-      if (w.fullItems) { w.items = w.fullItems; delete w.fullItems; }
-      else { w.fullItems = w.items; w.items = pd.shortItems(w.items, it => it.sets.length, (it, k) => ({ ...it, sets: it.sets.slice(0, k), ...(it.target ? { target: it.target.replace(/^\d+ ×/, k + ' ×') } : {}) })); }
+      if (w.fullItems) { w.items = w.fullItems; delete w.fullItems; delete w.tShort; }
+      else { if (w.timers) w.tShort = true; w.fullItems = w.items; w.items = pd.shortItems(w.items, it => it.sets.length, (it, k) => ({ ...it, sets: it.sets.slice(0, k), ...(it.target ? { target: it.target.replace(/^\d+ ×/, k + ' ×') } : {}) })); }
       await save(); paint();
     }
   });
@@ -371,7 +376,11 @@ export async function render(view, nav) {
 
   $('#boxes').addEventListener('click', async e => {
     const t = e.target;
-    if (t.closest('[data-wuopen]')) { wuOpen = !wuOpen; if (wuOpen) openIdx = -1; return paint(); }   // one box open at a time
+    if (t.closest('[data-wuopen]')) { wuOpen = !wuOpen; if (wuOpen) { openIdx = -1; tOpen = -1; } return paint(); }   // one box open at a time
+    const to = t.closest('[data-topen]');
+    if (to) { const i = +to.dataset.topen; if (w.overview) await leaveOverview(-1, false); tOpen = tOpen === i ? -1 : i; if (tOpen >= 0) { openIdx = -1; wuOpen = false; } return paint(); }
+    const ts = t.closest('[data-tstart]');
+    if (ts) { if (w.overview) await leaveOverview(-1, false); begin(w); await save(); return tb.start(w, +ts.dataset.tstart); }
     const hb = t.closest('[data-hold]');
     if (hb) {   // timer for a hold; in a plank block the timer steps through the block's holds
       const i = +hb.dataset.hold, g = wu.groups(w.warmup).find(x => x.idx.includes(i));
@@ -393,7 +402,7 @@ export async function render(view, nav) {
       return;
     }
     const op = t.closest('[data-open]');
-    if (op) { const i = +op.dataset.open; if (w.overview) { await leaveOverview(i, false); return paint(); } openIdx = openIdx === i ? -1 : i; if (openIdx >= 0) wuOpen = false; return paint(); }
+    if (op) { const i = +op.dataset.open; if (w.overview) { await leaveOverview(i, false); return paint(); } openIdx = openIdx === i ? -1 : i; if (openIdx >= 0) { wuOpen = false; tOpen = -1; } return paint(); }
     if (t.closest('[data-pl]') || t.closest('[data-gear]')) { const it = itemOf(t); return gear.openSheet(it, d.byId.get(it.exerciseId), async () => { plateCfg = await plates.load(); await save(); paint(); }); }
     if (t.closest('[data-what]')) { $('#boxes .first-what').hidden = false; return; }
     if (swiped) { swiped = false; return; }

@@ -68,6 +68,26 @@ export function shortItems(items, sets = i => i.sets, setSets = (i, n) => ({ ...
   if (!hasShort(items)) return items.slice(0, Math.max(3, Math.ceil(items.length / 2)));
   return items.filter(i => i.short > 0).map(i => setSets(i, Math.min(i.short, sets(i))));
 }
+// Timer blocks in a plan day (Dec 12, 2026): day.timers = [{ name, type: 'tabata'|'emom'|'amrap', cfg, short? }].
+// They come after the exercises (finishers). cfg is the interval timer's own setup (moves and note included).
+// The short version keeps only the timers marked short.
+export const TIMER_NAMES = { tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP' };
+export const shortTimers = timers => (timers || []).filter(t => t.short);
+export function timerSecs(t) {
+  const c = (t && t.cfg) || {};
+  if (t.type === 'tabata') { const s = c.sets || 1; return s * ((c.rounds || 8) * (c.work || 20) + ((c.rounds || 8) - 1) * (c.rest || 0)) + (s - 1) * (c.setRest || 0); }
+  if (t.type === 'emom') return (c.rounds || 10) * (c.every || 1) * 60;
+  if (t.type === 'amrap') return (c.minutes || 10) * 60;
+  return 0;
+}
+// "AMRAP · 8 min", "EMOM · 10 × every 1 min", "Tabata · 8 × 20 s / 10 s"
+export function timerLine(t) {
+  const c = (t && t.cfg) || {}, n = TIMER_NAMES[t.type] || 'Timer';
+  if (t.type === 'tabata') return n + ' · ' + c.rounds + ' × ' + c.work + ' s / ' + c.rest + ' s' + ((c.sets || 1) > 1 ? ' × ' + c.sets + ' sets' : '');
+  if (t.type === 'emom') return n + ' · ' + c.rounds + ' × every ' + c.every + ' min';
+  if (t.type === 'amrap') return n + ' · ' + c.minutes + ' min';
+  return n;
+}
 // rough sets per muscle per week: Main = 1 set, Secondary = half a set, Minor not counted (DESIGN.md)
 export function weekly(plan, d) {
   const m = new Map();

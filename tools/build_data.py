@@ -141,6 +141,14 @@ for p in PLANS:
                 w['amount'] = amount
                 if cue: w['cue'] = cue
                 day['warmup'].append(w)
+        # optional timer blocks after the exercises (finishers): dict(name, type, cfg, short); cfg = the interval timer's setup
+        if d.get('timers'):
+            day['timers'] = []
+            for t in d['timers']:
+                if t['type'] not in ('tabata', 'emom', 'amrap'): raise SystemExit('bad timer type ' + t['type'])
+                tb = {'name': t['name'], 'type': t['type'], 'cfg': t['cfg']}
+                if t.get('short'): tb['short'] = True
+                day['timers'].append(tb)
         q['days'].append(day)
     plans.append(q)
 json.dump(plans, open(os.path.join(root, 'data', 'example-plans.json'), 'w'), indent=1)

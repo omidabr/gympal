@@ -3,6 +3,7 @@
 // 2. Once you have timed workouts, the guess is scaled by how long your own workouts really took
 //    compared with the same guess for what you did (median of the last 5, so one odd day doesn't count much).
 import { hasTime, durationMs, MAX_MS } from './duration.js';
+import { timerSecs } from './plans-data.js';
 
 export const START = 5 * 60;   // getting going: warm-up, first machine
 export const SETUP = 3 * 60;   // per exercise: walk over, wait for it, set up, load plates
@@ -23,7 +24,9 @@ function planWork(it) {
 const total = list => list.filter(x => x.sets > 0)
   .reduce((n, x) => n + SETUP + x.sets * x.work + (x.sets - 1) * ((x.rest || DEF_REST) + LATE), list.some(x => x.sets > 0) ? START : 0);
 
-export const baseSeconds = day => total((day.items || []).map(it => ({ sets: +it.sets || 0, work: planWork(it), rest: it.rest })));
+// timer blocks (finishers) count their own length plus a minute to get going
+export const baseSeconds = day => total((day.items || []).map(it => ({ sets: +it.sets || 0, work: planWork(it), rest: it.rest })))
+  + (day.timers || []).reduce((n, t) => n + 60 + timerSecs(t), 0);
 
 // the same guess for a finished workout, counting only the ticked sets
 function workoutSeconds(w) {
