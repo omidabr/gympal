@@ -325,6 +325,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: 8 to 10 slow reps make a good warm-up.
 - Alternatives: Bird dog (Similar), World's greatest stretch (Similar)
 
+## Child's pose
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (lower) (Main); Hips (Secondary); Shoulders (Minor)
+- Key cues: Hips back toward the heels. / Let the pillow carry your chest. / Breathe slowly into your back.
+- Common mistakes: Forcing the hips down to the heels. / Holding tension in the shoulders.
+- Safety: If your knees hurt, put a folded blanket between your calves and thighs, or skip this pose.
+- Setup: About 2 minutes. / More pillows make it gentler.
+- Alternatives: Thread the needle (Similar), Cat-cow (Similar)
+
 ## Chin-up
 
 - Equipment: Bodyweight · Level: Beginner
@@ -645,6 +655,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Setup: Stand tall, knees soft.
 - Alternatives: Cable rope hammer curl (Similar), Dumbbell curl (Similar), Incline dumbbell curl (Similar)
 
+## Lying hamstring stretch (towel)
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hamstrings (Main); Calves (Secondary)
+- Key cues: Knee soft; the leg does not need to be straight up. / Head and shoulders stay relaxed on the floor. / Ease in slowly; do not pull hard.
+- Common mistakes: Pulling the leg too far. / Lifting the head and shoulders. / Lifting the hips off the floor.
+- Safety: Stop if you feel tingling down the leg or pain behind the knee.
+- Setup: About 1 minute per side. / A belt or a long band works instead of a towel.
+- Alternatives: Seated forward fold (Harder), Seated Floor Hamstring Stretch (Similar)
+
 ## Hanging leg raise
 
 - Equipment: Bodyweight · Level: Expert
@@ -734,6 +754,16 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Clip the safety key to your clothes if the treadmill has one, so the belt stops if you fall. / Start the belt slowly with your feet on the side rails, then step on. Slow down before you step off. / Stop and rest if you feel dizzy, get chest pain, or cannot breathe properly. / New to running? Mix jogging and walking, and build up slowly over weeks. Sore shins or knees mean you did too much.
 - Setup: Warm up with 3 to 5 minutes of walking first. / A pace where you can say a short sentence is a good easy pace.
 - Alternatives: Treadmill walk (Easier to learn), Treadmill run (Harder), Elliptical (Easier to learn)
+
+## Lying twist
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (lower) (Main); Glutes (Secondary); Obliques (Minor)
+- Key cues: Both shoulders stay on the floor. / Let gravity do the work; no pushing. / Slow breaths.
+- Common mistakes: Pushing the knee down hard. / Letting a shoulder lift off the floor.
+- Safety: Gentle twist only. Put a pillow under the knee if it hangs in the air, and stop if your back hurts.
+- Setup: About 1 minute per side.
+- Alternatives: Thread the needle (Similar), Child's pose (Similar)
 
 ## Captain's chair knee raise
 
@@ -954,6 +984,17 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Stop when your form breaks; a shorter good hold is better.
 - Setup: Look at a spot on the floor.
 - Alternatives: Side plank (Similar), Dead bug (Easier to learn), Ab wheel rollout (Harder)
+
+## Towel hamstring curl
+
+- Equipment: Other · Level: Beginner
+- Muscles: Hamstrings (Main); Glutes (Secondary); Calves (Minor)
+- Key cues: Keep the heel pressing into the floor while it slides. / Slow on the way out, about 2 seconds. / Hips and back stay still.
+- Common mistakes: The heel losing contact with the floor. / Going fast. / Arching the lower back.
+- Safety: If the back of the thigh cramps or you feel a sharp pull, stop, rest and use a smaller range.
+- Setup: Use a wooden or tiled floor. / Harder: lift your hips off the floor like a bridge and keep them up while you slide.
+- Alternatives: Stability-ball hamstring curl (Similar), Lying leg curl (Machine), Seated leg curl (Machine)
+- **CHECK:** Written as the database move (hips on the floor, one leg at a time). The hips-up bridge version is harder and works the hamstrings more; it is only a setup tip here. Tell me if Pegah should do the hips-up version.
 
 ## Sumo squat (dumbbell)
 
@@ -1776,3 +1817,125 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Keep it smooth; do not force the range.
 - Setup: 10 to 15 swings in each direction, each leg, before leg day.
 - Alternatives: World's greatest stretch (Similar), Arm circles (Similar)
+
+## Mini-band lateral walk
+
+- Equipment: Other · Level: Beginner
+- Muscles: Glutes (side) (Main); Hips (outer) (Secondary); Quads (Minor)
+- Key cues: Stay low in a small squat the whole time. / Knees push out against the band. / Small, slow steps; the feet never touch.
+- Common mistakes: Standing up tall between steps. / Letting the knees fall inward. / Swinging the upper body from side to side.
+- Safety: Stop if you feel pain in a knee or hip. A lighter band or smaller steps make it easier.
+- Setup: 10 steps each way as a warm-up. / The band above the knees is easier than around the ankles.
+- Alternatives: Clamshell (Easier to learn), Monster Walk (Similar), Cable hip abduction (Machine)
+
+## Single-leg calf raise (step)
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Calves (Main)
+- Key cues: Full range: heel low, then high on the ball of the foot. / Pause for a second at the top. / Lower slowly, about 2 seconds.
+- Common mistakes: Bouncing at the bottom. / Short, quick reps. / Pulling yourself up with the hand on the wall.
+- Safety: Use the bottom step and keep a hand on the wall or rail for balance. / Make sure the step is not slippery: shoes or bare feet, not socks.
+- Setup: Start without the dumbbell until the balance feels steady. / Do the same number of reps on both legs.
+- Alternatives: Dumbbell calf raise (Easier to learn), Calf Raise On A Dumbbell (Similar), Standing calf raise (machine) (Machine)
+
+## Band row (door anchor)
+
+- Equipment: Other · Level: Beginner
+- Muscles: Back (mid back) (Main); Back (lats) (Secondary); Biceps (Secondary); Shoulders (rear delt) (Minor)
+- Key cues: Shoulders down, chest up. / Elbows close to your body; pull to the lower ribs. / Pause and squeeze, then let the band back slowly.
+- Common mistakes: Shrugging the shoulders up. / Leaning back to pull instead of using the back. / Letting the band snap back.
+- Safety: Before each set check the band and the anchor for tears. Set it up so the door opens away from you: then pulling keeps it shut. Lock it if you can.
+- Setup: Step further back for more tension, or use a stronger band. / Use the same band and the same spot each time so you can compare.
+- Alternatives: Seated cable row (Machine), One-arm dumbbell row (Similar), Bent Over Two-Dumbbell Row (Similar)
+- **CHECK:** Door-anchor safety line (door opens away from you, lock it) is the usual advice from band makers; please check it matches her door anchor's instructions.
+
+## Bulgarian split squat (dumbbells)
+
+- Equipment: Dumbbell · Level: Intermediate
+- Muscles: Quads (Main); Glutes (Secondary); Hamstrings (Minor); Inner thigh (Minor)
+- Key cues: Torso upright, most of the weight on your front foot. / Front knee follows the line of your toes. / Lower straight down, do not lean forward.
+- Common mistakes: Front foot too close to the chair, so the knee goes far forward. / Letting the front knee cave inwards. / Pushing off the back foot.
+- Safety: Learn it without dumbbells first: balance is the hard part. / Use a chair that cannot slide or tip, for example against a wall. Stop if you feel knee pain.
+- Setup: A seat about knee height works best. / Weight: type the total of both dumbbells. / Do the same number of reps on both legs.
+- Alternatives: Bulgarian split squat (Easier to learn), Split squat (Easier to learn), Reverse lunge (Easier to learn)
+
+## Half-kneeling band pull-down
+
+- Equipment: Other · Level: Beginner
+- Muscles: Back (lats) (Main); Biceps (Secondary); Back (mid back) (Minor)
+- Key cues: Tall body, belly tight, ribs down. / Pull the elbows down and back, toward your back pockets. / Let the band go up slowly.
+- Common mistakes: Leaning far back. / Shrugging the shoulders. / Letting the band snap up.
+- Safety: Before each set check the band and the anchor for tears. Set it up so the door opens away from you: then pulling keeps it shut. Lock it if you can. / Put a pad under the knee on the floor.
+- Setup: Move closer to or further from the door to change the tension. / Use the same band and the same spot each time so you can compare.
+- Alternatives: Lat pulldown (Machine), Close-grip lat pulldown (Machine), Band Assisted Pull-Up (Harder)
+
+## Belly breathing (lying down)
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Minor)
+- Key cues: Slow breath in through the nose; let the belly rise. / Breathe out a little longer than you breathe in. / Shoulders and jaw relaxed.
+- Common mistakes: Forcing big breaths. / Lifting the chest and shoulders to breathe in.
+- Safety: If you feel dizzy or light-headed, go back to breathing normally.
+- Setup: 3 minutes is enough. / A pillow under the knees can relax the lower back.
+- Alternatives: Relaxation with slow breathing (Similar), Child's pose (Similar)
+
+## Thread the needle
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (mid back) (Main); Shoulders (rear delt) (Secondary)
+- Key cues: Hips stay over the knees. / Let the upper back turn; the neck relaxes. / Breathe slowly into the upper back.
+- Common mistakes: Putting your weight on the neck. / Sitting the hips back or to the side.
+- Safety: Put a folded towel under your head if the neck feels it. Stop if you feel pain in the shoulder or neck.
+- Setup: About 1 minute per side. / A pad under the knees helps.
+- Alternatives: Child's pose (Similar), Cat-cow (Similar)
+
+## Seated forward fold
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hamstrings (Main); Back (lower) (Secondary); Calves (Minor)
+- Key cues: Knees soft; they do not need to be straight. / Lean from the hips; do not pull your head down. / Relax and breathe; let the stretch build slowly.
+- Common mistakes: Pulling or bouncing to reach further. / Locking the knees hard.
+- Safety: Mild stretch only. Stop if you feel pain behind the knee or tingling down the leg.
+- Setup: About 2 minutes. / A towel around the feet helps if you cannot reach.
+- Alternatives: Lying hamstring stretch (towel) (Easier to learn), Seated Floor Hamstring Stretch (Similar)
+
+## Supported bridge (pillow under hips)
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hip flexors (Main); Back (lower) (Minor)
+- Key cues: The pillow goes under the hips, not the lower back. / Let your whole body rest on the support. / Slow breaths.
+- Common mistakes: A pillow so high that the lower back pinches. / Holding the hips up with your muscles.
+- Safety: If your lower back feels pinched, use a lower pillow or take it away.
+- Setup: About 2 minutes. / Firm cushions work better than soft ones.
+- Alternatives: Glute bridge (Harder), Legs up the wall (Similar)
+
+## Reclined butterfly
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Inner thigh (adductors) (Main); Hips (Secondary)
+- Key cues: The pillows hold the knees, so the legs can fully relax. / Feet closer to your body = a stronger stretch. / Slow breaths into the belly.
+- Common mistakes: Pushing the knees down. / No support, so the stretch is too strong.
+- Safety: Stop if you feel pain in the groin, hips or knees: add pillows or move your feet further away.
+- Setup: About 2 minutes. / To come out, bring your knees together with your hands.
+- Alternatives: Groin and Back Stretch (Similar), Belly breathing (lying down) (Easier to learn)
+
+## Legs up the wall
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hamstrings (Main); Calves (Minor)
+- Key cues: Hips close to the wall, or a bit further away if the backs of the legs feel tight. / Legs relaxed, knees soft. / Slow breaths.
+- Common mistakes: Hips so close to the wall that the stretch is too strong. / Sitting up quickly at the end.
+- Safety: Sit up slowly at the end: you may feel light-headed. / If your legs tingle or go numb, bend your knees or come out.
+- Setup: About 3 minutes. / A folded blanket under the hips can feel nice.
+- Alternatives: Supported bridge (pillow under hips) (Similar), Lying hamstring stretch (towel) (Similar)
+- **CHECK:** Some yoga sources advise asking a doctor first with glaucoma, high blood pressure or in later pregnancy for legs-up poses. I left that out because I am not sure enough; tell me if you want it added.
+
+## Relaxation with slow breathing
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Abs (Minor)
+- Key cues: Let the floor hold your weight. / Easy, slow breathing; no effort. / Sit up slowly at the end.
+- Common mistakes: Getting up in a rush. / Trying too hard to breathe in a special way: just breathe slowly.
+- Safety: Sit up slowly at the end. Cover yourself with a blanket if you get cold.
+- Setup: 3 to 5 minutes. / A pillow under the knees and head can help.
+- Alternatives: Belly breathing (lying down) (Similar), Legs up the wall (Similar)

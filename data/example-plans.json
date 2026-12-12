@@ -455,5 +455,415 @@
     ]
    }
   ]
+ },
+ {
+  "id": "pegah-home",
+  "name": "Pegah \u00b7 Home plan",
+  "note": "Three home workouts a week: Monday A, Wednesday B, Friday C, about 55 minutes each. If you miss one, do it the next day and keep the order A \u2192 B \u2192 C. Tuesday and Thursday: the rest-day yoga plan. Groups: exercises with the same number (2a, 2b) are done back to back, then rest. Short version (about 35 min, for low-energy days): exercises 1 to 3 with 2 sets each, plus Dead bug (A) or Pallof press (B) for 2 sets, no finisher; in C add the Tabata finisher. Finishers, from Timer & intervals: A = AMRAP 8 min: 8 light dumbbell thrusters, 10 mini-band side steps each way, 10 mountain climbers per side. B = EMOM 10 min: odd minutes 8 push-ups (on your knees if needed), even minutes 10 jump squats. C = Tabata 8 rounds of 20 s on, 10 s off: bicycle crunches and plank shoulder taps, alternating. Training rules: End each set with 1 to 3 good reps left. Week 1: choose weights that leave about 3 reps. Light sets (15+ reps): take the last set of presses, rows, raises, curls and calf raises to 0 to 1 reps left. Never on Romanian deadlifts, lunges or split squats. When all sets reach the top of the rep range, use the next weight up. Dumbbells go up to 15 kg. When 15 kg feels light: more reps (up to 20), then slower lowering (3 to 4 s), then a 2 s pause at the bottom, then the single-leg version. Lighter week every 6 to 8 weeks or during exams: 2 sets per exercise. Low-energy days: use the short version or do yoga instead. Stop immediately with pain, dizziness, chest discomfort or unusual shortness of breath. Daily walking: a brisk walk home on work days (about 5,000 steps), 30 to 45 min on Saturday, at least 20 min on other days.",
+  "days": [
+   {
+    "name": "Day 1 \u00b7 Monday \u00b7 Workout A \u00b7 Squat & push",
+    "items": [
+     {
+      "id": "Goblet_Squat",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 120,
+      "note": "main lift"
+     },
+     {
+      "id": "Dumbbell_Floor_Press",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 15,
+      "note": "2a \u2192 2b \u00b7 lying on the mat"
+     },
+     {
+      "id": "One-Arm_Dumbbell_Row",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": 90,
+      "note": "2b \u00b7 per side \u00b7 free hand on a chair"
+     },
+     {
+      "id": "Dumbbell_Hip_Thrust",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 15,
+      "note": "3a \u2192 3b \u00b7 shoulders on the sofa or bed edge"
+     },
+     {
+      "id": "Seated_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 90,
+      "note": "3b \u00b7 seated on a chair"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": 15,
+      "note": "4a \u2192 4b \u2192 4c"
+     },
+     {
+      "id": "Dead_Bug",
+      "sets": 3,
+      "reps": "8",
+      "rest": 15,
+      "note": "4b \u2192 4c \u00b7 per side \u00b7 lower back stays on the floor"
+     },
+     {
+      "id": "Single_Leg_Calf_Raise_Step",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60,
+      "note": "4c \u00b7 per leg \u00b7 dumbbell in one hand, other hand on the wall"
+     }
+    ],
+    "warmup": [
+     {
+      "ex": "Cat_Stretch",
+      "amount": "8 reps",
+      "cue": "Slow: belly drops as you breathe in, back rounds as you breathe out."
+     },
+     {
+      "ex": "Worlds_Greatest_Stretch",
+      "amount": "3 per side",
+      "cue": "Lunge, hand inside the front foot, turn the chest and reach up."
+     },
+     {
+      "ex": "Butt_Lift_Bridge",
+      "name": "Mini-band glute bridge",
+      "amount": "12 reps",
+      "cue": "Mini band above the knees; push the knees out and squeeze at the top."
+     },
+     {
+      "ex": "Mini_Band_Lateral_Walk",
+      "amount": "10 steps each way",
+      "cue": "Stay low, knees push out against the band."
+     },
+     {
+      "ex": "Bodyweight_Squat",
+      "amount": "10 reps",
+      "cue": "Sit back and down, knees follow the toes."
+     },
+     {
+      "ex": "Band_Pull_Apart",
+      "amount": "15 reps",
+      "cue": "Arms straight, pull the band to the chest, shoulders down."
+     },
+     {
+      "ex": "Inchworm",
+      "amount": "4 reps",
+      "cue": "Walk the hands out to a push-up position and back; bend the knees as much as you need."
+     }
+    ]
+   },
+   {
+    "name": "Day 2 \u00b7 Wednesday \u00b7 Workout B \u00b7 Hinge & pull",
+    "items": [
+     {
+      "id": "Stiff-Legged_Dumbbell_Deadlift",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": 120,
+      "note": "main lift \u00b7 start light and learn the movement"
+     },
+     {
+      "id": "Decline_Push-Up",
+      "sets": 3,
+      "reps": "6-12",
+      "rest": 15,
+      "note": "2a \u2192 2b \u00b7 feet on the bed or a chair; on the floor if too hard"
+     },
+     {
+      "id": "Band_Row",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": 90,
+      "note": "2b \u00b7 band anchored in a door"
+     },
+     {
+      "id": "Bulgarian_Split_Squat_Dumbbell",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": 15,
+      "note": "3a \u2192 3b \u2192 3c \u00b7 per leg \u00b7 back foot on a chair"
+     },
+     {
+      "id": "Half_Kneeling_Band_Pulldown",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": 15,
+      "note": "3b \u2192 3c \u00b7 band at the top of a door"
+     },
+     {
+      "id": "Face_Pull",
+      "sets": 3,
+      "reps": "15",
+      "rest": 90,
+      "note": "3c \u00b7 band anchored at face height"
+     },
+     {
+      "id": "Pallof_Press",
+      "sets": 3,
+      "reps": "10",
+      "rest": 15,
+      "note": "4a \u2192 4b \u2192 4c \u00b7 per side \u00b7 band"
+     },
+     {
+      "id": "Side_Bridge",
+      "sets": 2,
+      "reps": "30 s",
+      "rest": 15,
+      "note": "4b \u2192 4c \u00b7 per side"
+     },
+     {
+      "id": "Copenhagen_Plank",
+      "sets": 2,
+      "reps": "20-30 s",
+      "rest": 60,
+      "note": "4c \u00b7 per side \u00b7 top knee on a chair"
+     }
+    ],
+    "warmup": [
+     {
+      "ex": "Cat_Stretch",
+      "amount": "8 reps",
+      "cue": "Slow: belly drops as you breathe in, back rounds as you breathe out."
+     },
+     {
+      "ex": "Worlds_Greatest_Stretch",
+      "amount": "3 per side",
+      "cue": "Lunge, hand inside the front foot, turn the chest and reach up."
+     },
+     {
+      "ex": "Butt_Lift_Bridge",
+      "name": "Mini-band glute bridge",
+      "amount": "12 reps",
+      "cue": "Mini band above the knees; push the knees out and squeeze at the top."
+     },
+     {
+      "ex": "Mini_Band_Lateral_Walk",
+      "amount": "10 steps each way",
+      "cue": "Stay low, knees push out against the band."
+     },
+     {
+      "ex": "Bodyweight_Squat",
+      "amount": "10 reps",
+      "cue": "Sit back and down, knees follow the toes."
+     },
+     {
+      "ex": "Band_Pull_Apart",
+      "amount": "15 reps",
+      "cue": "Arms straight, pull the band to the chest, shoulders down."
+     },
+     {
+      "ex": "Inchworm",
+      "amount": "4 reps",
+      "cue": "Walk the hands out to a push-up position and back; bend the knees as much as you need."
+     }
+    ]
+   },
+   {
+    "name": "Day 3 \u00b7 Friday \u00b7 Workout C \u00b7 Single-leg & core",
+    "items": [
+     {
+      "id": "Dumbbell_Rear_Lunge",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": 120,
+      "note": "main lift \u00b7 per leg"
+     },
+     {
+      "id": "Pushups",
+      "sets": 3,
+      "reps": "8-15",
+      "rest": 15,
+      "note": "2a \u2192 2b \u00b7 more than 15 reps \u2192 feet on a chair"
+     },
+     {
+      "id": "Bent_Over_Two-Dumbbell_Row",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": 90,
+      "note": "2b"
+     },
+     {
+      "id": "Platform_Hamstring_Slides",
+      "sets": 4,
+      "reps": "8-12",
+      "rest": 15,
+      "note": "3a \u2192 3b \u00b7 per leg \u00b7 on a smooth floor"
+     },
+     {
+      "id": "Arnold_Dumbbell_Press",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": 90,
+      "note": "3b \u00b7 seated on a chair"
+     },
+     {
+      "id": "Dumbbell_Bicep_Curl",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": 15,
+      "note": "4a \u2192 4b"
+     },
+     {
+      "id": "Standing_Dumbbell_Triceps_Extension",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": 60,
+      "note": "4b"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": 15,
+      "note": "5a \u2192 5b"
+     },
+     {
+      "id": "Single_Leg_Calf_Raise_Step",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": 60,
+      "note": "5b \u00b7 per leg \u00b7 dumbbell in one hand, other hand on the wall"
+     }
+    ],
+    "warmup": [
+     {
+      "ex": "Cat_Stretch",
+      "amount": "8 reps",
+      "cue": "Slow: belly drops as you breathe in, back rounds as you breathe out."
+     },
+     {
+      "ex": "Worlds_Greatest_Stretch",
+      "amount": "3 per side",
+      "cue": "Lunge, hand inside the front foot, turn the chest and reach up."
+     },
+     {
+      "ex": "Butt_Lift_Bridge",
+      "name": "Mini-band glute bridge",
+      "amount": "12 reps",
+      "cue": "Mini band above the knees; push the knees out and squeeze at the top."
+     },
+     {
+      "ex": "Mini_Band_Lateral_Walk",
+      "amount": "10 steps each way",
+      "cue": "Stay low, knees push out against the band."
+     },
+     {
+      "ex": "Bodyweight_Squat",
+      "amount": "10 reps",
+      "cue": "Sit back and down, knees follow the toes."
+     },
+     {
+      "ex": "Band_Pull_Apart",
+      "amount": "15 reps",
+      "cue": "Arms straight, pull the band to the chest, shoulders down."
+     },
+     {
+      "ex": "Inchworm",
+      "amount": "4 reps",
+      "cue": "Walk the hands out to a push-up position and back; bend the knees as much as you need."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pegah-yoga",
+  "name": "Pegah \u00b7 Rest-day yoga",
+  "note": "Tuesday and Thursday, about 25 minutes. Gentle: slow breathing, no pain, nothing forced. Each pose is timed: one set per side where there are two. The timer button at the top helps with the holds.",
+  "days": [
+   {
+    "name": "Yoga \u00b7 Tuesday & Thursday",
+    "items": [
+     {
+      "id": "Belly_Breathing",
+      "sets": 1,
+      "reps": "3 min",
+      "rest": 10
+     },
+     {
+      "id": "Cat_Stretch",
+      "sets": 1,
+      "reps": "8",
+      "rest": 10,
+      "note": "slow rounds"
+     },
+     {
+      "id": "Childs_Pose",
+      "sets": 1,
+      "reps": "2 min",
+      "rest": 10,
+      "note": "pillow under the chest"
+     },
+     {
+      "id": "Thread_The_Needle",
+      "sets": 2,
+      "reps": "1 min",
+      "rest": 10,
+      "note": "1 set per side"
+     },
+     {
+      "id": "Kneeling_Hip_Flexor",
+      "sets": 2,
+      "reps": "45 s",
+      "rest": 10,
+      "note": "low lunge, back knee down, hands on a chair \u00b7 1 set per side"
+     },
+     {
+      "id": "Hamstring_Stretch",
+      "sets": 2,
+      "reps": "1 min",
+      "rest": 10,
+      "note": "with a towel \u00b7 1 set per side"
+     },
+     {
+      "id": "Seated_Forward_Fold",
+      "sets": 1,
+      "reps": "2 min",
+      "rest": 10,
+      "note": "knees soft"
+     },
+     {
+      "id": "Supported_Bridge",
+      "sets": 1,
+      "reps": "2 min",
+      "rest": 10,
+      "note": "pillow under the hips"
+     },
+     {
+      "id": "Reclined_Butterfly",
+      "sets": 1,
+      "reps": "2 min",
+      "rest": 10,
+      "note": "pillows under the knees"
+     },
+     {
+      "id": "Knee_Across_The_Body",
+      "sets": 2,
+      "reps": "1 min",
+      "rest": 10,
+      "note": "1 set per side"
+     },
+     {
+      "id": "Legs_Up_The_Wall",
+      "sets": 1,
+      "reps": "3 min",
+      "rest": 10
+     },
+     {
+      "id": "Relaxation_Breathing",
+      "sets": 1,
+      "reps": "3-5 min"
+     }
+    ]
+   }
+  ]
  }
 ]
