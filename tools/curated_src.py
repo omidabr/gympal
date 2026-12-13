@@ -829,7 +829,7 @@ PLANS = [
       ]),
  # Pegah's home plan (Dec 12, 2026, written by Omid). Group labels (2a → 2b) are in the notes until GymPal has supersets;
  # the first exercises of a group get a 15 s rest (time to switch), the last one the group's rest.
- dict(id='pegah-home', name='Pegah · Home plan', home=True, code='pegah',
+ dict(id='pegah-home', name='PegahJooon❤', home=True, code='pegah',
       # lines are kept: the first paragraph shows on the plan page, the rest under "More about this plan"
       note='\n'.join([
         'Home workouts: Monday A, Wednesday B, Friday C. Yoga on Tuesday and Thursday.',
