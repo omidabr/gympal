@@ -42,7 +42,14 @@ export async function shouldShow() {
 let pick = null;   // the plan choice on screen (saved when leaving that step); '' = nothing picked, which means no plan
 const phoneLang = () => { const l = (navigator.language || '').slice(0, 2).toLowerCase(); return ['fa', 'it'].includes(l) ? l : 'en'; };
 
+// A plan sent by link (Pegah's, Dec 13). On iPhone the link opens in Safari, whose storage the Home Screen app does not share;
+// the link page leaves a small cookie with the plan's code, which iOS 17.2+ copies into the Home Screen app when it is added
+// (only cookies are copied, not the app's data). So a fresh Home Screen app can offer that plan here. A code can also be typed.
+let codePlan = null;   // { id, name } of the plan found from the cookie or a typed code
+export const COOKIE = 'gympalPlan';
+const cookieCode = () => { const m = document.cookie.match(/(?:^|;\s*)gympalPlan=([a-z0-9-]{2,40})/i); return m ? m[1] : ''; };
 async function savePlan(choice) {
+  if (choice && choice.startsWith('link:')) { await pd.addLinked(choice.slice(5)); return; }
   if (choice === 'build' || choice === 'keep') return;   // made at the end, so going back and forth doesn't make empty plans
   await db.setSetting('myPlan', !choice || choice === 'none' ? null : choice);
 }
@@ -69,7 +76,9 @@ export async function render(view, stepArg) {
   let own = null;
   if (myPlan && !PLANS.some(p => p[0] === myPlan)) { const pl = await pd.loadAll(); own = [...pl.mine, ...pl.linked].find(p => p.id === myPlan) || null; }
   if (pick === null) pick = myPlan === undefined ? '' : myPlan === null ? 'none' : own ? 'keep' : PLANS.some(p => p[0] === myPlan) ? myPlan : '';
-  const plans = own ? [['keep', 'Keep “' + own.name + '”', 'The plan you use now'], ...PLANS] : PLANS;
+  if (!codePlan && !own && cookieCode()) { const c = await pd.byCode(cookieCode()).catch(() => null); if (c) { codePlan = { id: c.id, name: data.trPlan(c).name }; if (!pick) pick = 'link:' + c.id; } }
+  const sent = codePlan && !(own && own.id === codePlan.id) ? [['link:' + codePlan.id, codePlan.name, 'The plan that was sent to you']] : [];
+  const plans = [...sent, ...(own ? [['keep', 'Keep “' + own.name + '”', 'The plan you use now']] : []), ...PLANS];
 
   if (step === 0) {
     view.innerHTML = frame(0, `<h1 class="wl-h">GymPal</h1><p class="wl-lead">Your guide in the gym.</p>
@@ -89,7 +98,10 @@ export async function render(view, stepArg) {
   } else if (step === 3) {
     view.innerHTML = frame(3, `<h1 class="wl-h">How do you want to train?</h1><p class="muted">Not sure yet? Tap Next. You can make or pick a plan any time in Plans.</p>
       <div class="wl-opts" role="radiogroup" aria-label="Plan">${plans.map(([k, t, s]) =>
-        `<button type="button" class="wl-opt${pick === k ? ' on' : ''}" role="radio" aria-checked="${pick === k}" data-v="${k}"><b>${esc(t)}</b><small>${s}</small></button>`).join('')}</div>`);
+        `<button type="button" class="wl-opt${pick === k ? ' on' : ''}" role="radio" aria-checked="${pick === k}" data-v="${k}"><b>${esc(t)}</b><small>${s}</small></button>`).join('')}</div>
+      ${sent.length ? '' : `<div class="wl-code"><label class="muted small" for="wl-code">Got a plan code from a friend?</label>
+        <div class="wl-code-row"><input class="search" id="wl-code" maxlength="40" placeholder="Code" autocapitalize="none" autocomplete="off" spellcheck="false"><button class="btn ghost" type="button" id="wl-code-ok">Use</button></div>
+        <p class="muted small" id="wl-code-msg" hidden></p></div>`}`);
   } else if (step === 4) {
     view.innerHTML = frame(4, `<h1 class="wl-h">Body weight</h1><p class="muted">Optional. Only used for a rough calorie estimate after a workout. It stays on this phone. Leave it empty to see no calories.</p>
       <div class="wl-kg"><input class="search" id="wl-kg" inputmode="decimal" maxlength="5" placeholder="Body weight" aria-label="Your body weight in kilos" value="${esc(kg || '')}"><span>kg</span></div>`);
@@ -113,6 +125,14 @@ export async function render(view, stepArg) {
     if (step === 2) { await data.setLang(b.dataset.v); await data.load(); }
     if (step === 3) pick = b.dataset.v;
   });
+  if (q('#wl-code-ok')) {
+    const use = async () => {
+      const c = await pd.byCode(q('#wl-code').value).catch(() => null);
+      if (!c) { const m = q('#wl-code-msg'); m.hidden = false; m.textContent = 'No plan has that code. Check it and try again.'; return; }
+      codePlan = { id: c.id, name: data.trPlan(c).name }; pick = 'link:' + c.id; render(view, step);
+    };
+    q('#wl-code-ok').onclick = use; q('#wl-code').onkeydown = e => { if (e.key === 'Enter') use(); };
+  }
   if (q('#wl-back')) q('#wl-back').onclick = () => history.back();
   if (q('#wl-skip')) q('#wl-skip').onclick = async () => { await saveStep(); await finish(step); location.hash = '#/today'; };
   if (q('#wl-inst')) q('#wl-inst').onclick = async () => { const p = installPrompt; installPrompt = null; q('#wl-inst').closest('.wl-box').remove(); try { await p.prompt(); } catch (e) {} };

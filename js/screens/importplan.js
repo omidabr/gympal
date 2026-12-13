@@ -32,13 +32,20 @@ export async function renderGet(view, code) {
   const chosen = await pd.myPlanId();
   const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const safari = isIOS && !standalone;   // iPhone in Safari: the Home Screen app keeps its own data, so the steps to get it there come first
   const count = day => day.items.length + ' exercise' + (day.items.length === 1 ? '' : 's') + ((day.warmup || []).length ? ' · warm-up' : '') + ((day.timers || []).length ? ' · finisher' : '') + (day.extra ? ' · extra day' : '');
   const lead = String(p.note || '').split('\n')[0].trim();
+  // remember the code in a cookie: iPhone (iOS 17.2+) copies cookies into the Home Screen app when it is added, so its welcome can offer this plan
+  try { document.cookie = welcome.COOKIE + '=' + encodeURIComponent(orig.code) + '; path=' + location.pathname.replace(/[^/]*$/, '') + '; max-age=' + 60 * 60 * 24 * 60 + '; SameSite=Lax'; } catch (e) {}
   view.innerHTML = `<h1>A plan for you</h1><p class="muted">Someone sent you this plan. Adding it makes it your plan: Home will show your next day from it. Nothing else on your phone changes.</p>
+    ${safari ? `<div class="card get-ios"><b>On iPhone</b><ol class="small">
+      <li>Tap <b>Share</b> at the bottom of Safari, then <b>Add to Home Screen</b>.</li>
+      <li>Open GymPal from your Home Screen.</li>
+      <li>When it asks how you want to train, pick <b>${esc(p.name)}</b>. Not there? Type the code <b>${esc(orig.code)}</b>.</li></ol>
+      <p class="muted small">Already have GymPal on your Home Screen? Open it, go to Plans, tap <b>Got a link or code?</b> and type <b>${esc(orig.code)}</b>.</p></div>` : ''}
     <section class="card"><b${L}>${esc(p.name)}</b>${lead ? `<p class="muted small"${L}>${esc(lead)}</p>` : ''}
       ${p.days.map(day => `<p class="get-day"><span${L}>${esc(day.name)}</span><small class="muted">${count(day)}</small></p>`).join('')}</section>
-    ${isIOS && !standalone ? `<p class="muted small">Using GymPal from your Home Screen? Open it there instead, go to <b>Plans</b>, tap <b>Got a link or code?</b> and type <b>${esc(orig.code)}</b>. iPhone keeps the Home Screen app's plans apart from Safari's.</p>` : ''}
-    <button class="btn full" id="add">${chosen === orig.id ? 'This is my plan ✓' : 'Add and use this plan'}</button><a class="btn ghost full" href="#/plans">No thanks</a>`;
+    <button class="btn ${safari ? 'ghost ' : ''}full" id="add">${chosen === orig.id ? 'This is my plan ✓' : safari ? 'Use it here in Safari instead' : 'Add and use this plan'}</button><a class="btn ghost full" href="#/plans">No thanks</a>`;
   view.querySelector('#add').onclick = async () => {
     // a brand-new phone still gets the welcome (name, exercise language …), asked before the plan is saved; its plan step then keeps this plan pre-picked
     const fresh = await welcome.shouldShow().catch(() => false);
