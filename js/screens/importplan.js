@@ -50,7 +50,7 @@ export async function renderGet(view, code) {
       <li>Tap <b>Share</b> at the bottom of Safari, then <b>Add to Home Screen</b>.</li>
       <li>Open GymPal from your Home Screen and tap <b>Add and use this plan</b>.</li></ol>
       <p class="muted small">If it opens without this plan: when it asks how you want to train, pick <b>${esc(p.name)}</b>, or type the code <b>${esc(orig.code)}</b>.</p>
-      <p class="muted small">Already have GymPal on your Home Screen? Open it, go to Plans, tap <b>Got a link or code?</b> and type <b>${esc(orig.code)}</b>.</p></div>` : ''}
+      <p class="muted small">Already have GymPal on your Home Screen? Open it, go to Plans, tap <b>Add by link</b> and type <b>${esc(orig.code)}</b>.</p></div>` : ''}
     <section class="card"><b${L}>${esc(p.name)}</b>${lead ? `<p class="muted small"${L}>${esc(lead)}</p>` : ''}
       ${p.days.map(day => `<p class="get-day"><span${L}>${esc(day.name)}</span><small class="muted">${count(day)}</small></p>`).join('')}</section>
     <button class="btn ${safari ? 'ghost ' : ''}full" id="add">${chosen === orig.id ? 'This is my plan ✓' : safari ? 'Use it here in Safari instead' : 'Add and use this plan'}</button><a class="btn ghost full" href="#/plans" id="no">No thanks</a>`;
