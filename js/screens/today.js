@@ -1,5 +1,5 @@
 // Home (Today): "Your plan" (the suggested day big, the other days below) and two tiles. Nothing else.
-// Design: DESIGN.md "Home (simplified Dec 10)" and "Home, second cut". Exercises and History are in the bottom bar.
+// Design: DESIGN.md "Home (simplified Dec 10)" and "Home, second cut". Exercises is in the bottom bar; History is the clock button next to Settings.
 import { notice } from '../ui/undo.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
@@ -19,6 +19,7 @@ const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); retur
 import * as est from '../estimate.js';
 const svg = (d, fill) => `<svg viewBox="0 0 24 24" aria-hidden="true"${fill ? ' class="fill"' : ''}>${d}</svg>`;
 const I = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
   play: '<path d="M6 4l14 8-14 8z"/>', plus: '<path d="M12 5v14M5 12h14"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', pulse: '<path d="M3 12h3l3-7 4 14 3-7h5"/>',
@@ -109,7 +110,8 @@ export async function render(view) {
   const chev = '<i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i>';
   await season.apply();
   view.innerHTML = `${season.garland()}${upd}<header class="hm-head"><div><h1 class="hm-hello">${esc(season.greeting(nm || 'there'))}</h1></div>
-      <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
+      <div class="hm-btns"><a href="#/history" class="hm-gear" aria-label="History">${svg(I.clock)}</a>
+      <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></div></header>
     ${planHead}<section class="hero" id="hero"${yourPlan ? ` data-hold="day" data-id="${esc(info.plan.id + '|' + info.idx)}"` : ''} aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}">${season.ribbon()}<div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
     ${others ? `<div class="list hm-days">${others}</div>` : ''}
