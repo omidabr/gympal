@@ -18,6 +18,7 @@ import * as tb from '../ui/tblock.js';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
 let timer = null, wakeLock = null;
+const dropped = new Set();   // workouts closed without saving: a late save (leaving the page) must not bring them back
 
 /* ---------- storage helpers ---------- */
 export async function getActive() {
@@ -66,8 +67,13 @@ export async function addToActive(x) {
 // close the open workout to start a new one: saved to History if a set was ticked, else dropped (nothing to keep)
 export async function closeForNew(w) {
   if (summary(w).sets) return finishAt(w, w.lastSetAt || Date.now());
-  await db.remove('workouts', w.id); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
+  dropped.add(w.id); await db.remove('workouts', w.id); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
 }
+// a workout that was only opened, never started: still the overview (or an empty free workout), clock off,
+// nothing ticked or logged. Leaving it drops it, so it doesn't stay "in progress" (DESIGN.md "Opening is not starting").
+export const untouched = w => !!w && !!w.waiting && (!!w.overview || !w.items.length) && !summary(w).sets
+  && !wu.doneOf(w.warmup) && !(w.cardio || []).length && !(w.timers || []).some(t => t && t.result);
+export async function dropUntouched() { const w = await getActive(); if (untouched(w)) await closeForNew(w); }
 export async function finishAt(w, ts) {
   // timer never started = no time; a clock that was running never counts past 3 hours
   if (w.waiting) { w.noTimer = true; delete w.waiting; } else ts = Math.min(ts, w.startedAt + MAX_MS);
@@ -166,7 +172,7 @@ export async function render(view, nav) {
   const everyWorkout = await db.getAll('workouts');
   const painOf = id => pain.lastPain(everyWorkout, id, w.id);
 
-  const save = () => db.put('workouts', w).catch(e => console.warn('save failed', e));
+  const save = () => dropped.has(w.id) ? Promise.resolve() : db.put('workouts', w).catch(e => console.warn('save failed', e));
   const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
@@ -421,6 +427,7 @@ export async function render(view, nav) {
       if (j < 0 || j >= w.items.length) return;
       [w.items[i], w.items[j]] = [w.items[j], w.items[i]];
       if (w.fullItems) delete w.fullItems;   // the short version can't be undone after a move
+      delete w.overview;   // a change of order counts as starting: the workout is kept
       await save(); paint();
       view.querySelector(`.ord-row[data-idx="${j}"] [data-mv="${mv.dataset.mv}"]`)?.focus();
       return;
@@ -471,6 +478,7 @@ export async function render(view, nav) {
     lastCache.set(x.id, last);
     w.items.push(item);
     await gear.resolveAll(w.items, d.byId);
+    if (w.overview) await leaveOverview(-1, false);   // adding an exercise counts as starting: it is kept
     openIdx = w.items.length - 1; wuOpen = false;
     await save(); paint();
     setTimeout(() => $('#boxes .box.open')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
