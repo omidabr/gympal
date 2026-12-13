@@ -67,7 +67,7 @@ export async function exerciseMenu(id) {
     { label: 'Add to a plan', sub: 'Pick a plan and a day', run: () => pickDay(x) },
     { label: 'Add to my workout', hidden: !active, sub: inWorkout ? 'It is already in it: this adds it again' : 'At the end of the open workout',
       run: async () => { if (await workout.addToActive(x)) undo.notice('Added to your workout'); } },
-    { label: saved.has(id) ? 'Remove from Saved' : 'Save', sub: saved.has(id) ? '' : 'Find it with the Saved chip in Exercises',
+    { label: saved.has(id) ? 'Remove from Saved' : 'Save', sub: saved.has(id) ? '' : 'Find it under Saved in Exercises',
       run: async () => { saved.has(id) ? saved.delete(id) : saved.add(id); await db.setSetting('bookmarks', [...saved]); undo.notice(saved.has(id) ? 'Saved' : 'Removed from Saved'); if (location.hash.startsWith('#/exercises')) undo.refresh(); } },
     { label: 'Share', sub: 'A link that opens it in GymPal',
       run: async () => say(await shareOut({ title: x.name, text: x.name + ' in GymPal', url: appUrl() + '#/ex/' + encodeURIComponent(id) })) },

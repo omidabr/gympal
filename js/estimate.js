@@ -11,6 +11,7 @@ export const HOME = 60;       // per exercise in a home plan (plan.home): the ge
 export const QUICK = 30;      // per exercise with a rest of 15 s or less (yoga poses, a flow): just change position
 export const SET = 60;         // doing one set (a timed set or minutes on a machine count their own length)
 export const LATE = 30;        // people start the next set a bit after the rest timer ends
+export const BUSY = 1.5;     // a gym with other people: waiting for a bench or machine, a chat, the phone (Dec 13, Omid: real time is 1.5 to 2 times). Not for home plans.
 const DEF_REST = 90;
 // "per side" doubles a set's work; "1 set per side" (each side is its own set) does not
 const twoSided = s => /\b(per|each) (arm|side|leg)\b/i.test(String(s || '')) && !/\bsets? per side\b/i.test(String(s || ''));
@@ -25,10 +26,11 @@ function planWork(it) {
 
 // seconds for a list of exercises: [{ sets: number, work: seconds per set, rest: seconds, ss: back to back with the next }]
 // In a group (superset) the rest comes once per round, after its last exercise, so the others count no rest of their own.
-const total = (list, home) => list.filter(x => x.sets > 0)
+// In a gym (not home) the whole thing is multiplied by BUSY.
+const total = (list, home) => (home ? 1 : BUSY) * list.filter(x => x.sets > 0)
   .reduce((n, x) => n + (x.rest != null && x.rest <= 15 ? QUICK : home ? HOME : SETUP) + x.sets * x.work + (x.sets - 1) * ((x.ss ? 0 : x.rest || DEF_REST) + LATE), list.some(x => x.sets > 0) ? START : 0);
 
-// timer blocks (finishers) count their own length plus a minute to get going
+// timer blocks (finishers) count their own length plus a minute to get going (they have a fixed length, so no BUSY)
 export const baseSeconds = (day, home) => total((day.items || []).map(it => ({ sets: +it.sets || 0, work: planWork(it), rest: it.rest, ss: it.ss })), home)
   + (day.timers || []).reduce((n, t) => n + 60 + timerSecs(t), 0);
 
@@ -53,7 +55,7 @@ export function pace(workouts) {
     .filter(Boolean).slice(0, 5).sort((a, b) => a - b);
   if (r.length < 2) return 1;
   const mid = r.length % 2 ? r[(r.length - 1) / 2] : (r[r.length / 2 - 1] + r[r.length / 2]) / 2;
-  return Math.min(2.5, Math.max(0.6, mid));
+  return Math.min(2.5, Math.max(0.4, mid));   // 0.4 since BUSY (Dec 13), so fast lifters keep their old lowest guess
 }
 
 // minutes, rounded to 5

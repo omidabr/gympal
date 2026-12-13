@@ -5,6 +5,7 @@ import { learnMoreHTML } from '../ui/links.js';
 import * as progress from '../ui/progress.js';
 import * as pain from '../ui/pain.js';
 import * as langSw from '../ui/lang.js';
+import * as undo from '../ui/undo.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TAG = { similar: 'Similar', easier: 'Easier to learn', harder: 'Harder', machine: 'Machine' };
@@ -86,6 +87,7 @@ export async function render(view, id, alt) {
     const pid = cur().x.id;
     bookmarks.has(pid) ? bookmarks.delete(pid) : bookmarks.add(pid);
     await db.setSetting('bookmarks', [...bookmarks]); sync();
+    undo.notice(bookmarks.has(pid) ? 'Saved · find it under Saved in Exercises' : 'Removed from Saved');
   });
   sync();
   // switching language keeps you on the same exercise (the one you swiped to)

@@ -56,6 +56,9 @@ async function draw() {
   const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
+  // a workout that was only opened (Start never tapped, nothing done) is dropped when you go elsewhere.
+  // The timers and an exercise guide are quick trips from the workout, so it waits for you there.
+  if (!['workout', 'timer', 'interval', 'ex'].includes(page)) await workout.dropUntouched().catch(() => {});
   if (page !== 'timer') timer.leave();
   if (page !== 'interval') interval.leave();
   if (page === 'exercises') await library.render(view);
