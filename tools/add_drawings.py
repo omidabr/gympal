@@ -7,12 +7,13 @@
 For every exercise in tools/curated_batch2.py DRAW and tools/drawings_swap.py DRAW_SWAP it writes img/ex/<id>/0.jpg (and 1.jpg):
 the white-on-transparent drawing is turned into black lines on white, fitted into the same
 400 x 267 frame as the photos, and saved as a small JPEG. It also writes img/ex/DRAWINGS.md
-(the attribution the CC BY-SA licence asks for). Needs ImageMagick (`convert`).
+(the attribution the CC BY-SA licence asks for), including GymPal's own drawings from tools/own_drawings.py. Needs ImageMagick (`convert`).
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from curated_batch2 import DRAW as DRAW_B2
 from drawings_swap import DRAW_SWAP
+from own_drawings import OWN
 DRAW = {**DRAW_B2, **DRAW_SWAP}
 
 src = sys.argv[1] if len(sys.argv) > 1 else 'workout-guide'
@@ -50,5 +51,12 @@ with open(os.path.join(root, 'img', 'ex', 'DRAWINGS.md'), 'w') as fh:
              'Changes made for GymPal: colours inverted (black lines on white), resized and placed on a '
              '400 x 267 white background, saved as JPEG. These adapted pictures are shared under the same '
              'licence, CC BY-SA 4.0.\n\n'
-             '| GymPal exercise | Workout Guide drawing | Artist |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
+             '| GymPal exercise | Workout Guide drawing | Artist |\n|---|---|---|\n' + '\n'.join(rows) + '\n\n'
+             '## Drawn for GymPal\n\n'
+             'Where Workout Guide has no drawing of the right pose, GymPal uses its own simple drawings '
+             '(made by `tools/own_drawings.py` from `tools/drawings/poses.mjs`). They are shared under the same '
+             'licence, CC BY-SA 4.0. Legs up the wall is the Workout Guide drawing "lying-leg-raise" frame 1 '
+             'by Bryl Lim with a wall added.\n\n'
+             '| GymPal exercise | Pictures | What it shows |\n|---|---|---|\n' +
+             '\n'.join('| %s | %d | %s |' % (k, n, what) for k, (n, what) in sorted(OWN.items())) + '\n')
 print('drawings written for', len(DRAW), 'exercises')

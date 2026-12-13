@@ -27,7 +27,6 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Barbell_Shrug | shrug frame 3 | Bryl Lim |
 | Barbell_Squat | squat frame 1 | Bryl Lim (based on Everkinetic) |
 | Barbell_Squat | squat frame 3 | Bryl Lim |
-| Belly_Breathing | glute-bridge frame 3 | Bryl Lim |
 | Bench_Dips | bench-dip frame 1 | Bryl Lim (based on Everkinetic) |
 | Bench_Dips | bench-dip frame 3 | Bryl Lim |
 | Bent_Over_Barbell_Row | barbell-row frame 3 | Bryl Lim |
@@ -124,8 +123,6 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Front_Dumbbell_Raise | front-raise frame 1 | Bryl Lim (based on Everkinetic) |
 | Goblet_Squat | goblet-squat frame 3 | Bryl Lim |
 | Goblet_Squat | goblet-squat frame 1 | Bryl Lim |
-| Half_Kneeling_Band_Pulldown | banded-lat-pulldown frame 3 | Bryl Lim |
-| Half_Kneeling_Band_Pulldown | banded-lat-pulldown frame 1 | Bryl Lim |
 | Hammer_Curls | hammer-curl frame 3 | Bryl Lim |
 | Hammer_Curls | hammer-curl frame 1 | Bryl Lim (based on Everkinetic) |
 | Hamstring_Stretch | towel-hamstring-curl frame 3 | Bryl Lim |
@@ -165,7 +162,6 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Leg_Press | leg-press frame 1 | Bryl Lim (based on Everkinetic) |
 | Leg_Swings | leg-swings-stretch frame 1 | Bryl Lim |
 | Leg_Swings | leg-swings-stretch frame 3 | Bryl Lim |
-| Legs_Up_The_Wall | lying-leg-raise frame 1 | Bryl Lim |
 | Leverage_Iso_Row | machine-row frame 3 | Bryl Lim |
 | Leverage_Iso_Row | machine-row frame 1 | Bryl Lim |
 | Lying_Dumbbell_Tricep_Extension | dumbbell-skull-crusher frame 1 | Bryl Lim (based on Everkinetic) |
@@ -201,8 +197,6 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Pullups | pull-up frame 1 | Bryl Lim (based on Everkinetic) |
 | Pushups | push-up frame 1 | Bryl Lim (based on Everkinetic) |
 | Pushups | push-up frame 3 | Bryl Lim |
-| Reclined_Butterfly | frog-pump frame 1 | Bryl Lim |
-| Relaxation_Breathing | glute-bridge frame 3 | Bryl Lim |
 | Reverse_Barbell_Curl | reverse-curl frame 1 | Bryl Lim |
 | Reverse_Barbell_Curl | reverse-curl frame 3 | Bryl Lim |
 | Reverse_Crunch | reverse-crunch frame 3 | Bryl Lim |
@@ -237,8 +231,6 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Side_Leg_Raises | side-lying-leg-raise frame 1 | Bryl Lim |
 | Side_Lunge | lateral-lunge frame 1 | Bryl Lim |
 | Side_Lunge | lateral-lunge frame 3 | Bryl Lim |
-| Single_Leg_Calf_Raise_Step | single-leg-calf-raise frame 1 | Bryl Lim |
-| Single_Leg_Calf_Raise_Step | single-leg-calf-raise frame 2 | Bryl Lim |
 | Single_Leg_Glute_Bridge | single-leg-glute-bridge frame 3 | Bryl Lim |
 | Single_Leg_Glute_Bridge | single-leg-glute-bridge frame 1 | Bryl Lim |
 | Single_Leg_Romanian_Deadlift | single-leg-romanian-deadlift frame 3 | Bryl Lim |
@@ -268,12 +260,10 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Straight-Arm_Pulldown | straight-arm-pulldown frame 3 | Bryl Lim |
 | Straight-Arm_Pulldown | straight-arm-pulldown frame 1 | Bryl Lim (based on Everkinetic) |
 | Superman | superman frame 1 | Bryl Lim |
-| Supported_Bridge | glute-bridge frame 2 | Bryl Lim |
 | Thigh_Abductor | hip-abduction-machine frame 2 | Bryl Lim |
 | Thigh_Abductor | hip-abduction-machine frame 1 | Bryl Lim |
 | Thigh_Adductor | hip-adduction-machine frame 1 | Bryl Lim |
 | Thigh_Adductor | hip-adduction-machine frame 3 | Bryl Lim |
-| Thread_The_Needle | cat-cow-stretch frame 2 | Bryl Lim |
 | Trap_Bar_Deadlift | trap-bar-deadlift frame 1 | Bryl Lim |
 | Trap_Bar_Deadlift | trap-bar-deadlift frame 3 | Bryl Lim |
 | Treadmill_Walk_Incline | treadmill-incline-walk frame 1 | Bryl Lim |
@@ -292,3 +282,20 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Wide-Grip_Lat_Pulldown | lat-pulldown frame 1 | Bryl Lim (based on Everkinetic) |
 | Worlds_Greatest_Stretch | worlds-greatest-stretch frame 3 | Bryl Lim |
 | Worlds_Greatest_Stretch | worlds-greatest-stretch frame 1 | Bryl Lim |
+
+## Drawn for GymPal
+
+Where Workout Guide has no drawing of the right pose, GymPal uses its own simple drawings (made by `tools/own_drawings.py` from `tools/drawings/poses.mjs`). They are shared under the same licence, CC BY-SA 4.0. Legs up the wall is the Workout Guide drawing "lying-leg-raise" frame 1 by Bryl Lim with a wall added.
+
+| GymPal exercise | Pictures | What it shows |
+|---|---|---|
+| Belly_Breathing | 1 | lying on the back, knees bent, one hand on the belly and one on the chest |
+| Half_Kneeling_Ankle_Rock | 2 | half-kneeling, front heel down: shin upright, then the knee rocked forward past the toes |
+| Half_Kneeling_Band_Pulldown | 2 | half-kneeling facing a door with the band anchored at the top: arms up, then elbows down to the ribs |
+| Hip_90_90_Switch | 2 | seen from above: sitting with both knees at 90 degrees, then the knees turned to the other side |
+| Legs_Up_The_Wall | 1 | Workout Guide lying-leg-raise frame 1 (Bryl Lim) with a wall added behind the legs |
+| Reclined_Butterfly | 1 | seen from above: lying on the back, soles together, a pillow under each knee |
+| Relaxation_Breathing | 1 | lying on the back, legs straight, arms a little away from the body |
+| Single_Leg_Calf_Raise_Step | 2 | on the edge of a step, heel low, then high on the ball of the foot; hand on a rail, dumbbell in the other hand |
+| Supported_Bridge | 1 | lying on the back, knees bent, hips resting on a firm pillow |
+| Thread_The_Needle | 1 | from hands and knees: one arm slid under the body, that shoulder and the head on the mat |

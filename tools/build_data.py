@@ -5,7 +5,8 @@
 
 (clone it first: git clone --depth 1 https://github.com/yuhonas/free-exercise-db)
 Writes data/exercises.json, data/example-plans.json, img/ex/<id>/0.jpg and 1.jpg (400 px wide).
-Drawings for the exercises in curated_batch2.DRAW and drawings_swap.DRAW_SWAP are made separately by tools/add_drawings.py.
+Drawings for the exercises in curated_batch2.DRAW and drawings_swap.DRAW_SWAP are made separately by tools/add_drawings.py,
+and GymPal's own drawings (own_drawings.OWN) by tools/own_drawings.py.
 The app itself never needs this script.
 """
 import json, os, re, subprocess, sys
@@ -14,6 +15,7 @@ from curated_src import C, PLANS, EXTRA
 import curated_batch2 as B2  # batch 2 (Nov 30, 2026): adds to C and EXTRA, plus STEPS, ALT, DRAW
 from drawings_swap import DRAW_SWAP  # Nov 30, 2026: guided moves that use a drawing instead of their photo
 DRAW = {**B2.DRAW, **DRAW_SWAP}
+from own_drawings import OWN  # Dec 13, 2026: GymPal's own drawings (tools/own_drawings.py)
 for _i, _alt in B2.ALT.items():
     C[_i]['alt'] = _alt
 
@@ -77,7 +79,7 @@ for e in db:
         'mech': e['mechanic'],
         'muscles': parse_mu(c['mu']) if c else db_muscles(e),
         'steps': (c or {}).get('steps') or B2.STEPS.get(e['id']) or e['instructions'],
-        'photos': len(DRAW[e['id']][1]) if e['id'] in DRAW else len(e.get('images', [])),
+        'photos': OWN[e['id']][0] if e['id'] in OWN else len(DRAW[e['id']][1]) if e['id'] in DRAW else len(e.get('images', [])),
     }
     if e['equipment'] == 'machine' and 'machine' not in x['name'].lower():
         pass
@@ -159,7 +161,7 @@ json.dump(plans, open(os.path.join(root, 'data', 'example-plans.json'), 'w'), in
 # photos: 400 px wide, stripped, progressive
 n = 0
 for e in db:
-    if e['id'] in DRAW: continue  # drawings come from tools/add_drawings.py
+    if e['id'] in DRAW or e['id'] in OWN: continue  # drawings come from tools/add_drawings.py and tools/own_drawings.py
     for i, rel in enumerate(e.get('images', [])):
         out = os.path.join(root, 'img', 'ex', e['id'], '%d.jpg' % i)
         if os.path.exists(out): continue
