@@ -52,7 +52,7 @@ function noteHTML(note, L) {
 function detail(view, p, orig, { d, active, chosen, dayIdx }) {
   const L = p.tr ? data.langAttr() : '';
   const dayHTML = (day, di) => `<details class="sec day">
-      <summary><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}${day.extra ? ' · extra day, not in the order' : ''}</span></summary>
+      <summary data-hold="day" data-id="${esc(p.id + '|' + di)}"><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}${day.extra ? ' · extra day, not in the order' : ''}</span></summary>
       <div>${wu.planHTML(day.warmup, d, L)}<ol class="plan-items">${day.items.map((it, ii) => {
         const x = d.byId.get(it.id); if (!x) return '';
         const lab = pd.labels(day.items)[ii];   // 1, 2a, 2b, 3 … (2a and 2b are done back to back)
@@ -67,7 +67,8 @@ function detail(view, p, orig, { d, active, chosen, dayIdx }) {
     <button class="btn full" id="p-mine">${chosen === p.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
     ${p.example ? '<button class="btn ghost full" id="p-copy">Copy and edit</button>' : `<a class="btn ghost full" href="#/plan/${esc(p.id)}">Edit plan</a>`}
     <button class="btn ghost full" id="p-cal">Add to calendar</button>
-    <h2 class="label">Days</h2><div class="list">${p.days.map(dayHTML).join('')}</div></div>`;
+    <h2 class="label">Days</h2><div class="list">${p.days.map(dayHTML).join('')}</div>
+    <p class="muted small center">Hold a day for options: start it now.</p></div>`;
   const det = view.querySelectorAll('details')[+dayIdx];
   if (dayIdx !== undefined && det) { det.open = true; det.scrollIntoView(); }
   const $ = s => view.querySelector(s);

@@ -98,9 +98,9 @@ export async function render(view) {
       if (i === idx) return '';
       const t = esc(day.title || dayTitle(day.name)), L = day.title ? data.langAttr() : '';
       const head = day.extra ? `Extra · <span${L}>${t}</span>` : plan.days.length > 1 ? `Day ${i + 1} · <span${L}>${t}</span>` : `<span${L}>${t}</span>`;
-      if (!day.items.length) return `<a class="hm-row" href="#/plan/${encodeURIComponent(plan.id)}"><span><b>${head}</b><small>No exercises yet</small></span><span class="go">Add ›</span></a>`;
+      if (!day.items.length) return `<a class="hm-row" href="#/plan/${encodeURIComponent(plan.id)}" data-hold="day" data-id="${esc(plan.id + '|' + i)}"><span><b>${head}</b><small>No exercises yet</small></span><span class="go">Add ›</span></a>`;
       const n = day.items.length, m = est.minutes(day, info.pace);
-      return `<button class="hm-row" type="button" data-day="${i}"><span><b>${head}</b><small>${n} exercise${n === 1 ? '' : 's'} · ~${m} min</small></span><span class="go" aria-hidden="true">›</span></button>`;
+      return `<button class="hm-row" type="button" data-day="${i}" data-hold="day" data-id="${esc(plan.id + '|' + i)}"><span><b>${head}</b><small>${n} exercise${n === 1 ? '' : 's'} · ~${m} min</small></span><span class="go" aria-hidden="true">›</span></button>`;
     }).join('');
   }
   const planHead = yourPlan ? '<div class="hm-rhead"><h2>Your plan</h2><a href="#/plans">Change</a></div>' : '';
@@ -110,7 +110,7 @@ export async function render(view) {
   await season.apply();
   view.innerHTML = `${season.garland()}${upd}<header class="hm-head"><div><h1 class="hm-hello">${esc(season.greeting(nm || 'there'))}</h1></div>
       <a href="#/settings" class="hm-gear" aria-label="${bk ? 'Settings (a backup is due)' : 'Settings'}">${svg(I.gear)}${bk ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</a></header>
-    ${planHead}<section class="hero" id="hero" aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}">${season.ribbon()}<div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
+    ${planHead}<section class="hero" id="hero"${yourPlan ? ` data-hold="day" data-id="${esc(info.plan.id + '|' + info.idx)}"` : ''} aria-label="${yourPlan ? 'Suggested next day' : 'Main action'}">${season.ribbon()}<div><span class="h-label">${esc(hero.label)}</span><b class="h-title"${hero.trT ? data.langAttr() : ''}>${esc(hero.title)}</b><span class="h-meta">${esc(hero.meta)}</span></div>
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
     ${others ? `<div class="list hm-days">${others}</div>` : ''}
     <div class="hm-tiles">
