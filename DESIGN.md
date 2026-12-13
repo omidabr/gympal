@@ -270,6 +270,13 @@ Hold a row about half a second and a small sheet of options slides up (Android a
 - **Finished workout** (History list, an extra suggested with the plan): Repeat · Share as text (name, date, and each exercise's done sets, e.g. "Barbell bench press: 60 kg × 8, 60 kg × 7"; exercise names in English) · Open · Delete (with Undo). Timers only have Open and Delete.
 - Share uses the phone's share sheet; where there is none, the link or text is copied and a short message says so.
 
+## Saved moves in Exercises (Dec 13, asked by Omid)
+Saving an exercise already worked (the bookmark at the top of an exercise page, or hold a row → Save), but saved moves were only reachable through a "Saved" chip that appeared after the first save. Now:
+- While nothing is searched or filtered, the Exercises tab shows a **Saved** section on top (newest first, up to 5 rows, same rows as the list, hold works the same), then an "All exercises" label above the normal list. More than 5 → "Show all N saved" turns on the Saved chip.
+- The **Saved** chip is always there and shows the count ("Saved · 3"). With nothing saved it shows a one-line hint on how to save.
+- Tapping the bookmark on an exercise page shows a short toast ("Saved · find it under Saved in Exercises" / "Removed from Saved").
+- Stored as before in the `bookmarks` setting (a list of exercise ids, newest last). Nothing to migrate.
+
 ## Seasonal look: Christmas (Dec 11, asked by Omid)
 A Christmas mood that turns itself on from **December 1 to January 31** every year and off the rest of the year (date on the phone; nothing to remove later). Code: `js/ui/season.js` (adds `xmas` to `<html>`), styles at the end of `css/app.css`.
 - **Colour:** the lime accent becomes a Christmas red `#b3122e` with white text (main card, active tab, Undo pill, backup dot, Today row in the Start sheet). The interval timer's phase colours do **not** change (they carry meaning).
