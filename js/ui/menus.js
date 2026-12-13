@@ -1,9 +1,10 @@
-// The options that open when you hold a plan, an exercise or a finished workout (DESIGN.md "Hold for options").
+// The options that open when you hold a plan, a day of a plan, an exercise or a finished workout (DESIGN.md "Hold for options").
 import * as data from '../data.js';
 import * as db from '../db.js';
 import * as pd from '../plans-data.js';
 import * as share from '../share.js';
 import * as workout from '../screens/workout.js';
+import * as rest from './rest.js';
 import * as calendar from './calendar.js';
 import * as undo from './undo.js';
 import { menu, shareOut, on } from './hold.js';
@@ -14,6 +15,7 @@ const say = m => { if (m) undo.notice(m); };
 on('plan', id => planMenu(id));
 on('ex', id => exerciseMenu(id));
 on('workout', id => workoutMenu(id));
+on('day', id => dayMenu(id));
 
 /* ---- a plan (orig = the plan as saved, with English day names for the calendar) ---- */
 export async function planMenu(id) {
@@ -36,6 +38,22 @@ export async function planMenu(id) {
         await pd.remove(orig.id); undo.notice('Plan deleted');
         if (location.hash.startsWith('#/plans/')) location.hash = '#/plans'; else undo.refresh();
       } },
+  ] });
+}
+
+/* ---- a day of a plan (Home and a plan's page); id = "<plan id>|<day index>" ---- */
+export async function dayMenu(id) {
+  const cut = id.lastIndexOf('|'), planId = id.slice(0, cut), di = +id.slice(cut + 1);
+  const [{ all }, active] = await Promise.all([pd.loadAll(), workout.getActive(), data.load()]);
+  const orig = all.find(x => x.id === planId); if (!orig || !orig.days[di]) return;
+  const p = data.trPlan(orig), day = p.days[di], onPage = location.hash.startsWith('#/plans/' + encodeURIComponent(planId));
+  const n = day.items.length;
+  menu({ title: day.name, sub: p.name + ' · ' + n + ' exercise' + (n === 1 ? '' : 's'), actions: [
+    // up next on Home follows the last day you finished, so a day started out of order moves it; an extra day never does
+    { label: 'Start now', hidden: !n, sub: active ? 'Finish your open workout first' : day.extra ? 'Up next on Home stays the same' : 'Up next on Home goes on from this day',
+      run: async () => { if (!active) { rest.unlock(); await workout.startFromPlan(p, day); } location.hash = '#/workout'; } },
+    { label: 'See the exercises', hidden: onPage, run: () => { location.hash = '#/plans/' + encodeURIComponent(planId) + '/' + di; } },
+    { label: 'Edit plan', hidden: !!orig.example, run: () => { location.hash = '#/plan/' + encodeURIComponent(planId); } },
   ] });
 }
 
