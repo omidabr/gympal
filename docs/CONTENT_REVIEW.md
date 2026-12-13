@@ -994,7 +994,6 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: If the back of the thigh cramps or you feel a sharp pull, stop, rest and use a smaller range.
 - Setup: Use a wooden or tiled floor. / Harder: lift your hips off the floor like a bridge and keep them up while you slide.
 - Alternatives: Stability-ball hamstring curl (Similar), Lying leg curl (Machine), Seated leg curl (Machine)
-- **CHECK:** Written as the database move (hips on the floor, one leg at a time). The hips-up bridge version is harder and works the hamstrings more; it is only a setup tip here. Tell me if Pegah should do the hips-up version.
 
 ## Sumo squat (dumbbell)
 
@@ -1847,7 +1846,6 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Before each set check the band and the anchor for tears. Set it up so the door opens away from you: then pulling keeps it shut. Lock it if you can.
 - Setup: Step further back for more tension, or use a stronger band. / Use the same band and the same spot each time so you can compare.
 - Alternatives: Seated cable row (Machine), One-arm dumbbell row (Similar), Bent Over Two-Dumbbell Row (Similar)
-- **CHECK:** Door-anchor safety line (door opens away from you, lock it) is the usual advice from band makers; please check it matches her door anchor's instructions.
 
 ## Bulgarian split squat (dumbbells)
 
@@ -1925,10 +1923,9 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Muscles: Hamstrings (Main); Calves (Minor)
 - Key cues: Hips close to the wall, or a bit further away if the backs of the legs feel tight. / Legs relaxed, knees soft. / Slow breaths.
 - Common mistakes: Hips so close to the wall that the stretch is too strong. / Sitting up quickly at the end.
-- Safety: Sit up slowly at the end: you may feel light-headed. / If your legs tingle or go numb, bend your knees or come out.
+- Safety: Sit up slowly at the end: you may feel light-headed. / If your legs tingle or go numb, bend your knees or come out. / If you have glaucoma or another eye condition, or are pregnant, ask a doctor before this pose.
 - Setup: About 3 minutes. / A folded blanket under the hips can feel nice.
 - Alternatives: Supported bridge (pillow under hips) (Similar), Lying hamstring stretch (towel) (Similar)
-- **CHECK:** Some yoga sources advise asking a doctor first with glaucoma, high blood pressure or in later pregnancy for legs-up poses. I left that out because I am not sure enough; tell me if you want it added.
 
 ## Relaxation with slow breathing
 
