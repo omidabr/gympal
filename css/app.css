@@ -664,6 +664,7 @@ body.wl-on main{padding-bottom:0}
 /* Hold for options: rows you can hold don't show the phone's own link or picture menu */
 [data-hold],[data-hold] img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 [data-hold].holding{background:var(--surface-pressed)}
+.hero[data-hold].holding{background:var(--accent);filter:brightness(.9)}
 .hold-menu .hold-t{min-width:0}
 .hold-menu .hold-t p{margin:2px 0 0}
 .hold-menu .sheet-list .row{justify-content:flex-start;text-align:left}
