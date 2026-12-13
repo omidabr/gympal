@@ -11,6 +11,7 @@ import * as pain from '../ui/pain.js';
 import * as cardio from '../ui/cardio.js';
 import * as cal from '../calories.js';
 import * as wu from '../ui/warmup.js';
+import * as ws from '../ui/warmsets.js';
 import * as pd from '../plans-data.js';
 import * as ht from '../ui/holdtimer.js';
 import * as tb from '../ui/tblock.js';
@@ -72,7 +73,7 @@ export async function closeForNew(w) {
 // a workout that was only opened, never started: still the overview (or an empty free workout), clock off,
 // nothing ticked or logged. Leaving it drops it, so it doesn't stay "in progress" (DESIGN.md "Opening is not starting").
 export const untouched = w => !!w && !!w.waiting && (!!w.overview || !w.items.length) && !summary(w).sets
-  && !wu.doneOf(w.warmup) && !(w.cardio || []).length && !(w.timers || []).some(t => t && t.result);
+  && !wu.doneOf(w.warmup) && !ws.anyDone(w.items) && !(w.cardio || []).length && !(w.timers || []).some(t => t && t.result);
 export async function dropUntouched() { const w = await getActive(); if (untouched(w)) await closeForNew(w); }
 export async function finishAt(w, ts) {
   // timer never started = no time; a clock that was running never counts past 3 hours
@@ -210,6 +211,7 @@ export async function render(view, nav) {
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && it.equip === 'barbell' ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(gear.totalLine(it, s.kg, plateCfg))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
+  const wsHTML = it => ws.rowHTML(it, plateCfg, kg => plates.sides(kg, { ...plateCfg, bar: it.bar }));
   function boxesHTML() { return wu.boxHTML(w, d, wuOpen, ht) + exBoxesHTML() + (ordering ? '' : tb.boxesHTML(w, tOpen, irun)); }
   function exBoxesHTML() {
     if (!w.items.length) return '<div class="empty muted">Nothing here yet. Tap <b>Add exercise</b> and add all your exercises. The timer is optional: start it when you want.</div>';
@@ -237,6 +239,7 @@ export async function render(view, nav) {
           ${ge > gs ? `<p class="small muted grp-line">${idx < ge ? 'Back to back: then ' + esc(lab[idx + 1]) + ', no rest' : 'Last of the group: rest' + (it.rest ? ' ' + it.rest + ' s' : '') + ' after it, then back to ' + esc(lab[gs])}</p>` : ''}
           ${pain.lineHTML(painOf(it.exerciseId), it.exerciseId)}
           ${log === 'wr' ? gear.headHTML(it) : ''}
+          ${ws.wanted(w.items, idx, d.byId) ? wsHTML(it) : ''}
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
           ${log === 'time' ? holdBtnHTML(it) : ''}
           ${pain.buttonHTML(it)}
@@ -419,6 +422,8 @@ export async function render(view, nav) {
       if (holds.length) ht.open({ holds, start: k, onDone: async j => { w.warmup[j].done = true; await save(); paint(); }, onChange: holdTick });
       return;
     }
+    const wst = t.closest('[data-wus]');
+    if (wst) { const it = itemOf(wst), i = +wst.dataset.wus; it.wu = it.wu || []; it.wu[i] = !it.wu[i]; await save(); return paint(); }   // a tick only: not a set, no rest timer
     const wt = t.closest('[data-wu]');
     if (wt) { const x = w.warmup[+wt.dataset.wu]; x.done = !x.done; await save(); return paint(); }   // a tick only: no set, no rest timer
     const mv = t.closest('[data-mv]');
@@ -468,6 +473,7 @@ export async function render(view, nav) {
     const el = e.target.closest('.in'); if (!el) return;
     const it = itemOf(el), s = it.sets[+el.dataset.i];
     s[el.dataset.f] = el.dataset.f === 'kg' ? gear.stored(it, el.value) : el.value.replace(',', '.');
+    if (el.dataset.f === 'kg') { const wb = el.closest('.box').querySelector('[data-wus-box]'); if (wb) wb.outerHTML = wsHTML(it); }
     if (el.dataset.f === 'kg') { const pl = el.closest('.set').querySelector('.plates'); if (pl) pl.textContent = gear.totalLine(it, s.kg, plateCfg); }
     clearTimeout(render._t); render._t = setTimeout(save, 400);
   });
