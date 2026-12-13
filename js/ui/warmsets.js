@@ -1,4 +1,4 @@
-// Warm-up sets (DESIGN.md "Warm-up sets"): a few lighter sets before the first exercise for a muscle group,
+// Warm-up sets (DESIGN.md "Warm-up sets"): a few lighter sets before the first weighted exercise of a workout,
 // worked out from the weight of set 1. Optional: ticking one is not a set, is never logged, starts no rest
 // timer and no clock. The ticks are kept on the workout item as `it.wu` ([true, false, …], by step).
 // Only a rule of thumb, not a plan: the app never suggests the working weight itself.
@@ -9,18 +9,11 @@ const num = n => String(Math.round(n * 100) / 100);
 const groupsOf = (x, lv) => new Set((x && x.muscles || []).filter(m => lv.includes(m[1])).map(m => m[2]));
 
 const weighted = (it, x) => !!x && (x.log || 'wr') === 'wr' && it.equip !== 'body';
-// true for the first weighted exercise of the workout, and for a later multi-joint (compound) exercise that is the
-// first one for one of its main muscle groups (a group counts as warm once an earlier exercise worked it as
-// Main or Secondary). Small one-joint moves later on (calf raise, abductor) get none: they start light anyway.
+// only the first weighted exercise of the workout (Omid, Dec 13: "first exercise only"). It follows the order on screen.
 export function wanted(items, idx, byId) {
-  const it = items[idx], x = byId.get(it.exerciseId);
-  if (!weighted(it, x)) return false;
-  if (!items.slice(0, idx).some(o => weighted(o, byId.get(o.exerciseId)))) return true;
-  if (x.mech !== 'compound') return false;
-  const main = groupsOf(x, ['M']); if (!main.size) return false;
-  const warm = new Set();
-  for (let i = 0; i < idx; i++) groupsOf(byId.get(items[i].exerciseId), ['M', 'S']).forEach(g => warm.add(g));
-  return [...main].some(g => !warm.has(g));
+  const it = items[idx];
+  if (!weighted(it, byId.get(it.exerciseId))) return false;
+  return !items.slice(0, idx).some(o => weighted(o, byId.get(o.exerciseId)));
 }
 
 // the working weight: set 1, or the first set with a weight
