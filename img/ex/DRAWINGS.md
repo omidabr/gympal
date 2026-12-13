@@ -13,6 +13,8 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Assisted_Chinup_Machine | assisted-chin-up frame 1 | Bryl Lim |
 | Assisted_Pullup_Machine | assisted-pull-up frame 3 | Bryl Lim |
 | Assisted_Pullup_Machine | assisted-pull-up frame 1 | Bryl Lim |
+| Band_Row | banded-row frame 2 | Bryl Lim |
+| Band_Row | banded-row frame 1 | Bryl Lim |
 | Barbell_Bench_Press_-_Medium_Grip | bench-press frame 1 | Bryl Lim (based on Everkinetic) |
 | Barbell_Bench_Press_-_Medium_Grip | bench-press frame 3 | Bryl Lim |
 | Barbell_Deadlift | deadlift frame 3 | Bryl Lim |
@@ -25,6 +27,7 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Barbell_Shrug | shrug frame 3 | Bryl Lim |
 | Barbell_Squat | squat frame 1 | Bryl Lim (based on Everkinetic) |
 | Barbell_Squat | squat frame 3 | Bryl Lim |
+| Belly_Breathing | glute-bridge frame 3 | Bryl Lim |
 | Bench_Dips | bench-dip frame 1 | Bryl Lim (based on Everkinetic) |
 | Bench_Dips | bench-dip frame 3 | Bryl Lim |
 | Bent_Over_Barbell_Row | barbell-row frame 3 | Bryl Lim |
@@ -43,6 +46,8 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Bodyweight_Walking_Lunge | forward-lunge frame 1 | Bryl Lim |
 | Bulgarian_Split_Squat | bulgarian-split-squat frame 3 | Bryl Lim |
 | Bulgarian_Split_Squat | bulgarian-split-squat frame 1 | Bryl Lim |
+| Bulgarian_Split_Squat_Dumbbell | bulgarian-split-squat frame 3 | Bryl Lim |
+| Bulgarian_Split_Squat_Dumbbell | bulgarian-split-squat frame 1 | Bryl Lim |
 | Burpee | burpee frame 2 | Bryl Lim |
 | Burpee | burpee frame 1 | Bryl Lim |
 | Butt_Lift_Bridge | glute-bridge frame 3 | Bryl Lim |
@@ -68,6 +73,8 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Calf_Stretch_Hands_Against_Wall | wall-calf-stretch frame 1 | Bryl Lim |
 | Cat_Stretch | cat-cow-stretch frame 1 | Bryl Lim |
 | Cat_Stretch | cat-cow-stretch frame 3 | Bryl Lim |
+| Childs_Pose | childs-pose frame 1 | Bryl Lim |
+| Childs_Pose | childs-pose frame 2 | Bryl Lim |
 | Chin-Up | chin-up frame 3 | Bryl Lim |
 | Chin-Up | chin-up frame 1 | Bryl Lim (based on Everkinetic) |
 | Clamshell | clamshell frame 1 | Bryl Lim |
@@ -117,8 +124,12 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Front_Dumbbell_Raise | front-raise frame 1 | Bryl Lim (based on Everkinetic) |
 | Goblet_Squat | goblet-squat frame 3 | Bryl Lim |
 | Goblet_Squat | goblet-squat frame 1 | Bryl Lim |
+| Half_Kneeling_Band_Pulldown | banded-lat-pulldown frame 3 | Bryl Lim |
+| Half_Kneeling_Band_Pulldown | banded-lat-pulldown frame 1 | Bryl Lim |
 | Hammer_Curls | hammer-curl frame 3 | Bryl Lim |
 | Hammer_Curls | hammer-curl frame 1 | Bryl Lim (based on Everkinetic) |
+| Hamstring_Stretch | towel-hamstring-curl frame 3 | Bryl Lim |
+| Hamstring_Stretch | towel-hamstring-curl frame 1 | Bryl Lim |
 | Hanging_Knee_Raise | hanging-knee-raise frame 3 | Bryl Lim |
 | Hanging_Knee_Raise | hanging-knee-raise frame 1 | Bryl Lim |
 | Hanging_Leg_Raise | hanging-leg-raise frame 3 | Bryl Lim |
@@ -154,6 +165,7 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Leg_Press | leg-press frame 1 | Bryl Lim (based on Everkinetic) |
 | Leg_Swings | leg-swings-stretch frame 1 | Bryl Lim |
 | Leg_Swings | leg-swings-stretch frame 3 | Bryl Lim |
+| Legs_Up_The_Wall | lying-leg-raise frame 1 | Bryl Lim |
 | Leverage_Iso_Row | machine-row frame 3 | Bryl Lim |
 | Leverage_Iso_Row | machine-row frame 1 | Bryl Lim |
 | Lying_Dumbbell_Tricep_Extension | dumbbell-skull-crusher frame 1 | Bryl Lim (based on Everkinetic) |
@@ -170,6 +182,8 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Machine_Lateral_Raise | machine-lateral-raise frame 1 | Bryl Lim |
 | Machine_Shoulder_Military_Press | machine-shoulder-press frame 3 | Bryl Lim |
 | Machine_Shoulder_Military_Press | machine-shoulder-press frame 1 | Bryl Lim |
+| Mini_Band_Lateral_Walk | banded-lateral-walk frame 1 | Bryl Lim |
+| Mini_Band_Lateral_Walk | banded-lateral-walk frame 2 | Bryl Lim |
 | Mountain_Climbers | mountain-climber frame 2 | Bryl Lim |
 | Mountain_Climbers | mountain-climber frame 1 | Bryl Lim |
 | One-Arm_Dumbbell_Row | one-arm-dumbbell-row frame 3 | Bryl Lim |
@@ -187,6 +201,8 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Pullups | pull-up frame 1 | Bryl Lim (based on Everkinetic) |
 | Pushups | push-up frame 1 | Bryl Lim (based on Everkinetic) |
 | Pushups | push-up frame 3 | Bryl Lim |
+| Reclined_Butterfly | frog-pump frame 1 | Bryl Lim |
+| Relaxation_Breathing | glute-bridge frame 3 | Bryl Lim |
 | Reverse_Barbell_Curl | reverse-curl frame 1 | Bryl Lim |
 | Reverse_Barbell_Curl | reverse-curl frame 3 | Bryl Lim |
 | Reverse_Crunch | reverse-crunch frame 3 | Bryl Lim |
@@ -210,6 +226,8 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Seated_Calf_Raise | seated-calf-raise frame 3 | Bryl Lim |
 | Seated_Dumbbell_Press | seated-dumbbell-press frame 3 | Bryl Lim |
 | Seated_Dumbbell_Press | seated-dumbbell-press frame 1 | Bryl Lim |
+| Seated_Forward_Fold | seated-forward-fold-stretch frame 3 | Bryl Lim |
+| Seated_Forward_Fold | seated-forward-fold-stretch frame 1 | Bryl Lim |
 | Seated_Leg_Curl | seated-leg-curl frame 3 | Bryl Lim |
 | Seated_Leg_Curl | seated-leg-curl frame 1 | Bryl Lim (based on Everkinetic) |
 | Side_Bridge | side-plank frame 1 | Bryl Lim (based on Everkinetic) |
@@ -219,6 +237,8 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Side_Leg_Raises | side-lying-leg-raise frame 1 | Bryl Lim |
 | Side_Lunge | lateral-lunge frame 1 | Bryl Lim |
 | Side_Lunge | lateral-lunge frame 3 | Bryl Lim |
+| Single_Leg_Calf_Raise_Step | single-leg-calf-raise frame 1 | Bryl Lim |
+| Single_Leg_Calf_Raise_Step | single-leg-calf-raise frame 2 | Bryl Lim |
 | Single_Leg_Glute_Bridge | single-leg-glute-bridge frame 3 | Bryl Lim |
 | Single_Leg_Glute_Bridge | single-leg-glute-bridge frame 1 | Bryl Lim |
 | Single_Leg_Romanian_Deadlift | single-leg-romanian-deadlift frame 3 | Bryl Lim |
@@ -248,10 +268,12 @@ Changes made for GymPal: colours inverted (black lines on white), resized and pl
 | Straight-Arm_Pulldown | straight-arm-pulldown frame 3 | Bryl Lim |
 | Straight-Arm_Pulldown | straight-arm-pulldown frame 1 | Bryl Lim (based on Everkinetic) |
 | Superman | superman frame 1 | Bryl Lim |
+| Supported_Bridge | glute-bridge frame 2 | Bryl Lim |
 | Thigh_Abductor | hip-abduction-machine frame 2 | Bryl Lim |
 | Thigh_Abductor | hip-abduction-machine frame 1 | Bryl Lim |
 | Thigh_Adductor | hip-adduction-machine frame 1 | Bryl Lim |
 | Thigh_Adductor | hip-adduction-machine frame 3 | Bryl Lim |
+| Thread_The_Needle | cat-cow-stretch frame 2 | Bryl Lim |
 | Trap_Bar_Deadlift | trap-bar-deadlift frame 1 | Bryl Lim |
 | Trap_Bar_Deadlift | trap-bar-deadlift frame 3 | Bryl Lim |
 | Treadmill_Walk_Incline | treadmill-incline-walk frame 1 | Bryl Lim |

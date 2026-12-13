@@ -978,6 +978,22 @@ ALT = {
 # Not drawn: Swimming (the only drawing shows a dry-land swim machine), Kettlebell_Halo,
 # Kettlebell_Halo_With_Overhead_Extension, Kettlebell_Overhead_Triceps_Extension (no drawing exists).
 DRAW = {
+    # Pegah's home plan (Dec 13, Omid: "a good picture for each"). Closest Workout Guide drawing; where the
+    # drawing is not the exact pose it is noted here and in the PR (no exact drawing exists).
+    'Mini_Band_Lateral_Walk': ('banded-lateral-walk', [1, 2]),
+    'Single_Leg_Calf_Raise_Step': ('single-leg-calf-raise', [1, 2]),   # drawn on the floor with a rail, not on a step
+    'Band_Row': ('banded-row', [2, 1]),
+    'Bulgarian_Split_Squat_Dumbbell': ('bulgarian-split-squat', [3, 1]),
+    'Half_Kneeling_Band_Pulldown': ('banded-lat-pulldown', [3, 1]),   # drawn seated on a chair, not half-kneeling
+    'Seated_Forward_Fold': ('seated-forward-fold-stretch', [3, 1]),
+    'Supported_Bridge': ('glute-bridge', [2]),                  # hips up; the pillow is not drawn
+    'Reclined_Butterfly': ('frog-pump', [1]),                   # lying, soles together; pillows not drawn
+    'Legs_Up_The_Wall': ('lying-leg-raise', [1]),               # legs straight up; the wall is not drawn
+    'Belly_Breathing': ('glute-bridge', [3]),                   # lying on the back, knees bent
+    'Relaxation_Breathing': ('glute-bridge', [3]),              # lying on the back (knees bent here; legs may be straight)
+    'Thread_The_Needle': ('cat-cow-stretch', [2]),              # the start position on hands and knees only
+    'Childs_Pose': ('childs-pose', [1, 2]),
+    'Hamstring_Stretch': ('towel-hamstring-curl', [3, 1]),      # Workout Guide's "towel hamstring curl" is this lying towel stretch
     # moves that had no photo
     'Treadmill_Walk_Incline': ('treadmill-incline-walk', [1, 2]),
     'Wall_Sit': ('wall-sit', [3, 1]),

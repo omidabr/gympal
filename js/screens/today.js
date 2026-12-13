@@ -51,7 +51,7 @@ export async function todayInfo() {
   const idx = pickDay(plan, fin), day = plan.days[idx];
   const doneToday = fin.length && startOfDay(fin[0].startedAt) === startOfDay(Date.now());
   const pace = est.pace(all);
-  return { plan, idx, day, doneToday, pace, mins: est.minutes(day, pace) };
+  return { plan, idx, day, doneToday, pace, mins: est.minutes(day, pace, !!plan.home) };
 }
 export async function startToday(short) {
   const i = await todayInfo(); if (!i || !i.day.items.length) return false;
@@ -99,7 +99,7 @@ export async function render(view) {
       const t = esc(day.title || dayTitle(day.name)), L = day.title ? data.langAttr() : '';
       const head = day.extra ? `Extra · <span${L}>${t}</span>` : plan.days.length > 1 ? `Day ${i + 1} · <span${L}>${t}</span>` : `<span${L}>${t}</span>`;
       if (!day.items.length) return `<a class="hm-row" href="#/plan/${encodeURIComponent(plan.id)}"><span><b>${head}</b><small>No exercises yet</small></span><span class="go">Add ›</span></a>`;
-      const n = day.items.length, m = est.minutes(day, info.pace);
+      const n = day.items.length, m = est.minutes(day, info.pace, !!plan.home);
       return `<button class="hm-row" type="button" data-day="${i}"><span><b>${head}</b><small>${n} exercise${n === 1 ? '' : 's'} · ~${m} min</small></span><span class="go" aria-hidden="true">›</span></button>`;
     }).join('');
   }

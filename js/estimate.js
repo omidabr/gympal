@@ -7,35 +7,38 @@ import { timerSecs } from './plans-data.js';
 
 export const START = 5 * 60;   // getting going: warm-up, first machine
 export const SETUP = 3 * 60;   // per exercise: walk over, wait for it, set up, load plates
+export const HOME = 60;       // per exercise in a home plan (plan.home): the gear is at hand
 export const QUICK = 30;      // per exercise with a rest of 15 s or less (yoga poses, a flow): just change position
 export const SET = 60;         // doing one set (a timed set or minutes on a machine count their own length)
 export const LATE = 30;        // people start the next set a bit after the rest timer ends
 const DEF_REST = 90;
-const twoSided = s => /\b(per|each) (arm|side|leg)\b/i.test(String(s || ''));
+// "per side" doubles a set's work; "1 set per side" (each side is its own set) does not
+const twoSided = s => /\b(per|each) (arm|side|leg)\b/i.test(String(s || '')) && !/\bsets? per side\b/i.test(String(s || ''));
 
 // plan reps like "8-12", "20-40 s", "10 min" -> seconds of work for one set
 function planWork(it) {
   const r = String(it.reps || ''), m = /(\d+)(?:\s*[-–]\s*(\d+))?\s*(min|s|sec)\b/i.exec(r);
   let w = SET;
   if (m) { const hi = +(m[2] || m[1]); w = Math.max(SET, /min/i.test(m[3]) ? hi * 60 : hi + 30); }
-  return twoSided(it.note) || twoSided(r) ? w * 2 : w;
+  return it.side || twoSided(it.note) || twoSided(r) ? w * 2 : w;
 }
 
-// seconds for a list of exercises: [{ sets: number, work: seconds per set, rest: seconds }]
-const total = list => list.filter(x => x.sets > 0)
-  .reduce((n, x) => n + (x.rest != null && x.rest <= 15 ? QUICK : SETUP) + x.sets * x.work + (x.sets - 1) * ((x.rest || DEF_REST) + LATE), list.some(x => x.sets > 0) ? START : 0);
+// seconds for a list of exercises: [{ sets: number, work: seconds per set, rest: seconds, ss: back to back with the next }]
+// In a group (superset) the rest comes once per round, after its last exercise, so the others count no rest of their own.
+const total = (list, home) => list.filter(x => x.sets > 0)
+  .reduce((n, x) => n + (x.rest != null && x.rest <= 15 ? QUICK : home ? HOME : SETUP) + x.sets * x.work + (x.sets - 1) * ((x.ss ? 0 : x.rest || DEF_REST) + LATE), list.some(x => x.sets > 0) ? START : 0);
 
 // timer blocks (finishers) count their own length plus a minute to get going
-export const baseSeconds = day => total((day.items || []).map(it => ({ sets: +it.sets || 0, work: planWork(it), rest: it.rest })))
+export const baseSeconds = (day, home) => total((day.items || []).map(it => ({ sets: +it.sets || 0, work: planWork(it), rest: it.rest, ss: it.ss })), home)
   + (day.timers || []).reduce((n, t) => n + 60 + timerSecs(t), 0);
 
 // the same guess for a finished workout, counting only the ticked sets
 function workoutSeconds(w) {
   return total((w.items || []).map(it => {
-    const done = (it.sets || []).filter(s => s.done), x2 = twoSided(it.target) ? 2 : 1;
+    const done = (it.sets || []).filter(s => s.done), x2 = it.side || twoSided(it.target) ? 2 : 1;
     const work = done.reduce((n, s) => n + (+s.min > 0 ? +s.min * 60 : +s.sec > 0 ? +s.sec + 30 : SET), 0) / (done.length || 1);
-    return { sets: done.length, work: work * x2, rest: it.rest };
-  }));
+    return { sets: done.length, work: work * x2, rest: it.rest, ss: it.ss };
+  }), w.home) + (w.timers || []).filter(t => t.result).reduce((n, t) => n + 60 + (t.result.seconds || 0), 0);
 }
 
 // your own pace: actual time / guessed time over your last timed workouts; 1 until there are 2 of them
@@ -54,4 +57,4 @@ export function pace(workouts) {
 }
 
 // minutes, rounded to 5
-export const minutes = (day, p = 1) => Math.max(5, Math.round(baseSeconds(day) * p / 300) * 5);
+export const minutes = (day, p = 1, home = false) => Math.max(5, Math.round(baseSeconds(day, home) * p / 300) * 5);

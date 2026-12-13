@@ -84,9 +84,10 @@ export async function startFromPlan(plan, day) {
     const last = lastFor(p.id);
     const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
     const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
-    return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null, ...(typeof p.short === 'number' ? { short: p.short } : {}), ...(p.ss ? { ss: true } : {}) };
+    return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null, ...(typeof p.short === 'number' ? { short: p.short } : {}), ...(p.ss ? { ss: true } : {}), ...(p.side ? { side: 1 } : {}) };
   });
   const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
+  if (plan.home) w.home = true;   // a home plan: the time guess counts less setup per exercise
   if (day.warmup && day.warmup.length) w.warmup = wu.forWorkout(day.warmup);   // the optional checklist, never logged as sets
   if (day.timers && day.timers.length) w.timers = JSON.parse(JSON.stringify(day.timers));   // finishers: timer blocks after the exercises
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
@@ -99,9 +100,10 @@ export async function startFromWorkout(src) {
   const items = src.items.map(it => {
     const ss = it.sets.filter(s => s.done);
     const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false }));
-    return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}), ...(it.ss ? { ss: true } : {}) };
+    return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}), ...(it.ss ? { ss: true } : {}), ...(it.side ? { side: 1 } : {}) };
   });
   const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
+  if (src.home) w.home = true;
   // a plan workout gets the day's warm-up as the plan has it now (older workouts have none)
   const planWu = src.type === 'plan' ? await pd.dayWarmup(src.planId, src.name, data.trPlan).catch(() => null) : null;
   if (planWu || (src.warmup && src.warmup.length)) w.warmup = wu.forWorkout(planWu || src.warmup);
@@ -242,7 +244,7 @@ export async function render(view, nav) {
   // ---- countdown for a timed set (plank, yoga pose): the hold timer, set to the set's seconds; "per side" = two holds.
   // At zero the set is ticked (and its seconds filled in if empty), so the rest timer starts as usual.
   const fmtS = n => n >= 60 && n % 60 === 0 ? n / 60 + ' min' : n >= 60 ? Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0') : n + ' s';
-  const twoSides = it => /\bper (side|leg|arm)\b/i.test(it.target || '') && !/\bsets? per side\b/i.test(it.target || '');
+  const twoSides = it => !!it.side || /\bper (side|leg|arm)\b/i.test(it.target || '') && !/\bsets? per side\b/i.test(it.target || '');
   const holdSecs = (it, si) => +it.sets[si].sec > 0 ? Math.round(+it.sets[si].sec) : (ht.secondsOf(String(it.target || '').replace(/^\d+\s*×\s*/, '')) || 30);
   function holdBtnHTML(it) {
     const si = it.sets.findIndex(z => !z.done); if (si < 0) return '';
