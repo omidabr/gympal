@@ -786,7 +786,7 @@ PLANS = [
          ('One-Arm_Dumbbell_Row',3,'8-12',75,'per arm'),('Butterfly',2,'10-15',60,'dumbbell fly or pec machine'),('Side_Lateral_Raise',3,'10-15',60),
          ('Standing_Dumbbell_Triceps_Extension',3,'10-15',60,'overhead'),('Hammer_Curls',3,'10-15',60),
          ('Knee_Hip_Raise_On_Parallel_Bars',2,'10-15',45,'core finisher · cable crunch if busy')],
-         # Omid's upper-day warm-up (Dec 9, 2026); GymPal makes no automatic warm-up sets yet, so the bench ramp-up is listed here
+         # Omid's upper-day warm-up (Dec 9, 2026); the bench ramp-up is now the automatic warm-up sets on the workout page (Dec 13)
          warmup=[
          ('Elliptical_Trainer', '8 min · easy to moderate', 'Push and pull the handles actively so the upper body warms up too.', 'Elliptical with arms'),
          ('Stick_Pass_Through', '10 reps · wooden stick', "Wide grip, arms straight. Raise the stick slowly overhead and down behind you, then back to the front. Widen the grip if it's tight."),
@@ -795,9 +795,7 @@ PLANS = [
          ('Plate_Halo', '6 each direction · 5 kg plate', 'Circle the plate slowly around the head, ribs down, core tight.', 'Plate halo'),
          ('Cat_Stretch', '8 slow reps', 'Breathe in: let the belly drop and look up. Breathe out: round the back and tuck the chin. Smooth, comfortable range.'),
          ('Bird_Dog', '6 per side · 2 s hold', "Reach the opposite arm and leg long. Hips stay square, back doesn't arch."),
-         ] + CORE_WARMUP + [
-         ('Barbell_Bench_Press_-_Medium_Grip', 'Bar ×10 · ~50% ×5 · ~75% ×3', 'Warm-up only, not logged.', 'Bench ramp-up sets'),
-         ]),
+         ] + CORE_WARMUP),
        dict(name='Day 2 · Wednesday · Lower', items=[
          ('Stiff-Legged_Dumbbell_Deadlift',3,'6-10',90,'Romanian deadlift'),('Leg_Press',3,'6-10',90),('Seated_Leg_Curl',3,'10-15',60),
          ('Barbell_Hip_Thrust',2,'8-12',75),('Leg_Extensions',2,'10-15',60,'light'),('Standing_Calf_Raises',4,'10-15',60),

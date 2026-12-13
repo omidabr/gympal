@@ -724,3 +724,16 @@ html.xmas .hero>:not(.xm-ribbon){position:relative;z-index:1}
 .wl-code{margin-top:var(--space-4);display:grid;gap:var(--space-2)}
 .wl-code-row{display:flex;gap:var(--space-2)}.wl-code-row .search{flex:1;min-width:0}
 .get-ios{margin:var(--space-4) 0}.get-ios ol{margin:var(--space-2) 0;padding-left:1.2em;display:grid;gap:var(--space-1)}
+/* warm-up sets above the first exercise for a muscle group (js/ui/warmsets.js) */
+.wus{margin:var(--space-2) 0;padding:var(--space-2) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wus-cap{margin:0 0 var(--space-2);font:600 var(--fs-label)/var(--lh-label) var(--font-body)}
+.wus-cap span{font-weight:400;color:var(--muted)}
+.wus-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:var(--space-2)}
+.wus-b{position:relative;min-height:var(--target-gym);padding:var(--space-2) 28px var(--space-2) var(--space-2);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-tap);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;cursor:pointer;font:inherit}
+.wus-b b{font:600 var(--fs-body)/var(--lh-body) var(--font-body);white-space:nowrap}
+.wus-b small{color:var(--muted);font:400 var(--fs-caption)/var(--lh-caption) var(--font-body)}
+.wus-b svg{position:absolute;right:8px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--control-border);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wus-b.on{border-color:var(--success)}
+.wus-b.on b{color:var(--muted)}
+.wus-b.on svg{stroke:var(--success)}
+.wus-hint{margin:var(--space-2) 0 0}

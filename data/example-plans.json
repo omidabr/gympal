@@ -124,12 +124,6 @@
       "name": "Plank \u2013 final hold",
       "amount": "60\u201390 s (cap)",
       "cue": "Stop with a little left in the tank, not to failure."
-     },
-     {
-      "ex": "Barbell_Bench_Press_-_Medium_Grip",
-      "name": "Bench ramp-up sets",
-      "amount": "Bar \u00d710 \u00b7 ~50% \u00d75 \u00b7 ~75% \u00d73",
-      "cue": "Warm-up only, not logged."
      }
     ]
    },

@@ -199,3 +199,27 @@ export async function updateOmidPlanV2() {
     await db.setSetting(FILL_V2, Date.now());
   } catch (e) { console.warn('plan update skipped, will try again', e); }
 }
+
+// One-time step 3 (Dec 13, 2026): the workout page now works out warm-up sets for the first exercise of each
+// muscle group, so the "Bench ramp-up sets" checklist item is taken out of Omid's own copy. Only that exact item
+// (same exercise, name, amount and tip as the step above put there) is removed; nothing else changes.
+const FILL_V3 = 'once-omid-plan-v3';
+const RAMP = { ex: 'Barbell_Bench_Press_-_Medium_Grip', name: 'Bench ramp-up sets', amount: 'Bar ×10 · ~50% ×5 · ~75% ×3', cue: 'Warm-up only, not logged.' };
+export async function updateOmidPlanV3() {
+  try {
+    if (await db.getSetting(FILL_V3, null)) return;
+    if (await isOmidPhone()) {
+      for (const p of await db.getAll('plans')) {
+        if (!isOmidPlan(p)) continue;
+        let changed = false;
+        for (const day of p.days || []) {
+          const before = (day.warmup || []).length;
+          if (before) day.warmup = day.warmup.filter(w => !same([w], [RAMP]));
+          if (day.warmup && day.warmup.length !== before) changed = true;
+        }
+        if (changed) await db.put('plans', p);
+      }
+    }
+    await db.setSetting(FILL_V3, Date.now());
+  } catch (e) { console.warn('plan update skipped, will try again', e); }
+}
