@@ -67,7 +67,7 @@ export async function render(view, stepArg) {
   const [name, kg, myPlan, lang, seen] = await Promise.all([db.getSetting('userName', ''), db.getSetting('bodyKg', ''), db.getSetting('myPlan', undefined), db.getSetting('exLang', undefined), db.getSetting('welcomeSeen', false)]);
   // a plan of their own in use (welcome opened again from Settings): offer to keep it, pre-picked
   let own = null;
-  if (myPlan && !PLANS.some(p => p[0] === myPlan)) own = (await pd.loadAll()).mine.find(p => p.id === myPlan) || null;
+  if (myPlan && !PLANS.some(p => p[0] === myPlan)) { const pl = await pd.loadAll(); own = [...pl.mine, ...pl.linked].find(p => p.id === myPlan) || null; }
   if (pick === null) pick = myPlan === undefined ? '' : myPlan === null ? 'none' : own ? 'keep' : PLANS.some(p => p[0] === myPlan) ? myPlan : '';
   const plans = own ? [['keep', 'Keep “' + own.name + '”', 'The plan you use now'], ...PLANS] : PLANS;
 

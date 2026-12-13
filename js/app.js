@@ -52,8 +52,8 @@ async function draw() {
   const keepScroll = markStep();
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp', 'welcome'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' || page === 'get' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
   // a workout that was only opened (Start never tapped, nothing done) is dropped when you go elsewhere.
@@ -70,6 +70,7 @@ async function draw() {
   else if (page === 'interval') await interval.render(view, parts[1]);
   else if (page === 'plan') await planedit.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'import') await importplan.render(view, parts[1] || '');
+  else if (page === 'get') await importplan.renderGet(view, parts[1] || '');
   else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'welcome') await welcome.render(view, parts[1]);

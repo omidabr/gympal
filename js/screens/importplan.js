@@ -2,6 +2,7 @@
 import * as data from '../data.js';
 import * as share from '../share.js';
 import * as pd from '../plans-data.js';
+import * as welcome from './welcome.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -18,5 +19,30 @@ export async function render(view, token) {
   view.querySelector('#add').onclick = async () => {
     const p = await pd.create(plan.name); p.days = plan.days; p.note = plan.note || ''; if (plan.home) p.home = true; await pd.save(p);
     location.hash = '#/plan/' + p.id;
+  };
+}
+
+// Opening a plan sent by link (#/get/<code>, Dec 13): a plan kept in GymPal itself but not listed for everyone (Pegah's).
+// Adding it lists it on this phone and makes it the plan in use; it stays the app's own plan, so translations and later fixes come along.
+// Nothing else is touched: other plans, workouts and settings stay as they are.
+export async function renderGet(view, code) {
+  const [d, orig] = await Promise.all([data.load(), pd.byCode(decodeURIComponent(code || ''))]);
+  if (!orig) { view.innerHTML = '<h1>Plan link</h1><div class="card"><p>This link does not open a plan in this version of GymPal. Check the link, or ask for it again.</p></div><a class="btn ghost full" href="#/plans">Go to Plans</a>'; return; }
+  const p = data.trPlan(orig), L = p.tr ? data.langAttr() : '';
+  const chosen = await pd.myPlanId();
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const count = day => day.items.length + ' exercise' + (day.items.length === 1 ? '' : 's') + ((day.warmup || []).length ? ' · warm-up' : '') + ((day.timers || []).length ? ' · finisher' : '') + (day.extra ? ' · extra day' : '');
+  const lead = String(p.note || '').split('\n')[0].trim();
+  view.innerHTML = `<h1>A plan for you</h1><p class="muted">Someone sent you this plan. Adding it makes it your plan: Home will show your next day from it. Nothing else on your phone changes.</p>
+    <section class="card"><b${L}>${esc(p.name)}</b>${lead ? `<p class="muted small"${L}>${esc(lead)}</p>` : ''}
+      ${p.days.map(day => `<p class="get-day"><span${L}>${esc(day.name)}</span><small class="muted">${count(day)}</small></p>`).join('')}</section>
+    ${isIOS && !standalone ? `<p class="muted small">Using GymPal from your Home Screen? Open it there instead, go to <b>Plans</b>, tap <b>Got a link or code?</b> and type <b>${esc(orig.code)}</b>. iPhone keeps the Home Screen app's plans apart from Safari's.</p>` : ''}
+    <button class="btn full" id="add">${chosen === orig.id ? 'This is my plan ✓' : 'Add and use this plan'}</button><a class="btn ghost full" href="#/plans">No thanks</a>`;
+  view.querySelector('#add').onclick = async () => {
+    // a brand-new phone still gets the welcome (name, exercise language …), asked before the plan is saved; its plan step then keeps this plan pre-picked
+    const fresh = await welcome.shouldShow().catch(() => false);
+    await pd.addLinked(orig.id);
+    location.hash = fresh ? '#/welcome/0' : '#/plans/' + encodeURIComponent(orig.id);
   };
 }

@@ -20,8 +20,9 @@ const oneLine = p => {
 
 export async function render(view) {
   const [, planId, dayIdx] = location.hash.replace(/^#\//, '').split('/');
-  const [d, { mine: own, examples: ex, all }, active, chosen] = await Promise.all([data.load(), pd.loadAll(), workout.getActive(), pd.myPlanId()]);
+  const [d, { mine, linked, examples: ex, all }, active, chosen] = await Promise.all([data.load(), pd.loadAll(), workout.getActive(), pd.myPlanId()]);
   const examples = ex.map(data.trPlan);   // example plans in the chosen language; your own plans stay as you typed them
+  const own = [...linked.map(data.trPlan), ...mine];   // a plan added from a link (Pegah's) is listed with your own
   const orig = planId ? all.find(p => p.id === decodeURIComponent(planId)) : null;
   if (planId && !orig) { location.hash = '#/plans'; return; }
   const out = orig ? detail(view, data.trPlan(orig), orig, { d, active, chosen, dayIdx }) : list(view, { own, examples, chosen });
@@ -37,8 +38,21 @@ function list(view, { own, examples, chosen }) {
     <button class="btn ghost full" id="new-plan">${chosen ? 'Create a plan' : 'Make your plan'}</button>
     ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : chosen ? '<p class="muted">Make your own plan, or open an example and copy it.</p>' : ''}
     <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}</div>
+    <details class="sec get-link"><summary>Got a link or code?</summary><div>
+      <p class="muted small">Paste a plan link a friend sent you, or type the plan's code.</p>
+      <input class="search" id="get-code" maxlength="20000" placeholder="Link or code" aria-label="Plan link or code" autocapitalize="none" autocomplete="off" spellcheck="false">
+      <button class="btn ghost full" type="button" id="get-open">Open</button><p class="muted small" id="get-msg" hidden></p></div></details>
     <p class="muted small center">Hold a plan for more options: share, copy, delete.</p></div>`;
   view.querySelector('#new-plan').onclick = async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; };
+  // iPhone: a link opened from WhatsApp goes to Safari, not to the Home Screen app, so the link (or a short code) can be pasted here
+  const open = () => {
+    const v = view.querySelector('#get-code').value.trim(), m = v.match(/#\/(import|get)\/([^\s#?]+)/);
+    if (m) { location.hash = '#/' + m[1] + '/' + m[2]; return; }
+    if (/^[a-z0-9-]{2,40}$/i.test(v)) { location.hash = '#/get/' + encodeURIComponent(v.toLowerCase()); return; }
+    const msg = view.querySelector('#get-msg'); msg.hidden = false; msg.textContent = v ? 'That is not a GymPal plan link or code.' : 'Paste the link or type the code first.';
+  };
+  view.querySelector('#get-open').onclick = open;
+  view.querySelector('#get-code').onkeydown = e => { if (e.key === 'Enter') open(); };
 }
 
 // the plan's note keeps its lines: only its first line shows; the rest (rules, safety, tips) is behind "Read before you start" (Omid, Dec 12: keep the page clean)
