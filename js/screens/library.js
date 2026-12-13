@@ -5,6 +5,7 @@ import * as langSw from '../ui/lang.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PAGE = 60;
+const SAVED_TOP = 5; // saved moves shown above the list; the rest are one tap away
 const state = { q: '', group: '', eq: '', mine: false, saved: false, shown: PAGE, showAll: false };
 let mineSet = null; // equipment the user has, or null = not set up yet
 
@@ -19,6 +20,7 @@ export async function render(view) {
       <input id="q" class="search" type="search" placeholder="Search, e.g. chest, butt, pull-down" autocomplete="off" enterkeyhint="search" value="${esc(state.q)}">
       <div class="chips" id="chips"></div>
     </div>
+    <div id="saved"></div>
     <p class="muted small" id="count"></p>
     <ul class="exlist" id="list"></ul>
     <div id="more"></div>`;
@@ -29,7 +31,7 @@ export async function render(view) {
   function chips() {
     const c = [];
     c.push(chip('mine', 'My gym', state.mine));
-    if (bookmarks.size) c.push(chip('saved', 'Saved', state.saved));
+    c.push(chip('saved', bookmarks.size ? 'Saved · ' + savedList().length : 'Saved', state.saved));
     c.push(chip('muscle', state.group ? data.GROUPS[state.group] + ' ✕' : 'Muscle', !!state.group));
     for (const e of ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']) c.push(chip('eq:' + e, e, state.eq === e));
     $('chips').innerHTML = c.join('');
@@ -73,13 +75,30 @@ export async function render(view) {
       <img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" loading="lazy" width="64" height="64">
       <span class="t"${data.langAttr()}><b>${esc(x.name)}</b>${data.enName(x)}<small>${esc(data.mainLine(x))}</small></span></a></li>`;
 
+  // saved moves, newest first (ones no longer in the exercise data are skipped)
+  const savedList = () => [...bookmarks].reverse().map(id => d.byId.get(id)).filter(Boolean);
+
+  // the Saved section: on top of the list while nothing is searched or filtered
+  function savedSection(filtering) {
+    const sv = savedList();
+    if (filtering || !sv.length) { $('saved').innerHTML = ''; return false; }
+    $('saved').innerHTML = `<h2 class="label">Saved</h2><ul class="exlist">${sv.slice(0, SAVED_TOP).map(row).join('')}</ul>
+      ${sv.length > SAVED_TOP ? `<button class="btn ghost full" id="saved-all">Show all ${sv.length} saved</button>` : ''}
+      <h2 class="label">All exercises</h2>`;
+    const b = $('saved-all'); if (b) b.onclick = () => { state.saved = true; state.shown = PAGE; state.showAll = false; update(); scrollTo(0, 0); };
+    return true;
+  }
+
   function update() {
     chips();
+    const filtering = !!(state.q || state.group || state.eq || state.mine || state.saved);
+    const withSaved = savedSection(filtering);
     const res = data.search(d, { q: state.q, group: state.group, eq: state.eq ? [state.eq] : null, mine: state.mine && mineSet ? mineSet : null });
     if (state.saved) { res.list = res.list.filter(x => bookmarks.has(x.id)); res.rest = res.rest.filter(x => bookmarks.has(x.id)); }
     const shownList = state.showAll ? res.list.concat(res.rest) : res.list;
-    $('count').textContent = state.q || state.group || state.eq || state.mine || state.saved ? shownList.length + ' found' : 'Common exercises first · ' + d.list.length + ' in total · hold one for options';
-    $('list').innerHTML = shownList.slice(0, state.shown).map(row).join('') || '<li class="empty muted">Nothing found. Try another word, or clear a filter.</li>';
+    $('count').textContent = filtering ? shownList.length + ' found' : (withSaved ? '' : 'Common exercises first · ') + d.list.length + ' in total · hold one for options';
+    const none = state.saved && !bookmarks.size ? 'Nothing saved yet. Tap the bookmark on an exercise, or hold one in this list, to save it.' : 'Nothing found. Try another word, or clear a filter.';
+    $('list').innerHTML = shownList.slice(0, state.shown).map(row).join('') || `<li class="empty muted">${none}</li>`;
     let more = '';
     if (shownList.length > state.shown) more += `<button class="btn ghost full" id="more-btn">Show more</button>`;
     else if (!state.showAll && res.rest.length) more += `<button class="btn ghost full" id="all-btn">Show ${res.rest.length} more (not at my gym)</button>`;
