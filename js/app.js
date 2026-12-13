@@ -53,7 +53,7 @@ async function draw() {
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
   const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp', 'welcome'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
   // a workout that was only opened (Start never tapped, nothing done) is dropped when you go elsewhere.
