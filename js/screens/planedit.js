@@ -7,6 +7,7 @@ import * as share from '../share.js';
 import * as undo from '../ui/undo.js';
 import * as wu from '../ui/warmup.js';
 import { TYPES } from './interval.js';
+import { LOGS, saveOwn } from './newex.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function undoPlan(id, fn) {
@@ -16,11 +17,44 @@ async function undoPlan(id, fn) {
 const move = (arr, i, dir) => { const j = i + dir; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; };
 
 export async function render(view, id) {
-  const [d, all, chosen] = await Promise.all([data.load(), db.getAll('plans'), pd.myPlanId()]);
+  let [d, all, chosen] = await Promise.all([data.load(), db.getAll('plans'), pd.myPlanId()]);
   const plan = all.find(p => p.id === id);
   if (!plan) { view.innerHTML = '<a href="#/plans" class="back">‹ Plans</a><h1>Plan not found</h1><p class="muted">It may have been deleted.</p>'; return; }
   const save = () => pd.save(plan);
 
+  // what a new plan line starts with: timed moves get seconds, cardio minutes, the rest 3 × 8-12
+  const newItem = x => x.log === 'time' ? { id: x.id, sets: 3, reps: '30 s', rest: 60 } : x.log === 'min' ? { id: x.id, sets: 1, reps: '10 min', rest: 0 } : { id: x.id, sets: 3, reps: '8-12', rest: 90 };
+  // a move the list doesn't have: name + how it is logged; saved like the Exercises tab's "Add an exercise" (this phone only)
+  function ownSheet(di) {
+    const wrap = document.createElement('div');
+    let log = 'wr', warned = '';
+    const paint = keep => {
+      const name = keep ? wrap.querySelector('#ow-name').value : '';
+      wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px${keep ? ';animation:none' : ''}" role="dialog" aria-modal="true" aria-label="Your own exercise">
+        <div class="sheet-head"><h2>Your own exercise</h2><button class="btn ghost" id="ow-close">Close</button></div>
+        <label class="ie-l">Name <input class="search" id="ow-name" maxlength="60" placeholder="for example: Kettlebell swing" value="${esc(name)}" autocomplete="off"></label>
+        <p class="label">How do you log it?</p><div class="wl-opts nx-log" role="radiogroup">${LOGS.map(([k, t, sub]) =>
+          `<button type="button" class="wl-opt${log === k ? ' on' : ''}" role="radio" aria-checked="${log === k}" data-log="${k}"><b>${t}</b><small>${sub}</small></button>`).join('')}</div>
+        <p class="muted small" id="ow-msg"${warned ? '' : ' hidden'}>${warned}</p>
+        <button class="btn full" id="ow-add" type="button">Add to the plan</button>
+        <p class="muted small">Saved on this phone only. Change it later in the Exercises tab.</p></section>`;
+      const q = sel => wrap.querySelector(sel), close = () => wrap.remove();
+      q('.scrim').onclick = close; q('#ow-close').onclick = close;
+      wrap.querySelectorAll('[data-log]').forEach(b => b.onclick = () => { log = b.dataset.log; paint(true); });
+      if (q('[data-use]')) q('[data-use]').onclick = () => { plan.days[di].items.push(newItem(d.byId.get(q('[data-use]').dataset.use))); save(); close(); draw(); };
+      q('#ow-add').onclick = async () => {
+        const n = q('#ow-name').value.trim().replace(/\s+/g, ' ');
+        if (!n) { warned = 'Give it a name first.'; paint(true); q('#ow-name').focus(); return; }
+        const same = d.list.find(x => data.norm(x.nameEn) === data.norm(n) || data.norm(x.name) === data.norm(n));
+        if (same && !warned.includes('data-use')) { warned = `GymPal already has <button class="link" type="button" data-use="${esc(same.id)}">${esc(same.name)}</button> (tap it to use it, with its guide). Or tap Add to the plan again to add yours.`; paint(true); return; }
+        const ex = await saveOwn({ name: n, log });
+        d = await data.load();
+        plan.days[di].items.push(newItem(ex)); save(); close(); draw();
+      };
+      if (!keep) setTimeout(() => q('#ow-name').focus(), 50);
+    };
+    document.body.appendChild(wrap); paint(false);
+  }
   function draw() {
     const wk = pd.weekly(plan, d);
     view.innerHTML = `<div id="pe"><a href="#/plans" class="back">‹ Plans</a>
@@ -59,9 +93,12 @@ export async function render(view, id) {
       const di = +b.dataset.ddel, [gone] = plan.days.splice(di, 1); save(); draw();
       undo.show('Day deleted', () => undoPlan(plan.id, p => p.days.splice(di, 0, gone)));
     });
-    all$('[data-add]').forEach(b => b.onclick = () => workout.openPicker(d, x => {
-      plan.days[+b.dataset.add].items.push({ id: x.id, sets: 3, reps: '8-12', rest: 90 }); save(); draw();
-    }));
+    // tick several exercises at once; "Not in the list?" adds the ticked ones, then lets you type your own
+    all$('[data-add]').forEach(b => b.onclick = () => {
+      const di = +b.dataset.add, add = list => { list.forEach(x => plan.days[di].items.push(newItem(x))); if (list.length) { save(); draw(); } };
+      workout.openMultiPicker(d, add, { title: 'Add exercises', goLabel: n => `Add ${n} exercise${n === 1 ? '' : 's'}`,
+        emptyLabel: 'Not in the list? Add your own', onEmpty: list => { add(list); ownSheet(di); } });
+    });
     all$('[data-wadd]').forEach(b => b.onclick = () => {
       const day = plan.days[+b.dataset.wadd];
       const add = w => { (day.warmup = day.warmup || []).push(w); save(); draw(); editWarm(+b.dataset.wadd, day.warmup.length - 1); };

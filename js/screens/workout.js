@@ -559,19 +559,20 @@ export function openPicker(d, onPick, opts = {}) {
 }
 
 /* ---------- Free workout picker: tick several moves, then start ---------- */
-// onDone(list of exercises in the order they were ticked); an empty list = start empty
+// onDone(list of exercises in the order they were ticked); an empty list = start empty.
+// opts: title, note, goLabel(n) for the button, emptyLabel + onEmpty(ticked) for the link under it (used by the plan editor)
 export function openMultiPicker(d, onDone, opts = {}) {
   const picked = [];   // exercise ids, in tick order
   let group = '', shown = 40;
   const wrap = document.createElement('div');
   wrap.innerHTML = `<div class="scrim" style="z-index:40"></div>
-    <section class="sheet picker mpick" style="z-index:41;padding-bottom:0" role="dialog" aria-modal="true" aria-label="Pick your moves">
-      <div class="sheet-head"><h2>Pick your moves</h2><button class="btn ghost" id="pk-close">Close</button></div>
+    <section class="sheet picker mpick" style="z-index:41;padding-bottom:0" role="dialog" aria-modal="true" aria-label="${esc(opts.title || 'Pick your moves')}">
+      <div class="sheet-head"><h2>${esc(opts.title || 'Pick your moves')}</h2><button class="btn ghost" id="pk-close">Close</button></div>
       ${opts.note ? `<p class="muted small">${esc(opts.note)}</p>` : ''}
       <input class="search" id="pk-q" type="search" placeholder="Search, e.g. chest, squat, butt" autocomplete="off">
       <div class="chips" id="pk-chips"></div>
       <ul class="exlist pk-list" id="pk-list"></ul>
-      <div class="mp-foot"><button class="btn full" id="pk-go" type="button"></button><button class="h-link mp-empty" id="pk-empty" type="button">Start empty, add moves later</button></div></section>`;
+      <div class="mp-foot"><button class="btn full" id="pk-go" type="button"></button><button class="h-link mp-empty" id="pk-empty" type="button">${esc(opts.emptyLabel || 'Start empty, add moves later')}</button></div></section>`;
   document.body.appendChild(wrap);
   const close = () => wrap.remove();
   const $ = s => wrap.querySelector(s);
@@ -580,7 +581,7 @@ export function openMultiPicker(d, onDone, opts = {}) {
   const paintChips = () => { $('#pk-chips').innerHTML = chip('', 'All') + Object.entries(data.GROUPS).map(([g, l]) => chip(g, l)).join(''); };
   const paintFoot = () => {
     const n = picked.length, b = $('#pk-go');
-    b.disabled = !n; b.textContent = n ? `Start with ${n} move${n === 1 ? '' : 's'}` : 'Tick the moves you want';
+    b.disabled = !n; b.textContent = n ? (opts.goLabel ? opts.goLabel(n) : `Start with ${n} move${n === 1 ? '' : 's'}`) : 'Tick the moves you want';
   };
   const paint = () => {
     const all = data.search(d, { q: q.value, group: group || null }).list;
@@ -602,7 +603,8 @@ export function openMultiPicker(d, onDone, opts = {}) {
   });
   $('.scrim').onclick = close; $('#pk-close').onclick = close;
   $('#pk-go').onclick = () => { close(); onDone(picked.map(id => d.byId.get(id)).filter(Boolean)); };
-  $('#pk-empty').onclick = () => { close(); onDone([]); };
+  // opts.onEmpty: the link under the button does something else (the plan editor: add your own exercise, keeping the ticked ones)
+  $('#pk-empty').onclick = () => { close(); if (opts.onEmpty) opts.onEmpty(picked.map(id => d.byId.get(id)).filter(Boolean)); else onDone([]); };
   paintChips(); paint(); paintFoot();
 }
 
