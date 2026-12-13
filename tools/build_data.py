@@ -129,6 +129,7 @@ for p in PLANS:
             if len(t) > 6 and t[6]: it['ss'] = True   # back to back with the next item (superset); rest only after the group
             items.append(it)
         day = {'name': d['name'], 'items': items}
+        if d.get('extra'): day['extra'] = True   # not in the up-next order (e.g. yoga on rest days)
         # optional warm-up checklist: (exercise id or None, amount, short cue, own name or None); ticked, never logged
         if d.get('warmup'):
             day['warmup'] = []

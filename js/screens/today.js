@@ -25,11 +25,15 @@ const I = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 };
 
-// the day to do next: the day after the last one finished from this plan
+// the day to do next: the day after the last one finished from this plan.
+// Extra days (day.extra, e.g. yoga on rest days) stay out of this order: they are never "up next" and don't move it.
 function pickDay(plan, fin) {
-  const lastDone = fin.find(x => x.planId === plan.id);
-  const lastIdx = lastDone ? plan.days.findIndex(x => (x.nameEn || x.name) === lastDone.name) : -1;
-  return (lastIdx + 1) % plan.days.length;
+  const rot = plan.days.map((d, i) => i).filter(i => !plan.days[i].extra);
+  if (!rot.length) return 0;
+  const nameOf = i => plan.days[i].nameEn || plan.days[i].name;
+  const lastDone = fin.find(x => x.planId === plan.id && rot.some(i => nameOf(i) === x.name));
+  const k = lastDone ? rot.findIndex(i => nameOf(i) === lastDone.name) : -1;
+  return rot[(k + 1) % rot.length];
 }
 // "Day 1 · Monday · Upper" -> "Upper"
 function dayTitle(name) {
@@ -93,7 +97,7 @@ export async function render(view) {
     others = plan.days.map((day, i) => {
       if (i === idx) return '';
       const t = esc(day.title || dayTitle(day.name)), L = day.title ? data.langAttr() : '';
-      const head = plan.days.length > 1 ? `Day ${i + 1} · <span${L}>${t}</span>` : `<span${L}>${t}</span>`;
+      const head = day.extra ? `Extra · <span${L}>${t}</span>` : plan.days.length > 1 ? `Day ${i + 1} · <span${L}>${t}</span>` : `<span${L}>${t}</span>`;
       if (!day.items.length) return `<a class="hm-row" href="#/plan/${encodeURIComponent(plan.id)}"><span><b>${head}</b><small>No exercises yet</small></span><span class="go">Add ›</span></a>`;
       const n = day.items.length, m = est.minutes(day, info.pace);
       return `<button class="hm-row" type="button" data-day="${i}"><span><b>${head}</b><small>${n} exercise${n === 1 ? '' : 's'} · ~${m} min</small></span><span class="go" aria-hidden="true">›</span></button>`;
