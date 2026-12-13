@@ -66,6 +66,7 @@ One page showing the whole day, nothing blocked:
 - Quiet "+ Add" line at the bottom: add an exercise or a timer for today only (plan unchanged).
 - Any box can be opened in any order. Finish workout button at the bottom → finish screen (time, sets, records, improvements vs last time, skipped exercises, optional "How did it feel?", Save).
 - Screen stays on; progress saved after every set; closing the app = "Continue workout" on Home.
+- **Opening is not starting (Dec 13, Omid's bug report):** tapping a day (Home, Plans, "Start now", Repeat) opens the workout overview with a big Start. Until you tap Start, open an exercise or a timer, add or move an exercise, or tick or log anything, nothing is kept: going to another screen (or "Not now") drops it, so Home never shows "Continue workout" for a day you only looked at. The same goes for a Free workout with no exercises yet. Quick trips to the Timer, the intervals or an exercise guide don't drop it. A started workout still stays open until Finish (the 45-minute "Still training?" card is unchanged). Code: `untouched()` / `dropUntouched()` in `js/screens/workout.js`, called from the router in `js/app.js`.
 
 ## Interval timers (requested Nov 29, inspired by the smartwod Timer app)
 - Types: AMRAP (minutes; optional multiple AMRAPs with rest between; tap counter for rounds), For time (count up, optional time cap, tap to finish), EMOM (every X min for N rounds), Tabata/intervals (rounds, work, rest, sets, rest between sets; total time shown), Mix (combine timers in a row). All free, no ads.
