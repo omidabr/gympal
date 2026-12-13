@@ -118,6 +118,7 @@ plans = []
 for p in PLANS:
     q = dict(id=p['id'], name=p['name'], note=p['note'], days=[])
     if p.get('home'): q['home'] = True   # trained at home: less setup time per exercise in the time guess
+    if p.get('code'): q['code'] = p['code']   # a plan sent by link (#/get/<code>): hidden from Examples until added
     for d in p['days']:
         items = []
         for t in d['items']:

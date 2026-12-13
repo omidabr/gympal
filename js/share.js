@@ -6,6 +6,8 @@ const unb64 = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/
 // v2 (Dec 13, 2026) also carries the plan note, extra days, warm-up checklists, timer blocks, groups and the short version.
 // A day: [name, items, flags, warm-up, timers]; an item: [id, sets, reps, rest, note, short (-1 = auto), back-to-back (1/0)].
 export function makeLink(plan) {
+  // a plan sent by link (Pegah's): the short link opens the plan as it is in GymPal, translations and later changes included
+  if (plan.example && plan.code) return location.origin + location.pathname + '#/get/' + plan.code;
   const pack = { v: 2, n: plan.name, t: plan.note || '', ...(plan.home ? { h: 1 } : {}), d: plan.days.map(d => [d.name,
     d.items.map(i => [i.id, i.sets, String(i.reps), i.rest || 0, i.note || '', typeof i.short === 'number' ? i.short : -1, i.ss ? 1 : 0]),
     d.extra ? 1 : 0,

@@ -2,11 +2,36 @@
 // A plan is { id, name, note, days: [{ name, items: [{ id, sets, reps, rest?, note? }] }], createdAt, updatedAt }.
 import * as db from './db.js';
 
+// A plan with a `code` (Pegah's, Dec 13) is sent by link (#/get/<code>) instead of being shown to everyone: it is listed only on a phone
+// that added it (setting linkPlans) or uses it as its plan. `all` still has every plan, so workouts and Home keep finding it.
 export async function loadAll() {
-  const [mine, ex] = await Promise.all([db.getAll('plans').catch(() => []), fetch('./data/example-plans.json').then(r => r.json())]);
+  const [mine, ex, added, chosen] = await Promise.all([db.getAll('plans').catch(() => []), fetch('./data/example-plans.json').then(r => r.json()),
+    db.getSetting('linkPlans', []).catch(() => []), db.getSetting('myPlan', null).catch(() => null)]);
   mine.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-  const examples = ex.map(p => ({ ...p, example: true }));
-  return { mine, examples, all: [...mine, ...examples] };
+  const all = ex.map(p => ({ ...p, example: true }));
+  const inUse = chosen === 'pegah-yoga' ? 'pegah-home' : chosen;
+  const linked = all.filter(p => p.code && ((added || []).includes(p.id) || inUse === p.id));
+  // a phone already using it (picked from Examples before Dec 13) keeps it listed even after choosing another plan
+  if (linked.some(p => p.id === inUse) && !(added || []).includes(inUse)) db.setSetting('linkPlans', [...(added || []), inUse]).catch(() => {});
+  const examples = all.filter(p => !p.code);
+  return { mine, linked, examples, all: [...mine, ...all] };
+}
+// the plan a link code stands for ("pegah" or its id), or null
+export async function byCode(code) {
+  const c = String(code || '').trim().toLowerCase();
+  const ex = await fetch('./data/example-plans.json').then(r => r.json());
+  const p = ex.find(x => x.code && (x.code === c || x.id === c));
+  return p ? { ...p, example: true } : null;
+}
+export async function removeLinked(id) {
+  await db.setSetting('linkPlans', (await db.getSetting('linkPlans', []).catch(() => [])).filter(x => x !== id));
+  if ((await myPlanId()) === id) await db.setSetting('myPlan', null);
+}
+// adding a plan from its link: it is listed on this phone from now on and becomes the plan in use
+export async function addLinked(id) {
+  const added = await db.getSetting('linkPlans', []).catch(() => []);
+  if (!added.includes(id)) await db.setSetting('linkPlans', [...added, id]);
+  await db.setSetting('myPlan', id);
 }
 export async function create(name = 'My plan') {
   const p = { id: db.uid(), name, note: '', days: [{ name: 'Day 1', items: [] }], createdAt: Date.now() };

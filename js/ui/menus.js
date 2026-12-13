@@ -32,6 +32,8 @@ export async function planMenu(id) {
     { label: 'Make a copy', hidden: !mine, sub: 'Try changes without losing this one',
       run: async () => { const c = await pd.copyOf(orig); c.name = orig.name + ' (copy)'; await pd.save(c); undo.notice('Copy made'); undo.refresh(); } },
     { label: 'Add to calendar', run: () => calendar.openSheet(orig, d) },
+    { label: 'Remove from my plans', hidden: mine || !orig.code, sub: 'Opening its link again brings it back. Your workouts stay in History',
+      run: async () => { await pd.removeLinked(orig.id); undo.notice('Plan removed'); if (location.hash.startsWith('#/plans/')) location.hash = '#/plans'; else undo.refresh(); } },
     { label: 'Delete', hidden: !mine, sub: 'Asks first. Your workouts stay in History',
       run: async () => {
         if (!await undo.confirmDialog({ title: 'Delete this plan?', text: 'The whole plan, with all its days and exercises, will be deleted. Your finished workouts stay in History.', ok: 'Delete plan' })) return;

@@ -717,3 +717,10 @@ html.xmas .hero>:not(.xm-ribbon){position:relative;z-index:1}
 .pl-ti{width:28px;flex:none;text-align:center}
 /* countdown for a timed set */
 .set-hold{display:flex;align-items:center;justify-content:center;gap:var(--space-1);margin-top:var(--space-2)}
+/* Plans: Create a plan | Add by link (paste a link or type a code; for the iPhone Home Screen app); a plan sent by link */
+.plan-add{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.get-box{display:grid;gap:var(--space-2);margin:var(--space-4) 0}.get-box>b:first-child{margin:0}.get-box p{margin:0}
+.get-day{margin:var(--space-3) 0 0;display:grid}
+.wl-code{margin-top:var(--space-4);display:grid;gap:var(--space-2)}
+.wl-code-row{display:flex;gap:var(--space-2)}.wl-code-row .search{flex:1;min-width:0}
+.get-ios{margin:var(--space-4) 0}.get-ios ol{margin:var(--space-2) 0;padding-left:1.2em;display:grid;gap:var(--space-1)}

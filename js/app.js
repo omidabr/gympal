@@ -31,6 +31,7 @@ import * as rest from './ui/rest.js';
 import * as data from './data.js';
 import * as pd from './plans-data.js';
 import { freeWorkout } from './ui/freestart.js';
+import { menu } from './ui/hold.js';
 
 const view = document.getElementById('view');
 const tabs = [...document.querySelectorAll('.tabbar a')];
@@ -52,8 +53,8 @@ async function draw() {
   const keepScroll = markStep();
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'importapp', 'welcome'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' ? 'exercises' : page === 'plan' || page === 'import' || page === 'get' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
   // a workout that was only opened (Start never tapped, nothing done) is dropped when you go elsewhere.
@@ -70,6 +71,7 @@ async function draw() {
   else if (page === 'interval') await interval.render(view, parts[1]);
   else if (page === 'plan') await planedit.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'import') await importplan.render(view, parts[1] || '');
+  else if (page === 'get') await importplan.renderGet(view, parts[1] || '');
   else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'welcome') await welcome.render(view, parts[1]);
@@ -82,10 +84,13 @@ async function draw() {
   closeSheet();
   // Start button: "+ Start" on Home, just "+" elsewhere, hidden while a workout is running
   plus.classList.toggle('long', page === 'today');
+  plus.setAttribute('aria-label', page === 'plans' ? 'Add a plan' : 'Start now');
   const active = !!(await workout.getActive());
-  plus.hidden = active || page === 'workout' || page === 'today';   // Home has everything the sheet offers
+  // Plans: the plus adds a plan, also during a workout (Omid, Dec 13: the timer is on the workout page and Home)
+  const adds = page === 'plans';
+  plus.hidden = !adds && (active || page === 'workout' || page === 'today');   // Home has everything the sheet offers
   // during a workout the "+" is hidden: a round Timer button takes its place (the workout page has its own in the header)
-  document.getElementById('tfab').hidden = !active || ['workout', 'timer', 'interval', 'welcome'].includes(page);
+  document.getElementById('tfab').hidden = !active || adds || ['workout', 'timer', 'interval', 'welcome'].includes(page);
   if (page === 'welcome') plus.hidden = true;
   window.scrollTo(0, keepScroll || 0);
 }
@@ -130,7 +135,15 @@ async function openSheet(mode) {
   sheet.hidden = scrim.hidden = false; plus.setAttribute('aria-expanded', 'true');
 }
 function closeSheet() { sheet.hidden = scrim.hidden = true; plus.setAttribute('aria-expanded', 'false'); }
-plus.addEventListener('click', () => sheet.hidden ? openSheet() : closeSheet());
+// On Plans the round button is a plus for adding a plan (Omid, Dec 13): by hand or by link. Elsewhere it opens Start now.
+const onPlans = () => /^#\/plans(\/|$)/.test(location.hash);
+plus.addEventListener('click', () => {
+  if (onPlans()) { menu({ title: 'Add a plan', actions: [
+    { label: 'Make a plan by hand', sub: 'Pick the days and exercises yourself', run: async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; } },
+    { label: 'Add by link', sub: 'Paste a link a friend sent you, or type a code', run: () => { plans.wantAddBox(); if (location.hash === '#/plans') route(); else location.hash = '#/plans'; } },
+  ] }); return; }
+  sheet.hidden ? openSheet() : closeSheet();
+});
 document.addEventListener('gp-timers', () => openSheet('timers'));
 scrim.addEventListener('click', closeSheet);
 document.getElementById('today-start').addEventListener('click', async () => { await today.startToday(false); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
