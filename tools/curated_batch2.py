@@ -793,7 +793,6 @@ extra('Single_Leg_Calf_Raise_Step', 'Single-leg calf raise (step)', 'dumbbell', 
 extra('Band_Row', 'Band row (door anchor)', 'other', 'beginner', 'strength', 'compound',
    ['Fix a long band in a door at about chest height with a door anchor and close the door.', 'Hold one end of the band in each hand. Step back until the band is a little tight and stand with soft knees, or sit on the floor with your legs out.', 'Pull your hands toward your lower ribs, squeezing your shoulder blades together, then let your arms go forward slowly.'],
    log='reps', mu='Back (mid back):M; Back (lats):S; Biceps:S; Shoulders (rear delt):m',
-   rv="Door-anchor safety line (door opens away from you, lock it) is the usual advice from band makers; please check it matches her door anchor's instructions.",
    cues=['Shoulders down, chest up.', 'Elbows close to your body; pull to the lower ribs.', 'Pause and squeeze, then let the band back slowly.'],
    mist=['Shrugging the shoulders up.', 'Leaning back to pull instead of using the back.', 'Letting the band snap back.'],
    safe=[_ANCHOR],
@@ -867,10 +866,10 @@ extra('Reclined_Butterfly', 'Reclined butterfly', 'body only', 'beginner', 'stre
 extra('Legs_Up_The_Wall', 'Legs up the wall', 'body only', 'beginner', 'stretching', None,
    ['Sit sideways with one hip close to a wall.', 'Lie back and swing your legs up the wall, so your back is on the floor and your legs rest against the wall.', 'Rest your arms by your sides. Stay and breathe. To come out, bend your knees, roll onto one side and sit up slowly.'],
    log='time', mu='Hamstrings:M; Calves:m',
-   rv='Some yoga sources advise asking a doctor first with glaucoma, high blood pressure or in later pregnancy for legs-up poses. I left that out because I am not sure enough; tell me if you want it added.',
    cues=['Hips close to the wall, or a bit further away if the backs of the legs feel tight.', 'Legs relaxed, knees soft.', 'Slow breaths.'],
    mist=['Hips so close to the wall that the stretch is too strong.', 'Sitting up quickly at the end.'],
-   safe=['Sit up slowly at the end: you may feel light-headed.', 'If your legs tingle or go numb, bend your knees or come out.'],
+   # Omid, Dec 13: add the doctor line (some yoga sources advise it; a gentle caution costs nothing)
+   safe=['Sit up slowly at the end: you may feel light-headed.', 'If your legs tingle or go numb, bend your knees or come out.', 'If you have glaucoma or another eye condition, or are pregnant, ask a doctor before this pose.'],
    setup=['About 3 minutes.', 'A folded blanket under the hips can feel nice.'],
    alt=[('Supported_Bridge','similar'), ('Hamstring_Stretch','similar')],
    syn=['legs up the wall', 'viparita karani', 'restorative', 'relax', 'yoga', 'cool down'])
@@ -912,7 +911,6 @@ ex('Knee_Across_The_Body', n='Lying twist', log='time',
    alt=[('Thread_The_Needle','similar'), ('Childs_Pose','similar')],
    syn=['lying twist', 'supine twist', 'spinal twist', 'knee across the body', 'back stretch', 'yoga'])
 ex('Platform_Hamstring_Slides', n='Towel hamstring curl', log='reps',
-   rv='Written as the database move (hips on the floor, one leg at a time). The hips-up bridge version is harder and works the hamstrings more; it is only a setup tip here. Tell me if Pegah should do the hips-up version.',
    mu='Hamstrings:M; Glutes:S; Calves:m',
    steps=['Lie on your back on a smooth floor with your legs straight. Put a small towel under one heel.', 'Press that heel lightly into the floor and slide it toward your bottom, bending the knee as far as is comfortable.', 'Slide it back out slowly until the leg is straight. Do all reps, then switch legs.'],
    cues=['Keep the heel pressing into the floor while it slides.', 'Slow on the way out, about 2 seconds.', 'Hips and back stay still.'],
@@ -978,6 +976,22 @@ ALT = {
 # Not drawn: Swimming (the only drawing shows a dry-land swim machine), Kettlebell_Halo,
 # Kettlebell_Halo_With_Overhead_Extension, Kettlebell_Overhead_Triceps_Extension (no drawing exists).
 DRAW = {
+    # Pegah's home plan (Dec 13, Omid: "a good picture for each"). Closest Workout Guide drawing; where the
+    # drawing is not the exact pose it is noted here and in the PR (no exact drawing exists).
+    'Mini_Band_Lateral_Walk': ('banded-lateral-walk', [1, 2]),
+    'Single_Leg_Calf_Raise_Step': ('single-leg-calf-raise', [1, 2]),   # drawn on the floor with a rail, not on a step
+    'Band_Row': ('banded-row', [2, 1]),
+    'Bulgarian_Split_Squat_Dumbbell': ('bulgarian-split-squat', [3, 1]),
+    'Half_Kneeling_Band_Pulldown': ('banded-lat-pulldown', [3, 1]),   # drawn seated on a chair, not half-kneeling
+    'Seated_Forward_Fold': ('seated-forward-fold-stretch', [3, 1]),
+    'Supported_Bridge': ('glute-bridge', [2]),                  # hips up; the pillow is not drawn
+    'Reclined_Butterfly': ('frog-pump', [1]),                   # lying, soles together; pillows not drawn
+    'Legs_Up_The_Wall': ('lying-leg-raise', [1]),               # legs straight up; the wall is not drawn
+    'Belly_Breathing': ('glute-bridge', [3]),                   # lying on the back, knees bent
+    'Relaxation_Breathing': ('glute-bridge', [3]),              # lying on the back (knees bent here; legs may be straight)
+    'Thread_The_Needle': ('cat-cow-stretch', [2]),              # the start position on hands and knees only
+    'Childs_Pose': ('childs-pose', [1, 2]),
+    'Hamstring_Stretch': ('towel-hamstring-curl', [3, 1]),      # Workout Guide's "towel hamstring curl" is this lying towel stretch
     # moves that had no photo
     'Treadmill_Walk_Incline': ('treadmill-incline-walk', [1, 2]),
     'Wall_Sit': ('wall-sit', [3, 1]),

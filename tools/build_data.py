@@ -117,6 +117,7 @@ json.dump(exercises, open(os.path.join(root, 'data', 'exercises.json'), 'w'), se
 plans = []
 for p in PLANS:
     q = dict(id=p['id'], name=p['name'], note=p['note'], days=[])
+    if p.get('home'): q['home'] = True   # trained at home: less setup time per exercise in the time guess
     for d in p['days']:
         items = []
         for t in d['items']:

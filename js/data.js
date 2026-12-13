@@ -27,13 +27,15 @@ export const langAttr = () => LANG === 'fa' ? ' lang="fa" dir="rtl"' : LANG === 
 export const enName = (x, tag = 'small') => LANG !== 'en' && x && x.nameEn && x.nameEn !== x.name ? `<${tag} class="en-name${LANG === 'fa' ? ' r' : ''}" lang="en" dir="ltr">${String(x.nameEn).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</${tag}>` : '';
 // an example plan in the chosen language (name, note, day names, item notes); plans people make stay as typed.
 // Each day keeps its English name in nameEn: workouts are saved under it, so the next-day choice and the calendar keep working.
+const PER_SIDE = n => /\bper (side|leg|arm)\b/i.test(n) && !/\bsets? per side\b/i.test(n);
 export function trPlan(p) {
   const t = p && p.example && TR && TR.plans && TR.plans[p.id];
   if (!t) return p;
   const notes = TR.planNotes || {};
   return { ...p, name: local(t.name || p.name), note: local(t.note || p.note || ''), tr: 1,
     days: p.days.map((d, i) => ({ ...d, nameEn: d.name, name: local((t.days || [])[i] || d.name), title: (t.titles || [])[i] ? local(t.titles[i]) : '',
-      items: d.items.map(it => (it.note && notes[it.note] ? { ...it, note: local(notes[it.note]) } : it)),
+      // side: 1 keeps "per side" known after the note is translated (the set countdown then runs both sides)
+      items: d.items.map(it => (it.note && notes[it.note] ? { ...it, note: local(notes[it.note]), ...(PER_SIDE(it.note) ? { side: 1 } : {}) } : it)),
       ...(d.warmup ? { warmup: d.warmup.map(w => { const o = { ...w }; for (const k of ['name', 'amount', 'cue']) if (o[k] && notes[o[k]]) o[k] = local(notes[o[k]]); return o; }) } : {}),
       // timer blocks: name, moves and note (trMoves: the timer's voice then reads the moves in this language)
       ...(d.timers ? { timers: d.timers.map(t => { const n = x => (x && notes[x] ? local(notes[x]) : x), c = t.cfg || {};
