@@ -33,7 +33,7 @@ function pageHTML(x, d) {
   const meta = [data.term('eq', x.eq) + (x.gear ? ' + ' + x.gear.map(g => data.term('eq', g)).join(', ') : ''), data.term('level', x.level), type].filter(Boolean).join(' · ');
   const L = data.langAttr();
   const cues = x.cues ? `<div class="cues"${L}><b class="label-b">${esc(data.ui('3 key cues'))}</b><ol${data.partAttr(x, 'cues')}>${x.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>` : '';
-  const basic = x.curated ? '' : x.custom ? '<p class="muted small">Your own exercise, added when you imported workouts.</p>' : `<p class="muted small"${L}>${esc(data.ui('Basic info from the exercise database. Hand-written tips for this one come later.'))}</p>`;
+  const basic = x.curated ? '' : x.custom ? `<p class="muted small">${x.made ? 'Your own exercise, saved on this phone only. Hold it in the Exercises list to delete it.' : 'Your own exercise, added when you imported workouts.'}</p>` : `<p class="muted small"${L}>${esc(data.ui('Basic info from the exercise database. Hand-written tips for this one come later.'))}</p>`;
   return `<article class="pg" data-id="${esc(x.id)}">
     <div class="photos">${photos}</div>
     <h1 class="ex-name"${L}>${esc(x.name)}</h1>${data.enName(x, 'p')}
