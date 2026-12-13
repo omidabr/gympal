@@ -28,6 +28,7 @@ export async function remove(id) {
 // New phones always save a choice (or null) when the welcome ends, before welcomeSeen.
 export async function myPlanId() {
   const v = await db.getSetting('myPlan', undefined);
+  if (v === 'pegah-yoga') { await db.setSetting('myPlan', 'pegah-home'); return 'pegah-home'; }   // the yoga plan became an extra day of her home plan (Dec 13)
   if (v !== undefined) return v;
   if (!(await db.getSetting('welcomeSeen', false))) return null;
   await db.setSetting('myPlan', 'omid-3day');

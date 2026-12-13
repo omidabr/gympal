@@ -38,6 +38,7 @@ export async function render(view, id) {
         <button class="btn ghost full" data-add="${di}">Add exercise</button>
         <button class="btn ghost full" data-wadd="${di}">Add warm-up item</button>
         <button class="btn ghost full" data-tadd="${di}">Add timer (Tabata, EMOM, AMRAP)</button>
+        ${plan.days.length > 1 ? `<button class="btn ghost full${day.extra ? ' on' : ''}" data-extra="${di}" aria-pressed="${!!day.extra}">${day.extra ? '✓ Extra day: not in the order' : 'Extra day (not in the order, e.g. yoga)'}</button>` : ''}
         ${plan.days.length > 1 ? `<button class="btn-text" data-ddel="${di}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this day</button>` : ''}</section>`).join('')}
       <button class="btn ghost full" id="pe-addday">Add day</button>
       <button class="btn ghost full" id="pe-share">Share this plan</button><p class="muted small" id="pe-share-msg" role="status"></p>
@@ -66,6 +67,7 @@ export async function render(view, id) {
       const add = w => { (day.warmup = day.warmup || []).push(w); save(); draw(); editWarm(+b.dataset.wadd, day.warmup.length - 1); };
       workout.openPicker(d, x => add({ ex: x.id }), { title: 'Add warm-up item', own: () => add({ name: 'Warm-up item' }) });
     });
+    all$('[data-extra]').forEach(b => b.onclick = () => { const day = plan.days[+b.dataset.extra]; if (day.extra) delete day.extra; else day.extra = true; save(); draw(); });   // Home's "up next" skips extra days
     all$('[data-tadd]').forEach(b => b.onclick = () => {
       const di = +b.dataset.tadd, day = plan.days[di];
       (day.timers = day.timers || []).push({ name: 'Finisher', type: 'tabata', cfg: tCfg('tabata', {}) }); save(); draw(); editTimer(di, day.timers.length - 1);

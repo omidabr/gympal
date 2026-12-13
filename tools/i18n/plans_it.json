@@ -40,25 +40,17 @@
   },
   "pegah-home": {
    "name": "Pegah · Piano a casa",
-   "note": "Allenamenti a casa: lunedì A, mercoledì B, venerdì C. Yoga martedì e giovedì.\nOgni allenamento dura circa 55 minuti. Se ne salti uno, fallo il giorno dopo e mantieni l'ordine A → B → C. Lo yoga è nel piano \"Pegah · Yoga nei giorni di riposo\".\n\nGruppi: gli esercizi con lo stesso numero (2a, 2b) si fanno uno dopo l'altro, poi recupero.\n\nVersione corta (circa 35 min, per i giorni con poca energia): tocca \"Short version\" quando inizi. Tiene gli esercizi da 1 a 3 con 2 serie ciascuno, più Dead bug (A) o Pallof press (B) per 2 serie. Solo C tiene il suo finisher.\n\nFinisher: il timer alla fine di ogni allenamento. Aprilo e tocca Start this timer.\n\nRegole:\n• Chiudi ogni serie con 1-3 buone ripetizioni ancora in riserva. Settimana 1: scegli pesi che lascino circa 3 ripetizioni.\n• Serie leggere (15+ ripetizioni): porta l'ultima serie di spinte, rematori, alzate, curl e calf raise a 0-1 ripetizioni in riserva. Mai negli stacchi rumeni, negli affondi o negli split squat.\n• Quando tutte le serie arrivano in cima al range di ripetizioni, passa al peso successivo.\n• I manubri arrivano a 15 kg. Quando 15 kg sembrano leggeri: più ripetizioni (fino a 20), poi discesa più lenta (3-4 s), poi pausa di 2 s in basso, poi la versione su una gamba.\n• Settimana leggera ogni 6-8 settimane o durante gli esami: 2 serie per esercizio.\n• Giorni con poca energia: fai la versione corta oppure yoga.\n• Fermati subito in caso di dolore, giramento di testa, fastidio al petto o fiato corto insolito.\n\nCamminata quotidiana: camminata veloce verso casa nei giorni di lavoro (circa 5.000 passi), 30-45 min il sabato, almeno 20 min negli altri giorni.",
+   "note": "Allenamenti a casa: lunedì A, mercoledì B, venerdì C. Yoga martedì e giovedì.\nOgni allenamento dura circa 55 minuti. Se ne salti uno, fallo il giorno dopo e mantieni l'ordine A → B → C.\n\nYoga (martedì e giovedì, circa 25 minuti): il giorno extra in fondo alla lista. Non cambia l'ordine A → B → C. Dolce: respiro lento, niente dolore, niente forzato. Una serie per lato dove ce ne sono due; ogni posizione ha il suo pulsante del timer.\n\nGruppi: gli esercizi con lo stesso numero (2a, 2b) si fanno uno dopo l'altro, poi recupero.\n\nVersione corta (circa 35 min, per i giorni con poca energia): tocca \"Short version\" quando inizi. Tiene gli esercizi da 1 a 3 con 2 serie ciascuno, più Dead bug (A) o Pallof press (B) per 2 serie. Solo C tiene il suo finisher.\n\nFinisher: il timer alla fine di ogni allenamento. Aprilo e tocca Start this timer.\n\nRegole:\n• Chiudi ogni serie con 1-3 buone ripetizioni ancora in riserva. Settimana 1: scegli pesi che lascino circa 3 ripetizioni.\n• Serie leggere (15+ ripetizioni): porta l'ultima serie di spinte, rematori, alzate, curl e calf raise a 0-1 ripetizioni in riserva. Mai negli stacchi rumeni, negli affondi o negli split squat.\n• Quando tutte le serie arrivano in cima al range di ripetizioni, passa al peso successivo.\n• I manubri arrivano a 15 kg. Quando 15 kg sembrano leggeri: più ripetizioni (fino a 20), poi discesa più lenta (3-4 s), poi pausa di 2 s in basso, poi la versione su una gamba.\n• Settimana leggera ogni 6-8 settimane o durante gli esami: 2 serie per esercizio.\n• Giorni con poca energia: fai la versione corta oppure yoga.\n• Fermati subito in caso di dolore, giramento di testa, fastidio al petto o fiato corto insolito.\n\nCamminata quotidiana: camminata veloce verso casa nei giorni di lavoro (circa 5.000 passi), 30-45 min il sabato, almeno 20 min negli altri giorni.",
    "days": [
     "Giorno 1 · Lunedì · Allenamento A · Squat e spinta",
     "Giorno 2 · Mercoledì · Allenamento B · Stacco e tirata",
-    "Giorno 3 · Venerdì · Allenamento C · Una gamba e core"
+    "Giorno 3 · Venerdì · Allenamento C · Una gamba e core",
+    "Yoga · Martedì e giovedì"
    ],
    "titles": [
     "Allenamento A · Squat e spinta",
     "Allenamento B · Stacco e tirata",
-    "Allenamento C · Una gamba e core"
-   ]
-  },
-  "pegah-yoga": {
-   "name": "Pegah · Yoga nei giorni di riposo",
-   "note": "Martedì e giovedì, circa 25 minuti.\nDolce: respiro lento, niente dolore, niente forzato. Ogni posizione è a tempo: una serie per lato dove ce ne sono due. Il pulsante del timer in alto aiuta con le tenute.",
-   "days": [
-    "Yoga · Martedì e giovedì"
-   ],
-   "titles": [
+    "Allenamento C · Una gamba e core",
     "Yoga"
    ]
   }

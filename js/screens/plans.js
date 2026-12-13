@@ -52,7 +52,7 @@ function noteHTML(note, L) {
 function detail(view, p, orig, { d, active, chosen, dayIdx }) {
   const L = p.tr ? data.langAttr() : '';
   const dayHTML = (day, di) => `<details class="sec day">
-      <summary><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}</span></summary>
+      <summary><span${L}>${esc(day.name)}</span> <span class="muted small">· ${day.items.length} exercise${day.items.length === 1 ? '' : 's'}${day.extra ? ' · extra day, not in the order' : ''}</span></summary>
       <div>${wu.planHTML(day.warmup, d, L)}<ol class="plan-items">${day.items.map((it, ii) => {
         const x = d.byId.get(it.id); if (!x) return '';
         const lab = pd.labels(day.items)[ii];   // 1, 2a, 2b, 3 … (2a and 2b are done back to back)

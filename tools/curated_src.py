@@ -833,7 +833,9 @@ PLANS = [
       # lines are kept: the first paragraph shows on the plan page, the rest under "More about this plan"
       note='\n'.join([
         'Home workouts: Monday A, Wednesday B, Friday C. Yoga on Tuesday and Thursday.',
-        'Each workout takes about 55 minutes. If you miss one, do it the next day and keep the order A → B → C. Yoga is in the plan "Pegah · Rest-day yoga".',
+        'Each workout takes about 55 minutes. If you miss one, do it the next day and keep the order A → B → C.',
+        '',
+        'Yoga (Tuesday and Thursday, about 25 minutes): the extra day at the end of the list. It doesn\'t change the order A → B → C. Gentle: slow breathing, no pain, nothing forced. One set per side where there are two; each pose has its own timer button.',
         '',
         'Groups: exercises with the same number (2a, 2b) are done back to back, then rest.',
         '',
@@ -887,11 +889,8 @@ PLANS = [
          ('Single_Leg_Calf_Raise_Step',3,'10-15',60,'per leg · dumbbell in one hand, other hand on the wall')],
          warmup=PEGAH_WARMUP,
          timers=[dict(name='Finisher', type='tabata', cfg=dict(rounds=8, work=20, rest=10, sets=1, setRest=60, moves=['Bicycle crunches', 'Plank shoulder taps'], note='20 s work, 10 s rest. The two moves take turns.'), short=True)]),
-      ]),
- dict(id='pegah-yoga', name='Pegah · Rest-day yoga',
-      note='Tuesday and Thursday, about 25 minutes.\nGentle: slow breathing, no pain, nothing forced. Each pose is timed: one set per side where there are two. The timer button at the top helps with the holds.',
-      days=[
-       dict(name='Yoga · Tuesday & Thursday', items=[
+       # extra day: not in the A → B → C order (Omid, Dec 13: one plan instead of a separate yoga plan)
+       dict(name='Yoga · Tuesday & Thursday', extra=True, items=[
          ('Belly_Breathing',1,'3 min',10),
          ('Cat_Stretch',1,'8',10,'slow rounds'),
          ('Childs_Pose',1,'2 min',10,'pillow under the chest'),

@@ -7,6 +7,7 @@ import { timerSecs } from './plans-data.js';
 
 export const START = 5 * 60;   // getting going: warm-up, first machine
 export const SETUP = 3 * 60;   // per exercise: walk over, wait for it, set up, load plates
+export const QUICK = 30;      // per exercise with a rest of 15 s or less (yoga poses, a flow): just change position
 export const SET = 60;         // doing one set (a timed set or minutes on a machine count their own length)
 export const LATE = 30;        // people start the next set a bit after the rest timer ends
 const DEF_REST = 90;
@@ -22,7 +23,7 @@ function planWork(it) {
 
 // seconds for a list of exercises: [{ sets: number, work: seconds per set, rest: seconds }]
 const total = list => list.filter(x => x.sets > 0)
-  .reduce((n, x) => n + SETUP + x.sets * x.work + (x.sets - 1) * ((x.rest || DEF_REST) + LATE), list.some(x => x.sets > 0) ? START : 0);
+  .reduce((n, x) => n + (x.rest != null && x.rest <= 15 ? QUICK : SETUP) + x.sets * x.work + (x.sets - 1) * ((x.rest || DEF_REST) + LATE), list.some(x => x.sets > 0) ? START : 0);
 
 // timer blocks (finishers) count their own length plus a minute to get going
 export const baseSeconds = day => total((day.items || []).map(it => ({ sets: +it.sets || 0, work: planWork(it), rest: it.rest })))
