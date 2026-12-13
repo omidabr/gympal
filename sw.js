@@ -1,8 +1,12 @@
 // GymPal service worker: app files + data are saved for offline; photos are saved as you view them (light offline version).
 // Bump CACHE on every release that changes a cached file.
-const CACHE = 'gympal-v92';
+const CACHE = 'gympal-v93';
 const PHOTOS = 'gympal-photos-v2';  // v2: photos swapped for drawings, so old saved photos are dropped
 const MAX_PHOTOS = 400;
+// Pictures redrawn in this release: dropped from the photo cache when it activates, so the new drawing loads.
+// (Harmless if left in: they are just fetched again once. Replace the list when other pictures change.)
+const REDRAWN = ['Single_Leg_Calf_Raise_Step', 'Half_Kneeling_Band_Pulldown', 'Supported_Bridge', 'Reclined_Butterfly', 'Legs_Up_The_Wall',
+  'Belly_Breathing', 'Relaxation_Breathing', 'Thread_The_Needle', 'Half_Kneeling_Ankle_Rock', 'Hip_90_90_Switch'];
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icons/shortcut-start.png', './icons/shortcut-free.png', './icons/shortcut-timer.png', './css/tokens.css', './css/app.css', './fonts/inter-latin-wght-normal.woff2', './fonts/space-grotesk-latin-wght-normal.woff2', './js/ui/sheet.js', './js/duration.js', './js/estimate.js',
   './js/app.js', './js/db.js', './js/data.js', './js/screens/library.js', './js/screens/settings.js', './js/screens/exercise.js', './js/screens/workout.js', './js/screens/plans.js', './js/screens/today.js', './js/screens/timer.js', './js/screens/interval.js', './js/screens/planedit.js', './js/screens/history.js', './js/screens/importplan.js', './js/backup.js', './js/oldimport.js', './js/share.js', './js/plans-data.js', './js/ui/bodymap.js', './js/ui/rest.js', './js/ui/plates.js', './js/ui/gear.js', './js/ui/links.js', './js/ui/update.js', './js/ui/undo.js', './js/errlog.js', './js/config.js', './js/ui/report.js', './js/ui/progress.js', './js/ui/weekly.js', './js/ui/pain.js', './js/ics.js', './js/importcsv.js', './js/screens/importapp.js', './js/ui/calendar.js', './js/version.js', './js/ui/lang.js', './js/ui/timersheet.js', './js/calories.js', './js/ui/cardio.js', './js/ui/warmup.js', './js/ui/holdtimer.js', './js/ui/tblock.js', './js/ui/freestart.js', './js/screens/welcome.js', './js/ui/hold.js', './js/ui/menus.js', './js/ui/season.js', './js/screens/newex.js',
@@ -17,6 +21,9 @@ self.addEventListener('install', e => {
 self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== PHOTOS && k.startsWith('gympal')).map(k => caches.delete(k))))
+    .then(() => caches.open(PHOTOS)).then(async c => {
+      for (const req of await c.keys()) if (REDRAWN.some(id => req.url.includes('/img/ex/' + id + '/'))) await c.delete(req);
+    })
     .then(() => self.clients.claim()));
 });
 
