@@ -73,6 +73,13 @@ export async function exerciseMenu(id) {
       run: async () => { saved.has(id) ? saved.delete(id) : saved.add(id); await db.setSetting('bookmarks', [...saved]); undo.notice(saved.has(id) ? 'Saved' : 'Removed from Saved'); if (location.hash.startsWith('#/exercises')) undo.refresh(); } },
     { label: 'Share', sub: 'A link that opens it in GymPal',
       run: async () => say(await shareOut({ title: x.name, text: x.name + ' in GymPal', url: appUrl() + '#/ex/' + encodeURIComponent(id) })) },
+    // an exercise you added yourself (the plus on Exercises): delete it; plans that use it skip it, History keeps its sets
+    { label: 'Delete', hidden: !x.made, sub: 'Only exercises you added. Asks first',
+      run: async () => {
+        if (!await undo.confirmDialog({ title: 'Delete this exercise?', text: 'It goes from Exercises and from your plans. Workouts you already did keep it in History.', ok: 'Delete exercise' })) return;
+        await db.setSetting('customExercises', ((await db.getSetting('customExercises', [])) || []).filter(c => c.id !== id)); data.reload();
+        undo.notice('Exercise deleted'); if (location.hash.startsWith('#/ex/')) location.hash = '#/exercises'; else undo.refresh();
+      } },
     { label: 'See similar exercises', hidden: !(x.alt || []).some(([a]) => d.byId.has(a)), sub: 'Same main muscles',
       run: () => { location.hash = '#/ex/' + encodeURIComponent(id) + '/alt'; } },
   ] });
