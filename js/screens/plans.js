@@ -30,6 +30,10 @@ export async function render(view) {
   return out;
 }
 
+// the round plus on Plans → "Add by link": the list opens with the link box open
+let addBox = false;
+export const wantAddBox = () => { addBox = true; };
+
 /* ---- the list: only the name and one sentence, tap to open ---- */
 function list(view, { own, examples, chosen }) {
   const row = p => `<a class="plan-row" href="#/plans/${encodeURIComponent(p.id)}" data-hold="plan" data-id="${esc(p.id)}"><span${p.tr ? data.langAttr() : ''}><b>${esc(p.name)}</b><small>${esc(oneLine(p))}</small></span>${chosen === p.id ? '<em class="plan-mine">My plan</em>' : ''}</a>`;
@@ -56,6 +60,7 @@ function list(view, { own, examples, chosen }) {
     if (show) view.querySelector('#get-code').focus();
   };
   view.querySelector('#get-open').onclick = open;
+  if (addBox) { addBox = false; view.querySelector('#get-toggle').click(); view.querySelector('#get-box').scrollIntoView({ block: 'center' }); }
   view.querySelector('#get-code').onkeydown = e => { if (e.key === 'Enter') open(); };
 }
 
