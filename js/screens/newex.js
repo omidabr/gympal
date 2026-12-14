@@ -5,7 +5,7 @@ import * as db from '../db.js';
 import * as data from '../data.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const LOGS = [['wr', 'Weight × reps', 'Most gym moves'], ['reps', 'Reps only', 'Push-ups, bodyweight moves'], ['time', 'Time', 'Planks, stretches, holds']];
+export const LOGS = [['wr', 'Weight × reps', 'Most gym moves'], ['reps', 'Reps only', 'Push-ups, bodyweight moves'], ['time', 'Time', 'Planks, stretches, holds']];
 
 export async function render(view) {
   await data.load();
@@ -34,13 +34,19 @@ export async function render(view) {
       const d = await data.load();
       const same = d.list.find(x => data.norm(x.nameEn) === data.norm(n) || data.norm(x.name) === data.norm(n));
       if (same && !msg.dataset.ok) { msg.hidden = false; msg.dataset.ok = '1'; msg.innerHTML = `There is already <a href="#/ex/${encodeURIComponent(same.id)}">${esc(same.name)}</a>. Tap Add exercise again to add yours anyway.`; return; }
-      const ex = { id: 'custom-' + db.uid(), name: n, eq: st.eq || 'Other', log: st.log, custom: 1, made: 1, createdAt: Date.now(),
-        muscles: st.group ? [[data.GROUPS[st.group], 'M', st.group]] : [] };
-      const customs = (await db.getSetting('customExercises', [])) || [];
-      await db.setSetting('customExercises', [...customs, ex]);
-      data.reload();
+      const ex = await saveOwn({ name: n, eq: st.eq, log: st.log, group: st.group });
       location.replace('#/ex/' + encodeURIComponent(ex.id));
     };
   };
   draw();
+}
+
+// save one own exercise (also used by the plan editor's "Not in the list?"); returns it. Callers load the data again.
+export async function saveOwn({ name, eq = '', log = 'wr', group = '' }) {
+  const ex = { id: 'custom-' + db.uid(), name, eq: eq || 'Other', log, custom: 1, made: 1, createdAt: Date.now(),
+    muscles: group ? [[data.GROUPS[group], 'M', group]] : [] };
+  const customs = (await db.getSetting('customExercises', [])) || [];
+  await db.setSetting('customExercises', [...customs, ex]);
+  data.reload();
+  return ex;
 }
