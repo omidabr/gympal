@@ -126,12 +126,14 @@ export async function render(view, id) {
     };
   }
   function editItem(di, ii) {
-    const day = plan.days[di], it = day.items[ii], x = d.byId.get(it.id);
+    const day = plan.days[di], it = day.items[ii];
+    let x = d.byId.get(it.id);
     const wrap = document.createElement('div');
     let first = true;
     const paint = () => {
       wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Edit exercise">
         <div class="sheet-head"><h2>${esc(x ? x.name : it.id)}</h2><button class="btn ghost" id="ie-done">Close</button></div>
+        <button class="btn ghost full" id="ie-swap" type="button">Change exercise</button>
         <div class="stp"><span>Sets</span><button class="stp-b" data-f="sets" data-d="-1" aria-label="Fewer sets">−</button><b>${it.sets}</b><button class="stp-b" data-f="sets" data-d="1" aria-label="More sets">+</button></div>
         <div class="stp"><span>Rest</span><button class="stp-b" data-f="rest" data-d="-1" aria-label="Less rest">−</button><b>${it.rest ? it.rest + ' s' : 'None'}</b><button class="stp-b" data-f="rest" data-d="1" aria-label="More rest">+</button></div>
         ${ii < day.items.length - 1 ? `<button class="btn ghost full${it.ss ? ' on' : ''}" id="ie-ss" aria-pressed="${!!it.ss}">${it.ss ? '✓ Back to back with the next exercise' : 'Back to back with the next exercise (superset)'}</button>` : ''}
@@ -139,7 +141,8 @@ export async function render(view, id) {
         <p class="muted small">Auto on every exercise of the day = the first half of the day. Once one exercise has sets here, the short version is only the exercises with sets here.</p>
         <label class="ie-l">Reps <input class="search" id="ie-reps" value="${esc(it.reps)}" maxlength="12" aria-label="Reps, for example 8-12"></label>
         <label class="ie-l">Note <input class="search" id="ie-note" value="${esc(it.note || '')}" maxlength="60" placeholder="for example: per arm" aria-label="Note"></label>
-        <div class="ie-acts"><button class="btn ghost" id="ie-up" ${ii === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="ie-down" ${ii === day.items.length - 1 ? 'disabled' : ''}>Move down</button></div><button class="btn-text" id="ie-rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></section>`;
+        <div class="ie-acts"><button class="btn ghost" id="ie-up" ${ii === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="ie-down" ${ii === day.items.length - 1 ? 'disabled' : ''}>Move down</button></div>
+        ${plan.days.length > 1 ? `<p class="label">Move to another day</p><div class="chips wrap">${plan.days.map((dy, k) => k === di ? '' : `<button class="chip" type="button" data-today="${k}">${esc(dy.name)}</button>`).join('')}</div>` : ''}<button class="btn-text" id="ie-rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></section>`;
       const q = s => wrap.querySelector(s);
       if (!first) q('.sheet').style.animation = 'none';
       first = false;
@@ -158,8 +161,19 @@ export async function render(view, id) {
       q('#ie-note').oninput = e => { const v = e.target.value.trim(); if (v) it.note = v; else delete it.note; save(); };
       const close = () => { wrap.remove(); draw(); };
       q('.scrim').onclick = close; q('#ie-done').onclick = close;
-      q('#ie-up').onclick = () => { move(day.items, ii, -1); save(); wrap.remove(); draw(); };
-      q('#ie-down').onclick = () => { move(day.items, ii, 1); save(); wrap.remove(); draw(); };
+      // swap for another exercise in the same place; sets, rest and note stay. Reps change only if they were still the starting ones.
+      q('#ie-swap').onclick = () => workout.openPicker(d, y => {
+        const was = newItem(x || { log: 'wr' }), now = newItem(y);
+        it.id = y.id; x = y;
+        if (it.reps === was.reps && now.reps !== was.reps) it.reps = now.reps;
+        save(); paint();
+      }, { title: 'Change exercise' });
+      // moving keeps the sheet open, so a few taps move it far
+      const step = dir => { const j = ii + dir; if (j < 0 || j >= day.items.length) return; move(day.items, ii, dir); ii = j; save(); draw(); paint(); };
+      // to the end of another day (a superset mark doesn't travel)
+      wrap.querySelectorAll('[data-today]').forEach(b => b.onclick = () => { const [gone] = day.items.splice(ii, 1); delete gone.ss; plan.days[+b.dataset.today].items.push(gone); save(); wrap.remove(); draw(); });
+      q('#ie-up').onclick = () => step(-1);
+      q('#ie-down').onclick = () => step(1);
       q('#ie-rm').onclick = () => { const [gone] = day.items.splice(ii, 1); save(); wrap.remove(); draw(); undo.show('Exercise removed', () => undoPlan(plan.id, p => p.days[di] && p.days[di].items.splice(ii, 0, gone))); };
     };
     document.body.appendChild(wrap); paint();
