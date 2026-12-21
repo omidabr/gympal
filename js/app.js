@@ -13,6 +13,7 @@ import * as importplan from './screens/importplan.js';
 import * as importapp from './screens/importapp.js';
 import * as welcome from './screens/welcome.js';
 import * as newex from './screens/newex.js';
+import * as hevyScreen from './screens/hevy.js';
 import './ui/links.js';
 import './ui/sheet.js';
 import './ui/menus.js';   // hold a plan, an exercise or a workout for options
@@ -54,8 +55,8 @@ async function draw() {
   const keepScroll = markStep();
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome', 'newex'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' || page === 'newex' ? 'exercises' : page === 'plan' || page === 'import' || page === 'get' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome', 'newex', 'hevy'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' || page === 'newex' ? 'exercises' : page === 'plan' || page === 'import' || page === 'get' || page === 'hevy' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
   // a workout that was only opened (Start never tapped, nothing done) is dropped when you go elsewhere.
@@ -74,6 +75,7 @@ async function draw() {
   else if (page === 'import') await importplan.render(view, parts[1] || '');
   else if (page === 'get') await importplan.renderGet(view, parts[1] || '');
   else if (page === 'newex') await newex.render(view);
+  else if (page === 'hevy') await hevyScreen.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'welcome') await welcome.render(view, parts[1]);
@@ -142,7 +144,7 @@ const onPlans = () => /^#\/plans(\/|$)/.test(location.hash);
 plus.addEventListener('click', () => {
   if (onPlans()) { menu({ title: 'Add a plan', actions: [
     { label: 'Make a plan by hand', sub: 'Pick the days and exercises yourself', run: async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; } },
-    { label: 'Add by link', sub: 'Paste a link a friend sent you, or type a code', run: () => { plans.wantAddBox(); if (location.hash === '#/plans') route(); else location.hash = '#/plans'; } },
+    { label: 'Add by link', sub: 'A GymPal or Hevy link, or a code', run: () => { plans.wantAddBox(); if (location.hash === '#/plans') route(); else location.hash = '#/plans'; } },
   ] }); return; }
   if (/^#\/exercises(\/|$)/.test(location.hash)) { location.hash = '#/newex'; return; }
   sheet.hidden ? openSheet() : closeSheet();

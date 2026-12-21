@@ -542,7 +542,7 @@ export function openPicker(d, onPick, opts = {}) {
     <section class="sheet picker" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="${esc(opts.title || 'Add exercise')}">
       <div class="sheet-head"><h2>${esc(opts.title || 'Add exercise')}</h2><button class="btn ghost" id="pk-close">Close</button></div>
       <input class="search" id="pk-q" type="search" placeholder="Search, e.g. chest, squat, butt" autocomplete="off">
-      ${opts.own ? '<button class="btn ghost full" id="pk-own" type="button">Not in the list? Type your own</button>' : ''}
+      ${opts.own ? '<button class="btn ghost full" id="pk-own" type="button">' + esc(opts.ownLabel || 'Not in the list? Type your own') + '</button>' : ''}
       <ul class="exlist pk-list" id="pk-list"></ul></section>`;
   document.body.appendChild(wrap);
   const close = () => wrap.remove();

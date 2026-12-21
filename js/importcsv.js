@@ -116,6 +116,8 @@ const stem = t => (t.length > 3 && t.endsWith('s') && !t.endsWith('ss') ? t.slic
 export const tokens = s => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(t => t && !STOP.has(t)).map(stem));
 const jac = (a, b) => { let n = 0; for (const t of a) if (b.has(t)) n++; return { n, j: n / (a.size + b.size - n || 1) }; };
 
+// words that change the exercise: a name with "incline" should not land on the flat version (Dec 21, seen with Hevy routines)
+const MOD = new Set(['incline', 'decline', 'seated', 'standing', 'lying', 'kneeling', 'single', 'one', 'reverse', 'close', 'wide', 'front', 'overhead', 'sumo', 'romanian', 'bulgarian', 'hammer', 'sissy', 'goblet', 'hack']);
 export function bestMatch(name, d) {
   const q = tokens(name); if (!q.size) return null;
   let best = null;
@@ -123,7 +125,9 @@ export function bestMatch(name, d) {
     const { n, j } = jac(q, set);
     let real = 0; for (const t of q) if (set.has(t) && !EQUIP.has(t)) real++;
     if (!real) return;
-    const score = j * w + (x.curated ? 0.01 : 0) - set.size * 0.0005;
+    let miss = 0; for (const t of q) if (MOD.has(t) && !set.has(t)) miss++;
+    for (const t of set) if (MOD.has(t) && !q.has(t)) miss += 0.5;
+    const score = j * w + (x.curated ? 0.01 : 0) - set.size * 0.0005 - miss * 0.1;
     if (!best || score > best.score) best = { id: x.id, score: Math.min(1, score), name: x.name };
   };
   for (const x of d.list) {
