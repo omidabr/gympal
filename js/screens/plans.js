@@ -1,4 +1,5 @@
 // Plans: your own plans (edit them) and example plans (copy them), each day can be started from here.
+import { idFrom as hevyId } from '../hevy.js';
 import * as data from '../data.js';
 import * as workout from './workout.js';
 import * as rest from '../ui/rest.js';
@@ -41,7 +42,7 @@ function list(view, { own, examples, chosen }) {
     ${chosen ? '' : '<p class="muted">No plan yet. Make your own, or open a ready-made plan below and tap “Use as my plan”.</p>'}
     <div class="plan-add"><button class="btn ghost" id="new-plan">${chosen ? 'Create a plan' : 'Make your plan'}</button><button class="btn ghost" id="get-toggle" aria-expanded="false" aria-controls="get-box">Add by link</button></div>
     <div class="card get-box" id="get-box" hidden><b>Add a plan by link</b>
-      <p class="muted small">Paste the link a friend sent you, or type the plan's code.</p>
+      <p class="muted small">Paste the link a friend sent you (GymPal or Hevy), or type the plan's code.</p>
       <input class="search" id="get-code" maxlength="20000" placeholder="Link or code" aria-label="Plan link or code" autocapitalize="none" autocomplete="off" spellcheck="false">
       <button class="btn full" type="button" id="get-open">Open</button><p class="muted small" id="get-msg" hidden></p></div>
     ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : chosen ? '<p class="muted">Make your own plan, or open an example and copy it.</p>' : ''}
@@ -52,8 +53,9 @@ function list(view, { own, examples, chosen }) {
   const open = () => {
     const v = view.querySelector('#get-code').value.trim(), m = v.match(/#\/(import|get)\/([^\s#?]+)/);
     if (m) { location.hash = '#/' + m[1] + '/' + m[2]; return; }
+    const hv = hevyId(v); if (hv) { location.hash = '#/hevy/' + hv; return; }   // a Hevy routine link (Dec 21)
     if (/^[a-z0-9-]{2,40}$/i.test(v)) { location.hash = '#/get/' + encodeURIComponent(v.toLowerCase()); return; }
-    const msg = view.querySelector('#get-msg'); msg.hidden = false; msg.textContent = v ? 'That is not a GymPal plan link or code.' : 'Paste the link or type the code first.';
+    const msg = view.querySelector('#get-msg'); msg.hidden = false; msg.textContent = v ? 'That is not a GymPal or Hevy plan link, or a code.' : 'Paste the link or type the code first.';
   };
   view.querySelector('#get-toggle').onclick = e => {
     const box = view.querySelector('#get-box'), show = box.hidden; box.hidden = !show; e.currentTarget.setAttribute('aria-expanded', show);
