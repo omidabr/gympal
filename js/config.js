@@ -5,5 +5,5 @@
 export const OMID_WHATSAPP = 'PLACEHOLDER_WHATSAPP_NUMBER';
 export const OMID_EMAIL = 'PLACEHOLDER_EMAIL_ADDRESS';
 // Hevy routine links (Plans → Add by link) go through Omid's relay, see tools/hevy-relay/README.md. Empty = not set up yet.
-export const HEVY_RELAY = '';
+export const HEVY_RELAY = 'https://gympal-hevy.omidabolahrari.workers.dev';
 export const isPlaceholder = v => /^PLACEHOLDER/.test(v);
