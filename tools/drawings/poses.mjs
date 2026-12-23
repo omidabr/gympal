@@ -177,6 +177,101 @@ function calfStep(up) {
 }
 out.Single_Leg_Calf_Raise_Step = [calfStep(false), calfStep(true)];
 
+// ---------- Dumbbell moves for circuits, and two warm-ups (Dec 23, 2026). Side view, facing right. ----------
+const F2 = 640; // floor
+const floorLine = (x1, x2) => line([P(x1, F2), P(x2, F2)], 3);
+// a dumbbell seen from the side, held at point c, handle along angle a
+function dumbbell(c, a = 0) {
+  const s = `<g transform="translate(${c.x.toFixed(1)},${c.y.toFixed(1)}) rotate(${a})">`;
+  return s + group([rrect(-34, -5, 68, 10, 4)]) + group([rrect(-46, -18, 18, 36, 5), rrect(28, -18, 18, 36, 5)]) + '</g>';
+}
+// two-segment arm to a hand point; bend picks the side the elbow goes to
+const reach = (sh, wr, bend, ha, o) => armJ(sh, ik(sh, wr, L.uarm, L.farm, bend), wr, ha, o);
+const HAND = { hand: 10 };
+const far = p => P(p.x + 7, p.y - 5);
+// legs by ankle, shin angle and thigh angle (from the ankle up); returns the hip
+function stance(ank, shin, thigh) { const knee = go(ank, L.shin, shin); return { ank, knee, hip: go(knee, L.thigh, thigh) }; }
+const STAND = () => stance(P(300, F2 - 13), -89, -91);
+const DIP = () => stance(P(300, F2 - 13), -68, -122);
+const SQUAT = () => stance(P(300, F2 - 13), -56, 176);
+// a whole figure. s: stance, ta: torso angle, wr: near hand, wr2: far hand; front: things drawn over the figure
+function person(s, ta, { wr, wr2, bend = 1, bend2 = bend, ha, db, db2, s2, headA = -88, foot = 0, foot2 = 0 }) {
+  const t = torso(s.hip, ta, headA, { front: 1 });
+  const legN = legJ(s.hip, s.knee, s.ank, foot, { back: -1 });
+  const f = s2 || { hip: far(s.hip), knee: far(s.knee), ank: far(s.ank) };
+  const legF = legJ(f.hip, f.knee, f.ank, foot2, { back: -1 });
+  const near = wr ? reach(t.sh, wr, bend, ha, HAND) : null, farA = wr2 ? reach(far(t.sh), wr2, bend2, ha, HAND) : null;
+  return group(legF.shapes) + (farA ? (db2 === undefined ? '' : dumbbell(wr2, db2)) + group(farA.shapes) : '')
+    + body(t) + group(legN.shapes, legN.hem) + (near ? (db === undefined ? '' : dumbbell(wr, db)) + group(near.shapes) : '');
+}
+const shOf = (s, ta) => go(s.hip, L.torso, ta);
+// dumbbells on the shoulders / overhead, in any stance
+const racked = (s, ta) => { const sh = shOf(s, ta), w = P(sh.x + 40, sh.y - 4); return person(s, ta, { wr: w, wr2: far(w), bend: 1, ha: -90, db: 0, db2: 0 }); };
+const overhead = (s, ta, o = {}) => { const sh = shOf(s, ta), w = P(sh.x - 4, sh.y - 167); return person(s, ta, { wr: w, wr2: P(w.x + 16, w.y - 6), bend: 1, ha: -90, db: 0, db2: 0, headA: -76, ...o }); };
+const sheet = inner => svg(floorLine(120, 520) + inner, 640, 680);
+
+const topPose = () => sheet(overhead(STAND(), -89));
+const lowSquat = () => sheet(racked(SQUAT(), -72));
+out.Dumbbell_Thruster = [lowSquat(), topPose()];
+out.Dumbbell_Push_Press = [sheet(racked(DIP(), -88)), topPose()];
+out.Dumbbell_Front_Squat = [sheet(racked(STAND(), -89)), lowSquat()];
+
+// deadlift: dumbbells beside the shins, hips back, flat back; then standing tall
+{
+  const s = stance(P(300, F2 - 13), -78, -146), ta = -34, sh = shOf(s, ta), w = P(sh.x - 24, sh.y + 166);
+  const u = STAND(), shU = shOf(u, -89), wU = P(shU.x + 2, shU.y + 168);
+  out.Dumbbell_Deadlift = [sheet(person(s, ta, { wr: w, wr2: far(w), ha: 90, db: 0, db2: 0, headA: -40 })),
+    sheet(person(u, -89, { wr: wU, wr2: far(wU), ha: 90, db: 0, db2: 0 }))];
+}
+// one-arm snatch: one dumbbell on the floor between the feet; then that arm straight overhead
+{
+  const s = stance(P(300, F2 - 13), -64, -170), ta = -24, sh = shOf(s, ta), w = P(sh.x - 20, F2 - 30);
+  const free = P(sh.x + 70, sh.y + 120);
+  const u = STAND(), shU = shOf(u, -89), wU = P(shU.x - 4, shU.y - 167), fr = P(shU.x + 52, shU.y + 150);
+  out.Dumbbell_Snatch = [sheet(person(s, ta, { wr: w, wr2: free, bend: 1, ha: 90, db: 0, headA: -34 })),
+    sheet(person(u, -89, { wr: wU, wr2: fr, bend: 1, bend2: 1, db: 0, headA: -76 }))];
+}
+// overhead march: one knee up, then the other
+{
+  const u = STAND(), up = { hip: u.hip, knee: go(u.hip, L.thigh, -4) }; up.ank = go(up.knee, L.shin, 94);
+  const upF = { hip: far(u.hip), knee: far(up.knee), ank: far(up.ank) };
+  out.Overhead_March = [sheet(overhead(u, -89, { s2: upF, foot2: 8 })), sheet(overhead(up, -89, { s2: { hip: far(u.hip), knee: far(u.knee), ank: far(u.ank) }, foot: 8 }))];
+}
+// hands on the dumbbells: push-up (arms straight, then chest low) and the floor part of the devil press
+function plank(shY, headA) {
+  const w = P(470, F2 - 26), ank = P(104, F2 - 40), sh = P(w.x + (shY > 100 ? 0 : 8), F2 - shY);
+  const a = angle(ank, sh), d = dist(ank, sh), k = (L.shin + L.thigh + L.torso) / d;   // the body is one straight line from ankle to shoulder
+  const a0 = P(sh.x - (sh.x - ank.x) * k, sh.y - (sh.y - ank.y) * k);
+  const knee = go(a0, L.shin, a), hip = go(knee, L.thigh, a), t = torso(hip, a, headA, { front: 1 });
+  const legN = legJ(hip, knee, a0, 74, { back: -1, foot: 36 }), legF = legJ(far(hip), far(knee), far(a0), 74, { back: -1, foot: 36 });
+  const elbow = ik(sh, w, L.uarm, L.farm, 1);
+  const near = armJ(sh, elbow, w, 90, HAND), fa = armJ(far(sh), far(elbow), far(w), 90, HAND);
+  return svg(line([P(40, F2), P(620, F2)], 3) + group(legF.shapes) + dumbbell(far(w)) + group(fa.shapes) + body(t) + group(legN.shapes, legN.hem) + dumbbell(w) + group(near.shapes), 660, 680);
+}
+out.Push_Up_On_Dumbbells = [plank(192, -8), plank(82, -14)];
+out.Devil_Press = [plank(52, -20), topPose()];
+
+// squat to stand: deep squat holding the toes, chest up; then hips up, legs long, still holding the toes
+{
+  const s = stance(P(300, F2 - 13), -52, 163), toe = P(338, F2 - 22);
+  const u = stance(P(300, F2 - 13), -96, -101);
+  out.Squat_To_Stand = [sheet(person(s, -46, { wr: toe, wr2: far(toe), bend: -1, ha: 80, headA: -66 })),
+    sheet(person(u, 38, { wr: toe, wr2: far(toe), bend: -1, ha: 80, headA: 34 }))];
+}
+// wall angel, seen from the front: back and arms on the wall, elbows bent, then arms slid up
+function wallAngel(up) {
+  const c = P(320, 400), t = frontTorso2(c, -90);
+  const legs = [-1, 1].map(k => { const hip = k < 0 ? t.hipL : t.hipR, knee = P(hip.x + k * 6, hip.y + L.thigh), ank = P(knee.x + k * 2, knee.y + L.shin);
+    return group([...legJ(hip, knee, ank, 90, { calf: 0.3, noFoot: true }).shapes, ellipse(P(ank.x + k * 4, ank.y + 12), 15, 11)], line([P(hip.x + (k < 0 ? -24 : 5), hip.y + 58), P(hip.x + (k < 0 ? -5 : 24), hip.y + 58)], 3.2)); }).join('');
+  const arms = [-1, 1].map(k => { const sh = k < 0 ? t.shL : t.shR;
+    const el = up ? go(sh, L.uarm, -90 + k * 38) : go(sh, L.uarm, k < 0 ? 172 : 8), wr = up ? go(el, L.farm, -90 + k * 8) : go(el, L.farm, -90 + k * 4);
+    return group(armJ(sh, el, wr, angle(el, wr)).shapes); }).join('');
+  const fl = 664, bricks = [];
+  for (let y = 70, r = 0; y < fl - 20; y += 66, r++) for (let x = 60 + (r % 2 ? 66 : 0); x < 580; x += 132) bricks.push(line([P(x, y), P(x + 34, y)], 1.6));
+  return svg(group([rrect(30, 20, 580, fl - 20, 4)]) + bricks.join('') + line([P(10, fl), P(630, fl)], 3.5) + legs + arms + group([...t.shapes, ...t.neck, t.headEl], t.belt), 640, 690);
+}
+out.Wall_Angel = [wallAngel(false), wallAngel(true)];
+
 const dir = process.argv[2] || '.';
 fs.mkdirSync(dir, { recursive: true });
 const { chromium } = createRequire(import.meta.url)('playwright');

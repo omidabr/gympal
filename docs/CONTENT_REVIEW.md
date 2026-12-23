@@ -1936,3 +1936,103 @@ Safety lines are written to be careful and general. Anything marked **CHECK** is
 - Safety: Sit up slowly at the end. Cover yourself with a blanket if you get cold.
 - Setup: 3 to 5 minutes. / A pillow under the knees and head can help.
 - Alternatives: Belly breathing (lying down) (Similar), Legs up the wall (Similar)
+
+## Devil press (dumbbells)
+
+- Equipment: Dumbbell · Level: Intermediate
+- Muscles: Glutes (Main); Shoulders (front delt) (Main); Hamstrings (Secondary); Quads (Secondary); Chest (middle) (Secondary); Triceps (Secondary); Back (lower) (Secondary); Abs (Secondary)
+- Key cues: Feet wide enough for the dumbbells to swing between your legs. / Flat back before you lift; the power comes from your hips. / Finish tall: arms straight, ribs down, belly tight.
+- Common mistakes: Rounding the back to pull the dumbbells off the floor. / Lifting with the arms instead of the hips. / Hips sagging when you push up from the floor. / Going so fast that your form breaks.
+- Safety: This is one of the hardest dumbbell moves. Learn the dumbbell deadlift and the push press first, and start light. / Use dumbbells with flat sides (hex). Round ones can roll away under your hands. / Stop if your shoulder pinches, or if you can only get your arms straight by arching your lower back. / Stop and rest if you feel dizzy or your back starts to round.
+- Setup: Step your feet back and in, one at a time, for an easier and quieter version. / Leave clear space in front of you and above you.
+- Alternatives: Burpee (Easier to learn), Dumbbell snatch (one arm) (Easier to learn), Dumbbell thruster (Easier to learn)
+
+## Dumbbell thruster
+
+- Equipment: Dumbbell · Level: Intermediate
+- Muscles: Quads (Main); Shoulders (front delt) (Main); Glutes (Secondary); Triceps (Secondary); Abs (Minor)
+- Key cues: Elbows a little forward, chest up in the squat. / Squat and press are one smooth move: legs first, arms finish. / Arms straight overhead, ribs down, belly tight.
+- Common mistakes: Pressing before your legs are almost straight. / Knees falling in. / Heels lifting. / Arching the lower back at the top.
+- Safety: Squat only as deep as you can with a flat back and no knee pain. / Stop if your shoulder pinches, or if you can only get your arms straight by arching your lower back. / Breathe out as you press. Do not hold your breath for many reps.
+- Setup: Pick a weight you can press overhead, not one you can only squat. / Lift the dumbbells to your shoulders one at a time.
+- Alternatives: Dumbbell push press (Easier to learn), Dumbbell front squat (Easier to learn), Kettlebell Thruster (Similar)
+
+## Push-up on dumbbells
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Chest (middle) (Main); Shoulders (front delt) (Secondary); Triceps (Secondary); Abs (Minor)
+- Key cues: Straight wrists: knuckles point at the floor. / Body in one line, belly and glutes tight. / Lower until you feel a light stretch in the chest, not deeper.
+- Common mistakes: Hips sagging or sticking up. / Elbows flaring straight out to the sides. / Going very deep just because the hands are higher.
+- Safety: Use dumbbells with flat sides (hex). Round ones can roll away under your hands. / Stop a little higher if the front of your shoulder hurts.
+- Setup: The handles keep your wrists straight, which often feels better for sore wrists. / Too hard? Do it with your knees on the floor.
+- Alternatives: Push-up (Similar), Push-up on knees (Easier to learn), Push-up, hands raised (Easier to learn)
+
+## Dumbbell snatch (one arm)
+
+- Equipment: Dumbbell · Level: Intermediate
+- Muscles: Glutes (Main); Hamstrings (Secondary); Quads (Secondary); Shoulders (Secondary); Back (traps) (Secondary); Abs (Minor); Forearms (grip) (Minor)
+- Key cues: The legs and hips do the work; the arm only guides. / Keep the dumbbell close to your body. / Finish tall with your arm straight and your belly tight.
+- Common mistakes: Pulling with the arm and back only. / Swinging the dumbbell far out in front. / Rounding the back to reach the floor. / Letting the dumbbell crash down.
+- Safety: Start light and slow. Learn the dumbbell deadlift and the push press first. / Keep your head out of the way of the dumbbell and leave clear space around you. / Stop if your shoulder pinches, or if you can only get your arms straight by arching your lower back.
+- Setup: Cannot reach the floor with a flat back? Start from a low box or from just below your knees. / Switch arms every rep, or do half the reps on each arm.
+- Alternatives: Dumbbell push press (Easier to learn), Kettlebell swing (Easier to learn), One-Arm Kettlebell Snatch (Harder)
+
+## Dumbbell push press
+
+- Equipment: Dumbbell · Level: Intermediate
+- Muscles: Shoulders (front delt) (Main); Triceps (Secondary); Quads (Secondary); Shoulders (side delt) (Secondary); Glutes (Minor); Abs (Minor)
+- Key cues: A small, quick dip: only the knees bend, the body stays upright. / Legs start the move, arms finish it. / Arms straight overhead, ribs down.
+- Common mistakes: Dipping too deep, so it turns into a thruster. / Leaning forward in the dip. / Pressing before the legs push. / Arching the lower back at the top.
+- Safety: Stop if your shoulder pinches, or if you can only get your arms straight by arching your lower back. / Land the dumbbells softly on your shoulders with your knees a little bent.
+- Setup: The leg push lets you use a bit more weight than a strict press. Still start light.
+- Alternatives: Standing dumbbell shoulder press (Similar), Seated dumbbell shoulder press (Easier to learn), Dumbbell thruster (Harder)
+
+## Dumbbell front squat
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Quads (Main); Glutes (Main); Abs (Secondary); Hamstrings (Minor); Back (mid back) (Minor)
+- Key cues: Chest up, elbows forward. / Knees follow the line of your toes. / Whole foot on the floor, push up evenly.
+- Common mistakes: Chest and elbows dropping forward. / Knees falling in. / Heels lifting.
+- Safety: Squat only as deep as you can with a flat back and no knee pain. / Finish the set when you can no longer keep your chest up.
+- Setup: Rest one end of each dumbbell on your shoulders so your arms do not have to hold all the weight. / Two dumbbells feel awkward? Do a goblet squat with one.
+- Alternatives: Goblet squat (Easier to learn), Front Squats With Two Kettlebells (Similar), Leg press (Machine)
+
+## Dumbbell deadlift
+
+- Equipment: Dumbbell · Level: Beginner
+- Muscles: Glutes (Main); Hamstrings (Main); Quads (Secondary); Back (lower) (Secondary); Forearms (grip) (Secondary); Back (traps) (Minor)
+- Key cues: Hips back, flat back, belly tight. / Dumbbells stay close beside your legs. / Push with your legs and finish tall; do not lean back.
+- Common mistakes: Rounding the back. / Letting the dumbbells drift out in front. / Turning it into a squat with the chest upright and the hips straight down.
+- Safety: End the set if your back starts to round. Stop if you feel sharp back pain. / Put the dumbbells down with a flat back too.
+- Setup: Not the same as the Romanian deadlift: here your knees bend more and the dumbbells go lower, beside your legs. / Go only as low as you can with a flat back. You do not have to touch the floor.
+- Alternatives: Romanian deadlift (dumbbells) (Similar), Trap bar deadlift (Similar), Deadlift (barbell) (Harder)
+
+## Overhead march (dumbbells)
+
+- Equipment: Dumbbell · Level: Intermediate
+- Muscles: Shoulders (Main); Abs (Main); Hip flexors (Secondary); Triceps (Minor)
+- Key cues: Arms straight, dumbbells above your shoulders. / Ribs down, belly tight; do not lean back. / Slow steps: stand still for a moment on each leg.
+- Common mistakes: Arching the lower back. / Dumbbells drifting forward and elbows bending. / Rushing and swaying from side to side.
+- Safety: Stop if your shoulder pinches, or if you can only get your arms straight by arching your lower back. / Use light dumbbells and leave clear space around you. Bring them down before your arms get shaky.
+- Setup: Count every step as one rep. / Easier: hold one dumbbell overhead with both hands, or march with the dumbbells at your shoulders.
+- Alternatives: Farmer's walk (Easier to learn), Dead bug (Easier to learn), Standing dumbbell shoulder press (Similar)
+
+## Squat to stand
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Hamstrings (Main); Inner thigh (Secondary); Glutes (Secondary); Calves (Minor); Back (lower) (Minor)
+- Key cues: Heels stay on the floor. / Chest up at the bottom. / Straighten your legs only as far as is comfortable.
+- Common mistakes: Forcing the knees straight. / Bouncing. / Heels lifting in the squat.
+- Safety: It should feel like a stretch, never pain. Skip it if bending forward hurts your back. / Move slowly and stand up slowly: a low head can make you dizzy. If you have glaucoma, ask your doctor before moves with your head low.
+- Setup: Cannot reach your toes? Hold your ankles or shins, or put your heels on a small plate. / 5 to 10 slow reps make a good warm-up.
+- Alternatives: World's greatest stretch (Similar), Bodyweight squat (Easier to learn), Lying hamstring stretch (towel) (Easier to learn)
+
+## Wall angel
+
+- Equipment: Bodyweight · Level: Beginner
+- Muscles: Back (mid back) (Main); Shoulders (rotator cuff) (Secondary); Back (traps) (Secondary)
+- Key cues: Ribs down, lower back close to the wall. / Slow, both arms together. / Go only as high as your arms can stay near the wall.
+- Common mistakes: Arching the lower back to reach higher. / Shrugging the shoulders to the ears. / Rushing.
+- Safety: Stay in a pain-free range. Stop if you feel a pinch in the shoulder or tingling in your arm.
+- Setup: Can be done lying on the floor, on your back with your knees bent. This is easier. / Arms do not touch the wall? That is common. Get as close as is comfortable.
+- Alternatives: Stick pass-through (Similar), Band Pull Apart (Similar), Scapular push-up (Similar)
