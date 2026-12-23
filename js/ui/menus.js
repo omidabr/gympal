@@ -8,6 +8,7 @@ import * as rest from './rest.js';
 import * as calendar from './calendar.js';
 import * as undo from './undo.js';
 import { menu, shareOut, on } from './hold.js';
+import * as cir from '../circuit.js';
 
 const appUrl = () => location.origin + location.pathname;
 const say = m => { if (m) undo.notice(m); };
@@ -50,7 +51,7 @@ export async function dayMenu(id) {
   const orig = all.find(x => x.id === planId); if (!orig || !orig.days[di]) return;
   const p = data.trPlan(orig), day = p.days[di], onPage = location.hash.startsWith('#/plans/' + encodeURIComponent(planId));
   const n = day.items.length;
-  menu({ title: day.name, sub: p.name + ' · ' + n + ' exercise' + (n === 1 ? '' : 's'), actions: [
+  menu({ title: day.name, sub: p.name + ' · ' + cir.countText(day), actions: [
     // up next on Home follows the last day you finished, so a day started out of order moves it; an extra day never does
     { label: 'Start now', hidden: !n, sub: active ? 'Finish your open workout first' : day.extra ? 'Up next on Home stays the same' : 'Up next on Home goes on from this day',
       run: async () => { if (!active) { rest.unlock(); await workout.startFromPlan(p, day); } location.hash = '#/workout'; } },
@@ -67,7 +68,7 @@ export async function exerciseMenu(id) {
   const inWorkout = active && active.items.some(i => i.exerciseId === id);
   menu({ title: x.name, sub: data.mainLine(x), actions: [
     { label: 'Add to a plan', sub: 'Pick a plan and a day', run: () => pickDay(x) },
-    { label: 'Add to my workout', hidden: !active, sub: inWorkout ? 'It is already in it: this adds it again' : 'At the end of the open workout',
+    { label: 'Add to my workout', hidden: !active || !!active.circuit, sub: inWorkout ? 'It is already in it: this adds it again' : 'At the end of the open workout',
       run: async () => { if (await workout.addToActive(x)) undo.notice('Added to your workout'); } },
     { label: saved.has(id) ? 'Remove from Saved' : 'Save', sub: saved.has(id) ? '' : 'Find it under Saved in Exercises',
       run: async () => { saved.has(id) ? saved.delete(id) : saved.add(id); await db.setSetting('bookmarks', [...saved]); undo.notice(saved.has(id) ? 'Saved' : 'Removed from Saved'); if (location.hash.startsWith('#/exercises')) undo.refresh(); } },
@@ -89,7 +90,9 @@ export async function exerciseMenu(id) {
 async function pickDay(x) {
   const { mine } = await pd.loadAll();
   const add = async (plan, di) => {
-    plan.days[di].items.push({ id: x.id, sets: 3, reps: '8-12', rest: 90 });
+    const day = plan.days[di];
+    if (cir.isCircuit(day)) { day.circuit.moves.push({ id: x.id }); cir.sync(day); }   // a circuit day: one more move in every round
+    else day.items.push({ id: x.id, sets: 3, reps: '8-12', rest: 90 });
     await pd.save(plan);
     undo.notice('Added to ' + plan.name + ' · ' + plan.days[di].name + '. Change sets in Edit plan.');
   };
@@ -119,8 +122,9 @@ export function workoutText(w, d) {
   const lines = [w.name + ' · ' + when(w.startedAt)];
   for (const it of w.items || []) {
     const sets = it.sets.filter(s => s.done && !s.warmup).map(setText).filter(Boolean);
-    if (!sets.length) continue;
+    if (!sets.length && !(w.circuit && it.sets.some(s => s.done))) continue;
     const x = d.byId.get(it.exerciseId);
+    if (w.circuit) { lines.push('• ' + cir.line(it, x ? x.nameEn || x.name : it.exerciseId)); continue; }   // one line per move
     lines.push('• ' + (x ? x.nameEn || x.name : it.name || it.exerciseId) + ': ' + sets.join(', '));
   }
   return lines.join('\n');

@@ -15,6 +15,8 @@ import * as ws from '../ui/warmsets.js';
 import * as pd from '../plans-data.js';
 import * as ht from '../ui/holdtimer.js';
 import * as tb from '../ui/tblock.js';
+import * as cir from '../circuit.js';
+import * as guided from './circuit.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -60,7 +62,7 @@ export async function startFree(picked = []) {
 
 // add one exercise to the open workout from outside the workout page (hold an exercise > "Add to my workout")
 export async function addToActive(x) {
-  const w = await getActive(); if (!w || !x) return false;
+  const w = await getActive(); if (!w || !x || w.circuit) return false;   // a circuit has its own fixed list of moves
   w.items.push((await freshItem(x, w.id)).item);
   const d = await data.load(); await gear.resolveAll(w.items, d.byId);
   await db.put('workouts', w); return true;
@@ -78,6 +80,7 @@ export async function dropUntouched() { const w = await getActive(); if (untouch
 export async function finishAt(w, ts) {
   // timer never started = no time; a clock that was running never counts past 3 hours
   if (w.waiting) { w.noTimer = true; delete w.waiting; } else ts = Math.min(ts, w.startedAt + MAX_MS);
+  delete w.fullCircuit;
   w.finishedAt = ts; await db.put('workouts', w); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
 }
 // start a workout from one day of a plan (sets pre-filled from last time, target and rest kept per exercise)
@@ -87,16 +90,18 @@ export async function startFromPlan(plan, day) {
   const all = await db.getAll('workouts');
   const fin = all.filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
   const lastFor = id => { for (const w of fin) { const it = w.items.find(i => i.exerciseId === id); const ss = it && it.sets.filter(x => x.done && !x.warmup); if (ss && ss.length) return ss; } return null; };
-  const items = day.items.map(p => {
+  const circuit = cir.isCircuit(day) ? JSON.parse(JSON.stringify(day.circuit)) : null;
+  const items = circuit ? cir.workoutItems(circuit, await data.load(), id => { const l = lastFor(id); return l ? l[l.length - 1].kg : ''; }) : day.items.map(p => {
     const last = lastFor(p.id);
     const blank = () => ({ kg: '', reps: '', sec: '', min: '', done: false });
     const sets = Array.from({ length: p.sets }, (_, i) => last && last[Math.min(i, last.length - 1)] ? { kg: last[Math.min(i, last.length - 1)].kg ?? '', reps: last[Math.min(i, last.length - 1)].reps ?? '', sec: last[Math.min(i, last.length - 1)].sec ?? '', min: last[Math.min(i, last.length - 1)].min ?? '', done: false } : blank());
     return { exerciseId: p.id, sets, target: p.sets + ' × ' + p.reps.replace('-', '–') + (p.note ? ' · ' + p.note : ''), rest: p.rest || null, ...(typeof p.short === 'number' ? { short: p.short } : {}), ...(p.ss ? { ss: true } : {}), ...(p.side ? { side: 1 } : {}) };
   });
   const w = { id: db.uid(), type: 'plan', planId: plan.id, name: day.nameEn || day.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
+  if (circuit) w.circuit = circuit;   // shown one move at a time (js/screens/circuit.js)
   if (plan.home) w.home = true;   // a home plan: the time guess counts less setup per exercise
   if (day.warmup && day.warmup.length) w.warmup = wu.forWorkout(day.warmup);   // the optional checklist, never logged as sets
-  if (day.timers && day.timers.length) w.timers = JSON.parse(JSON.stringify(day.timers));   // finishers: timer blocks after the exercises
+  if (!circuit && day.timers && day.timers.length) w.timers = JSON.parse(JSON.stringify(day.timers));   // finishers: timer blocks after the exercises
   await db.put('workouts', w); await db.setSetting(ACTIVE, w.id);
   return w;
 }
@@ -104,12 +109,16 @@ export async function startFromPlan(plan, day) {
 export async function startFromWorkout(src) {
   const existing = await getActive();
   if (existing || !src) return null;
-  const items = src.items.map(it => {
+  let circuit = null;
+  if (cir.isCircuit(src)) { circuit = JSON.parse(JSON.stringify(src.circuit)); delete circuit.at; delete circuit.skip; }
+  const srcKg = id => { const it = src.items.find(i => i.exerciseId === id), ss = it ? it.sets.filter(s => s.done) : []; return ss.length ? ss[ss.length - 1].kg : ''; };
+  const items = circuit ? cir.workoutItems(circuit, await data.load(), srcKg).map(it => { const o = src.items.find(i => i.exerciseId === it.exerciseId) || {}; return { ...it, ...(o.equip ? { equip: o.equip } : {}), ...(o.bar ? { bar: o.bar } : {}) }; }) : src.items.map(it => {
     const ss = it.sets.filter(s => s.done);
     const sets = (ss.length ? ss : it.sets).map(s => ({ kg: s.kg ?? '', reps: s.reps ?? '', sec: s.sec ?? '', min: s.min ?? '', done: false }));
     return { exerciseId: it.exerciseId, sets, ...(it.target ? { target: it.target } : {}), ...(it.rest ? { rest: it.rest } : {}), ...(it.equip ? { equip: it.equip } : {}), ...(it.bar ? { bar: it.bar } : {}), ...(it.ss ? { ss: true } : {}), ...(it.side ? { side: 1 } : {}) };
   });
   const w = { id: db.uid(), type: src.type, planId: src.planId, name: src.name, startedAt: Date.now(), finishedAt: null, lastSetAt: null, items, waiting: true, overview: true };
+  if (circuit) w.circuit = circuit;
   if (src.home) w.home = true;
   // a plan workout gets the day's warm-up as the plan has it now (older workouts have none)
   const planWu = src.type === 'plan' ? await pd.dayWarmup(src.planId, src.name, data.trPlan).catch(() => null) : null;
@@ -161,6 +170,7 @@ export async function render(view, nav) {
   const d = await data.load();
   // a plan workout started before its day had a warm-up: add the warm-up now (unticked; it is never logged)
   if (w.type === 'plan' && !w.warmup) { const pw = await pd.dayWarmup(w.planId, w.name, data.trPlan).catch(() => null); if (pw) { w.warmup = wu.forWorkout(pw); await db.put('workouts', w); } }
+  if (w.circuit) return renderCircuit(view, w, d);
   // a new workout opens as an overview: every exercise closed, a big Start on top (DESIGN.md "Workout overview")
   if (w.overview && (!w.items.length || w.items.some(it => it.sets.some(x => x.done)))) delete w.overview;
   let openIdx = w.overview ? -1 : w.items.findIndex(it => !itemDone(it));
@@ -494,6 +504,16 @@ export async function render(view, nav) {
   $('#finish').addEventListener('click', () => finishScreen(view, w, save, d));
 }
 
+/* ---------- circuit day: one move at a time (js/screens/circuit.js) ---------- */
+async function renderCircuit(view, w, d) {
+  if (await gear.resolveAll(w.items, d.byId)) await db.put('workouts', w);
+  const save = () => dropped.has(w.id) ? Promise.resolve() : db.put('workouts', w).catch(e => console.warn('save failed', e));
+  const tick = () => { const t = view.querySelector('#wk-time'); if (t) t.textContent = elapsed(w); if (stopped(w)) releaseWake(); };
+  timer = setInterval(tick, 1000); keepAwake();
+  guided.render(view, w, d, { save, tick, begin: () => begin(w), finish: () => { guided.leave(); return finishScreen(view, w, save, d); },
+    notNow: async () => { await closeForNew(w); location.hash = '#/today'; } });
+}
+
 /* ---------- finish ---------- */
 async function finishScreen(view, w, save, d) {
   clearInterval(timer);
@@ -505,6 +525,7 @@ async function finishScreen(view, w, save, d) {
   view.innerHTML = `<h1>${s.sets ? 'Nice work' : 'Finish workout'}</h1>
     <div class="card"><div class="stats">${dur ? `<div><b>${dur}</b><span class="muted small">time</span></div>` : ''}<div><b>${s.sets}</b><span class="muted small">sets</span></div><div><b>${s.exercises}</b><span class="muted small">exercises done</span></div></div>
       ${skipped.length ? `<p class="muted small">Not started: ${skipped.map(esc).join(', ')}</p>` : ''}
+      ${w.circuit && s.sets ? `<ul class="cg-lines">${w.items.map(it => cir.line(it, d.byId.get(it.exerciseId)?.name || it.exerciseId)).filter(Boolean).map(l => `<li${data.langAttr()}>${esc(l)}</li>`).join('')}</ul>` : ''}
       ${s.sets ? '' : '<p class="muted">No sets were ticked. You can still save, or discard this workout.</p>'}</div>
     <div id="fin-cal">${calHTML}</div>
     <div id="fin-cardio">${cardio.listHTML(w)}</div>
@@ -517,7 +538,11 @@ async function finishScreen(view, w, save, d) {
   const redraw = async () => { view.querySelector('#fin-cal').innerHTML = await cardio.cardHTML(w); view.querySelector('#fin-cardio').innerHTML = cardio.listHTML(w); cardio.wireKg(view.querySelector('#fin-cal'), redraw); };
   cardio.wireCard(view.querySelector('#fin-cal'), w, save, redraw);
   cardio.wire(view.querySelector('#fin-cardio'), w, save, redraw);
-  view.querySelector('#back').onclick = () => render(view);
+  view.querySelector('#back').onclick = () => {
+    if (w.circuit) { const n = cir.steps(w).length; if ((w.circuit.at || 0) >= n) w.circuit.at = n - 1; save(); }   // back to the last step
+    render(view);
+  };
+  scrollTo(0, 0);
   view.querySelector('#save').onclick = async () => {
     w.feel = feel;
     const kg = await cardio.bodyKg(); if (kg) w.bodyKg = +kg;  // kept with the workout, so History shows the same estimate later
@@ -614,4 +639,4 @@ async function keepAwake() {
 }
 function releaseWake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && timer) keepAwake(); });
-export function leave() { clearInterval(timer); timer = null; releaseWake(); ht.stop(); }
+export function leave() { clearInterval(timer); timer = null; releaseWake(); ht.stop(); guided.leave(); }

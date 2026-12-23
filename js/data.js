@@ -36,6 +36,9 @@ export function trPlan(p) {
     days: p.days.map((d, i) => ({ ...d, nameEn: d.name, name: local((t.days || [])[i] || d.name), title: (t.titles || [])[i] ? local(t.titles[i]) : '',
       // side: 1 keeps "per side" known after the note is translated (the set countdown then runs both sides)
       items: d.items.map(it => (it.note && notes[it.note] ? { ...it, note: local(notes[it.note]), ...(PER_SIDE(it.note) ? { side: 1 } : {}) } : it)),
+      // a circuit day: the amounts of start and finish, and the notes of the moves
+      ...(d.circuit ? { circuit: { ...d.circuit, moves: d.circuit.moves.map(m => (m.note && notes[m.note] ? { ...m, note: local(notes[m.note]) } : m)),
+        ...Object.fromEntries(['start', 'finish'].filter(k => d.circuit[k]).map(k => { const r = d.circuit[k]; return [k, { ...r, amount: local(notes[r.amount] || r.amount) }]; })) } } : {}),
       ...(d.warmup ? { warmup: d.warmup.map(w => { const o = { ...w }; for (const k of ['name', 'amount', 'cue']) if (o[k] && notes[o[k]]) o[k] = local(notes[o[k]]); return o; }) } : {}),
       // timer blocks: name, moves and note (trMoves: the timer's voice then reads the moves in this language)
       ...(d.timers ? { timers: d.timers.map(t => { const n = x => (x && notes[x] ? local(notes[x]) : x), c = t.cfg || {};

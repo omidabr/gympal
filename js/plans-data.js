@@ -1,6 +1,7 @@
 // Plans: the ones you make (IndexedDB store "plans") plus the read-only examples (data/example-plans.json).
 // A plan is { id, name, note, days: [{ name, items: [{ id, sets, reps, rest?, note? }] }], createdAt, updatedAt }.
 import * as db from './db.js';
+import * as cir from './circuit.js';
 
 // A plan with a `code` (Pegah's, Dec 13) is sent by link (#/get/<code>) instead of being shown to everyone: it is listed only on a phone
 // that added it (setting linkPlans) or uses it as its plan. `all` still has every plan, so workouts and Home keep finding it.
@@ -27,11 +28,12 @@ export async function removeLinked(id) {
   await db.setSetting('linkPlans', (await db.getSetting('linkPlans', []).catch(() => [])).filter(x => x !== id));
   if ((await myPlanId()) === id) await db.setSetting('myPlan', null);
 }
-// adding a plan from its link: it is listed on this phone from now on and becomes the plan in use
-export async function addLinked(id) {
+// adding a plan from its link: it is listed on this phone from now on and becomes the plan in use.
+// A plan with `add: 'list'` (the board workout) is only listed: the plan in use stays (use = false).
+export async function addLinked(id, use = true) {
   const added = await db.getSetting('linkPlans', []).catch(() => []);
   if (!added.includes(id)) await db.setSetting('linkPlans', [...added, id]);
-  await db.setSetting('myPlan', id);
+  if (use) await db.setSetting('myPlan', id);
 }
 export async function create(name = 'My plan') {
   const p = { id: db.uid(), name, note: '', days: [{ name: 'Day 1', items: [] }], createdAt: Date.now() };
@@ -94,6 +96,9 @@ export function shortItems(items, sets = i => i.sets, setSets = (i, n) => ({ ...
   if (!hasShort(items)) return items.slice(0, Math.max(3, Math.ceil(items.length / 2)));
   return items.filter(i => i.short > 0).map(i => setSets(i, Math.min(i.short, sets(i))));
 }
+// the short version of a whole day: fewer exercises, or fewer rounds of a circuit
+export const shortDay = day => cir.isCircuit(day) ? cir.sync({ ...day, circuit: cir.shortOf(day.circuit) })
+  : { ...day, items: shortItems(day.items), ...(day.timers ? { timers: shortTimers(day.timers) } : {}) };
 // Timer blocks in a plan day (Dec 12, 2026): day.timers = [{ name, type: 'tabata'|'emom'|'amrap', cfg, short? }].
 // They come after the exercises (finishers). cfg is the interval timer's own setup (moves and note included).
 // The short version keeps only the timers marked short.

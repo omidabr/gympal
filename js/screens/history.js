@@ -14,6 +14,7 @@ const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 
 import { mins, hasTime } from '../duration.js';
 import * as pd from '../plans-data.js';
 import * as tb from '../ui/tblock.js';
+import * as cir from '../circuit.js';
 const dateVal = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => s.done && !s.warmup).length, 0);
 
@@ -46,6 +47,7 @@ async function detail(view, id) {
   if (!w || !w.finishedAt) { view.innerHTML = '<a href="#/history" class="back">‹ History</a><h1>Not found</h1><p class="muted">This workout may have been deleted.</p>'; return; }
   const save = () => db.put('workouts', w);
   const isTimer = w.type === 'timer';
+  const openLines = new Set();   // a circuit: one line per move, tap it to fix its numbers
 
   function setRow(it, x, s, i) {
     const log = x.log || 'wr';
@@ -62,9 +64,10 @@ async function detail(view, id) {
       ${isTimer && !(w.timer && w.timer.kind) ? '' : '<button class="btn ghost full" id="h-again" type="button">Do it again</button>'}
       ${isTimer ? `<div class="card"><b>${esc(w.name)}</b><p class="muted">Time ${Math.floor((t?.seconds || 0) / 60)}:${String((t?.seconds || 0) % 60).padStart(2, '0')}${t?.rounds != null ? ' · ' + t.rounds + ' rounds' : ''}${t && !t.completed ? ' · stopped early' : ''}</p></div>` : `
       ${w.items.map((it, idx) => { const x = d.byId.get(it.exerciseId); if (!x) return '';
-        return `<section class="card hx" data-idx="${idx}"><div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>${it.pain ? `<p class="pain-line small muted">${pain.ICON}<span>Felt pain: ${esc(it.pain.area)}${it.pain.note ? ' (' + esc(it.pain.note) + ')' : ''}</span></p>` : ''}
+        const isC = !!w.circuit, tag = isC ? 'details' : 'section';
+        return `<${tag} class="card hx${isC ? ' hx-line' : ''}" data-idx="${idx}"${isC && openLines.has(idx) ? ' open' : ''}>${isC ? `<summary${data.langAttr()}>${esc(cir.line(it, x.name) || x.name + ' · not done')}</summary>` : `<div class="hx-head"><a href="#/ex/${encodeURIComponent(x.id)}"><b>${esc(x.name)}</b></a></div>`}${it.pain ? `<p class="pain-line small muted">${pain.ICON}<span>Felt pain: ${esc(it.pain.area)}${it.pain.note ? ' (' + esc(it.pain.note) + ')' : ''}</span></p>` : ''}
           <div class="sets">${it.sets.map((s, i) => setRow(it, x, s, i)).join('')}</div>
-          <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div></section>`; }).join('')}
+          <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div></${tag}>`; }).join('')}
       ${w.items.length ? '' : '<p class="muted">No exercises yet.</p>'}
       ${(w.timers || []).filter(t => t.result).map(t => `<div class="card"><b>${esc(t.name || 'Timer')}</b><p class="muted">${esc(pd.timerLine(t))} · ${esc(tb.resultText(t))}</p></div>`).join('')}
       <button class="btn ghost full" id="h-add">Add exercise</button>
@@ -93,7 +96,8 @@ async function detail(view, id) {
     if (isTimer) return;
     view.querySelectorAll('.hx').forEach(box => {
       const it = w.items[+box.dataset.idx];
-      box.addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; it.sets[+e.target.dataset.i][f] = e.target.value; save(); });
+      if (w.circuit) box.addEventListener('toggle', () => { if (box.open) openLines.add(+box.dataset.idx); else { openLines.delete(+box.dataset.idx); } });
+      box.addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; it.sets[+e.target.dataset.i][f] = e.target.value; save(); const s = box.querySelector('summary'); if (s) { const x = d.byId.get(it.exerciseId); s.textContent = cir.line(it, x.name) || x.name + ' · not done'; } });
       box.addEventListener('click', async e => {
         const tk = e.target.closest('[data-tick]');
         if (tk) { const s = it.sets[+tk.dataset.tick]; s.done = !s.done; await save(); return draw(); }
@@ -102,7 +106,7 @@ async function detail(view, id) {
           if (it.sets.length > 1) { const ii = w.items.indexOf(it), si = it.sets.length - 1, [gone] = it.sets.splice(si, 1); await save(); undo.show('Set deleted', () => workout.undoSet(w.id, ii, si, gone)); }
           return draw();
         }
-        if (e.target.closest('[data-rmex]')) { const idx = +box.dataset.idx, [gone] = w.items.splice(idx, 1); await save(); undo.show('Exercise deleted', () => workout.undoItem(w.id, idx, gone)); return draw(); }
+        if (e.target.closest('[data-rmex]')) { const idx = +box.dataset.idx, [gone] = w.items.splice(idx, 1); openLines.clear(); await save(); undo.show('Exercise deleted', () => workout.undoItem(w.id, idx, gone)); return draw(); }
       });
     });
     $('#h-add').onclick = () => workout.openPicker(d, async x => {

@@ -53,6 +53,16 @@
     "Allenamento C · Una gamba e core",
     "Yoga"
    ]
+  },
+  "omid-board": {
+   "name": "Allenamento della lavagna 12-9-6-3",
+   "note": "La mia palestra ha consigliato manubri da 10 kg. Usa meno peso se non riesci a mantenere una buona tecnica.",
+   "days": [
+    "Allenamento della lavagna"
+   ],
+   "titles": [
+    "Allenamento della lavagna"
+   ]
   }
  },
  "planNotes": {
@@ -159,6 +169,11 @@
   "At the start of each minute do the move, then rest until the next minute.": "All'inizio di ogni minuto fai il movimento, poi recupera fino al minuto dopo.",
   "Bicycle crunches": "Bicycle crunch",
   "Plank shoulder taps": "Plank con tocco alle spalle",
-  "20 s work, 10 s rest. The two moves take turns.": "20 s di lavoro, 10 s di pausa. I due movimenti si alternano."
+  "20 s work, 10 s rest. The two moves take turns.": "20 s di lavoro, 10 s di pausa. I due movimenti si alternano.",
+  "1000 m": "1000 m",
+  "7 min": "7 min",
+  "Speed 8.": "Velocità 8.",
+  "total reps, switch arms": "ripetizioni totali, cambia braccio",
+  "total steps": "passi totali"
  }
 }

@@ -333,3 +333,24 @@ Ten exercises GymPal did not have, needed for a circuit ("board") workout, each 
 - **Logged as** weight × reps, except Push-up on dumbbells, Overhead march (every step = one rep), Squat to stand and Wall angel: reps only. Two-dumbbell moves follow the app's rule: the weight is both dumbbells together.
 - **Pictures:** Workout Guide has none of these moves with dumbbells (push press and front squat only with a barbell, a sumo deadlift instead of the normal one), so all ten are GymPal's own drawings (`tools/own_drawings.py`), listed in `img/ex/DRAWINGS.md`.
 - **Dumbbell deadlift is not the Romanian deadlift:** the knees bend more and the dumbbells go lower, beside the legs. Its guide says so.
+
+## Circuit days (Dec 23, asked by Omid)
+A plan day can be a **circuit**: a few moves done one after the other, round after round. The app guides it: one move on screen, tap Done, the next one opens. The moves are not supersets: no 2a/2b labels and no pairs. Days without a circuit work exactly as before. Code: `js/circuit.js` (logic), `js/screens/circuit.js` (screens).
+- **Data:** `day.circuit = { reps: [12, 9, 6, 3], start?: { id, amount }, moves: [{ id, note? }], finish?: { id, amount } }`; one number in `reps` = one round. The day's `items` are made from it (one per move, sets = rounds), so lists, weekly sets and older code keep working. A workout keeps a copy as `w.circuit` with `at` = the step on screen. For a move logged by time the number counts seconds.
+- **Before the start:** the usual overview (opening is not starting) with Start, the short version, the list of moves and Not now. The **short version** of a circuit is the first half of its rounds, with every move and the start and finish kept.
+- **The screen:** full screen, no bottom bar. Top: "Round 1 of 4 · move 3 of 10", elapsed time, progress bar. Middle: the reps very big, the name, the note, both pictures, the first cue, Guide and Video, the weight. Bottom: "Next: 12 × Snatch" in grey, a 76 px **Done** button, then Back and All steps. The arrow at the top left leaves; everything is saved and "Continue workout" comes back to the same step.
+- **Done** ticks the set and opens the next open step, with no rest timer. A second tap within 0.6 s is ignored. **Back** goes one step back and un-ticks it. **All steps** lists every step by round, tap to jump; it also has "Finish workout now".
+- **After a round:** "Round 1 done. Next: 9 reps of each", Start round 2, no countdown.
+- **Weight:** optional, once per move, for all rounds. Changing it later keeps the rounds already done as they were. It follows the app's rule that dumbbells are added up (two 10 kg = 20). It starts with last time's weight; the app never suggests one.
+- **Warm-up on the same screen:** items with a time get the hold timer (at zero the next step opens); items next to each other with the same `rounds` are shown one by one, round after round. "Skip warm-up" is always there. Nothing in the warm-up is logged.
+- **Start and finish** (a run) are one step each. Minutes can be typed; they are used for the calorie estimate.
+- **Finish and History:** total time, then one workout with one line per move: "Dumbbell thruster · 10 kg · 12, 9, 6, 3". In History tap a line to fix its numbers. "Do it again" and Repeat start the same circuit with these weights.
+- **Editor:** "Make this day a circuit" turns the day's exercises into moves (Undo brings them back; timer blocks are removed because a circuit has none), "Change to a normal day" goes the other way. Rounds and reps, moves, start, finish and warm-up rounds are edited in sheets.
+- **Share links** carry the circuit as an extra part of the day; older links still open. From a link: at most 20 rounds, 200 reps, 40 moves, unknown exercises are left out, texts are cut.
+- **Time guess:** 4 s per rep, 15 s to change moves, 1 min between rounds, 7 min per km, no waiting for machines. This is our own rough guess, not measured; after two timed workouts it follows the person's pace like other days.
+- Weekly sets count one set per move and round. The calendar event lists start, circuit, moves and finish.
+- The pictures of the whole circuit load when it opens, so they are there without signal.
+- Amounts written in Farsi ("۷ دقیقه") now also get their timer, in the normal warm-up checklist too.
+
+### Omid's board workout (private plan)
+"Board workout 12-9-6-3" (`omid-board`, code `board`): opened with `#/get/board`, not listed under Examples. `add: 'list'` = the page offers "Add to my plans", which only lists it: the plan in use, other plans and workouts stay as they are, and it doesn't set the cookie that offers a plan in the welcome.
