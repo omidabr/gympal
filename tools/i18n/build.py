@@ -66,6 +66,8 @@ for l in LANGS:
     item_notes = {i['note'] for p in ex_plans.values() for d in p['days'] for i in d['items'] if i.get('note')}
     # warm-up items: own name, amount and cue are translated the same way as item notes
     item_notes |= {w[k] for p in ex_plans.values() for d in p['days'] for w in d.get('warmup', []) for k in ('name', 'amount', 'cue') if w.get(k)}
+    # circuit days: the amounts of start and finish (the moves' notes are on the items)
+    item_notes |= {d['circuit'][k]['amount'] for p in ex_plans.values() for d in p['days'] if d.get('circuit') for k in ('start', 'finish') if d['circuit'].get(k)}
     # timer blocks: name, moves and note
     for p in ex_plans.values():
         for d in p['days']:

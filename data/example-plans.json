@@ -917,5 +917,163 @@
   ],
   "home": true,
   "code": "pegah"
+ },
+ {
+  "id": "omid-board",
+  "name": "Board workout 12-9-6-3",
+  "note": "My gym suggested 10 kg dumbbells. Go lighter if you can't keep good form.",
+  "days": [
+   {
+    "name": "Board workout",
+    "items": [
+     {
+      "id": "Running_Treadmill",
+      "sets": 1,
+      "reps": "1000 m"
+     },
+     {
+      "id": "Devil_Press",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Dumbbell_Thruster",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Push_Up_On_Dumbbells",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Dumbbell_Snatch",
+      "sets": 4,
+      "reps": "12, 9, 6, 3",
+      "note": "total reps, switch arms"
+     },
+     {
+      "id": "Dumbbell_Push_Press",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Dumbbell_Front_Squat",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Dumbbell_Deadlift",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Bent_Over_Two-Dumbbell_Row",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Hammer_Curls",
+      "sets": 4,
+      "reps": "12, 9, 6, 3"
+     },
+     {
+      "id": "Overhead_March",
+      "sets": 4,
+      "reps": "12, 9, 6, 3",
+      "note": "total steps"
+     },
+     {
+      "id": "Running_Treadmill",
+      "sets": 1,
+      "reps": "1000 m"
+     }
+    ],
+    "circuit": {
+     "reps": [
+      12,
+      9,
+      6,
+      3
+     ],
+     "start": {
+      "id": "Running_Treadmill",
+      "amount": "1000 m"
+     },
+     "moves": [
+      {
+       "id": "Devil_Press"
+      },
+      {
+       "id": "Dumbbell_Thruster"
+      },
+      {
+       "id": "Push_Up_On_Dumbbells"
+      },
+      {
+       "id": "Dumbbell_Snatch",
+       "note": "total reps, switch arms"
+      },
+      {
+       "id": "Dumbbell_Push_Press"
+      },
+      {
+       "id": "Dumbbell_Front_Squat"
+      },
+      {
+       "id": "Dumbbell_Deadlift"
+      },
+      {
+       "id": "Bent_Over_Two-Dumbbell_Row"
+      },
+      {
+       "id": "Hammer_Curls"
+      },
+      {
+       "id": "Overhead_March",
+       "note": "total steps"
+      }
+     ],
+     "finish": {
+      "id": "Running_Treadmill",
+      "amount": "1000 m"
+     }
+    },
+    "warmup": [
+     {
+      "ex": "Jogging_Treadmill",
+      "amount": "7 min",
+      "cue": "Speed 8."
+     },
+     {
+      "ex": "Butt_Lift_Bridge",
+      "amount": "10 reps",
+      "rounds": 3
+     },
+     {
+      "ex": "Hip_90_90_Switch",
+      "amount": "10 reps",
+      "rounds": 3
+     },
+     {
+      "ex": "Bird_Dog",
+      "amount": "10 reps",
+      "rounds": 3
+     },
+     {
+      "ex": "Squat_To_Stand",
+      "amount": "10 reps",
+      "rounds": 3
+     },
+     {
+      "ex": "Wall_Angel",
+      "amount": "10 reps",
+      "rounds": 3
+     }
+    ]
+   }
+  ],
+  "add": "list",
+  "code": "board"
  }
 ]

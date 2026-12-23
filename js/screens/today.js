@@ -17,6 +17,7 @@ const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: 
 const DAY = 24 * 3600 * 1000;
 const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 import * as est from '../estimate.js';
+import * as cir from '../circuit.js';
 const svg = (d, fill) => `<svg viewBox="0 0 24 24" aria-hidden="true"${fill ? ' class="fill"' : ''}>${d}</svg>`;
 const I = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -41,8 +42,6 @@ function dayTitle(name) {
   const t = String(name).replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '').replace(/^(mon|tues|wednes|thurs|fri|satur|sun)day\s*[·\-–:]?\s*/i, '').trim();
   return t || name;
 }
-// "Short version": what the plan says (item.short), else the first half of the day's exercises (see pd.shortItems)
-const shortDay = day => ({ ...day, items: pd.shortItems(day.items), ...(day.timers ? { timers: pd.shortTimers(day.timers) } : {}) });
 
 export async function todayInfo() {
   const [pl, myPlan, all] = await Promise.all([pd.loadAll(), pd.myPlanId(), db.getAll('workouts'), data.load()]);
@@ -57,7 +56,7 @@ export async function todayInfo() {
 export async function startToday(short) {
   const i = await todayInfo(); if (!i || !i.day.items.length) return false;
   rest.unlock();
-  return !!(await workout.startFromPlan(i.plan, short ? shortDay(i.day) : i.day)) || true;
+  return !!(await workout.startFromPlan(i.plan, short ? pd.shortDay(i.day) : i.day)) || true;
 }
 
 export async function render(view) {
@@ -73,7 +72,7 @@ export async function render(view) {
     if (idle > 45 * 60 * 1000 && w.lastSetAt) {
       hero = { label: 'STILL TRAINING?', title: 'Finish at ' + hm(w.lastSetAt), meta: 'Your last set was at ' + hm(w.lastSetAt) + '.', link: '<a class="h-link" href="#/workout">Continue workout</a>', pill: pill('Finish', I.play, { id: 'fin-at' }), go: 'fin' };
     } else {
-      hero = { label: 'IN PROGRESS', title: 'Continue workout', meta: `${w.waiting ? '' : workout.elapsed(w) + ' · '}${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}`, link: '', pill: pill('Continue', I.play, { href: '#/workout' }), go: '#/workout' };
+      hero = { label: 'IN PROGRESS', title: 'Continue workout', meta: `${w.waiting ? '' : workout.elapsed(w) + ' · '}${w.circuit && !w.overview ? cir.where(w, cir.steps(w)[w.circuit.at || 0]) : `${sm.sets} sets done · ${sm.total} exercise${sm.total === 1 ? '' : 's'}`}`, link: '', pill: pill('Continue', I.play, { href: '#/workout' }), go: '#/workout' };
     }
   } else if (irun && interval.TYPES[irun.type]) {
     hero = { label: 'TIMER RUNNING', title: interval.TYPES[irun.type].name, meta: 'Tap to go back to it', link: '', pill: pill('Open', I.play, { href: '#/interval/' + irun.type }), go: '#/interval/' + irun.type };
@@ -81,7 +80,7 @@ export async function render(view) {
     const { plan, idx, day } = info, multi = plan.days.length > 1;
     const label = 'UP NEXT' + (multi ? ' · DAY ' + (idx + 1) : '');
     if (day.items.length) {
-      hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: `${(day.warmup || []).length ? 'Warm-up + ' : ''}${day.items.length} exercise${day.items.length === 1 ? '' : 's'} · ~${info.mins} min`,
+      hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: `${(day.warmup || []).length ? 'Warm-up + ' : ''}${cir.countText(day)} · ~${info.mins} min`,
         link: '', pill: pill('Open', I.play, { id: 'h-go' }), go: 'start' };
     } else {
       hero = { label, title: day.title || dayTitle(day.name), trT: !!day.title, meta: 'No exercises yet', link: '', pill: pill('Add', I.plus, { href: '#/plan/' + encodeURIComponent(plan.id) }), go: '#/plan/' + encodeURIComponent(plan.id) };
@@ -100,8 +99,8 @@ export async function render(view) {
       const t = esc(day.title || dayTitle(day.name)), L = day.title ? data.langAttr() : '';
       const head = day.extra ? `Extra · <span${L}>${t}</span>` : plan.days.length > 1 ? `Day ${i + 1} · <span${L}>${t}</span>` : `<span${L}>${t}</span>`;
       if (!day.items.length) return `<a class="hm-row" href="#/plan/${encodeURIComponent(plan.id)}" data-hold="day" data-id="${esc(plan.id + '|' + i)}"><span><b>${head}</b><small>No exercises yet</small></span><span class="go">Add ›</span></a>`;
-      const n = day.items.length, m = est.minutes(day, info.pace, !!plan.home);
-      return `<button class="hm-row" type="button" data-day="${i}" data-hold="day" data-id="${esc(plan.id + '|' + i)}"><span><b>${head}</b><small>${n} exercise${n === 1 ? '' : 's'} · ~${m} min</small></span><span class="go" aria-hidden="true">›</span></button>`;
+      const m = est.minutes(day, info.pace, !!plan.home);
+      return `<button class="hm-row" type="button" data-day="${i}" data-hold="day" data-id="${esc(plan.id + '|' + i)}"><span><b>${head}</b><small>${cir.countText(day)} · ~${m} min</small></span><span class="go" aria-hidden="true">›</span></button>`;
     }).join('');
   }
   const planHead = yourPlan ? '<div class="hm-rhead"><h2>Your plan</h2><a href="#/plans">Change</a></div>' : '';

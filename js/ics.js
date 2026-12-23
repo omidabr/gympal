@@ -1,3 +1,4 @@
+import * as cir from './circuit.js';
 // Training days as a calendar file (.ics): one weekly repeating event per plan day.
 // UIDs are stable (plan id + day number), so importing again updates the events instead of adding copies where the calendar app supports it.
 const DAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
@@ -34,7 +35,10 @@ export function build(plan, d, rows, remind, now = new Date()) {
     start.setDate(start.getDate() + ((r.day - start.getDay() + 7) % 7));
     if (start <= now) start.setDate(start.getDate() + 7);   // first one is the next one coming up
     const end = new Date(start.getTime() + r.mins * 60000);
-    const items = (day.items || []).map(it => { const x = d.byId.get(it.id); return x ? x.name + ' – ' + it.sets + ' × ' + String(it.reps).replace('-', '–') : ''; }).filter(Boolean);
+    const nm = r => { const x = r && d.byId.get(r.id); return x ? x.name : ''; }, c = cir.isCircuit(day) ? day.circuit : null;
+    const items = c ? [c.start && 'Start: ' + [nm(c.start), c.start.amount].filter(Boolean).join(' – '), 'Circuit: ' + cir.roundsText(c) + ' (' + cir.scheme(c) + ' reps)',
+      ...c.moves.map(m => nm(m) + (m.note ? ' – ' + m.note : '')), c.finish && 'Finish: ' + [nm(c.finish), c.finish.amount].filter(Boolean).join(' – ')].filter(Boolean)
+      : (day.items || []).map(it => { const x = d.byId.get(it.id); return x ? x.name + ' – ' + it.sets + ' × ' + String(it.reps).replace('-', '–') : ''; }).filter(Boolean);
     L.push('BEGIN:VEVENT', 'UID:gympal-' + String(plan.id).replace(/[^A-Za-z0-9_-]/g, '') + '-day' + (i + 1) + '@gympal',
       'DTSTAMP:' + utc(now), 'LAST-MODIFIED:' + utc(now), 'SEQUENCE:' + Math.floor(now.getTime() / 1000),
       'DTSTART:' + local(start), 'DTEND:' + local(end), 'RRULE:FREQ=WEEKLY;BYDAY=' + DAYS[r.day],

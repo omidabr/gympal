@@ -120,10 +120,19 @@ plans = []
 for p in PLANS:
     q = dict(id=p['id'], name=p['name'], note=p['note'], days=[])
     if p.get('home'): q['home'] = True   # trained at home: less setup time per exercise in the time guess
+    if p.get('add'): q['add'] = p['add']   # 'list': its link only adds it to My plans, the plan in use stays
     if p.get('code'): q['code'] = p['code']   # a plan sent by link (#/get/<code>): hidden from Examples until added
     for d in p['days']:
         items = []
-        for t in d['items']:
+        # a circuit day (js/circuit.js): its items are made from the circuit, the same way as toItems() there
+        c = d.get('circuit')
+        if c:
+            for m in c['moves'] + [c[k] for k in ('start', 'finish') if c.get(k)]:
+                if m['id'] not in ids_ok: raise SystemExit('bad circuit id ' + m['id'])
+            run = lambda r: [{'id': r['id'], 'sets': 1, 'reps': r['amount']}] if r else []
+            items = run(c.get('start')) + [{'id': m['id'], 'sets': len(c['reps']), 'reps': ', '.join(map(str, c['reps'])), **({'note': m['note']} if m.get('note') else {})}
+                                           for m in c['moves']] + run(c.get('finish'))
+        for t in d.get('items', []):
             i, s, r = t[:3]
             if i not in ids_ok: raise SystemExit('bad plan id ' + i)
             it = {'id': i, 'sets': s, 'reps': r}
@@ -133,6 +142,7 @@ for p in PLANS:
             if len(t) > 6 and t[6]: it['ss'] = True   # back to back with the next item (superset); rest only after the group
             items.append(it)
         day = {'name': d['name'], 'items': items}
+        if c: day['circuit'] = c
         if d.get('extra'): day['extra'] = True   # not in the up-next order (e.g. yoga on rest days)
         # optional warm-up checklist: (exercise id or None, amount, short cue, own name or None); ticked, never logged
         if d.get('warmup'):
@@ -145,6 +155,7 @@ for p in PLANS:
                 if len(t) > 3 and t[3]: w['name'] = t[3]
                 w['amount'] = amount
                 if cue: w['cue'] = cue
+                if len(t) > 4 and t[4]: w['rounds'] = t[4]   # done this many times, together with its neighbours
                 day['warmup'].append(w)
         # optional timer blocks after the exercises (finishers): dict(name, type, cfg, short); cfg = the interval timer's setup
         if d.get('timers'):

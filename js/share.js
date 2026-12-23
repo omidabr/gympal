@@ -1,18 +1,20 @@
+import * as cir from './circuit.js';
 // Share a plan as a link (a copy: the other person gets their own plan; nothing is ever overwritten).
 // The plan is packed into the link itself, so no server is needed.
 const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
 
 // v2 (Dec 13, 2026) also carries the plan note, extra days, warm-up checklists, timer blocks, groups and the short version.
-// A day: [name, items, flags, warm-up, timers]; an item: [id, sets, reps, rest, note, short (-1 = auto), back-to-back (1/0)].
+// Dec 23: a circuit day has its circuit as a 6th part (its items are made from it), and a warm-up item its rounds as a 5th.
+// A day: [name, items, flags, warm-up, timers, circuit?]; an item: [id, sets, reps, rest, note, short (-1 = auto), back-to-back (1/0)].
 export function makeLink(plan) {
   // a plan sent by link (Pegah's): the short link opens the plan as it is in GymPal, translations and later changes included
   if (plan.example && plan.code) return location.origin + location.pathname + '#/get/' + plan.code;
   const pack = { v: 2, n: plan.name, t: plan.note || '', ...(plan.home ? { h: 1 } : {}), d: plan.days.map(d => [d.name,
-    d.items.map(i => [i.id, i.sets, String(i.reps), i.rest || 0, i.note || '', typeof i.short === 'number' ? i.short : -1, i.ss ? 1 : 0]),
+    (cir.isCircuit(d) ? [] : d.items).map(i => [i.id, i.sets, String(i.reps), i.rest || 0, i.note || '', typeof i.short === 'number' ? i.short : -1, i.ss ? 1 : 0]),
     d.extra ? 1 : 0,
-    (d.warmup || []).map(w => [w.ex || '', w.name || '', w.amount || '', w.cue || '']),
-    (d.timers || []).map(t => [t.name || '', t.type, t.cfg || {}, t.short ? 1 : 0])]) };
+    (d.warmup || []).map(w => [w.ex || '', w.name || '', w.amount || '', w.cue || '', ...(w.rounds > 1 ? [w.rounds] : [])]),
+    (d.timers || []).map(t => [t.name || '', t.type, t.cfg || {}, t.short ? 1 : 0]), ...(cir.isCircuit(d) ? [d.circuit] : [])]) };
   return location.origin + location.pathname + '#/import/' + b64(JSON.stringify(pack));
 }
 
@@ -47,6 +49,7 @@ export function readLink(token, byId) {
     const wu = (Array.isArray(d[3]) ? d[3].slice(0, 20) : []).filter(Array.isArray).map(w => {
       const o = {}; if (w[0] && byId.has(w[0])) o.ex = String(w[0]);
       for (const [k, j, max] of [['name', 1, 60], ['amount', 2, 60], ['cue', 3, 240]]) { const v = str(w[j], max).trim(); if (v) o[k] = v; }
+      const rounds = clamp(w[4], 1, 10, 1); if (rounds > 1) o.rounds = rounds;
       return o.ex || o.name ? o : null;
     }).filter(Boolean);
     if (wu.length) day.warmup = wu;
@@ -58,6 +61,10 @@ export function readLink(token, byId) {
       return { name: str(t[0], 40).trim() || 'Timer', type: t[1], cfg, ...(t[3] === 1 ? { short: true } : {}) };
     });
     if (tm.length) day.timers = tm;
+    if (d[5]) {
+      const c = cir.clean(d[5], id => typeof id === 'string' && byId.has(id));
+      if (c) { dropped += c.dropped; if (c.circuit) { day.circuit = c.circuit; delete day.timers; cir.sync(day); } }
+    }
     return day;
   });
   return { plan: { name: str(p.n, 60).trim() || 'Shared plan', note: str(p.t, 3000).replace(/\s+$/, ''), ...(p.h === 1 ? { home: true } : {}), days }, dropped };

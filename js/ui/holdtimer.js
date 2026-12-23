@@ -4,13 +4,14 @@
 // then ticks the item and offers the next hold of the same block. Nothing is logged; it blocks nothing.
 // Closing the sheet keeps it running while the workout page is open; leaving the workout page stops it.
 import * as rest from './rest.js';
+import { plain } from '../circuit.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 // seconds from an amount that starts with a time: "50 s", "60–90 s (cap)" (the upper one), "8 min · easy", "2 × 30 s · optional"
 export function secondsOf(amount) {
-  const m = String(amount || '').trim().match(/^(?:\d+\s*[×x]\s*)?(?:(\d+)\s*[–-]\s*)?(\d+(?:[.,]\d+)?)\s*(s|sec|min)\b/i);
+  const m = plain(amount).trim().match(/^(?:\d+\s*[×x]\s*)?(?:(\d+)\s*[–-]\s*)?(\d+(?:[.,]\d+)?)\s*(s|sec|min)\b/i);
   if (!m) return 0;
   const n = parseFloat(m[2].replace(',', '.'));
   return Math.round(/^min/i.test(m[3]) ? n * 60 : n);

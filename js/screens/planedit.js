@@ -6,6 +6,7 @@ import * as workout from './workout.js';
 import * as share from '../share.js';
 import * as undo from '../ui/undo.js';
 import * as wu from '../ui/warmup.js';
+import * as cir from '../circuit.js';
 import { TYPES } from './interval.js';
 import { LOGS, saveOwn } from './newex.js';
 
@@ -20,10 +21,12 @@ export async function render(view, id) {
   let [d, all, chosen] = await Promise.all([data.load(), db.getAll('plans'), pd.myPlanId()]);
   const plan = all.find(p => p.id === id);
   if (!plan) { view.innerHTML = '<a href="#/plans" class="back">‹ Plans</a><h1>Plan not found</h1><p class="muted">It may have been deleted.</p>'; return; }
-  const save = () => pd.save(plan);
+  const save = () => { plan.days.forEach(cir.sync); return pd.save(plan); };   // a circuit day's exercises always follow its circuit
 
   // what a new plan line starts with: timed moves get seconds, cardio minutes, the rest 3 × 8-12
   const newItem = x => x.log === 'time' ? { id: x.id, sets: 3, reps: '30 s', rest: 60 } : x.log === 'min' ? { id: x.id, sets: 1, reps: '10 min', rest: 0 } : { id: x.id, sets: 3, reps: '8-12', rest: 90 };
+  // add to a day: a normal exercise, or one more move of its circuit
+  const addTo = (day, x) => { if (cir.isCircuit(day)) { if (day.circuit.moves.length < cir.MAX.moves) day.circuit.moves.push({ id: x.id }); } else day.items.push(newItem(x)); };
   // a move the list doesn't have: name + how it is logged; saved like the Exercises tab's "Add an exercise" (this phone only)
   function ownSheet(di) {
     const wrap = document.createElement('div');
@@ -41,7 +44,7 @@ export async function render(view, id) {
       const q = sel => wrap.querySelector(sel), close = () => wrap.remove();
       q('.scrim').onclick = close; q('#ow-close').onclick = close;
       wrap.querySelectorAll('[data-log]').forEach(b => b.onclick = () => { log = b.dataset.log; paint(true); });
-      if (q('[data-use]')) q('[data-use]').onclick = () => { plan.days[di].items.push(newItem(d.byId.get(q('[data-use]').dataset.use))); save(); close(); draw(); };
+      if (q('[data-use]')) q('[data-use]').onclick = () => { addTo(plan.days[di], d.byId.get(q('[data-use]').dataset.use)); save(); close(); draw(); };
       q('#ow-add').onclick = async () => {
         const n = q('#ow-name').value.trim().replace(/\s+/g, ' ');
         if (!n) { warned = 'Give it a name first.'; paint(true); q('#ow-name').focus(); return; }
@@ -49,7 +52,7 @@ export async function render(view, id) {
         if (same && !warned.includes('data-use')) { warned = `GymPal already has <button class="link" type="button" data-use="${esc(same.id)}">${esc(same.name)}</button> (tap it to use it, with its guide). Or tap Add to the plan again to add yours.`; paint(true); return; }
         const ex = await saveOwn({ name: n, log });
         d = await data.load();
-        plan.days[di].items.push(newItem(ex)); save(); close(); draw();
+        addTo(plan.days[di], ex); save(); close(); draw();
       };
       if (!keep) setTimeout(() => q('#ow-name').focus(), 50);
     };
@@ -63,15 +66,16 @@ export async function render(view, id) {
       ${plan.days.map((day, di) => `<section class="card pe-day" data-d="${di}">
         <div class="pe-dayhead"><input class="search" data-dname="${di}" value="${esc(day.name)}" aria-label="Day name" maxlength="60">
           <button class="ic" data-dup="${di}" aria-label="Move day up" ${di === 0 ? 'disabled' : ''}>↑</button><button class="ic" data-ddown="${di}" aria-label="Move day down" ${di === plan.days.length - 1 ? 'disabled' : ''}>↓</button></div>
-        ${(day.warmup || []).length ? `<p class="label pe-wulabel">Warm-up · optional</p><ol class="pe-items list pe-wu">${day.warmup.map((w, wi) => `<li><button class="pe-row" data-wedit="${di}:${wi}"><b>${esc(wu.nameOf(w, d))}</b><small>${esc(w.amount || '')}${w.amount && w.cue ? ' · ' : ''}${esc(w.cue || '')}</small></button></li>`).join('')}</ol><p class="label pe-wulabel">Exercises</p>` : ''}
-        <ol class="pe-items list">${day.items.map((it, ii) => {
+        ${(day.warmup || []).length ? `<p class="label pe-wulabel">Warm-up · optional</p><ol class="pe-items list pe-wu">${day.warmup.map((w, wi) => `<li><button class="pe-row" data-wedit="${di}:${wi}"><b>${esc(wu.nameOf(w, d))}</b><small>${esc(wu.amountOf(w))}${wu.amountOf(w) && w.cue ? ' · ' : ''}${esc(w.cue || '')}</small></button></li>`).join('')}</ol>${cir.isCircuit(day) ? '' : '<p class="label pe-wulabel">Exercises</p>'}` : ''}
+        ${cir.isCircuit(day) ? circuitHTML(day, di) : `<ol class="pe-items list">${day.items.map((it, ii) => {
           const x = d.byId.get(it.id);
           return `<li><button class="pe-row" data-edit="${di}:${ii}"><b>${esc(x ? x.name : it.id)}</b><small>${it.sets} × ${esc(String(it.reps).replace('-', '–'))}${it.rest && !it.ss ? ' · rest ' + it.rest + ' s' : ''}${it.ss ? ' · back to back with the next' : ''}${it.note ? ' · ' + esc(it.note) : ''}</small></button></li>`;
-        }).join('') || '<li class="muted small pe-empty">No exercises yet.</li>'}</ol>
+        }).join('') || '<li class="muted small pe-empty">No exercises yet.</li>'}</ol>`}
         ${(day.timers || []).length ? `<p class="label pe-wulabel">Timers · after the exercises</p><ol class="pe-items list pe-wu">${day.timers.map((t, ti) => `<li><button class="pe-row" data-tedit="${di}:${ti}"><b>⏱ ${esc(t.name || 'Timer')}</b><small>${esc(pd.timerLine(t))}${t.short ? ' · in the short version' : ''}</small></button></li>`).join('')}</ol>` : ''}
-        <button class="btn ghost full" data-add="${di}">Add exercise</button>
+        <button class="btn ghost full" data-add="${di}">${cir.isCircuit(day) ? 'Add moves' : 'Add exercise'}</button>
         <button class="btn ghost full" data-wadd="${di}">Add warm-up item</button>
-        <button class="btn ghost full" data-tadd="${di}">Add timer (Tabata, EMOM, AMRAP)</button>
+        ${cir.isCircuit(day) ? '' : `<button class="btn ghost full" data-tadd="${di}">Add timer (Tabata, EMOM, AMRAP)</button>`}
+        <button class="btn ghost full" data-circ="${di}">${cir.isCircuit(day) ? 'Change to a normal day' : 'Make this day a circuit'}</button>
         ${plan.days.length > 1 ? `<button class="btn ghost full${day.extra ? ' on' : ''}" data-extra="${di}" aria-pressed="${!!day.extra}">${day.extra ? '✓ Extra day: not in the order' : 'Extra day (not in the order, e.g. yoga)'}</button>` : ''}
         ${plan.days.length > 1 ? `<button class="btn-text" data-ddel="${di}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this day</button>` : ''}</section>`).join('')}
       <button class="btn ghost full" id="pe-addday">Add day</button>
@@ -95,8 +99,8 @@ export async function render(view, id) {
     });
     // tick several exercises at once; "Not in the list?" adds the ticked ones, then lets you type your own
     all$('[data-add]').forEach(b => b.onclick = () => {
-      const di = +b.dataset.add, add = list => { list.forEach(x => plan.days[di].items.push(newItem(x))); if (list.length) { save(); draw(); } };
-      workout.openMultiPicker(d, add, { title: 'Add exercises', goLabel: n => `Add ${n} exercise${n === 1 ? '' : 's'}`,
+      const di = +b.dataset.add, add = list => { list.forEach(x => addTo(plan.days[di], x)); if (list.length) { save(); draw(); } };
+      workout.openMultiPicker(d, add, { title: cir.isCircuit(plan.days[di]) ? 'Add moves' : 'Add exercises', goLabel: n => `Add ${n} ${cir.isCircuit(plan.days[di]) ? 'move' : 'exercise'}${n === 1 ? '' : 's'}`,
         emptyLabel: 'Not in the list? Add your own', onEmpty: list => { add(list); ownSheet(di); } });
     });
     all$('[data-wadd]').forEach(b => b.onclick = () => {
@@ -110,6 +114,10 @@ export async function render(view, id) {
       (day.timers = day.timers || []).push({ name: 'Finisher', type: 'tabata', cfg: tCfg('tabata', {}) }); save(); draw(); editTimer(di, day.timers.length - 1);
     });
     all$('[data-tedit]').forEach(b => b.onclick = () => { const [di, ti] = b.dataset.tedit.split(':').map(Number); editTimer(di, ti); });
+    all$('[data-circ]').forEach(b => b.onclick = () => toggleCircuit(+b.dataset.circ));
+    all$('[data-creps]').forEach(b => b.onclick = () => editRounds(+b.dataset.creps));
+    all$('[data-crun]').forEach(b => b.onclick = () => { const [di, k] = b.dataset.crun.split(':'); editRun(+di, k); });
+    all$('[data-cmove]').forEach(b => b.onclick = () => { const [di, mi] = b.dataset.cmove.split(':').map(Number); editMove(di, mi); });
     all$('[data-wedit]').forEach(b => b.onclick = () => { const [di, wi] = b.dataset.wedit.split(':').map(Number); editWarm(di, wi); });
     all$('[data-edit]').forEach(b => b.onclick = () => { const [di, ii] = b.dataset.edit.split(':').map(Number); editItem(di, ii); });
     $('#pe-addday').onclick = () => { plan.days.push({ name: 'Day ' + (plan.days.length + 1), items: [] }); save(); draw(); };
@@ -124,6 +132,88 @@ export async function render(view, id) {
       if (!await undo.confirmDialog({ title: 'Delete this plan?', text: 'The whole plan, with all its days and exercises, will be deleted. Your finished workouts stay in History.', ok: 'Delete plan' })) return;
       await pd.remove(plan.id); location.hash = '#/plans';
     };
+  }
+  /* ---- circuit day: rounds and reps, moves, start and finish (DESIGN.md "Circuit days") ---- */
+  const nameOf = id => { const x = d.byId.get(id); return x ? x.name : id; };
+  function circuitHTML(day, di) {
+    const c = day.circuit, run = (k, label, eg) => `<ol class="pe-items list pe-wu"><li><button class="pe-row" data-crun="${di}:${k}"><b>${c[k] ? esc(nameOf(c[k].id)) : 'Add a ' + label}</b><small>${c[k] ? esc([label[0].toUpperCase() + label.slice(1), c[k].amount].filter(Boolean).join(' · ')) : eg}</small></button></li></ol>`;
+    return `<p class="label pe-wulabel">Circuit</p>
+      <ol class="pe-items list pe-wu"><li><button class="pe-row" data-creps="${di}"><b>${c.reps.length === 1 ? '1 round' : c.reps.length + ' rounds'}: ${esc(cir.scheme(c))}</b><small>Reps of each move, round by round</small></button></li></ol>
+      ${run('start', 'start', 'Optional, once before the rounds: for example run 1000 m')}
+      <p class="label pe-wulabel">Moves of every round</p>
+      <ol class="pe-items list">${c.moves.map((m, mi) => `<li><button class="pe-row" data-cmove="${di}:${mi}"><b>${esc(nameOf(m.id))}</b>${m.note ? `<small>${esc(m.note)}</small>` : ''}</button></li>`).join('') || '<li class="muted small pe-empty">No moves yet.</li>'}</ol>
+      ${run('finish', 'finish', 'Optional, once after the last round')}`;
+  }
+  function toggleCircuit(di) {
+    const day = plan.days[di], was = JSON.parse(JSON.stringify(day)), on = !cir.isCircuit(day), timers = on && (day.timers || []).length;
+    if (on) {
+      // cardio at the very start or end of the day (a run) becomes the circuit's start or finish
+      const list = [...day.items], cardio = i => { const x = i && d.byId.get(i.id); return !!x && x.log === 'min'; }, run = i => ({ id: i.id, amount: String(i.reps) });
+      const start = cardio(list[0]) ? run(list.shift()) : null, finish = cardio(list[list.length - 1]) ? run(list.pop()) : null;
+      day.circuit = { reps: [10, 10, 10], ...(start ? { start } : {}), ...(finish ? { finish } : {}), moves: list.slice(0, cir.MAX.moves).map(i => ({ id: i.id, ...(i.note ? { note: i.note } : {}) })) };
+      delete day.timers;
+    } else {
+      const c = day.circuit; delete day.circuit;   // the exercises stay: the moves with one set per round, start and finish as one set
+      const run = r => (r ? [{ id: r.id, sets: 1, reps: String(r.amount || '1').slice(0, 12), rest: 0 }] : []);
+      day.items = [...run(c.start), ...c.moves.map(m => { const it = newItem(d.byId.get(m.id) || { id: m.id }); return { ...it, sets: Math.min(12, c.reps.length), reps: it.reps === '8-12' ? repsRange(c.reps) : it.reps, ...(m.note ? { note: m.note } : {}) }; }), ...run(c.finish)];
+    }
+    save(); draw();
+    undo.show(on ? 'This day is a circuit now' + (timers ? '. Its timers were removed' : '') : 'This is a normal day now', () => undoPlan(plan.id, p => { p.days[di] = was; }));
+  }
+  const repsRange = r => { const lo = Math.min(...r), hi = Math.max(...r); return lo === hi ? String(lo) : lo + '-' + hi; };
+  // a sheet that redraws itself: html() gives the inside, wireUp(q, close, paint) the taps
+  function sheet(label, html, wireUp) {
+    const wrap = document.createElement('div'); let first = true;
+    const close = () => { wrap.remove(); draw(); };
+    const paint = () => {
+      const top = first ? 0 : wrap.querySelector('.sheet').scrollTop;
+      wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px${first ? '' : ';animation:none'}" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="sheet-head"><h2>${esc(label)}</h2></div>${html()}</section>`;
+      first = false; wrap.querySelector('.sheet').scrollTop = top; wrap.querySelector('.scrim').onclick = close;
+      wireUp(s => wrap.querySelectorAll(s), close, paint);
+    };
+    document.body.appendChild(wrap); paint();
+  }
+  const SCHEMES = [[12, 9, 6, 3], [21, 15, 9], [10, 10, 10]];
+  function editRounds(di) {
+    const c = plan.days[di].circuit;
+    sheet('Rounds and reps', () => `<p class="muted small">One number is one round: how many reps of each move. Moves logged by time (like a plank) count it as seconds.</p>
+      <div class="chips wrap">${SCHEMES.map((x, i) => `<button class="chip${x.join() === c.reps.join() ? ' on' : ''}" type="button" data-sch="${i}">${x.join(', ')}</button>`).join('')}</div>
+      ${c.reps.map((n, i) => `<div class="stp"><span>Round ${i + 1}</span><button class="stp-b" data-r="${i}" data-d="-1" aria-label="Fewer reps in round ${i + 1}">−</button><b>${n}</b><button class="stp-b" data-r="${i}" data-d="1" aria-label="More reps in round ${i + 1}">+</button></div>`).join('')}
+      <div class="ie-acts"><button class="btn ghost" type="button" id="cr-add" ${c.reps.length >= cir.MAX.rounds ? 'disabled' : ''}>Add a round</button><button class="btn ghost" type="button" id="cr-del" ${c.reps.length < 2 ? 'disabled' : ''}>Remove the last</button></div>`,
+    (q, close, paint) => {
+      const done = () => { save(); paint(); };
+      q('[data-sch]').forEach(b => b.onclick = () => { c.reps = [...SCHEMES[+b.dataset.sch]]; done(); });
+      q('[data-r]').forEach(b => b.onclick = () => { const i = +b.dataset.r; c.reps[i] = Math.min(cir.MAX.reps, Math.max(1, c.reps[i] + +b.dataset.d)); done(); });
+      q('#cr-add')[0].onclick = () => { c.reps.push(c.reps[c.reps.length - 1]); done(); };
+      q('#cr-del')[0].onclick = () => { c.reps.pop(); done(); };
+    });
+  }
+  function editRun(di, k) {
+    const c = plan.days[di].circuit, first = !c[k];
+    const pick = then => workout.openPicker(d, x => { c[k] = { id: x.id, amount: c[k] ? c[k].amount : '1000 m' }; save(); draw(); then(); }, { title: k === 'start' ? 'Start with' : 'Finish with' });
+    const open = () => sheet(k === 'start' ? 'Start' : 'Finish', () => `<p class="ie-l"><b>${esc(nameOf(c[k].id))}</b></p>
+      <label class="ie-l">How much <input class="search" id="cr-amt" value="${esc(c[k].amount || '')}" maxlength="${cir.MAX.amount}" placeholder="for example: 1000 m, 5 min" aria-label="How much"></label>
+      <div class="ie-acts"><button class="btn ghost" type="button" id="cr-ex">Change exercise</button></div><button class="btn-text" type="button" id="cr-rm">Remove</button>`,
+    (q, close, paint) => {
+      q('#cr-amt')[0].oninput = e => { c[k].amount = e.target.value.trim(); save(); };
+      q('#cr-ex')[0].onclick = () => pick(paint);
+      q('#cr-rm')[0].onclick = () => { const gone = c[k]; delete c[k]; save(); close(); undo.show('Removed', () => undoPlan(plan.id, p => { const y = p.days[di]; if (cir.isCircuit(y)) { y.circuit[k] = gone; cir.sync(y); } })); };
+    });
+    if (first) pick(open); else open();
+  }
+  function editMove(di, mi) {
+    const c = plan.days[di].circuit;
+    sheet('Move', () => { const m = c.moves[mi]; return `<p class="ie-l"><b>${mi + 1}. ${esc(nameOf(m.id))}</b></p>
+      <label class="ie-l">Note <input class="search" id="cr-note" value="${esc(m.note || '')}" maxlength="${cir.MAX.note}" placeholder="for example: total reps, switch arms" aria-label="Note"></label>
+      <div class="ie-acts"><button class="btn ghost" type="button" id="cr-up" ${mi ? '' : 'disabled'}>Move up</button><button class="btn ghost" type="button" id="cr-down" ${mi < c.moves.length - 1 ? '' : 'disabled'}>Move down</button></div>
+      <div class="ie-acts"><button class="btn ghost" type="button" id="cr-ex">Change exercise</button></div><button class="btn-text" type="button" id="cr-rm">Delete move</button>`; },
+    (q, close, paint) => {
+      const m = c.moves[mi], step = dir => { move(c.moves, mi, dir); mi += dir; save(); draw(); paint(); };
+      q('#cr-note')[0].oninput = e => { const v = e.target.value.trim(); if (v) m.note = v; else delete m.note; save(); };
+      q('#cr-up')[0].onclick = () => step(-1); q('#cr-down')[0].onclick = () => step(1);
+      q('#cr-ex')[0].onclick = () => workout.openPicker(d, x => { m.id = x.id; save(); paint(); }, { title: 'Change exercise' });
+      q('#cr-rm')[0].onclick = () => { c.moves.splice(mi, 1); save(); close(); undo.show('Move deleted', () => undoPlan(plan.id, p => { const y = p.days[di]; if (cir.isCircuit(y)) { y.circuit.moves.splice(mi, 0, m); cir.sync(y); } })); };
+    });
   }
   function editItem(di, ii) {
     const day = plan.days[di], it = day.items[ii];
@@ -171,7 +261,7 @@ export async function render(view, id) {
       // moving keeps the sheet open, so a few taps move it far
       const step = dir => { const j = ii + dir; if (j < 0 || j >= day.items.length) return; move(day.items, ii, dir); ii = j; save(); draw(); paint(); };
       // to the end of another day (a superset mark doesn't travel)
-      wrap.querySelectorAll('[data-today]').forEach(b => b.onclick = () => { const [gone] = day.items.splice(ii, 1); delete gone.ss; plan.days[+b.dataset.today].items.push(gone); save(); wrap.remove(); draw(); });
+      wrap.querySelectorAll('[data-today]').forEach(b => b.onclick = () => { const [gone] = day.items.splice(ii, 1); delete gone.ss; const to = plan.days[+b.dataset.today]; if (cir.isCircuit(to)) to.circuit.moves.push({ id: gone.id, ...(gone.note ? { note: gone.note } : {}) }); else to.items.push(gone); save(); wrap.remove(); draw(); });
       q('#ie-up').onclick = () => step(-1);
       q('#ie-down').onclick = () => step(1);
       q('#ie-rm').onclick = () => { const [gone] = day.items.splice(ii, 1); save(); wrap.remove(); draw(); undo.show('Exercise removed', () => undoPlan(plan.id, p => p.days[di] && p.days[di].items.splice(ii, 0, gone))); };
@@ -229,6 +319,8 @@ export async function render(view, id) {
         <label class="ie-l">Name <input class="search" id="we-name" value="${esc(w.name || '')}" maxlength="60" placeholder="${esc(x ? x.name : 'for example: Easy bike')}" aria-label="Name"></label>
         <label class="ie-l">How much <input class="search" id="we-amt" value="${esc(w.amount || '')}" maxlength="60" placeholder="for example: 8 min, 10 per side" aria-label="How much"></label>
         <label class="ie-l">Short tip <input class="search" id="we-cue" value="${esc(w.cue || '')}" maxlength="240" placeholder="for example: easy pace, you can talk" aria-label="Short tip"></label>
+        <div class="stp"><span>Rounds</span><button class="stp-b" data-wr="-1" aria-label="Fewer rounds">−</button><b>${w.rounds || 1}</b><button class="stp-b" data-wr="1" aria-label="More rounds">+</button></div>
+        ${cir.isCircuit(day) ? '<p class="muted small">Items next to each other with the same rounds are shown one by one, round after round.</p>' : ''}
         <p class="ie-l">Guide opens: <b>${x ? esc(x.name) : 'nothing'}</b></p>
         <div class="ie-acts"><button class="btn ghost" id="we-ex" type="button">${x ? 'Change exercise' : 'Pick exercise'}</button>${x ? '<button class="btn ghost" id="we-unex" type="button">No guide</button>' : ''}</div>
         <div class="ie-acts"><button class="btn ghost" id="we-up" ${wi === 0 ? 'disabled' : ''}>Move up</button><button class="btn ghost" id="we-down" ${wi === day.warmup.length - 1 ? 'disabled' : ''}>Move down</button></div><button class="btn-text" id="we-rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete warm-up item</button></section>`;
@@ -236,6 +328,7 @@ export async function render(view, id) {
       if (!first) q('.sheet').style.animation = 'none';
       first = false;
       const field = (sel, k) => { q(sel).oninput = e => { const v = e.target.value.trim(); if (v) w[k] = v; else delete w[k]; save(); }; };
+      wrap.querySelectorAll('[data-wr]').forEach(b => b.onclick = () => { const n = Math.min(10, Math.max(1, (w.rounds || 1) + +b.dataset.wr)); if (n > 1) w.rounds = n; else delete w.rounds; save(); paint(); });
       field('#we-name', 'name'); field('#we-amt', 'amount'); field('#we-cue', 'cue');
       const close = () => { if (!w.name && !w.ex) w.name = 'Warm-up item'; save(); wrap.remove(); draw(); };
       q('.scrim').onclick = close; q('#we-done').onclick = close;

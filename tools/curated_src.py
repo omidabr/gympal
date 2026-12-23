@@ -902,4 +902,19 @@ PLANS = [
          ('Legs_Up_The_Wall',1,'3 min',10),
          ('Relaxation_Breathing',1,'3-5 min')]),
       ]),
+ # Omid's board workout (Dec 23, 2026): a circuit from the gym's whiteboard. Opened with #/get/board, not listed under Examples;
+ # add='list' = adding it leaves the plan in use as it is.
+ dict(id='omid-board', name='Board workout 12-9-6-3', code='board', add='list',
+      note="My gym suggested 10 kg dumbbells. Go lighter if you can't keep good form.",
+      days=[dict(name='Board workout', circuit=dict(
+         reps=[12, 9, 6, 3],
+         start=dict(id='Running_Treadmill', amount='1000 m'),
+         moves=[dict(id='Devil_Press'), dict(id='Dumbbell_Thruster'), dict(id='Push_Up_On_Dumbbells'),
+                dict(id='Dumbbell_Snatch', note='total reps, switch arms'), dict(id='Dumbbell_Push_Press'), dict(id='Dumbbell_Front_Squat'),
+                dict(id='Dumbbell_Deadlift'), dict(id='Bent_Over_Two-Dumbbell_Row'), dict(id='Hammer_Curls'),
+                dict(id='Overhead_March', note='total steps')],
+         finish=dict(id='Running_Treadmill', amount='1000 m')),
+         # treadmill once, then the five moves as 3 rounds (5th part = rounds)
+         warmup=[('Jogging_Treadmill', '7 min', 'Speed 8.')]
+           + [(i, '10 reps', None, None, 3) for i in ('Butt_Lift_Bridge', 'Hip_90_90_Switch', 'Bird_Dog', 'Squat_To_Stand', 'Wall_Angel')])]),
 ]
