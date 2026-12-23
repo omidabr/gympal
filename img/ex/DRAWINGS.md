@@ -290,12 +290,22 @@ Where Workout Guide has no drawing of the right pose, GymPal uses its own simple
 | GymPal exercise | Pictures | What it shows |
 |---|---|---|
 | Belly_Breathing | 1 | lying on the back, knees bent, one hand on the belly and one on the chest |
+| Devil_Press | 2 | chest on the floor with both hands on the dumbbells, then standing with both dumbbells overhead |
+| Dumbbell_Deadlift | 2 | hips back, knees bent, flat back, dumbbells beside the shins, then standing tall |
+| Dumbbell_Front_Squat | 2 | standing with the dumbbells on the shoulders, then in a deep squat |
+| Dumbbell_Push_Press | 2 | small knee dip with the dumbbells on the shoulders, then standing with both overhead |
+| Dumbbell_Snatch | 2 | squatting down with one hand on a dumbbell on the floor, then standing with that arm straight overhead |
+| Dumbbell_Thruster | 2 | deep squat with the dumbbells on the shoulders, then standing with both overhead |
 | Half_Kneeling_Ankle_Rock | 2 | half-kneeling, front heel down: shin upright, then the knee rocked forward past the toes |
 | Half_Kneeling_Band_Pulldown | 2 | half-kneeling facing a door with the band anchored at the top: arms up, then elbows down to the ribs |
 | Hip_90_90_Switch | 2 | seen from above: sitting with both knees at 90 degrees, then the knees turned to the other side |
 | Legs_Up_The_Wall | 1 | Workout Guide lying-leg-raise frame 1 (Bryl Lim) with a wall added behind the legs |
+| Overhead_March | 2 | dumbbells overhead, one knee lifted, then the other |
+| Push_Up_On_Dumbbells | 2 | push-up position with the hands on two dumbbells: arms straight, then chest low |
 | Reclined_Butterfly | 1 | seen from above: lying on the back, soles together, a pillow under each knee |
 | Relaxation_Breathing | 1 | lying on the back, legs straight, arms a little away from the body |
 | Single_Leg_Calf_Raise_Step | 2 | on the edge of a step, heel low, then high on the ball of the foot; hand on a rail, dumbbell in the other hand |
+| Squat_To_Stand | 2 | deep squat holding the toes, chest up, then hips up and legs long, still holding the toes |
 | Supported_Bridge | 1 | lying on the back, knees bent, hips resting on a firm pillow |
 | Thread_The_Needle | 1 | from hands and knees: one arm slid under the body, that shoulder and the head on the mat |
+| Wall_Angel | 2 | seen from the front: back and arms on a wall, elbows bent, then the arms slid up |

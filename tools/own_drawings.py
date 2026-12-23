@@ -25,6 +25,17 @@ OWN = {
     'Half_Kneeling_Ankle_Rock': (2, 'half-kneeling, front heel down: shin upright, then the knee rocked forward past the toes'),
     'Hip_90_90_Switch': (2, 'seen from above: sitting with both knees at 90 degrees, then the knees turned to the other side'),
     'Legs_Up_The_Wall': (1, 'Workout Guide lying-leg-raise frame 1 (Bryl Lim) with a wall added behind the legs'),
+    # Dec 23, 2026: the dumbbell moves of a circuit (Workout Guide only has them with a barbell, or not at all) and two warm-ups
+    'Devil_Press': (2, 'chest on the floor with both hands on the dumbbells, then standing with both dumbbells overhead'),
+    'Dumbbell_Thruster': (2, 'deep squat with the dumbbells on the shoulders, then standing with both overhead'),
+    'Push_Up_On_Dumbbells': (2, 'push-up position with the hands on two dumbbells: arms straight, then chest low'),
+    'Dumbbell_Snatch': (2, 'squatting down with one hand on a dumbbell on the floor, then standing with that arm straight overhead'),
+    'Dumbbell_Push_Press': (2, 'small knee dip with the dumbbells on the shoulders, then standing with both overhead'),
+    'Dumbbell_Front_Squat': (2, 'standing with the dumbbells on the shoulders, then in a deep squat'),
+    'Dumbbell_Deadlift': (2, 'hips back, knees bent, flat back, dumbbells beside the shins, then standing tall'),
+    'Overhead_March': (2, 'dumbbells overhead, one knee lifted, then the other'),
+    'Squat_To_Stand': (2, 'deep squat holding the toes, chest up, then hips up and legs long, still holding the toes'),
+    'Wall_Angel': (2, 'seen from the front: back and arms on a wall, elbows bent, then the arms slid up'),
 }
 WG_WALL = ('lying-leg-raise', 1)
 

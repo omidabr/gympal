@@ -919,3 +919,13 @@ Supported bridge (pillow under hips) | پل با تکیه‌گاه (بالش ز�
 Reclined butterfly | پروانهٔ خوابیده | Farfalla da sdraiati
 Legs up the wall | پاها روی دیوار | Gambe al muro
 Relaxation with slow breathing | آرام‌سازی با تنفس آهسته | Rilassamento con respiro lento
+Devil press (dumbbells) | دویل پرس (دو دمبل) | Devil press (due manubri)
+Dumbbell thruster | تراستر دمبل | Thruster con manubri
+Push-up on dumbbells | شنا روی دمبل | Piegamenti sui manubri
+Dumbbell snatch (one arm) | یک‌ضرب تک‌دست با دمبل | Strappo a un braccio con manubrio
+Dumbbell push press | پوش پرس دمبل | Push press con manubri
+Dumbbell front squat | اسکوات جلو با دمبل | Front squat con manubri
+Dumbbell deadlift | ددلیفت دمبل | Stacco da terra con manubri
+Overhead march (dumbbells) | درجا زدن با دمبل بالای سر | Marcia con manubri sopra la testa
+Squat to stand | اسکوات به ایستاده | Da squat a in piedi
+Wall angel | فرشتهٔ دیوار | Angelo al muro
