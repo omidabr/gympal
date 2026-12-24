@@ -6,6 +6,7 @@ import * as share from '../share.js';
 import * as workout from '../screens/workout.js';
 import * as rest from './rest.js';
 import * as calendar from './calendar.js';
+import * as picture from './picture.js';
 import * as printplan from './printplan.js';
 import * as undo from './undo.js';
 import { menu, shareOut, on } from './hold.js';
@@ -151,6 +152,7 @@ export async function workoutMenu(id) {
       run: async () => { if (active) { location.hash = '#/workout'; return; } await workout.startFromWorkout(w); location.hash = '#/workout'; } },
     { label: 'Share as text', hidden: isTimer, sub: 'Exercises and sets, to send to a friend',
       run: async () => say(await shareOut({ title: w.name, text: workoutText(w, d) })) },
+    { label: 'Share as a picture', hidden: isTimer || !(w.items || []).some(it => it.sets.some(s => s.done && !s.warmup)), sub: 'You see it first, weights only if you want', run: () => picture.openSheet(w, d) },
     { label: 'Open', sub: 'See it or fix it', run: () => { location.hash = '#/history/' + encodeURIComponent(w.id); } },
     { label: 'Delete', sub: 'You can undo this',
       run: async () => { const snap = JSON.parse(JSON.stringify(w)); await db.remove('workouts', w.id); undo.refresh(); undo.show('Workout deleted', () => db.put('workouts', snap)); } },
