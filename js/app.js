@@ -14,6 +14,8 @@ import * as importapp from './screens/importapp.js';
 import * as welcome from './screens/welcome.js';
 import * as newex from './screens/newex.js';
 import * as hevyScreen from './screens/hevy.js';
+import * as foodScreen from './screens/food.js';
+import * as food from './food.js';
 import './ui/digits.js';  // Persian digits in number fields
 import './ui/links.js';
 import './ui/sheet.js';
@@ -39,6 +41,10 @@ import { menu } from './ui/hold.js';
 const view = document.getElementById('view');
 const tabs = [...document.querySelectorAll('.tabbar a')];
 
+// the Food tab shows only when it is switched on in Settings
+const showFood = async () => { const on = await food.isOn().catch(() => false); tabs.find(a => a.dataset.tab === 'food').hidden = !on; };
+document.addEventListener('gp-food', showFood); showFood();
+
 // Routes run one at a time and the newest request always wins, so a slow screen can never draw over a newer one.
 let routing = false, again = false;
 async function route() {
@@ -56,7 +62,7 @@ async function draw() {
   const keepScroll = markStep();
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome', 'newex', 'hevy'].includes(name)) ? name : 'today';
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome', 'newex', 'hevy', 'food'].includes(name)) ? name : 'today';
   const tab = page === 'ex' || page === 'newex' ? 'exercises' : page === 'plan' || page === 'import' || page === 'get' || page === 'hevy' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
@@ -77,6 +83,7 @@ async function draw() {
   else if (page === 'get') await importplan.renderGet(view, parts[1] || '');
   else if (page === 'newex') await newex.render(view);
   else if (page === 'hevy') await hevyScreen.render(view, decodeURIComponent(parts[1] || ''));
+  else if (page === 'food') await foodScreen.render(view, parts[1]);
   else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'welcome') await welcome.render(view, parts[1]);
@@ -93,7 +100,7 @@ async function draw() {
   const active = !!(await workout.getActive());
   // Plans and Exercises: the plus adds a plan or an exercise, also during a workout (Omid, Dec 13: the timer is on the workout page and Home)
   const adds = page === 'plans' || page === 'exercises';
-  plus.hidden = !adds && (active || page === 'workout' || page === 'today' || page === 'newex');   // Home has everything the sheet offers
+  plus.hidden = !adds && (active || page === 'workout' || page === 'today' || page === 'newex' || page === 'food');   // Home has everything the sheet offers
   // during a workout the "+" is hidden: a round Timer button takes its place (the workout page has its own in the header)
   document.getElementById('tfab').hidden = !active || adds || ['workout', 'timer', 'interval', 'welcome'].includes(page);
   if (page === 'welcome') plus.hidden = true;

@@ -23,6 +23,7 @@ Black and white, minimal — like the sketches: white surfaces, thin grey border
 ## Navigation (Nov 29)
 Bottom bar for everyone: Today · Exercises · ( + ) · Plans · History.
 - **Changed Dec 13 (Omid):** History is no longer in the bottom bar, which is now Today · Exercises · Plans. History opens from a round clock button on Home, next to the Settings button, and from the first row in Settings. The History list has a "‹ Back" link. Links into History (finish screen, exercise page "My history", weekly summary) are unchanged.
+- **Added Dec 24 (Omid, from Farid's ideas):** a fourth tab, Food, only for people who switch it on in Settings. See "Food tab".
 - The "+" is a round black button in the middle, slightly bigger and raised; it's the main action and reachable from every screen. It rotates to "×" while the sheet is open.
 - Tap "+" → "Start now" sheet slides up. Header: "Start now" title on the left, a big black "Timer" button (alarm icon) on the right — opens the general timer in one tap. Below: Today's plan (only if the user has a plan) · Free workout · Interval timers grid (Tabata, AMRAP, EMOM, For time, Mix, Saved).
 - No separate Timers tab and no Quick start button on Home (replaced by the "+").
@@ -263,6 +264,12 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 - **Who sees it:** only when Home opens on a phone with nothing in it (no workouts, no own plans, no name, no language or plan chosen, no old gym-plan `omid…` keys — key names only are looked at). Anyone else is marked as seen (`welcomeSeen`) and never sees it on its own. A shared-plan link or a phone shortcut opens normally; the welcome comes the next time Home opens.
 - **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language). A plan that wasn't picked means no plan (`myPlan` = null). Next on the plan step with nothing picked also means no plan, and the last step then offers "Pick my moves".
 - **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
+
+## Food tab (Dec 24, from Farid's ideas, chosen by Omid)
+Omid's rules: keep it simple, don't crowd the app, food has its own section and nothing on Home, options go in Settings, English first.
+- **Off until switched on** in Settings → Food (`foodTab`). On = a fourth tab, Today · Exercises · Plans · Food. Off = nobody sees it. The "+" button is hidden on it.
+- **First view = three ticks for today** (idea 69): Protein, Fruit and vegetables, Water. No targets, no "eight glasses", no streaks, no reminders. A new day starts empty.
+- **Saved** as one record per day in the settings store (`foodDay:2026-12-24`), so it is in the backup. Restore keeps the newer copy of a day. Code: `js/food.js`, `js/screens/food.js`.
 
 ## Plans sent by link (Dec 13, asked by Omid)
 A plan made for one person (Pegah's) stays in GymPal's own plan file but is not shown under Examples. It has a short `code` and a link: **https://omidabr.github.io/gympal/#/get/pegah**.

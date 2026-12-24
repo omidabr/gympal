@@ -1,5 +1,6 @@
 // Backup and restore: one JSON file with your workouts, plans, notes and settings. Plain, readable, yours.
 import * as db from './db.js';
+import { DAY as FOOD_DAY } from './food.js';
 
 const SKIP = new Set(['activeWorkout', 'restTimer', 'intervalRun', 'generalTimer', 'hideSafariBanner', 'lastBackup', 'backupSnooze']);
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -48,8 +49,10 @@ export async function restore(file) {
       await db.putRaw(store, r); out[store]++;
     }
   }
+  const myDays = new Map((await db.getAll('settings')).filter(s => s.id.startsWith(FOOD_DAY)).map(s => [s.id, s.updatedAt || 0]));
   for (const s of data.settings || []) {
     if (!s || typeof s.id !== 'string' || SKIP.has(s.id)) continue;
+    if (myDays.has(s.id) && myDays.get(s.id) >= (s.updatedAt || 0)) continue;   // a food day changed later on this phone stays
     await db.putRaw('settings', s); out.settings++;
   }
   return out;

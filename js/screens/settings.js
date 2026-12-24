@@ -12,6 +12,7 @@ import * as importapp from './importapp.js';
 import * as langSw from '../ui/lang.js';
 import * as welcome from './welcome.js';
 import * as season from '../ui/season.js';
+import * as food from '../food.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -20,6 +21,7 @@ export async function render(view) {
   const userName = await db.getSetting('userName', '');
   const bodyKg = await db.getSetting('bodyKg', '');
   const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
+  const foodOn = await food.isOn();
   view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>Settings</h1>
     <div class="list"><a class="hm-row" href="#/history"><span><b>History</b><small>Your finished workouts and timers</small></span><span class="go" aria-hidden="true">›</span></a></div>
     <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
@@ -36,6 +38,8 @@ export async function render(view) {
     <div class="card"><b>Rest between sets</b>
       <div class="chips wrap" id="rest">${[60, 90, 120, 180].map(n => `<button class="chip${restSec === n ? ' on' : ''}" data-s="${n}">${n < 120 ? n + ' s' : n / 60 + ' min'}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" id="snd" ${sound ? 'checked' : ''}> Beep when rest is over</label></div>
+    <div class="card"><b>Food</b><p class="muted">Three simple ticks a day: protein, fruit and vegetables, water. Switched on, it gets its own tab at the bottom. It stays on this phone.</p>
+      <label class="check"><input type="checkbox" id="foodtab" ${foodOn ? 'checked' : ''}> Show the Food tab</label></div>
     <div class="card"><b>Plates your gym has</b><p class="muted small">Used for the "each side" line under barbell sets. The bar weight is picked on each exercise during a workout.</p><div id="pl"></div></div>
     <div class="card"><b>Backup</b>
       <p class="muted">Your workouts and plans live only on this phone. Save a backup file now and then, and keep it somewhere safe (Drive, email to yourself). You can restore it on this or a new phone.</p>
@@ -82,6 +86,7 @@ export async function render(view) {
     view.querySelectorAll('#rest .chip').forEach(c => c.classList.toggle('on', c === b));
   });
   view.querySelector('#snd').addEventListener('change', e => db.setSetting('restSound', e.target.checked));
+  view.querySelector('#foodtab').addEventListener('change', e => food.setOn(e.target.checked));
   view.querySelector('#eq').addEventListener('change', async () => {
     const v = [...view.querySelectorAll('#eq input:checked')].map(i => i.value);
     await db.setSetting('myGym', v);

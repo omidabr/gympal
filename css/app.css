@@ -18,8 +18,9 @@ a{color:inherit}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* bottom bar: 4 tabs, active = filled icon on a lime pill (design system: TabBar) */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;height:calc(var(--tabbar-height) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--bg);border-top:1px solid var(--line)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;height:calc(var(--tabbar-height) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--bg);border-top:1px solid var(--line)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);min-height:var(--target-min);text-decoration:none;color:var(--muted);font:600 var(--fs-caption)/var(--lh-caption) var(--font-body)}
+.tabbar a[hidden]{display:none}
 .tb-pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full);font-style:normal}
 .tabbar svg{width:24px;height:24px;stroke-width:1.8}
 .tabbar .i-fill{display:none;fill:currentColor;stroke:currentColor}
@@ -805,3 +806,7 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .hx-line summary::-webkit-details-marker{display:none}
 .hx-line{padding-top:0;padding-bottom:0;margin:0;border-radius:0;border-top:1px solid var(--line)}
 .hx-line[open]{padding-bottom:var(--space-3)}
+
+/* Food tab */
+.fd-ticks{margin:var(--space-4) 0 var(--space-3)}
+.fd-ticks input{accent-color:var(--success)}
