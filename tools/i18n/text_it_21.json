@@ -5,6 +5,18 @@
    "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
   ]
  },
+ "Alternate_Leg_Diagonal_Bound": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Alternating_Hang_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
  "Atlas_Stone_Trainer": {
   "safety": [
    "Impara prima con un istruttore e un carico leggero.",
@@ -29,6 +41,12 @@
    "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
   ]
  },
+ "Backward_Medicine_Ball_Throw": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
  "Barbell_Full_Squat": {
   "safety": [
    "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
@@ -39,6 +57,24 @@
   "safety": [
    "Il bilanciere scende verso il collo. Non farlo mai da solo; la panca normale è la scelta più sicura.",
    "Usa i fermi di sicurezza più in alto del collo, qualcuno che ti assiste e un peso leggero."
+  ]
+ },
+ "Barbell_Hack_Squat": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Barbell_Lunge": {
+  "safety": [
+   "Impara prima senza peso, poi con il bilanciere vuoto. Il bilanciere sulla schiena rende più difficile restare in equilibrio.",
+   "Tieni libero il pavimento intorno. Fermati se fa male il ginocchio."
+  ]
+ },
+ "Barbell_Shoulder_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
   ]
  },
  "Barbell_Side_Split_Squat": {
@@ -53,10 +89,29 @@
    "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
   ]
  },
+ "Barbell_Step_Ups": {
+  "safety": [
+   "Impara prima senza peso, poi con il bilanciere vuoto. Il bilanciere sulla schiena rende più difficile restare in equilibrio.",
+   "Tieni libero il pavimento intorno. Fermati se fa male il ginocchio."
+  ]
+ },
+ "Barbell_Walking_Lunge": {
+  "safety": [
+   "Impara prima senza peso, poi con il bilanciere vuoto. Il bilanciere sulla schiena rende più difficile restare in equilibrio.",
+   "Tieni libero il pavimento intorno. Fermati se fa male il ginocchio."
+  ]
+ },
  "Bear_Crawl_Sled_Drags": {
   "safety": [
    "Usa un percorso piano e libero e scarpe che non scivolano.",
    "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
+ "Bench_Jump": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
   ]
  },
  "Bench_Press_-_Powerlifting": {
@@ -72,6 +127,19 @@
    "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
   ]
  },
+ "Bench_Sprint": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Bent-Arm_Barbell_Pullover": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
  "Bent_Press": {
   "safety": [
    "Impara prima con un istruttore e un peso leggero.",
@@ -82,6 +150,26 @@
   "safety": [
    "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
    "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
+ "Bottoms-Up_Clean_From_The_Hang_Position": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Box_Jump_Multiple_Response": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Box_Skip": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
   ]
  },
  "Box_Squat": {
@@ -104,10 +192,46 @@
    "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
   ]
  },
+ "Bradford_Rocky_Presses": {
+  "safety": [
+   "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
+   "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
  "Car_Deadlift": {
   "safety": [
    "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
    "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Catch_and_Overhead_Throw": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Chest_Push_from_3_point_stance": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Chest_Push_multiple_response": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Chest_Push_single_response": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Chest_Push_with_Run_Release": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
   ]
  },
  "Circus_Bell": {
@@ -146,10 +270,22 @@
    "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
   ]
  },
+ "Clean_and_Press": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
  "Clean_from_Blocks": {
   "safety": [
    "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
    "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Close-Grip_EZ-Bar_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
   ]
  },
  "Conans_Wheel": {
@@ -172,10 +308,89 @@
    "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
   ]
  },
+ "Decline_Barbell_Bench_Press": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi."
+  ]
+ },
+ "Decline_Close-Grip_Bench_To_Skull_Crusher": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi.",
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
+ "Decline_Dumbbell_Bench_Press": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi."
+  ]
+ },
+ "Decline_Dumbbell_Flyes": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi."
+  ]
+ },
+ "Decline_Dumbbell_Triceps_Extension": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi.",
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
+ "Decline_EZ_Bar_Triceps_Extension": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi.",
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
+ "Decline_Smith_Press": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi."
+  ]
+ },
  "Deficit_Deadlift": {
   "safety": [
    "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
    "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Depth_Jump_Leap": {
+  "safety": [
+   "Solo quando i salti normali ti sembrano facili. Parti da un box di 20-30 cm che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Dips_-_Chest_Version": {
+  "safety": [
+   "I dip profondi mettono molto stress sulla parte davanti della spalla. Scendi solo finché ti senti a tuo agio.",
+   "Troppo difficile? Usa prima la macchina per dip assistita o quella da seduti."
+  ]
+ },
+ "Double_Kettlebell_Alternating_Hang_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Double_Kettlebell_Jerk": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Double_Kettlebell_Push_Press": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
   ]
  },
  "Double_Kettlebell_Snatch": {
@@ -188,6 +403,49 @@
   "safety": [
    "Impara prima con un istruttore e un peso leggero.",
    "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Double_Leg_Butt_Kick": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Drop_Push": {
+  "safety": [
+   "Solo quando i piegamenti normali ti sembrano facili. Atterra con i gomiti morbidi e un po’ piegati.",
+   "Fermati se fanno male polsi, gomiti o spalle."
+  ]
+ },
+ "Dumbbell_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Dumbbell_One-Arm_Upright_Row": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
+  ]
+ },
+ "Dumbbell_Seated_Box_Jump": {
+  "safety": [
+   "Impara prima il salto senza peso, poi aggiungine pochissimo.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Elevated_Back_Lunge": {
+  "safety": [
+   "Impara prima senza peso, poi con il bilanciere vuoto. Il bilanciere sulla schiena rende più difficile restare in equilibrio.",
+   "Tieni libero il pavimento intorno. Fermati se fa male il ginocchio."
+  ]
+ },
+ "Fast_Skipping": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
   ]
  },
  "Floor_Press": {
@@ -215,6 +473,18 @@
    "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
   ]
  },
+ "Freehand_Jump_Squat": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Frog_Hops": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
  "Front_Barbell_Squat": {
   "safety": [
    "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
@@ -225,6 +495,25 @@
   "safety": [
    "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
    "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Front_Box_Jump": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Front_Cone_Hops_or_hurdle_hops": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Front_Raise_And_Pullover": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
   ]
  },
  "Front_Squat_Clean_Grip": {
@@ -287,6 +576,40 @@
    "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
   ]
  },
+ "Hurdle_Hops": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Incline_Push-Up_Depth_Jump": {
+  "safety": [
+   "Solo quando i piegamenti normali ti sembrano facili. Atterra con i gomiti morbidi e un po’ piegati.",
+   "Fermati se fanno male polsi, gomiti o spalle."
+  ]
+ },
+ "Isometric_Neck_Exercise_-_Front_And_Back": {
+  "safety": [
+   "Spingi piano e continua a respirare. Fermati subito se senti dolore, vertigini o formicolio alle braccia."
+  ]
+ },
+ "Isometric_Neck_Exercise_-_Sides": {
+  "safety": [
+   "Spingi piano e continua a respirare. Fermati subito se senti dolore, vertigini o formicolio alle braccia."
+  ]
+ },
+ "JM_Press": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
+ "Jefferson_Squats": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
  "Jerk_Balance": {
   "safety": [
    "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
@@ -303,6 +626,36 @@
   "safety": [
    "Impara prima con un istruttore e un carico leggero.",
    "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Kettlebell_Dead_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Kettlebell_Hang_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Kettlebell_Pirate_Ships": {
+  "safety": [
+   "Impara prima a piegarti dalle anche con la schiena dritta. La forza viene dalle anche, non dalle braccia o dalla schiena.",
+   "Tieni forte la presa e controlla che non ci sia nessuno davanti o dietro di te."
+  ]
+ },
+ "Kettlebell_Sumo_High_Pull": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
+  ]
+ },
+ "Kettlebell_Thruster": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
   ]
  },
  "Kettlebell_Turkish_Get-Up_Lunge_style": {
@@ -323,6 +676,18 @@
    "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
   ]
  },
+ "Kipping_Muscle_Up": {
+  "safety": [
+   "Impegna molto spalle e polsi. Prima devi riuscire a fare circa 10 trazioni e 10 dip; imparalo con un istruttore.",
+   "Saltalo se hai problemi alle spalle o ai polsi."
+  ]
+ },
+ "Knee_Tuck_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
  "Kneeling_Jump_Squat": {
   "safety": [
    "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
@@ -335,10 +700,61 @@
    "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
   ]
  },
+ "Lateral_Bound": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Lateral_Box_Jump": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Lateral_Cone_Hops": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Linear_Depth_Jump": {
+  "safety": [
+   "Solo quando i salti normali ti sembrano facili. Parti da un box di 20-30 cm che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
  "Log_Lift": {
   "safety": [
    "Impara prima con un istruttore e un peso leggero.",
    "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "London_Bridges": {
+  "safety": [
+   "Controlla che la corda sia fissata bene e metti un tappeto sotto.",
+   "Sali solo fin dove riesci a scendere piano. Non scivolare giù e non lasciare la presa."
+  ]
+ },
+ "Lunge_Sprint": {
+  "safety": [
+   "Impara prima il salto senza peso, poi aggiungine pochissimo.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
+ "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
   ]
  },
  "Lying_Face_Down_Plate_Neck_Resistance": {
@@ -353,10 +769,40 @@
    "Muoviti lentamente. Fermati subito se senti dolore, vertigini o formicolio alle braccia."
   ]
  },
+ "Lying_Triceps_Press": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
+ "Medicine_Ball_Chest_Pass": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Medicine_Ball_Scoop_Throw": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
  "Muscle_Snatch": {
   "safety": [
    "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
    "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Muscle_Up": {
+  "safety": [
+   "Impegna molto spalle e polsi. Prima devi riuscire a fare circa 10 trazioni e 10 dip; imparalo con un istruttore.",
+   "Saltalo se hai problemi alle spalle o ai polsi."
+  ]
+ },
+ "Narrow_Stance_Squats": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
   ]
  },
  "Neck_Press": {
@@ -371,16 +817,64 @@
    "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
   ]
  },
+ "One-Arm_Kettlebell_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "One-Arm_Kettlebell_Clean_and_Jerk": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "One-Arm_Kettlebell_Jerk": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "One-Arm_Kettlebell_Push_Press": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
  "One-Arm_Kettlebell_Snatch": {
   "safety": [
    "Impara prima con un istruttore e un peso leggero.",
    "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
   ]
  },
+ "One-Arm_Kettlebell_Split_Jerk": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
  "One-Arm_Kettlebell_Split_Snatch": {
   "safety": [
    "Impara prima con un istruttore e un peso leggero.",
    "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "One-Arm_Kettlebell_Swings": {
+  "safety": [
+   "Impara prima a piegarti dalle anche con la schiena dritta. La forza viene dalle anche, non dalle braccia o dalla schiena.",
+   "Tieni forte la presa e controlla che non ci sia nessuno davanti o dietro di te."
+  ]
+ },
+ "One-Arm_Medicine_Ball_Slam": {
+  "safety": [
+   "Meglio una slam ball, che non rimbalza. Una palla che rimbalza può arrivarti in faccia.",
+   "Piegati dalle anche con la schiena piatta. Fermati se fanno male schiena o spalle."
+  ]
+ },
+ "One-Arm_Open_Palm_Kettlebell_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
   ]
  },
  "One-Arm_Overhead_Kettlebell_Squats": {
@@ -401,16 +895,52 @@
    "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
   ]
  },
+ "Open_Palm_Kettlebell_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Overhead_Slam": {
+  "safety": [
+   "Meglio una slam ball, che non rimbalza. Una palla che rimbalza può arrivarti in faccia.",
+   "Piegati dalle anche con la schiena piatta. Fermati se fanno male schiena o spalle."
+  ]
+ },
  "Overhead_Squat": {
   "safety": [
    "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
    "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
   ]
  },
+ "Parallel_Bar_Dip": {
+  "safety": [
+   "I dip profondi mettono molto stress sulla parte davanti della spalla. Scendi solo finché ti senti a tuo agio.",
+   "Troppo difficile? Usa prima la macchina per dip assistita o quella da seduti."
+  ]
+ },
  "Pin_Presses": {
   "safety": [
    "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
    "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
+ "Plyo_Kettlebell_Pushups": {
+  "safety": [
+   "Solo quando i piegamenti normali ti sembrano facili. Atterra con i gomiti morbidi e un po’ piegati.",
+   "Fermati se fanno male polsi, gomiti o spalle."
+  ]
+ },
+ "Plyo_Push-up": {
+  "safety": [
+   "Solo quando i piegamenti normali ti sembrano facili. Atterra con i gomiti morbidi e un po’ piegati.",
+   "Fermati se fanno male polsi, gomiti o spalle."
+  ]
+ },
+ "Power_Clean": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
   ]
  },
  "Power_Clean_from_Blocks": {
@@ -443,6 +973,18 @@
    "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
   ]
  },
+ "Press_Sit-Up": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi."
+  ]
+ },
+ "Prowler_Sprint": {
+  "safety": [
+   "Usa un percorso piano e libero e scarpe che non scivolano.",
+   "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
  "Push_Press": {
   "safety": [
    "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
@@ -453,6 +995,13 @@
   "safety": [
    "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
    "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
+ "Quick_Leap": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
   ]
  },
  "Rack_Delivery": {
@@ -472,6 +1021,12 @@
   "safety": [
    "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
    "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Return_Push_from_Stance": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
   ]
  },
  "Reverse_Band_Bench_Press": {
@@ -509,6 +1064,12 @@
    "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
   ]
  },
+ "Reverse_Triceps_Bench_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
  "Rickshaw_Carry": {
   "safety": [
    "Inizia leggero, su un percorso corto, piano e libero.",
@@ -521,16 +1082,53 @@
    "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
   ]
  },
+ "Ring_Dips": {
+  "safety": [
+   "Gli anelli si muovono. Impara prima i dip normali alle parallele e fermati prima di essere stanco e instabile.",
+   "I dip profondi mettono molto stress sulla parte davanti della spalla. Scendi solo finché ti senti a tuo agio.",
+   "Troppo difficile? Usa prima la macchina per dip assistita o quella da seduti."
+  ]
+ },
+ "Rocket_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Rocky_Pull-Ups_Pulldowns": {
+  "safety": [
+   "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
+   "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
  "Romanian_Deadlift_from_Deficit": {
   "safety": [
    "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
    "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
   ]
  },
+ "Rope_Climb": {
+  "safety": [
+   "Controlla che la corda sia fissata bene e metti un tappeto sotto.",
+   "Sali solo fin dove riesci a scendere piano. Non scivolare giù e non lasciare la presa."
+  ]
+ },
  "Sandbag_Load": {
   "safety": [
    "Impara prima con un istruttore e un carico leggero.",
    "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Scissors_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Seated_Barbell_Military_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
   ]
  },
  "Seated_Good_Mornings": {
@@ -545,6 +1143,56 @@
    "Muoviti lentamente. Fermati subito se senti dolore, vertigini o formicolio alle braccia."
   ]
  },
+ "Side_Hop-Sprint": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Side_Standing_Long_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Side_to_Side_Box_Shuffle": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Single-Leg_Hop_Progression": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Single-Leg_Lateral_Hop": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Single-Leg_Stride_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Single_Leg_Butt_Kick": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Single_Leg_Push-off": {
+  "safety": [
+   "Usa prima un box basso, che non possa scivolare o ribaltarsi.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
  "Sled_Drag_-_Harness": {
   "safety": [
    "Usa un percorso piano e libero e scarpe che non scivolano.",
@@ -555,6 +1203,42 @@
   "safety": [
    "Usa un percorso piano e libero e scarpe che non scivolano.",
    "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
+ "Sledgehammer_Swings": {
+  "safety": [
+   "Controlla che la testa della mazza sia ben fissata e che non ci sia nessuno vicino. Tienila forte: rimbalza sullo pneumatico.",
+   "Inizia con una mazza leggera. Fermati se fanno male schiena o spalle."
+  ]
+ },
+ "Smith_Machine_Decline_Press": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi."
+  ]
+ },
+ "Smith_Machine_Hang_Power_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Smith_Machine_One-Arm_Upright_Row": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
+  ]
+ },
+ "Smith_Machine_Stiff-Legged_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Smith_Machine_Upright_Row": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
   ]
  },
  "Snatch": {
@@ -570,6 +1254,12 @@
   ]
  },
  "Snatch_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Snatch_Pull": {
   "safety": [
    "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
    "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
@@ -611,6 +1301,12 @@
    "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
   ]
  },
+ "Split_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
  "Split_Snatch": {
   "safety": [
    "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
@@ -637,10 +1333,46 @@
    "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
   ]
  },
+ "Squat_with_Plate_Movers": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
  "Standing_Barbell_Press_Behind_Neck": {
   "safety": [
    "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
    "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
+ "Standing_Bradford_Press": {
+  "safety": [
+   "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
+   "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
+ "Standing_Dumbbell_Upright_Row": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
+  ]
+ },
+ "Standing_Long_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Standing_Two-Arm_Overhead_Throw": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Star_Jump": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
   ]
  },
  "Stiff-Legged_Barbell_Deadlift": {
@@ -653,6 +1385,18 @@
   "safety": [
    "Inizia con un bastone o il bilanciere vuoto: carica molto la parte bassa della schiena.",
    "Tieni la schiena piatta. Fermati se fa male o si curva. Salta questo esercizio se hai mal di schiena."
+  ]
+ },
+ "Straight-Arm_Dumbbell_Pullover": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
+ "Stride_Jump_Crossover": {
+  "safety": [
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
   ]
  },
  "Sumo_Deadlift": {
@@ -675,13 +1419,111 @@
    "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
   ]
  },
+ "Supine_Chest_Throw": {
+  "safety": [
+   "Usa una palla leggera: può caderti sul viso. Tieni gli occhi sulla palla e le mani pronte."
+  ]
+ },
+ "Supine_One-Arm_Overhead_Throw": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Supine_Two-Arm_Overhead_Throw": {
+  "safety": [
+   "Inizia con una palla leggera. Lascia molto spazio e controlla che non ci sia nessuno davanti: la palla può rimbalzare indietro.",
+   "Finisci la serie quando i lanci diventano lenti o imprecisi, o se fanno male schiena o spalle."
+  ]
+ },
+ "Tate_Press": {
+  "safety": [
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
  "Tire_Flip": {
   "safety": [
    "Impara prima con un istruttore e un carico leggero.",
    "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
   ]
  },
+ "Two-Arm_Kettlebell_Clean": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Two-Arm_Kettlebell_Jerk": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio con un istruttore: il peso può colpirti l’avambraccio o la spalla.",
+   "Tieni libero lo spazio intorno. Fermati se fanno male polso, spalla o schiena."
+  ]
+ },
+ "Upright_Barbell_Row": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
+  ]
+ },
+ "Upright_Cable_Row": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
+  ]
+ },
+ "Upright_Row_-_With_Bands": {
+  "safety": [
+   "Fermati con i gomiti appena sotto l’altezza delle spalle. Più in alto la spalla può pizzicare.",
+   "Usa un peso leggero. Se ti fa male la spalla, salta questo esercizio."
+  ]
+ },
+ "Vertical_Swing": {
+  "safety": [
+   "Impara prima a piegarti dalle anche con la schiena dritta. La forza viene dalle anche, non dalle braccia o dalla schiena.",
+   "Tieni forte la presa e controlla che non ci sia nessuno davanti o dietro di te."
+  ]
+ },
+ "Weighted_Bench_Dip": {
+  "safety": [
+   "Questa posizione carica la parte davanti della spalla, e il peso in più aumenta lo sforzo. Per la maggior parte delle persone la macchina per dip o i pushdown per i tricipiti sono più sicuri.",
+   "Non scendere oltre i 90° di piega dei gomiti. Fermati se fanno male le spalle."
+  ]
+ },
+ "Weighted_Jump_Squat": {
+  "safety": [
+   "Impara prima il salto senza peso, poi aggiungine pochissimo.",
+   "Atterra morbido e senza rumore, con le ginocchia piegate e in linea con i piedi. Usa un suolo un po’ morbido, non il cemento, e scarpe stabili.",
+   "Problemi alle articolazioni o ossa fragili (osteoporosi)? Scegli un esercizio senza salti."
+  ]
+ },
+ "Wide-Grip_Barbell_Bench_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
+ "Wide-Grip_Decline_Barbell_Bench_Press": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi."
+  ]
+ },
+ "Wide-Grip_Decline_Barbell_Pullover": {
+  "safety": [
+   "Blocca prima i piedi. Inizia più leggero che sulla panca piana e fatti assistere.",
+   "Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi.",
+   "Il peso passa sopra il viso o il collo. Inizia leggero, abbassalo piano e fatti assistere quando aumenti il peso.",
+   "Fermati se senti un dolore acuto ai gomiti o alle spalle."
+  ]
+ },
  "Wide-Grip_Pulldown_Behind_The_Neck": {
+  "safety": [
+   "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
+   "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
+ "Wide-Grip_Rear_Pull-Up": {
   "safety": [
    "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
    "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
