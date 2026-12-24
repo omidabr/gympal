@@ -74,6 +74,7 @@ export async function exerciseMenu(id) {
       run: async () => { saved.has(id) ? saved.delete(id) : saved.add(id); await db.setSetting('bookmarks', [...saved]); undo.notice(saved.has(id) ? 'Saved' : 'Removed from Saved'); if (location.hash.startsWith('#/exercises')) undo.refresh(); } },
     { label: 'Share', sub: 'A link that opens it in GymPal',
       run: async () => say(await shareOut({ title: x.name, text: x.name + ' in GymPal', url: appUrl() + '#/ex/' + encodeURIComponent(id) })) },
+    { label: 'Compare with another', sub: 'Two exercises side by side', run: () => pickCompare(d, x) },
     // an exercise you added yourself (the plus on Exercises): delete it; plans that use it skip it, History keeps its sets
     { label: 'Delete', hidden: !x.made, sub: 'Only exercises you added. Asks first',
       run: async () => {
@@ -84,6 +85,15 @@ export async function exerciseMenu(id) {
     { label: 'See similar exercises', hidden: !(x.alt || []).some(([a]) => d.byId.has(a)), sub: 'Same main muscles',
       run: () => { location.hash = '#/ex/' + encodeURIComponent(id) + '/alt'; } },
   ] });
+}
+
+// "Compare with another": the similar exercises first, or any other one
+function pickCompare(d, x) {
+  const go = y => { location.hash = '#/compare/' + encodeURIComponent(x.id) + '/' + encodeURIComponent(y.id); };
+  const alts = (x.alt || []).map(([id]) => d.byId.get(id)).filter(Boolean);
+  const any = () => workout.openPicker(d, y => go(y), { title: 'Compare with' });
+  if (!alts.length) return any();
+  menu({ title: 'Compare with', sub: x.name, actions: [...alts.map(y => ({ label: y.name, sub: data.mainLine(y), run: () => go(y) })), { label: 'Another exercise', sub: 'Search the whole list', run: any }] });
 }
 
 // "Add to a plan": every day of your own plans in one list

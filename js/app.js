@@ -14,6 +14,8 @@ import * as importapp from './screens/importapp.js';
 import * as welcome from './screens/welcome.js';
 import * as newex from './screens/newex.js';
 import * as hevyScreen from './screens/hevy.js';
+import * as words from './screens/words.js';
+import * as compare from './screens/compare.js';
 import * as foodScreen from './screens/food.js';
 import * as food from './food.js';
 import './ui/digits.js';  // Persian digits in number fields
@@ -62,13 +64,13 @@ async function draw() {
   const keepScroll = markStep();
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
-  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome', 'newex', 'hevy', 'food'].includes(name)) ? name : 'today';
-  const tab = page === 'ex' || page === 'newex' ? 'exercises' : page === 'plan' || page === 'import' || page === 'get' || page === 'hevy' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
+  const page = (name === 'today' || ['exercises', 'ex', 'settings', 'workout', 'plans', 'timer', 'interval', 'plan', 'history', 'import', 'get', 'importapp', 'welcome', 'newex', 'hevy', 'food', 'words', 'compare'].includes(name)) ? name : 'today';
+  const tab = page === 'ex' || page === 'compare' || page === 'newex' ? 'exercises' : page === 'plan' || page === 'import' || page === 'get' || page === 'hevy' ? 'plans' : page === 'importapp' ? 'today' : (page === 'settings' || page === 'words' || page === 'history' || page === 'welcome' || page === 'workout' || page === 'timer' || page === 'interval') ? 'today' : page;
   timersheet.close();
   if (page !== 'workout') workout.leave();
   // a workout that was only opened (Start never tapped, nothing done) is dropped when you go elsewhere.
   // The timers and an exercise guide are quick trips from the workout, so it waits for you there.
-  if (!['workout', 'timer', 'interval', 'ex'].includes(page)) await workout.dropUntouched().catch(() => {});
+  if (!['workout', 'timer', 'interval', 'ex', 'compare'].includes(page)) await workout.dropUntouched().catch(() => {});
   if (page !== 'timer') timer.leave();
   if (page !== 'interval') interval.leave();
   if (page === 'exercises') await library.render(view);
@@ -83,6 +85,8 @@ async function draw() {
   else if (page === 'get') await importplan.renderGet(view, parts[1] || '');
   else if (page === 'newex') await newex.render(view);
   else if (page === 'hevy') await hevyScreen.render(view, decodeURIComponent(parts[1] || ''));
+  else if (page === 'words') words.render(view);
+  else if (page === 'compare') await compare.render(view, decodeURIComponent(parts[1] || ''), decodeURIComponent(parts[2] || ''));
   else if (page === 'food') await foodScreen.render(view, parts[1]);
   else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
@@ -100,7 +104,7 @@ async function draw() {
   const active = !!(await workout.getActive());
   // Plans and Exercises: the plus adds a plan or an exercise, also during a workout (Omid, Dec 13: the timer is on the workout page and Home)
   const adds = page === 'plans' || page === 'exercises';
-  plus.hidden = !adds && (active || page === 'workout' || page === 'today' || page === 'newex' || page === 'food');   // Home has everything the sheet offers
+  plus.hidden = !adds && (active || page === 'workout' || page === 'today' || page === 'newex' || page === 'food' || page === 'words' || page === 'compare');   // Home has everything the sheet offers
   // during a workout the "+" is hidden: a round Timer button takes its place (the workout page has its own in the header)
   document.getElementById('tfab').hidden = !active || adds || ['workout', 'timer', 'interval', 'welcome'].includes(page);
   if (page === 'welcome') plus.hidden = true;

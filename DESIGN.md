@@ -268,6 +268,7 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 ## Help for beginners (Dec 24, from Farid's ideas 109, 111 and 113)
 - **"Start with these":** the first chip in Exercises shows 30 good first exercises, legs to core. It works together with the other chips. The list is `START` in `tools/muscle_notes.py` (field `start`).
 - **Gym words:** a page from Settings (second row): about 30 words, one plain sentence each, in English. Code: `js/screens/words.js`.
+- **Compare two exercises:** hold an exercise, "Compare with another", pick a similar one or any other. Side by side: muscles, equipment, level, type. "Easier to learn" only when the hand-made Easier/Harder tags say so. No winner. Code: `js/screens/compare.js`.
 
 ## Moving pictures (Dec 24, from Farid's ideas 27, 29 and 42)
 On the exercise page the start and end pictures take turns in one frame (1.3 s each, a short fade), instead of side by side. Tap = pause on the picture showing, tap again = go on; the choice holds for every exercise until the app is closed. Exercises with one picture don't move. With "reduce motion" or data saver on the phone: the two still pictures side by side, as before. No new files. Code: `js/ui/moving.js`.
