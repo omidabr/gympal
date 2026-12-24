@@ -2,7 +2,8 @@
 Batch 1 (Dec 24): Olympic lifts, deadlifts, good mornings, barbell squats, barbell presses, strongman, behind the neck,
 kettlebells overhead, upside down and neck work.
 Batch 2 (Dec 24): jumps, throws and slams, dips and muscle-ups, upright rows, kettlebell swings and cleans,
-bars over the face, decline benches, the last barbell lifts. Next: sit-ups with weight or a twist, Smith machine, pulls and rows, the rest.
+bars over the face, decline benches, the last barbell lifts.
+Batch 3 (Dec 24): all the rest, except the 12 in NO_SOURCE.
 
 Written from: American Family Physician "Weight Training" (aafp.org, 2003;67:371: learn from a trained person, spotters for the
 big barbell lifts, clips, stop with pain), UC Santa Barbara Olympic lifting area manual (no spotting, clear area, know how to miss),
@@ -12,6 +13,12 @@ HSS beginner plyometrics (quiet landing, 8 to 12 inch box for depth drops), Mayo
 swing: hinge first, straight back; medicine balls: light ball, room for the rebound), PMC9603242 on dips (deep shoulder position,
 bar before rings), Schoenfeld et al. on the upright row (elbows just below shoulder height), Healthline on muscle-ups, skull crushers
 and decline bench. No source, so held back (HELD): plyo push-ups, rope climbing, sledgehammer, barbell lunges, hand-on-head neck work.
+Batch 3: Mayo Clinic (stretching, osteoporosis: no bending or twisting at the waist, biceps curl, leg press, calf raise, push-up, weight training do's
+and don'ts), Harvard Health (safe stretches, sit-ups and the back, foam roller), Cleveland Clinic (foam rolling, pull-ups, TRX, wrist exercises, stair climber),
+Sharecare (no foam roller on neck and lower back), Cambridge University Hospitals (neck), AAFP (as above), ACE (shoulder press, chest fly), Human Kinetics
+(dumbbell press spotting), UMass Memorial Health (raises to shoulder height), Healthline (rows, overhead triceps, single-leg squat, back extension, hip thrust,
+battle ropes), TheraBand (bands), Basic-Fit (Smith machine, machines), WebMD (shrugs), NSCA (leg extension), Physiopedia (Nordic curl), West Bend (balls),
+AAOS OrthoInfo (cycling, running, skating).
 General and careful on purpose. Nothing here replaces a trainer.
 
 FAMILIES: key -> [(English, Farsi, Italian), ...]. IDS: exercise id -> list of family keys.
@@ -119,6 +126,132 @@ FAMILIES = {
   ('Glaucoma? Ask your doctor first: lying head down raises the pressure in the eyes.', 'آب‌سیاه (گلوکوم) دارید؟ اول از پزشکتان بپرسید: دراز کشیدن با سر رو به پایین فشار چشم را بالا می‌برد.', 'Glaucoma? Chiedi prima al medico: stare sdraiati a testa in giù alza la pressione negli occhi.')],
  'neckhold': [
   ('Push gently and keep breathing. Stop at once if you feel pain, dizziness or tingling in the arms.', 'آرام فشار دهید و نفس بکشید. اگر درد، سرگیجه یا گزگز در دست‌ها حس کردید، فوراً قطع کنید.', 'Spingi piano e continua a respirare. Fermati subito se senti dolore, vertigini o formicolio alle braccia.')],
+
+ # Batch 3
+ 'stretch': [
+  ('Warm up for a few minutes first. Hold still, without bouncing, and keep breathing.', 'اول چند دقیقه بدنتان را گرم کنید. ثابت بمانید، بالا و پایین نپرید و نفس بکشید.', 'Prima scaldati per qualche minuto. Resta fermo, senza molleggiare, e continua a respirare.'),
+  ('You should feel a gentle pull, not pain. If it hurts, ease off.', 'باید کشش ملایم حس کنید، نه درد. اگر درد گرفت، کمی رها کنید.', 'Devi sentire una leggera tensione, non dolore. Se fa male, allenta.')],
+ 'partner': [
+  ('Tell your partner to stop as soon as it hurts.', 'به همراهتان بگویید به محض اینکه درد گرفت، دست نگه دارد.', 'Di’ al tuo compagno di fermarsi appena fa male.')],
+ 'loose': [
+  ('Move slowly and smoothly. Stop if it hurts.', 'آهسته و نرم حرکت کنید. اگر درد گرفت، حرکت را قطع کنید.', 'Muoviti lentamente e in modo fluido. Fermati se fa male.')],
+ 'neckstretch': [
+  ('Move slowly and gently, and do not pull hard on your head. Stop if it hurts or you feel dizzy.', 'آهسته و ملایم حرکت کنید و سرتان را محکم نکشید. اگر درد گرفت یا سرگیجه داشتید، قطع کنید.', 'Muoviti piano e con delicatezza, senza tirare forte la testa. Fermati se fa male o ti gira la testa.')],
+ 'bones': [
+  ('Weak bones (osteoporosis)? Skip this one: bending forward or twisting at the waist can be risky.', 'پوکی استخوان دارید؟ این حرکت را انجام ندهید: خم شدن به جلو یا چرخاندن کمر می‌تواند خطرناک باشد.', 'Ossa fragili (osteoporosi)? Salta questo esercizio: piegarsi in avanti o ruotare il busto può essere rischioso.')],
+ 'roll': [
+  ('Roll slowly over the muscle, not over bones or joints. Start with little pressure, one to two minutes per muscle.', 'آهسته روی عضله غلت بزنید، نه روی استخوان یا مفصل. با فشار کم شروع کنید، برای هر عضله یک تا دو دقیقه.', 'Rotola piano sul muscolo, non su ossa o articolazioni. Inizia con poca pressione, da uno a due minuti per muscolo.'),
+  ('Broken bone, torn muscle, or pregnant? Ask your doctor first.', 'شکستگی استخوان یا پارگی عضله دارید، یا باردار هستید؟ اول از پزشکتان بپرسید.', 'Osso rotto, muscolo strappato o gravidanza? Chiedi prima al medico.')],
+ 'norollspot': [
+  ('Rolling on the neck or the lower back is usually not advised. Ask a physiotherapist before you try this one.', 'غلت زدن روی گردن یا پایین کمر معمولاً توصیه نمی‌شود. قبل از انجام این حرکت از فیزیوتراپیست بپرسید.', 'Rotolare sul collo o sulla parte bassa della schiena di solito non è consigliato. Chiedi a un fisioterapista prima di provare.')],
+ 'situp': [
+  ('Sit-ups are hard on the lower back. If your back hurts, do a plank instead.', 'درازنشست به پایین کمر فشار می‌آورد. اگر کمرتان درد می‌گیرد، به جایش پلانک بزنید.', 'I sit-up affaticano la parte bassa della schiena. Se ti fa male, fai invece il plank.')],
+ 'crunch': [
+  ('Move slowly, without jerking. Stop if your back or neck hurts; a plank is gentler on the back.', 'آهسته و بدون تکان ناگهانی حرکت کنید. اگر کمر یا گردنتان درد گرفت، قطع کنید؛ پلانک برای کمر ملایم‌تر است.', 'Muoviti lentamente, senza strappi. Fermati se fanno male schiena o collo; il plank è più delicato per la schiena.')],
+ 'slowcore': [
+  ('Move slowly, without swinging. Stop if your lower back hurts.', 'آهسته و بدون تاب خوردن حرکت کنید. اگر پایین کمرتان درد گرفت، قطع کنید.', 'Muoviti lentamente, senza slancio. Fermati se fa male la parte bassa della schiena.')],
+ 'twist': [
+  ('Start light and move slowly, without swinging. Stop if your back hurts.', 'سبک شروع کنید و آهسته و بدون تاب دادن حرکت کنید. اگر کمرتان درد گرفت، قطع کنید.', 'Inizia leggero e muoviti lentamente, senza slancio. Fermati se fa male la schiena.')],
+ 'rollout': [
+  ('Start with small movements. Go only as far as you can without your lower back sagging.', 'با حرکت‌های کوتاه شروع کنید. فقط تا جایی بروید که پایین کمرتان گود نشود.', 'Inizia con movimenti piccoli. Vai solo fin dove la parte bassa della schiena non cede.'),
+  ('Stop if your back or shoulders hurt.', 'اگر کمر یا شانه‌تان درد گرفت، حرکت را قطع کنید.', 'Fermati se fanno male schiena o spalle.')],
+ 'eyes': [
+  ('Glaucoma? Ask your doctor first: having your head low raises the pressure in the eyes.', 'آب‌سیاه (گلوکوم) دارید؟ اول از پزشکتان بپرسید: پایین بودن سر فشار چشم را بالا می‌برد.', 'Glaucoma? Chiedi prima al medico: tenere la testa in basso alza la pressione negli occhi.')],
+ 'curl': [
+  ('Do not swing the weight or arch your back. Keep your wrists straight.', 'وزنه را تاب ندهید و کمرتان را قوس ندهید. مچ‌ها را صاف نگه دارید.', 'Non dare slancio al peso e non inarcare la schiena. Tieni i polsi dritti.'),
+  ('Start light. Stop if your elbow or wrist hurts.', 'سبک شروع کنید. اگر آرنج یا مچتان درد گرفت، حرکت را قطع کنید.', 'Inizia leggero. Fermati se fa male il gomito o il polso.')],
+ 'wrist': [
+  ('Use a very light weight and move slowly. Stop if your wrist hurts.', 'وزنهٔ خیلی سبک بردارید و آهسته حرکت کنید. اگر مچتان درد گرفت، قطع کنید.', 'Usa un peso molto leggero e muoviti lentamente. Fermati se fa male il polso.')],
+ 'carpal': [
+  ('Carpal tunnel syndrome? Skip this one: it presses on the nerve in the wrist.', 'سندرم تونل کارپال دارید؟ این حرکت را انجام ندهید: به عصب مچ فشار می‌آورد.', 'Sindrome del tunnel carpale? Salta questo esercizio: comprime il nervo del polso.')],
+ 'raise': [
+  ('Do not swing the weight, and do not go above shoulder height.', 'وزنه را تاب ندهید و از ارتفاع شانه بالاتر نروید.', 'Non dare slancio al peso e non superare l’altezza delle spalle.'),
+  ('Start light. Stop if your shoulder hurts.', 'سبک شروع کنید. اگر شانه‌تان درد گرفت، حرکت را قطع کنید.', 'Inizia leggero. Fermati se fa male la spalla.')],
+ 'raiseover': [
+  ('Use a light weight and do not swing it. The usual advice is to stop at shoulder height; go higher only if your shoulder feels fine.', 'وزنهٔ سبک بردارید و تابش ندهید. توصیهٔ معمول این است که در ارتفاع شانه بایستید؛ فقط اگر شانه‌تان راحت است بالاتر بروید.', 'Usa un peso leggero e non dargli slancio. Di solito si consiglia di fermarsi all’altezza delle spalle; vai più in alto solo se la spalla sta bene.')],
+ 'light': [
+  ('Start light and move slowly, without swinging. Stop if it hurts.', 'سبک شروع کنید و آهسته و بدون تاب دادن حرکت کنید. اگر درد گرفت، قطع کنید.', 'Inizia leggero e muoviti lentamente, senza slancio. Fermati se fa male.')],
+ 'opress': [
+  ('Keep your belly tight and do not arch your back. If you have to lean back, the weight is too heavy.', 'شکمتان را سفت نگه دارید و کمرتان را قوس ندهید. اگر مجبورید به عقب خم شوید، وزنه سنگین است.', 'Tieni la pancia contratta e non inarcare la schiena. Se devi piegarti indietro, il peso è troppo.'),
+  ('Lower the weight slowly. Stop if your shoulder hurts.', 'وزنه را آهسته پایین بیاورید. اگر شانه‌تان درد گرفت، حرکت را قطع کنید.', 'Abbassa il peso lentamente. Fermati se fa male la spalla.')],
+ 'dbench': [
+  ('With heavy weights, ask someone to hand them to you and to take them back at the end.', 'برای وزنه‌های سنگین از کسی بخواهید آن‌ها را به دستتان بدهد و در پایان بگیرد.', 'Con pesi pesanti, chiedi a qualcuno di passarteli e di riprenderli alla fine.'),
+  ('Lower them slowly. Stop if your shoulders hurt.', 'وزنه‌ها را آهسته پایین بیاورید. اگر شانه‌هایتان درد گرفت، حرکت را قطع کنید.', 'Abbassali lentamente. Fermati se fanno male le spalle.')],
+ 'fly': [
+  ('Keep your elbows slightly bent and do not let your hands go lower than your chest.', 'آرنج‌ها را کمی خم نگه دارید و نگذارید دست‌ها از سینه پایین‌تر بروند.', 'Tieni i gomiti un po’ piegati e non far scendere le mani sotto il petto.'),
+  ('Start light. Stop if your shoulders hurt.', 'سبک شروع کنید. اگر شانه‌هایتان درد گرفت، حرکت را قطع کنید.', 'Inizia leggero. Fermati se fanno male le spalle.')],
+ 'smith': [
+  ('Set both safety stops to the same height, just below your lowest point.', 'هر دو ضامن ایمنی را هم‌ارتفاع بگذارید، کمی پایین‌تر از پایین‌ترین نقطهٔ حرکتتان.', 'Metti i due fermi di sicurezza alla stessa altezza, appena sotto il tuo punto più basso.'),
+  ('Start light. Check that the bar is locked in its hooks before you let go.', 'سبک شروع کنید. قبل از رها کردن میله ببینید در قلاب‌ها قفل شده باشد.', 'Inizia leggero. Controlla che la barra sia agganciata prima di lasciarla.')],
+ 'machine': [
+  ('Set the seat and pads first, and check that every pin is fully in.', 'اول صندلی و پدها را تنظیم کنید و ببینید همهٔ پین‌ها کامل جا رفته باشند.', 'Regola prima sedile e cuscinetti e controlla che ogni perno sia ben inserito.'),
+  ('Start light and move slowly. Stop if it hurts.', 'سبک شروع کنید و آهسته حرکت کنید. اگر درد گرفت، قطع کنید.', 'Inizia leggero e muoviti lentamente. Fermati se fa male.')],
+ 'row': [
+  ('Keep your back straight and your knees slightly bent. Start light.', 'کمرتان را صاف و زانوها را کمی خم نگه دارید. سبک شروع کنید.', 'Tieni la schiena dritta e le ginocchia un po’ piegate. Inizia leggero.'),
+  ('Back pain, or your back does not stay straight? Do a row with your chest on a bench instead.', 'کمردرد دارید یا کمرتان صاف نمی‌ماند؟ به جایش زیربغل با سینهٔ تکیه‌داده به نیمکت بزنید.', 'Mal di schiena, o la schiena non resta dritta? Fai invece un rematore con il petto appoggiato a una panca.')],
+ 'band': [
+  ('Check the band for tears before you start. If you fix it to something, make sure that cannot move.', 'قبل از شروع ببینید کش پارگی نداشته باشد. اگر به چیزی وصلش می‌کنید، مطمئن شوید آن چیز تکان نمی‌خورد.', 'Controlla che l’elastico non sia rovinato. Se lo fissi a qualcosa, assicurati che non possa muoversi.'),
+  ('Do not stretch it to more than 3 times its length, and keep it from snapping toward your face.', 'بیشتر از ۳ برابر طولش نکشید و مراقب باشید به طرف صورتتان در نرود.', 'Non allungarlo oltre 3 volte la sua lunghezza e fai attenzione che non scatti verso il viso.')],
+ 'suspend': [
+  ('Check before every use that the straps are fixed to something secure.', 'قبل از هر بار استفاده ببینید بندها به جای محکمی وصل باشند.', 'Prima di ogni uso controlla che le cinghie siano fissate a un punto sicuro.'),
+  ('Move slowly and do not let your hips sag.', 'آهسته حرکت کنید و نگذارید لگنتان پایین بیفتد.', 'Muoviti lentamente e non lasciar cadere il bacino.')],
+ 'ball': [
+  ('Use the ball on a clean, smooth floor and do not bounce: it is easy to fall. New to it? Put the ball against a wall.', 'توپ را روی زمین تمیز و صاف بگذارید و بالا و پایین نپرید: راحت می‌شود افتاد. تازه‌کار هستید؟ توپ را به دیوار تکیه دهید.', 'Usa la palla su un pavimento pulito e liscio e non molleggiare: è facile cadere. Sei alle prime armi? Appoggia la palla a un muro.')],
+ 'push': [
+  ('Keep your back straight: do not let it sag or arch. Move slowly.', 'کمرتان را صاف نگه دارید: نه گود شود و نه قوس بگیرد. آهسته حرکت کنید.', 'Tieni la schiena dritta: non deve cedere né inarcarsi. Muoviti lentamente.'),
+  ('Too hard? Do it on your knees or against a wall. Stop if it hurts.', 'سخت است؟ روی زانو یا رو به دیوار انجامش دهید. اگر درد گرفت، قطع کنید.', 'Troppo difficile? Fallo sulle ginocchia o contro un muro. Fermati se fa male.')],
+ 'pullup': [
+  ('Do not swing. Move slowly and keep your shoulder blades pulled down.', 'تاب نخورید. آهسته حرکت کنید و کتف‌ها را پایین نگه دارید.', 'Non dondolare. Muoviti lentamente e tieni le scapole abbassate.'),
+  ('Not strong enough yet? Start with rows and lat pulldowns. Stop if your shoulder pinches.', 'هنوز قدرتش را ندارید؟ با حرکت‌های زیربغل و لت شروع کنید. اگر شانه‌تان تیر کشید، قطع کنید.', 'Non hai ancora abbastanza forza? Inizia con rematori e lat machine. Fermati se la spalla pizzica.')],
+ 'ohtri': [
+  ('Pick a weight you can bring over your head safely. Keep your belly tight and do not arch your back.', 'وزنه‌ای بردارید که بتوانید با خیال راحت بالای سر ببرید. شکم را سفت نگه دارید و کمر را قوس ندهید.', 'Scegli un peso che riesci a portare sopra la testa in sicurezza. Tieni la pancia contratta e non inarcare la schiena.'),
+  ('Move slowly. Stop if your elbow or shoulder hurts.', 'آهسته حرکت کنید. اگر آرنج یا شانه‌تان درد گرفت، قطع کنید.', 'Muoviti lentamente. Fermati se fa male il gomito o la spalla.')],
+ 'onesquat': [
+  ('Learn the normal squat on two legs first, and let a trainer watch your first tries.', 'اول اسکوات معمولی با دو پا را یاد بگیرید و بگذارید مربی بارهای اول نگاهتان کند.', 'Impara prima lo squat normale su due gambe e fatti guardare da un istruttore le prime volte.'),
+  ('Skip it if it hurts or if you have an injury.', 'اگر درد دارد یا آسیب‌دیدگی دارید، این حرکت را انجام ندهید.', 'Saltalo se fa male o se hai un infortunio.')],
+ 'legpress': [
+  ('Do not go too deep, and stop just before your knees are fully straight.', 'زیاد پایین نروید و کمی قبل از اینکه زانوها کاملاً صاف شوند، بایستید.', 'Non scendere troppo e fermati poco prima di stendere del tutto le ginocchia.'),
+  ('Keep your knees in line with your feet; do not let them fall inward. Stop if they hurt.', 'زانوها را هم‌راستا با پاها نگه دارید؛ نگذارید به داخل بروند. اگر درد گرفتند، قطع کنید.', 'Tieni le ginocchia in linea con i piedi, senza farle cadere verso l’interno. Fermati se fanno male.')],
+ 'knee': [
+  ('Knee problems? Ask a physiotherapist first how far to move and how much weight to use.', 'مشکل زانو دارید؟ اول از فیزیوتراپیست بپرسید تا کجا حرکت کنید و چقدر وزنه بگذارید.', 'Problemi alle ginocchia? Chiedi prima a un fisioterapista fin dove muoverti e quanto peso usare.')],
+ 'sq': [
+  ('Keep your back straight and your knees in line with your feet. Stop if your knees or back hurt.', 'کمرتان را صاف و زانوها را هم‌راستا با پاها نگه دارید. اگر زانو یا کمرتان درد گرفت، قطع کنید.', 'Tieni la schiena dritta e le ginocchia in linea con i piedi. Fermati se fanno male ginocchia o schiena.')],
+ 'nordic': [
+  ('This is very hard. Start with an easier version, for example with a band that helps you.', 'این حرکت خیلی سخت است. با نسخهٔ آسان‌تر شروع کنید، مثلاً با کشی که کمکتان کند.', 'È molto difficile. Inizia con una versione più facile, per esempio con un elastico che ti aiuta.'),
+  ('Lower yourself slowly. Stop if the back of your thigh hurts.', 'آهسته پایین بروید. اگر پشت رانتان درد گرفت، حرکت را قطع کنید.', 'Scendi lentamente. Fermati se fa male la parte dietro della coscia.')],
+ 'backext': [
+  ('Do not arch your back as far as you can: that strains the lower back.', 'کمرتان را تا آخرین حد قوس ندهید: به پایین کمر فشار می‌آورد.', 'Non inarcare la schiena al massimo: affatica la parte bassa della schiena.'),
+  ('Back problems or a recent injury? Ask your doctor first.', 'مشکل کمر یا آسیب‌دیدگی تازه دارید؟ اول از پزشکتان بپرسید.', 'Problemi alla schiena o un infortunio recente? Chiedi prima al medico.')],
+ 'bridge': [
+  ('Do not arch your lower back at the top. Stop if your back hurts.', 'در بالای حرکت پایین کمرتان را قوس ندهید. اگر کمرتان درد گرفت، قطع کنید.', 'Non inarcare la parte bassa della schiena in alto. Fermati se fa male la schiena.')],
+ 'barpad': [
+  ('Learn it without weight first. Then put a pad between the bar and your hips.', 'اول بدون وزنه یاد بگیرید. بعد بین میله و لگنتان پد بگذارید.', 'Impara prima senza peso. Poi metti un cuscinetto tra la barra e il bacino.')],
+ 'calf': [
+  ('Move slowly. Hold on to something if your balance is shaky.', 'آهسته حرکت کنید. اگر تعادلتان خوب نیست، چیزی را بگیرید.', 'Muoviti lentamente. Tieniti a qualcosa se l’equilibrio è incerto.')],
+ 'slowcalf': [
+  ('Start light and move slowly. Stop if your calf or ankle hurts.', 'سبک شروع کنید و آهسته حرکت کنید. اگر ساق یا مچ پایتان درد گرفت، قطع کنید.', 'Inizia leggero e muoviti lentamente. Fermati se fa male il polpaccio o la caviglia.')],
+ 'shrug': [
+  ('Start light. Lift your shoulders straight up, without rolling them.', 'سبک شروع کنید. شانه‌ها را صاف بالا ببرید، بدون چرخاندن.', 'Inizia leggero. Alza le spalle dritte in alto, senza ruotarle.'),
+  ('Stop if your neck or shoulders hurt.', 'اگر گردن یا شانه‌تان درد گرفت، حرکت را قطع کنید.', 'Fermati se fanno male il collo o le spalle.')],
+ 'hinge': [
+  ('Bend from the hips and keep your back straight. Start light, and stop if your back hurts.', 'از لگن خم شوید و کمرتان را صاف نگه دارید. سبک شروع کنید و اگر کمرتان درد گرفت، قطع کنید.', 'Piegati dalle anche e tieni la schiena dritta. Inizia leggero e fermati se fa male la schiena.')],
+ 'warm': [
+  ('Warm up for about 5 minutes first, and start slowly. Stop if it hurts.', 'اول حدود ۵ دقیقه بدنتان را گرم کنید و آهسته شروع کنید. اگر درد گرفت، قطع کنید.', 'Prima scaldati per circa 5 minuti e inizia piano. Fermati se fa male.')],
+ 'breath': [
+  ('Keep breathing, do not hold your breath. Stop if it hurts.', 'نفس بکشید و نفستان را حبس نکنید. اگر درد گرفت، قطع کنید.', 'Continua a respirare, non trattenere il fiato. Fermati se fa male.')],
+ 'bike': [
+  ('On the road: wear a helmet, use lights in the dark and leave the headphones at home.', 'در خیابان: کلاه ایمنی بگذارید، در تاریکی چراغ روشن کنید و هدفون نگذارید.', 'Su strada: metti il casco, usa le luci al buio e lascia a casa le cuffie.')],
+ 'run': [
+  ('Warm up for about 5 minutes. Avoid running in the dark, and tell someone if you go alone.', 'حدود ۵ دقیقه بدنتان را گرم کنید. در تاریکی ندوید و اگر تنها می‌روید، به کسی بگویید.', 'Scaldati per circa 5 minuti. Evita di correre al buio e avvisa qualcuno se vai da solo.')],
+ 'skate': [
+  ('Wear a helmet, wrist guards, and knee and elbow pads. Learn how to stop first.', 'کلاه ایمنی، مچ‌بند محافظ، زانوبند و آرنج‌بند بپوشید. اول ایستادن را یاد بگیرید.', 'Metti casco, polsiere, ginocchiere e gomitiere. Impara prima a fermarti.'),
+  ('Do not skate on wet or icy ground.', 'روی زمین خیس یا یخ‌زده اسکیت نکنید.', 'Non pattinare su terreno bagnato o ghiacciato.')],
+ 'stairs': [
+  ('Start slow and short, and hold the rail if you feel unsteady.', 'آهسته و کوتاه شروع کنید و اگر تعادل ندارید، میله را بگیرید.', 'Inizia piano e per poco tempo, e tieniti al corrimano se ti senti instabile.'),
+  ('If your joints hurt now, choose another machine.', 'اگر الان مفصل‌هایتان درد می‌کند، دستگاه دیگری انتخاب کنید.', 'Se ora ti fanno male le articolazioni, scegli un’altra macchina.')],
+ 'ropes': [
+  ('Learn the move slowly first. Keep your shoulders down and keep breathing.', 'اول حرکت را آهسته یاد بگیرید. شانه‌ها را پایین نگه دارید و نفس بکشید.', 'Impara prima il movimento lentamente. Tieni le spalle basse e continua a respirare.'),
+  ('Stop if your back or shoulders hurt.', 'اگر کمر یا شانه‌تان درد گرفت، حرکت را قطع کنید.', 'Fermati se fanno male schiena o spalle.')],
 }
 
 def _f(keys, ids):
@@ -184,6 +317,141 @@ IDS = {
  **_f('press', 'Barbell_Shoulder_Press Close-Grip_EZ-Bar_Press Reverse_Triceps_Bench_Press Seated_Barbell_Military_Press Wide-Grip_Barbell_Bench_Press'),
  **_f('sled', 'Prowler_Sprint'),
  **_f('behind', 'Bradford_Rocky_Presses Rocky_Pull-Ups_Pulldowns Standing_Bradford_Press Wide-Grip_Rear_Pull-Up'),
+ # Batch 3
+ **_f('stretch', '''90_90_Hamstring Adductor_Groin All_Fours_Quad_Stretch Ankle_On_The_Knee Calf_Stretch_Elbows_Against_Wall Chair_Leg_Extended_Stretch
+   Chair_Upper_Body_Stretch Chest_And_Front_Of_Shoulder_Stretch Hug_Knees_To_Chest IT_Band_and_Glute_Stretch Intermediate_Groin_Stretch
+   Intermediate_Hip_Flexor_and_Quad_Stretch Kneeling_Forearm_Stretch Leg-Up_Hamstring_Stretch Looking_At_Ceiling Lying_Prone_Quadriceps
+   Middle_Back_Stretch On-Your-Back_Quad_Stretch On_Your_Side_Quad_Stretch One_Arm_Against_Wall One_Handed_Hang One_Knee_To_Chest
+   Overhead_Stretch Peroneals_Stretch Posterior_Tibialis_Stretch Quad_Stretch Round_The_World_Shoulder_Stretch Runners_Stretch
+   Seated_Calf_Stretch Seated_Overhead_Stretch Shoulder_Stretch Side-Lying_Floor_Stretch Side_Lying_Groin_Stretch Side_Wrist_Pull
+   Standing_Biceps_Stretch Standing_Elevated_Quad_Stretch Standing_Gastrocnemius_Calf_Stretch Standing_Hip_Flexors
+   Standing_Lateral_Stretch Standing_Soleus_And_Achilles_Stretch Tricep_Side_Stretch Triceps_Stretch Upper_Back_Stretch Upward_Stretch
+   Spinal_Stretch'''),
+ **_f('stretch bones', '''Chair_Lower_Back_Stretch Dancers_Stretch Groin_and_Back_Stretch Iron_Crosses_stretch Seated_Floor_Hamstring_Stretch
+   Seated_Hamstring_and_Calf_Stretch Standing_Hamstring_and_Calf_Stretch Standing_Toe_Touches The_Straddle Upper_Back-Leg_Grab'''),
+ **_f('stretch partner', '''Behind_Head_Chest_Stretch Lying_Bent_Leg_Groin Lying_Crossover Lying_Glute Lying_Hamstring Overhead_Lat Overhead_Triceps Seated_Biceps
+   Seated_Front_Deltoid Seated_Glute Seated_Hamstring'''),
+ **_f('stretch ball', '''Chest_Stretch_on_Stability_Ball Hug_A_Ball'''),
+ **_f('ball eyes', '''Pyramid Downward_Facing_Balance'''),
+ **_f('loose', '''Ankle_Circles Dynamic_Back_Stretch Dynamic_Chest_Stretch Elbow_Circles Elbows_Back Front_Leg_Raises Groiners Hip_Circles_prone Inchworm
+   Knee_Circles Pelvic_Tilt_Into_Bridge Rear_Leg_Raises Scissor_Kick Shoulder_Circles Shoulder_Raise Standing_Hip_Circles
+   Standing_Pelvic_Tilt Wrist_Circles Leg_Lift Glute_Kickback Kneeling_Arm_Drill'''),
+ **_f('loose bones', '''Toe_Touchers Torso_Rotation Windmills'''),
+ **_f('neckstretch', '''Chin_To_Chest_Stretch Side_Neck_Stretch'''),
+ **_f('roll', '''Adductor Anterior_Tibialis-SMR Brachialis-SMR Calves-SMR Foot-SMR Hamstring-SMR Iliotibial_Tract-SMR Latissimus_Dorsi-SMR Peroneals-SMR
+   Piriformis-SMR Quadriceps-SMR Rhomboids-SMR'''),
+ **_f('norollspot', '''Lower_Back-SMR Neck-SMR'''),
+ **_f('backext', '''Lower_Back_Curl One_Half_Locust Hyperextensions_With_No_Hyperextension_Bench Reverse_Hyperextension'''),
+ **_f('backext ball', '''Weighted_Ball_Hyperextension'''),
+ **_f('sq', '''Crossover_Reverse_Lunge Sit_Squats Split_Squats Step-up_with_Knee_Raise Lunge_Pass_Through Dumbbell_Squat
+   Front_Squats_With_Two_Kettlebells'''),
+ **_f('situp bones', '''3_4_Sit-Up Frog_Sit-Ups Jackknife_Sit-Up Janda_Sit-Up Otis-Up Sit-Up'''),
+ **_f('situp band bones', '''Weighted_Sit-Ups_-_With_Bands'''),
+ **_f('crunch bones', '''Air_Bike Alternate_Heel_Touchers Cable_Seated_Crunch Cocoons Cross-Body_Crunch Crunch_-_Hands_Overhead Elbow_to_Knee
+   Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists Oblique_Crunches Oblique_Crunches_-_On_The_Floor Rope_Crunch
+   Standing_Rope_Crunch Tuck_Crunch Weighted_Crunches'''),
+ **_f('crunch ball bones', '''Bosu_Ball_Cable_Crunch_With_Side_Bends Crunch_-_Legs_On_Exercise_Ball Exercise_Ball_Crunch'''),
+ **_f('crunch eyes bones', '''Decline_Crunch Decline_Oblique_Crunch'''),
+ **_f('slowcore', '''Bent-Knee_Hip_Raise Bottoms_Up Butt-Ups Cable_Reverse_Crunch Flat_Bench_Leg_Pull-In Gorilla_Chin_Crunch Hanging_Pike Leg_Pull-In
+   Seated_Flat_Bench_Leg_Pull-In Seated_Leg_Tucks Side_Jackknife Spider_Crawl Wind_Sprints'''),
+ **_f('slowcore eyes', '''Decline_Reverse_Crunch'''),
+ **_f('slowcore ball', '''Exercise_Ball_Pull-In'''),
+ **_f('twist bones', '''Barbell_Side_Bend Cable_Judo_Flip Cable_Russian_Twists Landmine_180s Medicine_Ball_Full_Twist One-Arm_High-Pulley_Cable_Side_Bends
+   Plate_Twist Seated_Barbell_Twist Spell_Caster Standing_Cable_Lift Pallof_Press_With_Rotation'''),
+ **_f('twist ball bones', '''Weighted_Ball_Side_Bend'''),
+ **_f('rollout', '''Barbell_Ab_Rollout Barbell_Ab_Rollout_-_On_Knees Barbell_Rollout_from_Bench'''),
+ **_f('suspend', '''Suspended_Fallout Suspended_Push-Up Suspended_Reverse_Crunch Suspended_Row Suspended_Split_Squat Inverted_Row_with_Straps'''),
+ **_f('curl', '''Alternate_Hammer_Curl Alternate_Incline_Dumbbell_Curl Barbell_Curls_Lying_Against_An_Incline Cable_Preacher_Curl Close-Grip_EZ_Bar_Curl
+   Close-Grip_Standing_Barbell_Curl Cross_Body_Hammer_Curl Drag_Curl Dumbbell_Alternate_Bicep_Curl Dumbbell_Prone_Incline_Curl
+   Flexor_Incline_Dumbbell_Curls High_Cable_Curls Incline_Hammer_Curls Incline_Inner_Biceps_Curl Lying_Cable_Curl
+   Lying_Close-Grip_Bar_Curl_On_High_Pulley Lying_High_Bench_Barbell_Curl Lying_Supine_Dumbbell_Curl Overhead_Cable_Curl
+   Preacher_Hammer_Dumbbell_Curl Reverse_Barbell_Preacher_Curls Reverse_Cable_Curl Reverse_Plate_Curls
+   Seated_Close-Grip_Concentration_Barbell_Curl Seated_Dumbbell_Curl Seated_Dumbbell_Inner_Biceps_Curl Spider_Curl
+   Standing_Concentration_Curl Standing_Dumbbell_Reverse_Curl Standing_Inner-Biceps_Curl Standing_One-Arm_Cable_Curl
+   Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench Two-Arm_Dumbbell_Preacher_Curl Wide-Grip_Standing_Barbell_Curl Zottman_Curl
+   Zottman_Preacher_Curl'''),
+ **_f('curl band', '''Close-Grip_EZ-Bar_Curl_with_Band'''),
+ **_f('wrist', '''Dumbbell_Lying_Pronation Dumbbell_Lying_Supination Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench Palms-Down_Wrist_Curl_Over_A_Bench
+   Seated_Dumbbell_Palms-Down_Wrist_Curl Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl Seated_Palms-Down_Barbell_Wrist_Curl
+   Wrist_Rotations_with_Straight_Bar'''),
+ **_f('wrist carpal', '''Cable_Wrist_Curl Finger_Curls Palms-Up_Barbell_Wrist_Curl_Over_A_Bench Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench
+   Seated_Dumbbell_Palms-Up_Wrist_Curl Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl Seated_Palm-Up_Barbell_Wrist_Curl
+   Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl Wrist_Roller'''),
+ **_f('raise', '''Alternating_Deltoid_Raise Bent_Over_Low-Pulley_Side_Lateral Cable_Seated_Lateral_Raise Crucifix Dumbbell_Raise Dumbbell_Scaption
+   Front_Cable_Raise Front_Incline_Dumbbell_Raise Front_Plate_Raise Front_Two-Dumbbell_Raise Iron_Cross One-Arm_Incline_Lateral_Raise
+   One-Arm_Side_Laterals Power_Partials Side_Laterals_to_Front_Raise Single_Dumbbell_Raise Car_Drivers'''),
+ **_f('raise band', '''Lateral_Raise_-_With_Bands'''),
+ **_f('raiseover', '''Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head Standing_Front_Barbell_Raise_Over_Head'''),
+ **_f('light', '''Barbell_Incline_Shoulder_Raise Cable_Internal_Rotation Cable_Rope_Rear-Delt_Rows Cuban_Press Dumbbell_Incline_Shoulder_Raise
+   Dumbbell_Lying_One-Arm_Rear_Lateral_Raise Dumbbell_Lying_Rear_Lateral_Raise External_Rotation_with_Cable Kettlebell_Halo
+   Kettlebell_Halo_With_Overhead_Extension Low_Pulley_Row_To_Neck Lying_One-Arm_Lateral_Raise Lying_Rear_Delt_Raise
+   Reverse_Flyes_With_External_Rotation Seated_Bent-Over_Rear_Delt_Raise Straight_Raises_on_Incline_Bench Anti-Gravity_Press
+   Standing_Cable_Chest_Press Svend_Press Incline_Bench_Pull Lying_Cambered_Barbell_Row Straight_Bar_Bench_Mid_Rows Middle_Back_Shrug
+   Elevated_Cable_Rows Kneeling_High_Pulley_Row Kneeling_Single-Arm_High_Pulley_Row Rope_Straight-Arm_Pulldown Shotgun_Row
+   V-Bar_Pulldown Full_Range-Of-Motion_Lat_Pulldown Cable_Incline_Pushdown Cable_One_Arm_Tricep_Extension Reverse_Grip_Triceps_Pushdown
+   Triceps_Pushdown_-_V-Bar_Attachment Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension
+   Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension
+   Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension Cable_Lying_Triceps_Extension Low_Cable_Triceps_Extension
+   Cable_Incline_Triceps_Extension Kneeling_Cable_Triceps_Extension'''),
+ **_f('opress', '''Alternating_Cable_Shoulder_Press Alternating_Kettlebell_Press Cable_Shoulder_Press Dumbbell_One-Arm_Shoulder_Press
+   Dumbbell_Shoulder_Press Kettlebell_Arnold_Press Kettlebell_Seated_Press Kettlebell_Seesaw_Press Landmine_Linear_Jammer
+   One-Arm_Kettlebell_Military_Press_To_The_Side One-Arm_Kettlebell_Para_Press Seated_Cable_Shoulder_Press
+   See-Saw_Press_Alternating_Side_Press Single-Arm_Linear_Jammer Standing_Alternating_Dumbbell_Press
+   Standing_Palm-In_One-Arm_Dumbbell_Press Standing_Palms-In_Dumbbell_Press Two-Arm_Kettlebell_Military_Press'''),
+ **_f('opress band', '''Shoulder_Press_-_With_Bands'''),
+ **_f('opress smith', '''Smith_Machine_Overhead_Shoulder_Press'''),
+ **_f('smith', '''Smith_Machine_Close-Grip_Bench_Press Smith_Machine_Incline_Bench_Press Smith_Incline_Shoulder_Raise Smith_Machine_Leg_Press
+   Smith_Machine_Hip_Raise Smith_Machine_Reverse_Calf_Raises Smith_Machine_Calf_Raise'''),
+ **_f('smith onesquat', '''Smith_Machine_Pistol_Squat'''),
+ **_f('smith sq', '''Chair_Squat Smith_Single-Leg_Split_Squat'''),
+ **_f('smith shrug', '''Smith_Machine_Behind_the_Back_Shrug'''),
+ **_f('row smith', '''Smith_Machine_Bent_Over_Row'''),
+ **_f('row', '''Alternating_Kettlebell_Row Barbell_Rear_Delt_Row Bent_Over_One-Arm_Long_Bar_Row Bent_Over_Two-Arm_Long_Bar_Row
+   Bent_Over_Two-Dumbbell_Row Bent_Over_Two-Dumbbell_Row_With_Palms_In One-Arm_Kettlebell_Row One-Arm_Long_Bar_Row
+   Reverse_Grip_Bent-Over_Rows Two-Arm_Kettlebell_Row'''),
+ **_f('sled', '''Sled_Overhead_Backward_Walk Sled_Overhead_Triceps_Extension Sled_Reverse_Flye Sled_Row'''),
+ **_f('machine', '''Leverage_Chest_Press Leverage_Decline_Chest_Press Leverage_High_Row Leverage_Shoulder_Press'''),
+ **_f('hinge', '''Cable_Deadlifts Leverage_Deadlift Kettlebell_One-Legged_Deadlift Kettlebell_Figure_8 Kettlebell_Pass_Between_The_Legs'''),
+ **_f('hinge band', '''Band_Good_Morning Band_Good_Morning_Pull_Through'''),
+ **_f('band', '''Back_Flyes_-_With_Bands Band_Hip_Adductions Band_Pull_Apart Calf_Raises_-_With_Bands Cross_Over_-_With_Bands
+   External_Rotation_with_Band Hip_Extension_with_Bands Hip_Flexion_with_Band Internal_Rotation_with_Band Monster_Walk
+   Seated_Band_Hamstring_Curl Band_Skull_Crusher Bench_Press_-_With_Bands'''),
+ **_f('bridge band', '''Hip_Lift_with_Band'''),
+ **_f('sq band', '''Squats_-_With_Bands'''),
+ **_f('ohtri band', '''Speed_Band_Overhead_Triceps'''),
+ **_f('pullup band', '''Band_Assisted_Pull-Up'''),
+ **_f('pullup', '''Gironda_Sternum_Chins Mixed_Grip_Chin One_Arm_Chin-Up Scapular_Pull-Up Side_To_Side_Chins V-Bar_Pullup Weighted_Pull_Ups'''),
+ **_f('bands', '''Chain_Press Chain_Handle_Extension'''),
+ **_f('dbench', '''Alternating_Floor_Press Close-Grip_Dumbbell_Press Dumbbell_Bench_Press_with_Neutral_Grip Dumbbell_Floor_Press
+   Extended_Range_One-Arm_Kettlebell_Floor_Press Hammer_Grip_Incline_DB_Bench_Press Incline_Dumbbell_Bench_With_Palms_Facing_In
+   Leg-Over_Floor_Press One-Arm_Kettlebell_Floor_Press One_Arm_Dumbbell_Bench_Press'''),
+ **_f('fly', '''Around_The_Worlds Cable_Iron_Cross Incline_Cable_Flye Incline_Dumbbell_Flyes_-_With_A_Twist One-Arm_Flat_Bench_Dumbbell_Flye
+   Single-Arm_Cable_Crossover'''),
+ **_f('push', '''Clock_Push-Up Close-Grip_Push-Up_off_of_a_Dumbbell Incline_Push-Up_Close-Grip Incline_Push-Up_Medium Incline_Push-Up_Reverse_Grip
+   Incline_Push-Up_Wide Isometric_Wipers Push-Up_Wide Push-Ups_-_Close_Triceps_Position Push-Ups_With_Feet_Elevated
+   Push_Up_to_Side_Plank Pushups_Close_and_Wide_Hand_Positions Single-Arm_Push-Up Body-Up'''),
+ **_f('push ball', '''Push-Ups_With_Feet_On_An_Exercise_Ball'''),
+ **_f('overface', '''Dumbbell_Tricep_Extension_-Pronated_Grip Incline_Barbell_Triceps_Extension One_Arm_Pronated_Dumbbell_Triceps_Extension
+   One_Arm_Supinated_Dumbbell_Triceps_Extension'''),
+ **_f('ohtri', '''Dumbbell_One-Arm_Triceps_Extension Kettlebell_Overhead_Triceps_Extension Seated_Triceps_Press
+   Standing_Low-Pulley_One-Arm_Triceps_Extension Standing_One-Arm_Dumbbell_Triceps_Extension
+   Standing_Overhead_Barbell_Triceps_Extension Triceps_Overhead_Extension_with_Rope'''),
+ **_f('breath', '''Isometric_Chest_Squeezes Prone_Manual_Hamstring Standing_Towel_Triceps_Extension'''),
+ **_f('onesquat', '''Kettlebell_Pistol_Squat Single-Leg_High_Box_Squat'''),
+ **_f('legpress', '''Lying_Machine_Squat Narrow_Stance_Hack_Squats Narrow_Stance_Leg_Press'''),
+ **_f('machine knee', '''Single-Leg_Leg_Extension'''),
+ **_f('nordic', '''Floor_Glute-Ham_Raise Glute_Ham_Raise Natural_Glute_Ham_Raise'''),
+ **_f('barpad bridge', '''Barbell_Glute_Bridge'''),
+ **_f('bridge ball', '''Physioball_Hip_Bridge'''),
+ **_f('calf', '''Calf_Raise_On_A_Dumbbell Rocking_Standing_Calf_Raise Standing_Barbell_Calf_Raise'''),
+ **_f('slowcalf', '''Barbell_Seated_Calf_Raise Donkey_Calf_Raises Dumbbell_Seated_One-Leg_Calf_Raise'''),
+ **_f('shrug', '''Barbell_Shrug_Behind_The_Back Cable_Shrugs Calf-Machine_Shoulder_Shrug Leverage_Shrug'''),
+ **_f('warm', '''Carioca_Quick_Step Linear_3-Part_Start_Technique Linear_Acceleration_Wall_Drill Moving_Claw_Series Single-Cone_Sprint_Drill'''),
+ **_f('bike', '''Bicycling'''),
+ **_f('run', '''Trail_Running_Walking'''),
+ **_f('skate', '''Skating'''),
+ **_f('stairs', '''Step_Mill'''),
+ **_f('ropes', '''Battling_Ropes'''),
 }
 # Written, but no source found: not in the app until a trainer has read them (Omid, Dec 24). Then move the lines to IDS.
 HELD = {
@@ -193,6 +461,9 @@ HELD = {
  **_f('lunge', 'Barbell_Lunge Barbell_Step_Ups Barbell_Walking_Lunge Elevated_Back_Lunge'),
  **_f('neckhold', 'Isometric_Neck_Exercise_-_Front_And_Back Isometric_Neck_Exercise_-_Sides'),
 }
+# No source found and nothing written: these stay without a note until a trainer has said what matters.
+NO_SOURCE = '''Alternating_Renegade_Row Balance_Board Body_Tricep_Press Bodyweight_Flyes Bodyweight_Mid_Row Heavy_Bag_Thrust One_Arm_Floor_Press
+  Plate_Pinch Standing_Olympic_Plate_Hand_Squeeze Stomach_Vacuum Weighted_Sissy_Squat Weighted_Squat'''.split()
 lines = lambda i, k: [t[k] for f in IDS[i] for t in FAMILIES[f]]
 
 def apply(exercises):
