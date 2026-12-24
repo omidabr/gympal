@@ -1,5 +1,6 @@
 // Weekly summary at the top of History: workouts, time, sets and an estimate of sets per muscle group.
 // Counting rule (same as the plan editor): Main = 1 set, Secondary = ½, Minor = 0. No scores, no comparisons.
+import { date, side } from '../persian.js';
 import { GROUPS } from '../data.js';
 import * as db from '../db.js';
 import { heatHTML } from './bodymap.js';
@@ -40,7 +41,7 @@ export function forgotten(workouts, d) {
 }
 
 export function mondayOf(ts) { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
-const short = d => d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+const short = d => date(d, { day: 'numeric', month: 'short' });
 
 // everything for one week (offset 0 = this week, -1 = last week ...)
 export function summarize(workouts, d, offset) {
@@ -99,7 +100,7 @@ export function mount(el, workouts, d) {
   let x0 = null, y0 = 0;
   el.addEventListener('pointerdown', e => { if (e.target.closest('button,a,summary')) { x0 = null; return; } x0 = e.clientX; y0 = e.clientY; });
   el.addEventListener('pointerup', e => {
-    if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (x0 === null) return; const dx = (e.clientX - x0) * side(), dy = e.clientY - y0; x0 = null;
     if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     if (dx > 0) { offset--; open = ''; draw(); } else if (offset < 0) { offset++; open = ''; draw(); }
   });

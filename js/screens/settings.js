@@ -1,3 +1,4 @@
+import * as persian from '../persian.js';
 import * as db from '../db.js';
 import { EQUIPMENT } from '../data.js';
 import * as data from '../data.js';
@@ -33,6 +34,8 @@ export async function render(view) {
   const bodyKg = await db.getSetting('bodyKg', '');
   const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
   const [foodOn, proteinOn, gramsOn, macrosOn, energyOn] = await Promise.all([food.isOn(), protein.isOn(), foods.inGrams(), foods.showMacros(), energy.isOn()]);
+  await data.load();   // the exercise language is known once the list is loaded (also when the app opens on this page)
+  const faOn = data.lang() === 'fa';   // Persian menus and calendar are only offered with Farsi exercises
   view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>Settings</h1>
     <div class="list"><a class="hm-row" href="#/history"><span><b>History</b><small>Your finished workouts and timers</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="hm-row" href="#/words"><span><b>Gym words</b><small>Set, rep, superset and more, one sentence each</small></span><span class="go" aria-hidden="true">›</span></a></div>
@@ -41,8 +44,10 @@ export async function render(view) {
     <div class="card"><b>Body weight</b><p class="muted">Used to estimate calories at the end of a workout${foodOn ? ', and for the protein range in the Food tab' : ''}. It stays on this phone. Leave it empty to see no calories.</p>
       <input class="search" id="bodykg" inputmode="decimal" maxlength="5" placeholder="kg" aria-label="Your body weight in kilos" value="${bodyKg}"></div>
     <div class="card"><b>Exercise language</b>
-      <p class="muted">Exercise names and guides in English, Farsi or Italian.${foodOn ? ' In Farsi, food names too.' : ''} The rest of the app stays in English.</p>
-      ${langSw.switchHTML('big')}</div>
+      <p class="muted">Exercise names and guides in English, Farsi or Italian.${foodOn ? ' In Farsi, food names too.' : ''}<span id="rest-en"${faOn ? ' hidden' : ''}> The rest of the app stays in English.</span></p>
+      ${langSw.switchHTML('big')}
+      <div id="fa-more"${faOn ? '' : ' hidden'}><label class="check"><input type="checkbox" id="famenus" ${persian.on() ? 'checked' : ''}> Menus and buttons in Farsi too</label>
+        <label class="check"><input type="checkbox" id="facal" ${persian.calendar() ? 'checked' : ''}> Dates in the Persian calendar</label></div></div>
     <div class="card"><b>My gym</b>
       <p class="muted">Tick what your gym has. In Exercises, the "My gym" chip shows those first. The rest stays one tap away.</p>
       <div id="eq">${EQUIPMENT.map(e => `<label class="check"><input type="checkbox" value="${e}" ${set.has(e) ? 'checked' : ''}> ${e === 'Other' ? 'Other (balls, bands, bars…)' : e}</label>`).join('')}</div>
@@ -105,7 +110,8 @@ export async function render(view) {
       <p>Exercise guides written for GymPal.</p></div></details>
     <p class="muted small" id="off"></p>
     <p class="muted small">GymPal version ${APP_VERSION}</p>`;
-  langSw.wire(view, () => view.querySelectorAll('[data-lang]').forEach(b => { const on = b.dataset.lang === data.lang(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }));
+  langSw.wire(view, () => view.querySelectorAll('[data-lang]').forEach(b => { const on = b.dataset.lang === data.lang(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); view.querySelector('#fa-more').hidden = data.lang() !== 'fa'; view.querySelector('#rest-en').hidden = data.lang() === 'fa'; }));
+  for (const [id, key] of [['famenus', 'faMenus'], ['facal', 'faCal']]) view.querySelector('#' + id).addEventListener('change', async e => { await db.setSetting(key, e.target.checked); await persian.recheck(); });
   view.querySelector('#uname').oninput = e => db.setSetting('userName', e.target.value.trim());
   view.querySelector('#bodykg').onchange = e => {
     const v = parseFloat(e.target.value.replace(',', '.'));
@@ -137,7 +143,7 @@ export async function render(view) {
     await db.setSetting('myGym', v);
   });
   const lastEl = view.querySelector('#bk-last'), msg = view.querySelector('#bk-msg');
-  const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + new Date(t).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
+  const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + persian.date(new Date(t), { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
   paintLast();
   const backUp = async pw => { msg.textContent = ''; try { if (await backup.download(pw)) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
   view.querySelector('#bk-now').onclick = () => backUp('');
@@ -158,7 +164,7 @@ export async function render(view) {
   importapp.lastImport().then(info => {
     if (!info) return;
     const box = view.querySelector('#app-undo');
-    box.innerHTML = `<p class="muted small">Last import: ${info.workouts.length} workout${info.workouts.length === 1 ? '' : 's'} from ${info.source === 'hevy' ? 'Hevy' : 'Strong'}, ${new Date(info.at).toLocaleDateString()}.</p><button class="btn ghost full" id="app-undo-b">Undo import</button>`;
+    box.innerHTML = `<p class="muted small">Last import: ${info.workouts.length} workout${info.workouts.length === 1 ? '' : 's'} from ${info.source === 'hevy' ? 'Hevy' : 'Strong'}, ${persian.date(new Date(info.at), { day: 'numeric', month: 'short', year: 'numeric' })}.</p><button class="btn ghost full" id="app-undo-b">Undo import</button>`;
     box.querySelector('#app-undo-b').onclick = async () => { await importapp.undoImport(info); box.innerHTML = ''; };
   });
   if (view.querySelector('#xmas')) view.querySelector('#xmas').addEventListener('change', async e => { await db.setSetting('seasonLook', e.target.checked); season.apply(); });

@@ -101,7 +101,7 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 - No caps, ads or upsell prompts (Strong, Hevy, JEFIT, smartwod) — never limit the number of plans; never show any prompt (not even "rate us") during a workout.
 
 ## Decisions
-- App in English; exercise names and guides also in Farsi and Italian (see "Exercise languages" below)
+- App in English; exercise names and guides also in Farsi and Italian (see "Exercise languages" below). **Changed Dec 24:** menus can also be in Persian, by choice, see "Persian menus and calendar"
 - Data: local-first (stored on each phone), built so sync can be added later
 - Users: mostly beginners; guided by default, "advanced" switch hides hints
 - Phones: Android + iPhone (iPhone users told to Add to Home Screen)
@@ -188,7 +188,7 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 - **Persian digits (Dec 24, from Farid's idea 88):** number fields (weight, reps, seconds, minutes, body weight, bar weight, and reps in the plan editor) also accept Persian and Arabic digits. ۴۰ turns into 40 while you type, so it counts everywhere. Before, such a weight was saved but not counted. Sets saved that way earlier are left alone: type them again in History. Code: `js/ui/digits.js`.
 
 ## Exercise languages (Nov 30, asked by Omid)
-- Exercise names and exercise text come in **English, Farsi (فارسی) or Italian**. Everything else (menus, buttons, settings, the timer screens) stays English.
+- Exercise names and exercise text come in **English, Farsi (فارسی) or Italian**. Everything else (menus, buttons, settings, the timer screens) stays English, unless Persian menus are switched on (Dec 24, see "Persian menus and calendar").
 - One language at a time. When Farsi or Italian is chosen, all exercise text is in that language only; the English name is added under (or next to) the exercise name, small and grey. Untranslated text falls back to English and is shown left-to-right.
 - The switch (EN · فا · IT) is in Settings ("Exercise language"), at the top of the Exercises list, on every exercise page, and on the Plans list and each plan page; the choice is the `exLang` setting.
 - Plans (asked by Omid, Nov 30): the example plans (name, description, day names, short item notes like "per arm") are shown in the chosen language, also on Today. Plans people make or copy stay as typed. Workouts are still saved under the English day name, so the next-day choice and "Add to calendar" keep working.
@@ -425,3 +425,14 @@ Nothing new on Home. The first three are collapsed or behind a hold; the last th
 - **Backup with a password:** a link under "Back up now". AES-GCM with a PBKDF2 key (SHA-256, 600,000 rounds), made by the browser. GymPal says first that a lost password cannot be recovered. Restore asks for it. Code: `js/lock.js`, `js/ui/password.js`.
 - **Stretching:** one row under the examples in Plans opens `#/stretch`: 5 or 10 minutes, 30 s per stretch and 10 s to change position, on the interval timer with a picture of each stretch. The page starts with "It must not hurt". No promise about soreness or growth. The moves are GymPal's own guides that already have safety text. Saved in History as a timer. Code: `js/screens/stretch.js`.
 - **Share as a picture:** hold a workout in History. Drawn on the phone, seen before sending, weights only when ticked. Code: `js/ui/picture.js`.
+
+## Persian menus and calendar (Dec 24, from Farid's ideas 122 and 123, chosen by Omid)
+English stays the main language: every screen is written in English first, Persian is a translation of it. Omid checks the wording.
+- **Two switches in Settings → Exercise language, both off, and only there when the exercise language is Farsi:** "Menus and buttons in Farsi too" (`faMenus`) and "Dates in the Persian calendar" (`faCal`). For everyone else nothing is shown, loaded or changed. When the exercise language is changed to English or Italian, menus and dates follow it; back to Farsi brings them back.
+- **How it works:** `js/persian.js` looks up each text that appears on the page in `data/i18n/ui-fa.txt` and replaces it before it is painted. The screens' code stays English. A text that is missing from the list stays English, so nothing breaks. **When you add or change an English text, add or change its line in that file.** One line per text, `English | Persian`; it can be edited on the GitHub website. If the same English word needs another Persian word somewhere, that button gets `data-tr="other key"`.
+- **Right to left:** `css/rtl.css`, loaded only then, mirrors the left/right rules of `css/app.css` (change both together). Charts keep time from left to right. Swiping a set stays right = done, left = delete.
+- **Numbers** on screen are Persian (۱۲۳); fields where you type show what you typed, and accept both.
+- **What people type stays as typed** (plan names, notes, their own exercises), unless it is exactly a word of the app.
+- **Stays English:** the spoken cues, the names of other apps and sources, shared text, the calendar file for the phone's own calendar, the spreadsheet and the problem report.
+- **Persian calendar:** only the display changes, stored dates stay the same. History's month calendar then shows Persian months with weeks from Saturday. The weekly summary keeps its weeks from Monday to Sunday. The phone's own date picker follows the phone.
+- Italian menus could be added the same way later; not built.

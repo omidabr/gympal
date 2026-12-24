@@ -1,4 +1,5 @@
 // The options that open when you hold a plan, a day of a plan, an exercise or a finished workout (DESIGN.md "Hold for options").
+import { date } from '../persian.js';
 import * as data from '../data.js';
 import * as db from '../db.js';
 import * as pd from '../plans-data.js';
@@ -125,7 +126,7 @@ async function pickDay(x) {
 }
 
 /* ---- a finished workout in History ---- */
-const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+const when = ts => date(new Date(ts), { weekday: 'short', day: 'numeric', month: 'short' });
 function setText(s) {
   const kg = s.kg !== '' && s.kg != null ? U.text(s.kg) : '', reps = s.reps !== '' && s.reps != null ? s.reps : '';
   if (s.min) return s.min + ' min';

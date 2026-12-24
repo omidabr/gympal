@@ -1,3 +1,4 @@
+import { side } from '../persian.js';
 import * as data from '../data.js';
 import * as db from '../db.js';
 import { bodyMapHTML } from '../ui/bodymap.js';
@@ -58,7 +59,7 @@ export async function render(view, id, alt) {
   const bookmarks = new Set((await db.getSetting('bookmarks', [])) || []);
 
   view.innerHTML = `<div class="ex-top">
-      <a href="#/exercises" class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a href="#/exercises" class="icon-btn" data-back aria-label="Go back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
       <span class="ex-count" id="count">1 of ${pages.length}</span>
       ${langSw.switchHTML('sm')}
       <button class="icon-btn" id="bm" aria-label="Save exercise" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
@@ -70,7 +71,7 @@ export async function render(view, id, alt) {
   const $ = s => view.querySelector(s);
   const pager = $('#pager');
   moving.wire(pager);
-  const cur = () => pages[Math.max(0, Math.min(pages.length - 1, Math.round(pager.scrollLeft / pager.clientWidth)))];
+  const cur = () => pages[Math.max(0, Math.min(pages.length - 1, Math.round(Math.abs(pager.scrollLeft) / pager.clientWidth)))];
   function sync() {
     const i = pages.indexOf(cur());
     $('#count').textContent = (i + 1) + ' of ' + pages.length;
@@ -90,8 +91,8 @@ export async function render(view, id, alt) {
   });
   sync();
   // switching language keeps you on the same exercise (the one you swiped to)
-  langSw.wire(view, () => { const i = pages.indexOf(cur()); render(view, id, false).then(() => { const p = view.querySelector('#pager'); if (p && i > 0) { p.scrollLeft = p.clientWidth * i; p.dispatchEvent(new Event('scroll')); } }); });
-  if (alt && pages.length > 1) requestAnimationFrame(() => { pager.scrollLeft = pager.clientWidth; sync(); });
+  langSw.wire(view, () => { const i = pages.indexOf(cur()); render(view, id, false).then(() => { const p = view.querySelector('#pager'); if (p && i > 0) { p.scrollLeft = p.clientWidth * i * side(); p.dispatchEvent(new Event('scroll')); } }); });
+  if (alt && pages.length > 1) requestAnimationFrame(() => { pager.scrollLeft = pager.clientWidth * side(); sync(); });
 
   // notes: saved as you type
   for (const ta of view.querySelectorAll('textarea[data-note]')) {
@@ -111,6 +112,6 @@ export async function render(view, id, alt) {
       const p = pain.lastPain(ws, el.dataset.painFor, null);
       el.outerHTML = pain.lineHTML(p, el.dataset.painFor, false).replace('</span></p>', (i === 0 && pages.length > 1 ? ' · <button class="link" type="button" data-alts>See alternatives</button>' : '') + '</span></p>');
     });
-    const altBtn = view.querySelector('[data-alts]'); if (altBtn) altBtn.onclick = () => pager.scrollTo({ left: pager.clientWidth, behavior: 'smooth' });
+    const altBtn = view.querySelector('[data-alts]'); if (altBtn) altBtn.onclick = () => pager.scrollTo({ left: pager.clientWidth * side(), behavior: 'smooth' });
   }).catch(() => {});
 }

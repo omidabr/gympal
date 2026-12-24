@@ -1,5 +1,6 @@
 // The Food tab (DESIGN.md "Food tab"): off until switched on in Settings. The first view is only today's three ticks;
 // everything else is opened from here. Nothing about food is shown on Home.
+import { date } from '../persian.js';
 import * as food from '../food.js';
 import * as protein from '../ui/protein.js';
 import * as training from './foodtraining.js';
@@ -22,7 +23,7 @@ export async function render(view, sub, a, b) {
   const key = shown, [day, withProtein, withEnergy] = await Promise.all([food.getDay(key), protein.isOn(), energy.isOn()]);
   const eaten = foods.dayItems(day).length;
   view.innerHTML = `<h1>Food</h1>
-    <p class="muted">Today, ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+    <p class="muted">Today, ${date(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }, 'en-GB')}</p>
     <div class="fd-ticks">${TICKS.map(([id, label]) => `<label class="check"><input type="checkbox" data-tick="${id}" ${day.ticks[id] ? 'checked' : ''}> ${label}</label>`).join('')}</div>
     <p class="muted small">Tick what you feel you had enough of. A new day starts empty.</p>
     ${withProtein ? '<section class="pr" id="protein"></section>' : ''}

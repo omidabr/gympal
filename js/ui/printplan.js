@@ -4,9 +4,10 @@ import * as pd from '../plans-data.js';
 import * as data from '../data.js';
 import * as wu from './warmup.js';
 import * as cir from '../circuit.js';
+import * as persian from '../persian.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ltr = s => `<bdi dir="ltr">${esc(s)}</bdi>`;   // "3 × 6–10" and "90 s" read the same way in Farsi
+const ltr = s => (persian.on() ? `<bdi style="white-space:nowrap">${esc(persian.tr(s))}</bdi>` : `<bdi dir="ltr">${esc(s)}</bdi>`);   // "3 × 6–10" and "90 s" read the same way in Farsi
 const auto = s => `<bdi>${esc(s)}</bdi>`;
 
 function dayHTML(day, d) {
@@ -31,6 +32,7 @@ export function print(plan, d) {
   const box = document.createElement('div');
   box.id = 'print'; box.dir = data.lang() === 'fa' ? 'rtl' : 'ltr';
   box.innerHTML = `<h1>${auto(plan.name)}</h1>${plan.note ? `<p class="pp-note" dir="auto">${esc(plan.note)}</p>` : ''}${plan.days.map(day => dayHTML(day, d)).join('')}`;
+  persian.apply(box);   // now: the print screen opens before the page is translated by itself
   document.body.appendChild(box);   // left in place until the next print: iPhones print after this function has ended
   const title = document.title;
   document.title = plan.name;   // the suggested file name of the PDF

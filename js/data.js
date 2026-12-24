@@ -1,12 +1,13 @@
 // Loads the exercise list once and answers search / filter questions. No DOM here.
 import * as db from './db.js';
+import { recheck } from './persian.js';
 let loaded;
 // call after exercises of your own were added or removed, so the list is read again
 export function reload() { loaded = null; }
 
 /* ---------- exercise language ----------
-   Only exercise names and guides are translated (data/i18n/<lang>.json for names, muscles, equipment, search words;
-   data/i18n/<lang>-text.json for steps, cues, mistakes, safety, setup). The rest of the app stays English.
+   Exercise names and guides are translated here (data/i18n/<lang>.json for names, muscles, equipment, search words;
+   data/i18n/<lang>-text.json for steps, cues, mistakes, safety, setup). The menus: js/persian.js.
    Search always works in all three languages. A missing translation falls back to English. */
 export const LANGS = [['en', 'EN', 'English'], ['fa', 'فا', 'فارسی'], ['it', 'IT', 'Italiano']];
 let LANG = 'en', TR = null;   // TR = the chosen language's terms (muscles, equipment, labels)
@@ -14,6 +15,7 @@ export const lang = () => LANG;
 export async function setLang(l) {
   if (!LANGS.some(x => x[0] === l)) l = 'en';
   await db.setSetting('exLang', l); LANG = l; reload();
+  await recheck();   // Persian menus follow the exercise language
 }
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 const faDigits = s => String(s).replace(/[0-9]/g, d => FA_DIGITS[d]);

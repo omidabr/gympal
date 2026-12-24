@@ -1,0 +1,1734 @@
+# Persian menus: every text of the app, one per line, as  English | Persian
+# To change a wording, change only the part after the line |. Keep {} and {n}: the app puts a name or a number there.
+# {} = anything, {n} = a number, (s) = the English text with or without that s. {1} {2} = which piece goes where.
+# A line that starts with # is only a title. Exercise names and guides are not here (see data/i18n/fa.json).
+
+# ---------- Bottom bar and "+" ----------
+Main | اصلی
+Today | امروز
+Exercises | حرکت‌ها
+Plans | برنامه‌ها
+Food | غذا
+Start | شروع
+Start now | شروع کنید
+Timer | تایمر
+Close | بستن
+Today's plan | برنامهٔ امروز
+Free workout | تمرین آزاد
+Pick your moves | حرکت‌ها را خودتان انتخاب کنید
+Stopwatch and countdown | کرنومتر و شمارش معکوس
+Interval timers | تایمرهای دوره‌ای
+Tabata | تاباتا
+max rounds | بیشترین دور
+every minute | هر دقیقه
+For time | با زمان
+count up | زمان رو به جلو
+Mix | ترکیبی
+combine | چند تایمر با هم
+Saved | ذخیره‌شده‌ها
+favourites | دلخواه‌ها
+Add a plan | افزودن برنامه
+Add an exercise | افزودن حرکت
+Timer & intervals | تایمر و دوره‌ای‌ها
+Continue workout | ادامهٔ تمرین
+Back to what you started | برگشت به تمرین باز
+Make a plan by hand | ساختن برنامه
+Pick the days and exercises yourself | روزها و حرکت‌ها را خودتان انتخاب کنید
+Add by link | افزودن با لینک
+A GymPal or Hevy link, or a code | لینک GymPal یا Hevy، یا یک کد
+To keep your data safe on iPhone: tap | برای اینکه داده‌هایتان در آیفون بماند، این را بزنید:
+Share | هم‌رسانی
+, then | ، بعد
+Add to Home Screen | افزودن به صفحهٔ اصلی (Add to Home Screen)
+, and open GymPal from there. | ، و GymPal را از آنجا باز کنید.
+Got it | فهمیدم
+
+# ---------- Home ----------
+Home | امروز
+Settings (a backup is due) | تنظیمات (وقت پشتیبان‌گیری است)
+History | تاریخچه
+Settings | تنظیمات
+Hi {} | سلام {}
+Hi there | سلام
+Hi {}! | سلام {}!
+Merry Christmas | کریسمس مبارک
+Merry Christmas, {} | کریسمس مبارک، {}
+Happy New Year | سال نو مبارک
+Happy holidays, {} | تعطیلات خوش، {}
+Happy New Year, {} | سال نو مبارک، {}
+UP NEXT{} | نوبت بعدی{}
+UP NEXT | نوبت بعدی
+· DAY {n} | · روز {}
+DAY {n} | روز {}
+Day {n} | روز {}
+Day {} | روز {}
+Suggested next day | روز پیشنهادی بعدی
+Main action | کار اصلی
+STILL TRAINING? | هنوز تمرین می‌کنید؟
+IN PROGRESS | در حال تمرین
+{n} sets done | {} ست انجام شد
+{n} set(s) done | {} ست انجام شد
+Continue | ادامه
+TIMER RUNNING | تایمر روشن است
+Tap to go back to it | برای برگشت به آن بزنید
+Your last set was at {}. | آخرین ست شما ساعت {} بود.
+Finish at {} | پایان در ساعت {}
+Warm-up + | گرم‌کردن +
+No exercises yet | هنوز حرکتی نیست
+Add | افزودن
+NO PLAN YET | هنوز برنامه‌ای ندارید
+Make your plan | برنامهٔ خودتان را بسازید
+Choose exercises for each day. Or just tap Free workout. | برای هر روز حرکت انتخاب کنید. یا فقط «تمرین آزاد» را بزنید.
+or pick a ready-made plan | یا یک برنامهٔ آماده بردارید
+Make | ساختن
+Extra | اضافه
+Add › | افزودن ›
+Start › | شروع ›
+{} · ~{n} min | {} · حدود {} دقیقه
+~{n} min | حدود {} دقیقه
+Your plan | برنامهٔ شما
+New version ready · | نسخهٔ تازه آماده است ·
+New version ready | نسخهٔ تازه آماده است
+Refresh | تازه کردن
+Stopwatch · Tabata · EMOM | کرنومتر · تاباتا · EMOM
+You already have a workout open. Finish it first. | یک تمرین باز دارید. اول آن را تمام کنید.
+You already have a workout open. Finish it first, then start this day. | یک تمرین باز دارید. اول آن را تمام کنید، بعد این روز را شروع کنید.
+
+# ---------- Small common words ----------
+Yes | بله
+No | نه
+OK | باشه
+Cancel | انصراف
+Done | انجام شد
+Done ✓ | انجام شد ✓
+Save | ذخیره
+Delete | حذف
+Edit | ویرایش
+Change | تغییر
+Remove | برداشتن
+Undo | برگرداندن
+Hide | پنهان کردن
+Show | نشان دادن
+Open | باز کردن
+Next | بعدی
+Skip | رد شدن
+Not now | الان نه
+Learn more | بیشتر بخوانید
+Loading… | در حال بارگذاری…
+One moment… | یک لحظه…
+Not found | پیدا نشد
+Other | سایر
+optional | اختیاری
+(optional) | (اختیاری)
+· optional | · اختیاری
+{} · optional | {} · اختیاری
+Less | کمتر
+More | بیشتر
+Less {} | {} کمتر
+More {} | {} بیشتر
+‹ Back | ‹ برگشت
+Go back | برگشت
+‹ Settings | ‹ تنظیمات
+‹ History | ‹ تاریخچه
+‹ Plans | ‹ برنامه‌ها
+‹ Exercises | ‹ حرکت‌ها
+‹ Food | ‹ غذا
+‹ Food diary | ‹ دفتر غذا
+‹ Today | ‹ امروز
+‹ {} | ‹ {}
+Back to Today | برگشت به امروز
+Back to workout | برگشت به تمرین
+Back to the workout | برگشت به تمرین
+Needs internet | اینترنت لازم است
+You can undo this | می‌توانید برگردانید
+undo failed | برگردانده نشد
+save failed | ذخیره نشد
+selected | انتخاب‌شده
+now | الان
+and | و
+is | است
+set | ست
+Set | ست
+sets | ست
+Sets | ست‌ها
+reps | تکرار
+Reps | تکرار
+time | زمان
+Time | زمان
+kg | کیلو
+lb | پوند
+rounds | دور
+Rounds | دورها
+exercise | حرکت
+exercises | حرکت
+Exercise | حرکت
+workouts | تمرین
+minutes | دقیقه
+kilos | کیلو
+pounds | پوند
+sec | ثانیه
+min | دقیقه
+years | سال
+Minutes | دقیقه
+Seconds | ثانیه
+Weight | وزن
+Weight ({}) | وزنه ({})
+weight in {} | وزنه به {}
+Help | کمک
+Help ({}) | کمک ({})
+Rest | استراحت
+Work | کار
+Note | یادداشت
+Notes | یادداشت‌ها
+Date | تاریخ
+Workout | تمرین
+Name | نام
+Level | سطح
+Type | نوع
+Equipment | وسیله
+Progress | پیشرفت
+{n} kg | {} کیلو
+{n} lb | {} پوند
+{n} g | {} گرم
+{n} cm | {} سانتی‌متر
+{n} s / {n} s | {} ثانیه / {} ثانیه
+{n} s | {} ثانیه
+{n}s | {} ثانیه
+{n} min | {} دقیقه
+{n} h {n} min | {} ساعت و {} دقیقه
+{n} h | {} ساعت
+{n} kcal | {} کیلوکالری
+{n} set(s) | {} ست
+{n} rep(s) | {} تکرار
+{n} round(s) | {} دور
+{n} exercise(s) | {} حرکت
+{n} workout(s) | {} تمرین
+{n} day(s) | {} روز
+{n} item(s) | {} مورد
+{n} timer(s) | {} تایمر
+{n} minutes | {} دقیقه
+{n} seconds | {} ثانیه
+{n} m | {} متر
+{n} of {n} | {} از {}
+{n} to {n} | {} تا {}
+{n} left | {} مانده
+{n} each | هر کدام {}
+about {n} min | حدود {} دقیقه
+about {n} min left | حدود {} دقیقه مانده
+{n} × {n} min | {} × {} دقیقه
+{n} × {n} s | {} × {} ثانیه
+{n} × {n} kg | {} × {} کیلو
+{n} reps of each | از هر کدام {} تکرار
+{n} reps of each move | از هر حرکت {} تکرار
+{n} sets × {n} | {} ست × {}
+rest {n} s | استراحت {} ثانیه
+{n} kg × {n} | {} کیلو × {}
+{n} lb × {n} | {} پوند × {}
+Bar × {n} | میله × {}
+{n} rounds of {n} moves | {} دور، هر دور {} حرکت
+{n} round(s) of {n} move(s) | {} دور، هر دور {} حرکت
+Upper | بالاتنه
+Lower | پایین‌تنه
+Upper focus | بیشتر بالاتنه
+
+# ---------- Equipment, muscles, level ----------
+Barbell | هالتر
+Dumbbell | دمبل
+Cable | سیم‌کش
+Machine | دستگاه
+Bodyweight | وزن بدن
+Bench | نیمکت
+Chest | سینه
+Shoulders | سرشانه
+Back | پشت
+Biceps | جلو بازو
+Triceps | پشت بازو
+Forearms | ساعد
+Abs | شکم
+Glutes | باسن
+Quads | جلو ران
+Hamstrings | پشت ران
+Calves | ساق پا
+Inner thigh | داخل ران
+inner | داخل ران
+Hips | لگن
+Neck | گردن
+Secondary | کمکی
+Minor | کم
+Compound | چندمفصلی
+Isolation | تک‌مفصلی
+Beginner | مبتدی
+Intermediate | متوسط
+Expert | پیشرفته
+
+# ---------- Plans ----------
+My plan | برنامهٔ من
+My plans | برنامه‌های من
+Examples | نمونه‌ها
+Example plan | برنامهٔ نمونه
+Plan | برنامه
+Create a plan | ساختن برنامه
+No plan yet. Make your own, or open a ready-made plan below and tap “Use as my plan”. | هنوز برنامه‌ای نیست. خودتان بسازید، یا یک برنامهٔ آماده از پایین باز کنید و «برنامهٔ من بشود» را بزنید.
+Make your own plan, or open an example and copy it. | برنامهٔ خودتان را بسازید، یا یک نمونه را باز کنید و از آن کپی بگیرید.
+Link or code | لینک یا کد
+Plan link or code | لینک یا کد برنامه
+Add a plan by link | افزودن برنامه با لینک
+Paste the link a friend sent you (GymPal or Hevy), or type the plan's code. | لینکی را که دوستتان فرستاده بچسبانید (GymPal یا Hevy)، یا کد برنامه را بنویسید.
+Paste the link or type the code first. | اول لینک را بچسبانید یا کد را بنویسید.
+That is not a GymPal or Hevy plan link, or a code. | این لینک برنامهٔ GymPal یا Hevy نیست، کد هم نیست.
+Stretching | کشش
+5 or 10 minutes, with a timer. | ۵ یا ۱۰ دقیقه، با تایمر.
+Hold a plan for more options: share, copy, delete. | برای گزینه‌های بیشتر، انگشت را روی برنامه نگه دارید: هم‌رسانی، کپی، حذف.
+Hold a day for options: start it now. | برای گزینه‌ها، انگشت را روی روز نگه دارید: همین الان شروعش کنید.
+Read before you start | پیش از شروع بخوانید
+{n} day(s) · {n} exercise(s) | {} روز · {} حرکت
+· extra day, not in the order | · روز اضافه، بیرون از ترتیب
+· then the next one, no rest | · بعد حرکت بعدی، بدون استراحت
+· also in the short version | · در نسخهٔ کوتاه هم هست
+· in the short version | · در نسخهٔ کوتاه
+· extra day | · روز اضافه
+· warm-up | · گرم‌کردن
+· finisher | · حرکت پایانی
+· timer | · تایمر
+Start this day | شروع این روز
+Copy and edit | کپی و ویرایش
+Edit plan | ویرایش برنامه
+Edit a copy | ویرایش یک کپی
+Use as my plan | برنامهٔ من بشود
+Stop using as my plan | دیگر برنامهٔ من نباشد
+This is my plan ✓ | این برنامهٔ من است ✓
+This is now your plan | حالا این برنامهٔ شماست
+No plan chosen | برنامه‌ای انتخاب نشده
+Home will not suggest a day | صفحهٔ امروز دیگر روزی پیشنهاد نمی‌کند
+Home suggests your next day from it | صفحهٔ امروز، روز بعدی را از آن پیشنهاد می‌کند
+Add to calendar | افزودن به تقویم
+Share this plan | هم‌رسانی این برنامه
+Your friend gets their own copy | دوستتان کپی خودش را می‌گیرد
+Make a copy | کپی گرفتن
+Try changes without losing this one | بدون از دست دادن این یکی، تغییر بدهید
+Copy made | کپی شد
+{} (copy) | {} (کپی)
+{} (my copy) | {} (کپی من)
+Print or save as PDF | چاپ یا ذخیرهٔ PDF
+A clean page, to take along or send to a trainer | یک صفحهٔ مرتب، برای همراه بردن یا فرستادن به مربی
+Remove from my plans | برداشتن از برنامه‌های من
+Opening its link again brings it back. Your workouts stay in History | با باز کردن دوبارهٔ لینک برمی‌گردد. تمرین‌هایتان در تاریخچه می‌ماند
+Plan removed | برنامه برداشته شد
+Delete plan | حذف برنامه
+Delete this plan | حذف این برنامه
+Delete this plan? | این برنامه حذف شود؟
+Asks first. Your workouts stay in History | اول می‌پرسد. تمرین‌هایتان در تاریخچه می‌ماند
+Plan deleted | برنامه حذف شد
+Plan not found | برنامه پیدا نشد
+It may have been deleted. | شاید حذف شده باشد.
+The whole plan, with all its days and exercises, will be deleted. Your finished workouts stay in History. | کل برنامه با همهٔ روزها و حرکت‌هایش حذف می‌شود. تمرین‌های تمام‌شده در تاریخچه می‌ماند.
+Finish your open workout first | اول تمرین باز را تمام کنید
+Up next on Home stays the same | نوبت بعدی در صفحهٔ امروز عوض نمی‌شود
+Up next on Home goes on from this day | نوبت بعدی در صفحهٔ امروز از این روز ادامه پیدا می‌کند
+See the exercises | دیدن حرکت‌ها
+Link copied. Send it to your friend: they get their own copy. | لینک کپی شد. برای دوستتان بفرستید: او کپی خودش را می‌گیرد.
+Copy this link and send it to your friend: | این لینک را کپی کنید و برای دوستتان بفرستید:
+My plan in GymPal: {} | برنامهٔ من در GymPal: {}
+
+# ---------- Editing a plan ----------
+Plan name | نام برنامه
+Day name | نام روز
+Add day | افزودن روز
+Move day up | روز را بالا ببر
+Move day down | روز را پایین ببر
+Add exercises | افزودن حرکت
+Add moves | افزودن حرکت
+Add {n} exercise(s) | افزودن {} حرکت
+Add {} to {} | افزودن {} به {}
+Add to {} | افزودن به {}
+Add a {} | افزودن {}
+No exercises yet. | هنوز حرکتی نیست.
+No moves yet. | هنوز حرکتی نیست.
+back to back with the next | پشت سر هم با حرکت بعدی
+· back to back with the next | · پشت سر هم با حرکت بعدی
+Warm-up · optional | گرم‌کردن · اختیاری
+Warm-up | گرم‌کردن
+Cool-down | سردکردن
+Warm-up item | مورد گرم‌کردن
+Add warm-up item | افزودن مورد گرم‌کردن
+Edit warm-up item | ویرایش مورد گرم‌کردن
+Delete warm-up item | حذف مورد گرم‌کردن
+Warm-up item removed | مورد گرم‌کردن برداشته شد
+Warm-up items are an optional checklist on the workout page. They are ticked, not logged as sets. | موردهای گرم‌کردن یک فهرست اختیاری در صفحهٔ تمرین‌اند. فقط تیک می‌خورند و ست حساب نمی‌شوند.
+Guide opens: | راهنمایی که باز می‌شود:
+No guide | بدون راهنما
+Exercise for the Guide | حرکت برای راهنما
+Short tip | نکتهٔ کوتاه
+for example: easy pace, you can talk | مثلاً: آرام، طوری که بتوانید حرف بزنید
+for example: 8 min, 10 per side | مثلاً: ۸ دقیقه، ۱۰ بار هر طرف
+for example: Easy bike | مثلاً: دوچرخهٔ آرام
+Timers · after the exercises | تایمرها · بعد از حرکت‌ها
+Add timer (Tabata, EMOM, AMRAP) | افزودن تایمر (تاباتا، EMOM، AMRAP)
+Edit timer | ویرایش تایمر
+Delete timer | حذف تایمر
+Timer removed | تایمر برداشته شد
+for example: Finisher | مثلاً: حرکت پایانی
+for example: 10 squats 10 push-ups | مثلاً: ۱۰ اسکوات و ۱۰ شنا
+for example: keep your back flat | مثلاً: پشت را صاف نگه دارید
+Moves, one per line | حرکت‌ها، هر کدام در یک خط
+A timer comes after the exercises of this day, for example a finisher. In the workout, open it and tap "Start this timer". | تایمر بعد از حرکت‌های این روز می‌آید، مثلاً برای حرکت پایانی. در تمرین بازش کنید و «شروع این تایمر» را بزنید.
+Change to a normal day | تبدیل به روز معمولی
+Make this day a circuit | این روز را دایره‌ای کن
+This day is a circuit now | این روز حالا دایره‌ای است
+This day is a circuit now{} | این روز حالا دایره‌ای است{}
+This is a normal day now | این روز حالا معمولی است
+Circuit | تمرین دایره‌ای
+✓ Extra day: not in the order | ✓ روز اضافه: بیرون از ترتیب
+Extra day (not in the order, e.g. yoga) | روز اضافه (بیرون از ترتیب، مثلاً یوگا)
+Notes for this plan | یادداشت برنامه
+Notes for this plan (optional): rules, tips, which day is which | یادداشت برنامه (اختیاری): قانون‌ها، نکته‌ها، اینکه هر روز چیست
+Sets per muscle each week | ست‌های هر عضله در هفته
+A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week. | یک برآورد کلی: عضلهٔ اصلی ۱ ست، عضلهٔ کمکی نیم ست، و عضله‌های کم‌درگیر حساب نمی‌شوند. فرض می‌کند هر روز برنامه را هفته‌ای یک بار انجام می‌دهید.
+Add exercises to see this. | برای دیدن این، حرکت اضافه کنید.
+Not in the list? Add your own | در فهرست نیست؟ حرکت خودتان را اضافه کنید
+Your own exercise | حرکت خودتان
+for example: Kettlebell swing | مثلاً: تاب کتل‌بل
+Add to the plan | افزودن به برنامه
+Saved on this phone only. Change it later in the Exercises tab. | فقط در همین گوشی ذخیره می‌شود. بعداً در بخش حرکت‌ها عوضش کنید.
+GymPal already has | این حرکت در GymPal هست:
+(tap it to use it, with its guide). Or tap Add to the plan again to add yours. | (بزنید تا همان با راهنمایش اضافه شود). یا دوباره «افزودن به برنامه» را بزنید تا مال خودتان اضافه شود.
+Finisher | حرکت پایانی
+Optional, once before the rounds: for example run 1000 m | اختیاری، یک بار پیش از دورها: مثلاً ۱۰۰۰ متر دویدن
+Optional, once after the last round | اختیاری، یک بار بعد از دور آخر
+Reps of each move, round by round | تکرار هر حرکت، دور به دور
+Moves of every round | حرکت‌های هر دور
+Rounds and reps | دورها و تکرارها
+Fewer reps in round {n} | تکرار کمتر در دور {}
+More reps in round {n} | تکرار بیشتر در دور {}
+One number is one round: how many reps of each move. Moves logged by time (like a plank) count it as seconds. | هر عدد یک دور است: چند تکرار از هر حرکت. برای حرکت‌های زمانی (مثل پلانک) همان عدد ثانیه حساب می‌شود.
+Add a round | افزودن دور
+Remove the last | برداشتن آخری
+Start with | شروع با
+Finish with | پایان با
+for example: 1000 m, 5 min | مثلاً: ۱۰۰۰ متر، ۵ دقیقه
+How much | چقدر
+Change exercise | عوض کردن حرکت
+Move | حرکت
+for example: total reps, switch arms | مثلاً: مجموع تکرارها، دست را عوض کنید
+Delete move | حذف حرکت
+Move deleted | حرکت حذف شد
+✓ Back to back with the next exercise | ✓ پشت سر هم با حرکت بعدی
+Back to back with the next exercise (superset) | پشت سر هم با حرکت بعدی (سوپرست)
+Auto | خودکار
+Left out | کنار گذاشته
+Move to another day | بردن به روز دیگر
+Edit exercise | ویرایش حرکت
+Fewer sets | ست کمتر
+More sets | ست بیشتر
+Fewer sets in the short version | ست کمتر در نسخهٔ کوتاه
+More sets in the short version | ست بیشتر در نسخهٔ کوتاه
+Reps, for example 8-12 | تکرار، مثلاً ۸-۱۲
+for example: per arm | مثلاً: برای هر دست
+Short version | نسخهٔ کوتاه
+Auto on every exercise of the day = the first half of the day. Once one exercise has sets here, the short version is only the exercises with sets here. | اگر همهٔ حرکت‌های روز «خودکار» باشند، نسخهٔ کوتاه نیمهٔ اول روز است. اگر اینجا برای یک حرکت ست بگذارید، نسخهٔ کوتاه فقط حرکت‌هایی است که اینجا ست دارند.
+Exercise removed | حرکت برداشته شد
+✓ Also in the short version | ✓ در نسخهٔ کوتاه هم هست
+Also in the short version | در نسخهٔ کوتاه هم باشد
+Items next to each other with the same rounds are shown one by one, round after round. | موردهای کنار هم با تعداد دور یکسان، یکی یکی و دور به دور نشان داده می‌شوند.
+Pick exercise | انتخاب حرکت
+Fewer rounds | دور کمتر
+More rounds | دور بیشتر
+Delete exercise | حذف حرکت
+Move up | بالا بردن
+Move down | پایین بردن
+Rest between sets | استراحت بین ست‌ها
+
+# ---------- A plan from a link ----------
+Shared plan | برنامهٔ فرستاده‌شده
+This link does not look like a GymPal plan. Ask your friend to send it again. | این لینک شبیه برنامهٔ GymPal نیست. از دوستتان بخواهید دوباره بفرستد.
+{n} exercise(s) left out because this version of GymPal does not have {}. | {1} حرکت کنار گذاشته شد، چون این نسخهٔ GymPal آن را ندارد.
+A friend sent you this plan. Adding it makes your own copy: you can change it, and nothing else on your phone is touched. | این برنامه را یک دوست فرستاده. با افزودن، کپی خودتان را دارید: می‌توانید عوضش کنید و چیز دیگری در گوشی تغییر نمی‌کند.
+Add to my plans | افزودن به برنامه‌های من
+No thanks | نه، ممنون
+Plan link | لینک برنامه
+This link does not open a plan in this version of GymPal. Check the link, or ask for it again. | این لینک در این نسخهٔ GymPal برنامه‌ای باز نمی‌کند. لینک را بررسی کنید یا دوباره بخواهید.
+Adding it puts it in Plans, under My plans. The plan you use now stays the same, and nothing else on your phone changes. | با افزودن، در بخش برنامه‌ها زیر «برنامه‌های من» می‌آید. برنامهٔ فعلی شما همان می‌ماند و چیز دیگری در گوشی تغییر نمی‌کند.
+Someone sent you this plan. Adding it makes it your plan: Home will show your next day from it. Nothing else on your phone changes. | این برنامه را کسی برایتان فرستاده. با افزودن، برنامهٔ شما می‌شود: صفحهٔ امروز، روز بعدی را از آن نشان می‌دهد. چیز دیگری در گوشی تغییر نمی‌کند.
+On iPhone | در آیفون
+Using GymPal from your Home Screen? Open it there, go to Plans, tap | اگر GymPal را از صفحهٔ اصلی گوشی باز می‌کنید: همان‌جا بازش کنید، به برنامه‌ها بروید و این را بزنید:
+and type | و این را بنویسید:
+. Safari keeps its own separate copy. | . سافاری یک کپی جدا برای خودش دارد.
+Tap | بزنید:
+at the bottom of Safari, then | در پایین سافاری، بعد
+Open GymPal from your Home Screen and tap | GymPal را از صفحهٔ اصلی گوشی باز کنید و بزنید:
+Add and use this plan | افزودن و استفاده از این برنامه
+If it opens without this plan: when it asks how you want to train, pick | اگر بدون این برنامه باز شد: وقتی پرسید چطور می‌خواهید تمرین کنید، این را بردارید:
+, or type the code | ، یا این کد را بنویسید:
+Already have GymPal on your Home Screen? Open it, go to Plans, tap | GymPal را از قبل در صفحهٔ اصلی گوشی دارید؟ بازش کنید، به برنامه‌ها بروید و بزنید:
+In my plans ✓ · Open it | در برنامه‌های من ✓ · باز کردن
+Use it here in Safari instead | همین‌جا در سافاری استفاده شود
+A plan for you | یک برنامه برای شما
+New version | نسخهٔ تازه
+
+# ---------- Hevy link ----------
+From Hevy | از Hevy
+Hevy routine | برنامهٔ Hevy
+Hevy links are not set up in this version of GymPal yet. | لینک‌های Hevy در این نسخهٔ GymPal هنوز آماده نیست.
+Needs internet. Try again when you are online. | اینترنت لازم است. وقتی وصل شدید دوباره امتحان کنید.
+Hevy could not find this routine. It may have been deleted or made private: ask your friend to share it again. | Hevy این برنامه را پیدا نکرد. شاید حذف یا خصوصی شده باشد: از دوستتان بخواهید دوباره بفرستد.
+Hevy did not answer. Try again in a minute. If it keeps failing, Hevy may have changed something on their side. | Hevy جواب نداد. یک دقیقهٔ دیگر امتحان کنید. اگر باز هم نشد، شاید Hevy چیزی را عوض کرده است.
+Reading the routine… | در حال خواندن برنامه…
+Try again | دوباره امتحان کنید
+Go to Plans | رفتن به برنامه‌ها
+This routine has no exercises. | این برنامه حرکتی ندارد.
+New: added as your own exercise · | تازه: به عنوان حرکت خودتان اضافه می‌شود ·
+{n} exercise(s) not in GymPal: {} will be added as your own (no guide or picture). Tap {} to pick a GymPal exercise instead. | {1} حرکت در GymPal نیست: {2} به عنوان حرکت خودتان اضافه می‌شود (بدون راهنما و تصویر). برای انتخاب حرکت GymPal، روی آن بزنید.
+Notes from the routine | یادداشت‌های برنامه
+{n} day(s) now | الان {} روز
+Or add it as a new day to | یا به عنوان روز تازه اضافه شود به
+From Hevy · {n} exercise(s). Check the names GymPal picked: tap one to change it. | از Hevy · {} حرکت. نام‌هایی را که GymPal انتخاب کرده بررسی کنید: برای عوض کردن، روی آن بزنید.
+Make a new plan | ساختن برنامهٔ تازه
+Hevy routines are one workout each: open your other Hevy links to add more days. Weights from the routine are kept in the note. | هر برنامهٔ Hevy یک تمرین است: لینک‌های دیگر Hevy را باز کنید تا روزهای بیشتری اضافه شود. وزنه‌های برنامه در یادداشت می‌ماند.
+Keep it as my own exercise | به عنوان حرکت خودم بماند
+
+# ---------- Exercises list ----------
+{n} good first exercises. A few of them are enough. | {} حرکت خوب برای شروع. چند تا از آن‌ها کافی است.
+{n} found | {} مورد پیدا شد
+{n} in total | در مجموع {}
+hold one for options | برای گزینه‌ها انگشت را روی یک حرکت نگه دارید
+Search, e.g. chest, butt, pull-down | جست‌وجو، مثلاً سینه، باسن، زیربغل
+Search, e.g. chest, squat, butt | جست‌وجو، مثلاً سینه، اسکوات، باسن
+Search exercises | جست‌وجوی حرکت‌ها
+Start with these | با این‌ها شروع کنید
+My gym | باشگاه من
+Muscle | عضله
+Muscle: {} | عضله: {}
+Pick a muscle | انتخاب عضله
+Tap a muscle | روی یک عضله بزنید
+All | همه
+Show all {n} saved | نشان دادن همهٔ {} ذخیره‌شده
+All exercises | همهٔ حرکت‌ها
+Common exercises first · | اول حرکت‌های رایج ·
+Common exercises first | اول حرکت‌های رایج
+Nothing saved yet. Tap the bookmark on an exercise, or hold one in this list, to save it. | هنوز چیزی ذخیره نشده. برای ذخیره، نشان کتاب را روی حرکت بزنید یا انگشت را روی آن در این فهرست نگه دارید.
+Nothing found. Try another word, or clear a filter. | چیزی پیدا نشد. کلمهٔ دیگری امتحان کنید یا یک فیلتر را بردارید.
+Nothing found. Try another word, or tap All. | چیزی پیدا نشد. کلمهٔ دیگری امتحان کنید یا «همه» را بزنید.
+Nothing found. | چیزی پیدا نشد.
+Show more | بیشتر نشان بده
+Show {n} more (not at my gym) | نشان دادن {} حرکت دیگر (در باشگاه من نیست)
+Front | جلو
+Muscle map | نقشهٔ عضله‌ها
+{} view | نمای {}
+
+# ---------- Your own exercise ----------
+Weight × reps | وزنه × تکرار
+Most gym moves | بیشتر حرکت‌های باشگاه
+Reps only | فقط تکرار
+Push-ups, bodyweight moves | شنا، حرکت‌های وزن بدن
+Planks, stretches, holds | پلانک، کشش، نگه‌داشتن
+e.g. Kettlebell swing | مثلاً تاب کتل‌بل
+It is saved on this phone only. You can use it in your plans and workouts like any other. | فقط در همین گوشی ذخیره می‌شود. مثل بقیه در برنامه‌ها و تمرین‌ها استفاده‌اش کنید.
+How do you log it? | چطور ثبتش می‌کنید؟
+Main muscle | عضلهٔ اصلی
+Give it a name first. | اول یک نام بگذارید.
+There is already | این حرکت از قبل هست:
+. Tap Add exercise again to add yours anyway. | . اگر باز هم می‌خواهید اضافه شود، دوباره «افزودن حرکت» را بزنید.
+Add exercise | افزودن حرکت
+
+# ---------- Exercise guide ----------
+Exercise not found. | حرکت پیدا نشد.
+Easier to learn | آسان‌تر برای یادگیری
+Easier | آسان‌تر
+Harder | سخت‌تر
+Similar | مشابه
+Main muscles | عضله‌های اصلی
+Also works | عضله‌های دیگر
+Compare | مقایسه
+Neither is better. Pick the one that feels good and that your gym has. | هیچ‌کدام بهتر نیست. آن را بردارید که با آن راحتید و باشگاهتان دارد.
+Your own exercise, saved on this phone only. Hold it in the Exercises list to delete it. | حرکت خودتان، فقط در همین گوشی. برای حذف، انگشت را روی آن در فهرست حرکت‌ها نگه دارید.
+Your own exercise, added when you imported workouts. | حرکت خودتان، موقع وارد کردن تمرین‌ها اضافه شد.
+Steps | مراحل
+Common mistakes | اشتباه‌های رایج
+Safety | ایمنی
+Setup tips | نکته‌های آماده‌سازی
+Muscles worked | عضله‌های درگیر
+3 key cues | ۳ نکتهٔ کلیدی
+My history | سابقهٔ من
+Do this exercise twice to see your progress. | این حرکت را دو بار انجام دهید تا پیشرفتتان را ببینید.
+Only you see this | فقط شما این را می‌بینید
+My note (e.g. machine settings) | یادداشت من (مثلاً تنظیم دستگاه)
+Swipe sideways for similar exercises. | برای حرکت‌های مشابه، صفحه را به کنار بکشید.
+Save exercise | ذخیرهٔ حرکت
+Saved · find it under Saved in Exercises | ذخیره شد · در حرکت‌ها، زیر «ذخیره‌شده‌ها»
+Removed from Saved | از ذخیره‌شده‌ها برداشته شد
+See alternatives | حرکت‌های جایگزین
+{}, start position | {}، حالت شروع
+{}, end position | {}، حالت پایان
+{}: pause or play the pictures | {}: توقف یا پخش تصویرها
+Best so far: | بهترین تا حالا:
+Best set of each workout · {} | بهترین ست هر تمرین · {}
+Progress line, {n} workouts | خط پیشرفت، {} تمرین
+help {n}×{n} | کمک {}×{}
+{n} help × {n} reps | کمک {} × {} تکرار
+{n} help | کمک {}
+{n} of help · lower = stronger | {} کمک · کمتر = قوی‌تر
+{n} × {n} reps | {} × {} تکرار
+{n} kg × {n} reps | {} کیلو × {} تکرار
+{n} lb × {n} reps | {} پوند × {} تکرار
+YouTube Shorts | ویدیوهای کوتاه یوتیوب
+Google | گوگل
+Videos are from YouTube creators, not checked by GymPal. If something looks unsafe, follow the safety notes above. | ویدیوها از سازندگان یوتیوب است و GymPal آن‌ها را بررسی نکرده. اگر چیزی ناایمن به نظر رسید، نکته‌های ایمنی بالا را دنبال کنید.
+Video › | ویدیو ›
+Video | ویدیو
+Needs internet — try again when you're online | اینترنت لازم است؛ وقتی وصل شدید دوباره امتحان کنید
+
+# ---------- Hold menus ----------
+Added to {} · {}. Change sets in Edit plan. | به {} · {} اضافه شد. ست‌ها را در «ویرایش برنامه» عوض کنید.
+Add to a plan | افزودن به یک برنامه
+Pick a plan and a day | یک برنامه و یک روز انتخاب کنید
+Add to my workout | افزودن به تمرین من
+It is already in it: this adds it again | از قبل در آن هست: این دوباره اضافه می‌کند
+At the end of the open workout | به آخر تمرین باز
+Added to your workout | به تمرین شما اضافه شد
+Remove from Saved | برداشتن از ذخیره‌شده‌ها
+Find it under Saved in Exercises | در حرکت‌ها، زیر «ذخیره‌شده‌ها»
+A link that opens it in GymPal | لینکی که آن را در GymPal باز می‌کند
+Compare with another | مقایسه با حرکت دیگر
+Two exercises side by side | دو حرکت کنار هم
+Only exercises you added. Asks first | فقط حرکت‌هایی که خودتان اضافه کرده‌اید. اول می‌پرسد
+Delete this exercise? | این حرکت حذف شود؟
+It goes from Exercises and from your plans. Workouts you already did keep it in History. | از حرکت‌ها و برنامه‌هایتان حذف می‌شود. در تمرین‌هایی که انجام داده‌اید، در تاریخچه می‌ماند.
+Exercise deleted | حرکت حذف شد
+See similar exercises | حرکت‌های مشابه
+Same main muscles | همان عضله‌های اصلی
+same main muscles | همان عضله‌های اصلی
+Compare with | مقایسه با
+Another exercise | حرکت دیگر
+Search the whole list | جست‌وجو در کل فهرست
+You have no plan of your own yet | هنوز برنامه‌ای از خودتان ندارید
+Make a new plan with it | ساختن برنامهٔ تازه با آن
+You can rename it and add more later | بعداً می‌توانید نامش را عوض کنید و حرکت اضافه کنید
+Already in this day: adds it again | از قبل در این روز هست: دوباره اضافه می‌کند
+Repeat | تکرار تمرین
+Same exercises, numbers from this one | همان حرکت‌ها، با عددهای همین تمرین
+Share as text | هم‌رسانی به صورت متن
+Exercises and sets, to send to a friend | حرکت‌ها و ست‌ها، برای فرستادن به دوست
+Share as a picture | هم‌رسانی به صورت تصویر
+You see it first, weights only if you want | اول خودتان می‌بینید، وزنه‌ها فقط اگر بخواهید
+See it or fix it | دیدن یا درست کردن
+Delete this workout | حذف این تمرین
+Workout deleted | تمرین حذف شد
+Link copied. Paste it in a message. | لینک کپی شد. در یک پیام بچسبانید.
+Copied. Paste it in a message. | کپی شد. در یک پیام بچسبانید.
+Could not share or copy on this phone. | در این گوشی هم‌رسانی یا کپی نشد.
+Preview of the picture | پیش‌نمایش تصویر
+Show weights and reps | وزنه‌ها و تکرارها را نشان بده
+Save the picture | ذخیرهٔ تصویر
+Could not share. Save the picture instead. | هم‌رسانی نشد. به جایش تصویر را ذخیره کنید.
+Picture saved | تصویر ذخیره شد
++ {n} more | + {} مورد دیگر
+
+# ---------- During a workout ----------
+Finish workout | پایان تمرین
+Finish | پایان
+Change order | عوض کردن ترتیب
+Move an exercise up or down. Only for this workout: your plan stays the same. | حرکت را بالا یا پایین ببرید. فقط برای همین تمرین: برنامه‌تان همان می‌ماند.
+Move {} up | {} را بالا ببر
+Move {} down | {} را پایین ببر
+Start timer | شروع تایمر
+Open the timer | باز کردن تایمر
+The timer stopped after 3 hours. | تایمر بعد از ۳ ساعت ایستاد.
+Your sets are saved as you tick them. You can leave and come back any time. | ست‌ها با هر تیک ذخیره می‌شوند. هر وقت خواستید بروید و برگردید.
+Nothing here yet. Tap | هنوز چیزی اینجا نیست. بزنید:
+and add all your exercises. The timer is optional: start it when you want. | و همهٔ حرکت‌ها را اضافه کنید. تایمر اختیاری است: هر وقت خواستید روشنش کنید.
+{n} of {n} sets | {} از {} ست
+{n} of {n} done | {} از {} انجام شد
+{n} of {n} set(s) | {} از {} ست
+Plan: {} | برنامه: {}
+Back to back: then {}, no rest | پشت سر هم: بعد {}، بدون استراحت
+Last of the group: rest {n} s after it, then back to {} | آخر گروه: بعدش {} ثانیه استراحت، بعد برگردید به {}
+Last of the group: rest after it, then back to {} | آخر گروه: بعدش استراحت، بعد برگردید به {}
+Short version ({n} exercises, fewer sets) | نسخهٔ کوتاه ({} حرکت، ست کمتر)
+Short version (first {n}) | نسخهٔ کوتاه ({} حرکت اول)
+Back to the full version | برگشت به نسخهٔ کامل
+You already ticked a set, so this stays | یک ست را تیک زده‌اید، پس این می‌ماند
+{n} exercises swapped for today | {} حرکت برای امروز عوض شد
+{n} exercise(s) swapped for today | {} حرکت برای امروز عوض شد
+Swapped for today | برای امروز عوض شد
+Moved to the end | به آخر رفت
+Last | آخرین بار
+Last (with the bar) | آخرین بار (با میله)
+Last ({}) | آخرین بار ({})
+Last ({}): {} | آخرین بار ({}): {}
+Last: {} | آخرین بار: {}
+{}, set {n} | {}، ست {}
+{} · set {n} | {} · ست {}
+· set {n} | · ست {}
+Set {n} | ست {}
+set {n} | ست {}
+Set {n}, {} | ست {}، {}
+Less {}, set {n} | {} کمتر، ست {}
+More {}, set {n} | {} بیشتر، ست {}
+{}, set {n}, {} | {}، ست {}، {}
+Undo set {n} | برگرداندن ست {}
+Done: set {n} | انجام شد: ست {}
+More for set {n} | گزینه‌های ست {}
+Delete set {n} | حذف ست {}
+{} for set {n} | {} برای ست {}
+Add set | افزودن ست
+Delete last set | حذف آخرین ست
+Set deleted | ست حذف شد
+Set {n} deleted | ست {} حذف شد
+Mark as not done | انجام نشده
+Mark as done | انجام شده
+A workout needs at least one set | تمرین دست‌کم یک ست می‌خواهد
+Bar and plates | میله و صفحه‌ها
+Guide › | راهنما ›
+Guide | راهنما
+Instead of | به جای
+Instead of {} | به جای {}
+No history yet | هنوز سابقه‌ای نیست
+First time? Start light – stop with 3–4 reps still in the tank. | بار اول است؟ سبک شروع کنید؛ وقتی هنوز ۳ تا ۴ تکرار دیگر می‌توانید، تمام کنید.
+What? | یعنی چه؟
+"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start. | «تکرار ذخیره» یعنی چند تکرار دیگر هنوز می‌توانستید انجام دهید. اگر ۳ تا ۴ تکرار دیگر با فرم خوب می‌توانستید، وزنه برای شروع مناسب است.
+per side | هر طرف
+each side | هر طرف
+Timer for set {n} · {} | تایمر ست {} · {}
+Timer for {} | تایمر {}
+{n} s on each side | {} ثانیه برای هر طرف
+first side | طرف اول
+other side | طرف دیگر
+Weight step | پلهٔ وزنه
+How much + and − change the weight for {}. | دکمه‌های + و − وزنهٔ {} را چقدر عوض کنند.
+No gym today? | امروز باشگاه نیستید؟
+Nice work | آفرین
+Not started: {} | شروع نشده: {}
+No sets were ticked. You can still save, or discard this workout. | هیچ ستی تیک نخورده. باز هم می‌توانید ذخیره کنید یا تمرین را دور بیندازید.
+exercises done | حرکت انجام‌شده
+How did it feel? (optional) | چطور بود؟ (اختیاری)
+How did it feel? | چطور بود؟
+Easy | آسان
+Good | خوب
+Hard | سخت
+Save workout | ذخیرهٔ تمرین
+Discard workout | دور انداختن تمرین
+Workout saved | تمرین ذخیره شد
+Workout discarded | تمرین دور انداخته شد
+Not in the list? Type your own | در فهرست نیست؟ خودتان بنویسید
+Start empty, add moves later | خالی شروع کن، بعداً حرکت اضافه می‌کنم
+Start with {n} move(s) | شروع با {} حرکت
+Tick the moves you want | حرکت‌هایی را که می‌خواهید تیک بزنید
+{}. Tap one to start with it, or Start to go in order. | {}. برای شروع با یک حرکت روی آن بزنید، یا «شروع» را بزنید تا به ترتیب پیش بروید.
+Warm up for 5 to 10 minutes first. Drink water. Keep good form. | اول ۵ تا ۱۰ دقیقه گرم کنید. آب بنوشید. فرم درست را نگه دارید.
+A workout is still open | یک تمرین هنوز باز است
+You have | این تمرین باز است:
+open with {n} set(s) done. | با {} ست انجام‌شده.
+open, with no sets ticked yet. | بدون ست تیک‌خورده.
+Continue {} | ادامهٔ {}
+Finish it and start a new one | تمامش کن و یکی تازه شروع کن
+Close it and start a new one | ببندش و یکی تازه شروع کن
+It is saved to History with the sets you ticked. | با ست‌هایی که تیک زده‌اید در تاریخچه ذخیره می‌شود.
+Nothing was ticked, so nothing is saved. | چیزی تیک نخورده، پس چیزی ذخیره نمی‌شود.
+Reps left | تکرار ذخیره
+{n} more in the tank | {} تکرار ذخیره
+4 or more | ۴ یا بیشتر
+4+ | ۴+
+({} left) | ({} ذخیره)
+Set {n}: how many more could you do? | ست {}: چند تکرار دیگر می‌توانستید؟
+
+# ---------- Rest timer ----------
+Rest is over. | استراحت تمام شد.
+Rest is over.{} | استراحت تمام شد.{}
+Add 30 seconds | ۳۰ ثانیه بیشتر
+Next: {} · {} | بعدی: {} · {}
+Next: {} | بعدی: {}
+Next: | بعدی:
+Next: the end | بعدی: پایان
+Next: a break, then {n} reps of each | بعدی: استراحت، بعد از هر کدام {} تکرار
+Keep this screen open for the beep | برای شنیدن بوق، این صفحه را باز نگه دارید
+Keep this screen open for beeps | برای شنیدن بوق، این صفحه را باز نگه دارید
+Hold timer | تایمر نگه‌داشتن
+Next hold | نگه‌داشتن بعدی
+
+# ---------- Weights, bar and plates ----------
+each side {} | هر طرف {}
+{} each side | هر طرف {}
+{} (closest: {} {}) | {} (نزدیک‌ترین: {} {})
+just the bar | فقط میله
+lighter than the bar | سبک‌تر از میله
+no plate fits | هیچ صفحه‌ای جور نمی‌شود
+· bar {} | · میله {}
+bar {} | میله {}
+Bar | میله
+= {} with the bar | = {} با میله
+Type the plates only: add up every plate on the bar. The bar ({}) is added for you. | فقط صفحه‌ها را بنویسید: وزن همهٔ صفحه‌های روی میله را جمع کنید. میله ({}) خودش اضافه می‌شود.
+Dumbbells | دمبل‌ها
+Two 20 lb dumbbells = 40 lb | دو دمبل ۲۰ پوندی = ۴۰ پوند
+Two 10 kg dumbbells = 20 kg | دو دمبل ۱۰ کیلویی = ۲۰ کیلو
+Add up all the dumbbells you hold. {}. One dumbbell = its own weight. | وزن همهٔ دمبل‌های دستتان را جمع کنید. {}. یک دمبل = وزن خودش.
+Type the weight shown on the machine (the stack or the display). | وزنی را بنویسید که روی دستگاه نوشته شده.
+Type the weight shown on the stack. | وزنی را بنویسید که روی وزنه‌های دستگاه نوشته شده.
+Type only extra weight (belt, vest, a dumbbell). Leave it empty if you add none. | فقط وزن اضافه را بنویسید (کمربند، جلیقه، دمبل). اگر ندارید خالی بگذارید.
+Type the total weight you lift (for example a kettlebell). | کل وزنی را که بلند می‌کنید بنویسید (مثلاً یک کتل‌بل).
+Plates in {} (bar not included) | صفحه‌ها به {} (بدون میله)
+Equipment: {}. Change | وسیله: {}. تغییر
+What are you using? | با چه وسیله‌ای؟
+{n} to {n} lb | {} تا {} پوند
+{n} to {n} kg | {} تا {} کیلو
+Other bar weight in {} | وزن میلهٔ دیگر به {}
+Bar weight | وزن میله
+Bars differ: women's and short bars are often {} or less, EZ bars about {}. If you're not sure, ask the gym staff. | میله‌ها فرق دارند: میلهٔ زنانه و کوتاه اغلب {} یا کمتر است، میلهٔ EZ حدود {}. اگر مطمئن نیستید از کارکنان باشگاه بپرسید.
+(for the "each side" line) | (برای خط «هر طرف»)
+For {}, in this workout and next time. | برای {}، در این تمرین و دفعهٔ بعد.
+Standard bar | میلهٔ استاندارد
+Lighter bar | میلهٔ سبک‌تر
+Less help = stronger. | کمک کمتر = قوی‌تر.
+Total: two 20 lb dumbbells = 40 | مجموع: دو دمبل ۲۰ پوندی = ۴۰
+Total: two 10 kg dumbbells = 20 | مجموع: دو دمبل ۱۰ کیلویی = ۲۰
+Plates only. The bar ({}) is added. | فقط صفحه‌ها. میله ({}) اضافه می‌شود.
+Only extra weight. | فقط وزن اضافه.
+Weight in {} | وزنه به {}
+Help {} | کمک {}
+Help in {} | کمک به {}
+
+# ---------- Warm-up and cool-down ----------
+Warm-up sets | ست‌های گرم‌کردن
+Type the weight for set 1 to see your warm-up sets. | وزنهٔ ست ۱ را بنویسید تا ست‌های گرم‌کردن را ببینید.
+{}: warm-up set {n}, {} | {}: ست گرم‌کردن {}، {}
+· optional, not logged | · اختیاری، ثبت نمی‌شود
+From set 1 ({}). Easy reps, short rest. Skip any you don't need. | بر اساس ست ۱ ({}). تکرارهای راحت، استراحت کوتاه. هر کدام را لازم ندارید رد کنید.
+· {n} item(s) · optional | · {} مورد · اختیاری
+Guide: {} | راهنما: {}
+Undo: {} | برگرداندن: {}
+Done: {} | انجام شد: {}
+Start block | شروع گروه
+Plank block | گروه پلانک
+{n} of {n} · about {n} min | {} از {} · حدود {} دقیقه
+Optional. Tick what you did; nothing is logged and nothing is blocked. | اختیاری. هر کدام را انجام دادید تیک بزنید؛ چیزی ثبت نمی‌شود و جلوی چیزی را نمی‌گیرد.
+Warm-up (optional): | گرم‌کردن (اختیاری):
+Warm-up: | گرم‌کردن:
+Cool-down: | سردکردن:
+No reminder | بدون یادآوری
+1 = very easy · 5 = breathing harder, can still talk · 10 = all-out | ۱ = خیلی آسان · ۵ = نفس تندتر، هنوز می‌توانید حرف بزنید · ۱۰ = تمام توان
+Effort from 1 to 10 | شدت از ۱ تا ۱۰
+{n} min · effort {n} | {} دقیقه · شدت {}
+{} · {n} min · effort {n} | {} · {} دقیقه · شدت {}
+effort {n} | شدت {}
+Add warm-up or cool-down | افزودن گرم‌کردن یا سردکردن
+Warm-up or cool-down | گرم‌کردن یا سردکردن
+When | کی
+Activity | فعالیت
+One minute less | یک دقیقه کمتر
+One minute more | یک دقیقه بیشتر
+Effort | شدت
+Treadmill walk | پیاده‌روی روی تردمیل
+Treadmill run | دویدن روی تردمیل
+Bike | دوچرخه
+Rowing | قایقی (روئینگ)
+Cross-trainer | الپتیکال
+
+# ---------- Calories ----------
+Calories · estimate | کالری · برآورد
+{n} kcal burned | {} کیلوکالری سوزانده شد
+about {n} kcal | حدود {} کیلوکالری
+about {n} kcal ({n}) | حدود {} کیلوکالری ({})
+~{n} kcal | حدود {} کیلوکالری
+Somewhere between {n} and {n} kcal. | جایی بین {} و {} کیلوکالری.
+Tick some sets or add a warm-up to see an estimate. | برای دیدن برآورد، چند ست را تیک بزنید یا گرم‌کردن اضافه کنید.
+Body weight, kg | وزن بدن، کیلو
+Add your body weight to see an estimate. It stays on this phone. | برای دیدن برآورد، وزن بدنتان را بنویسید. فقط در همین گوشی می‌ماند.
+Your time, for the calorie estimate. | زمان شما، برای برآورد کالری.
+How hard were the exercises? (optional) | حرکت‌ها چقدر سخت بودند؟ (اختیاری)
+{}: {n} min, about {n} kcal | {}: {} دقیقه، حدود {} کیلوکالری
+How is this worked out? | این چطور حساب می‌شود؟
+Calories = activity value × your body weight × time. The activity values are averages from the Compendium of Physical Activities, a list made by researchers. Your effort moves the value up or down. | کالری = عدد فعالیت × وزن بدن شما × زمان. عدد فعالیت‌ها میانگین‌هایی از Compendium of Physical Activities است، فهرستی که پژوهشگران ساخته‌اند. شدت کار شما عدد را بالا یا پایین می‌برد.
+Real numbers differ from person to person, so this is a rough guide: weight training can be off by up to about 40 %, cardio by about 25 %. Exercise time comes from the workout timer, or from your first to your last ticked set. Cardio minutes that fall inside that time are taken out, so nothing counts twice. | عدد واقعی در آدم‌ها فرق می‌کند، پس این فقط یک راهنمای کلی است: در تمرین با وزنه تا حدود ۴۰٪ و در هوازی حدود ۲۵٪ خطا دارد. زمان تمرین از تایمر تمرین می‌آید، یا از اولین تا آخرین ست تیک‌خورده. دقیقه‌های هوازی که داخل این زمان باشد کم می‌شود تا چیزی دو بار حساب نشود.
+
+# ---------- Busy machine, no gym today ----------
+Busy? Move or swap | شلوغ است؟ جابه‌جا یا عوض کنید
+Someone is using it? | کسی دارد استفاده می‌کند؟
+Only for today. Your plan stays the same. | فقط برای امروز. برنامه‌تان همان می‌ماند.
+Do it later | بعداً انجام می‌دهم
+Moves to the end, with its back-to-back partner | به آخر می‌رود، همراه حرکتی که پشت سر هم با آن است
+Moves to the end of the workout | به آخر تمرین می‌رود
+Do this instead | به جایش این را انجام بده
+No gym today | امروز باشگاه نیستم
+Tick what you want to swap. Only for this workout, your plan stays the same. | هر کدام را می‌خواهید عوض شود تیک بزنید. فقط برای همین تمرین؛ برنامه‌تان همان می‌ماند.
+I have nothing | هیچ وسیله‌ای ندارم
+I have dumbbells | دمبل دارم
+Swap {n} exercise(s) | عوض کردن {} حرکت
+Tick a move to swap | یک حرکت را تیک بزنید
+No close match with dumbbells. Keep it, or skip it today. | با دمبل حرکت نزدیکی نیست. نگهش دارید یا امروز ردش کنید.
+No close match without equipment. Keep it, or skip it today. | بدون وسیله حرکت نزدیکی نیست. نگهش دارید یا امروز ردش کنید.
+Every exercise already works without a gym. | همهٔ حرکت‌ها بدون باشگاه هم شدنی است.
+
+# ---------- Felt pain ----------
+Felt pain | درد داشتم
+{} discomfort | ناراحتی در {}
+discomfort noted | ناراحتی یادداشت شد
+{} discomfort noted | ناراحتی در {} یادداشت شد
+{} Felt pain: {} · Edit | {} درد: {} · ویرایش
+Felt pain: {} · Edit | درد: {} · ویرایش
+Felt pain: {} | درد: {}
+Felt pain noted | درد یادداشت شد
+Last time: {} | دفعهٔ قبل: {}
+Knee | زانو
+Lower back | کمر
+Upper back | بالای پشت
+Shoulder | شانه
+Elbow | آرنج
+Wrist | مچ دست
+Hip | لگن
+This is just a note for you. If pain keeps coming back, talk to a doctor or physiotherapist. | این فقط یادداشتی برای خودتان است. اگر درد مدام برمی‌گردد، با پزشک یا فیزیوتراپیست صحبت کنید.
+Short note (optional) | یادداشت کوتاه (اختیاری)
+Short note | یادداشت کوتاه
+Where? A note for {} in today's workout. | کجا؟ یادداشتی برای {} در تمرین امروز.
+Remove note | برداشتن یادداشت
+
+# ---------- Circuit ----------
+Leave the workout. It is saved, you can continue later | خروج از تمرین. ذخیره شده و بعداً می‌توانید ادامه دهید
+All steps | همهٔ مرحله‌ها
+Start the timer · {} | شروع تایمر · {}
+Back to all {n} rounds | برگشت به همهٔ {} دور
+Short version (only the first round) | نسخهٔ کوتاه (فقط دور اول)
+Short version (the first {n} rounds) | نسخهٔ کوتاه ({} دور اول)
+{}, for every round | {}، برای همهٔ دورها
+Round {n} done | دور {} تمام شد
+Rest as long as you need. | هر چقدر لازم دارید استراحت کنید.
+Start round {n} | شروع دور {}
+✓ Already done | ✓ انجام شده
+Skip warm-up | رد کردن گرم‌کردن
+Warm-up, then {}: {} reps. The app shows one move at a time. | گرم‌کردن، بعد {}: {} تکرار. اپ هر بار یک حرکت را نشان می‌دهد.
+{}: {} reps. The app shows one move at a time. | {}: {} تکرار. اپ هر بار یک حرکت را نشان می‌دهد.
+Round {n} · {n} of each | دور {} · از هر کدام {}
+Round {n} of {n} · {} | دور {} از {} · {}
+Round {n} of {n} | دور {} از {}
+Round {n} | دور {}
+round {n} | دور {}
+· round {n} of {n} · move {n} of {n} | · دور {} از {} · حرکت {} از {}
+round {n} of {n} | دور {} از {}
+move {n} of {n} | حرکت {} از {}
+Finish workout now | همین حالا تمامش کن
+1 round | ۱ دور
+{}: {n} reps of each | {}: از هر کدام {} تکرار
+seconds | ثانیه
+reps of each move | تکرار از هر حرکت
+{} reps of each move | از هر حرکت {} تکرار
+
+# ---------- Timers ----------
+Stopwatch | کرنومتر
+Countdown | شمارش معکوس
+Lap | دور
+Lap {n} | دور {}
+Reset | از نو
+Pause | توقف
+Paused | متوقف
+paused | متوقف
+Resume | ادامه
+End | پایان
+Tap again to end | برای پایان دوباره بزنید
+Time! | تمام شد!
+−1 min | −۱ دقیقه
++1 min | +۱ دقیقه
+Sound | صدا
+Add a timer | افزودن تایمر
+Add: | افزودن:
+Move {n} | حرکت {}
+Remove move {n} | برداشتن حرکت {}
+Stops at {n} min | در {} دقیقه می‌ایستد
+Total {} | مجموع {}
+Block {n} of {n} | بخش {} از {}
+Block {n} of {n}: {} | بخش {} از {}: {}
+Cap {n} | سقف {}
+cap {n} min | سقف {} دقیقه
+cap {} | سقف {}
+no cap | بدون سقف
+Rest {} | استراحت {}
+Work {} | کار {}
+Time left {} | زمان مانده {}
+Time {} | زمان {}
+{n} × {n} s work / {n} s rest | {} × {} ثانیه کار / {} ثانیه استراحت
+{n} × {n} s work / {n} s rest, {n} sets | {} × {} ثانیه کار / {} ثانیه استراحت، {} ست
+{n} × every {n} min | {} × هر {} دقیقه
+Mix · {} | ترکیبی · {}
+Saved as "{}". Find it under Saved on the + sheet. | با نام «{}» ذخیره شد. زیر «ذخیره‌شده‌ها» در صفحهٔ + است.
+Work and rest rounds, like 8 × 20 s on / 10 s off. | دورهای کار و استراحت، مثل ۸ × ۲۰ ثانیه کار / ۱۰ ثانیه استراحت.
+Every minute on the minute: start a new round at the top of each minute. | هر دقیقه سر دقیقه: اول هر دقیقه یک دور تازه شروع کنید.
+Every | هر
+As many rounds as possible in the time. Tap to count your rounds. | در این زمان هر چند دور که می‌توانید. برای شمردن دورها بزنید.
+Several timers in a row, with a rest between. | چند تایمر پشت سر هم، با استراحت بین آن‌ها.
+The clock counts up. Tap Finish when you are done. | زمان رو به جلو می‌رود. وقتی تمام شد «پایان» را بزنید.
+Time cap | سقف زمان
+None | ندارد
+Get ready | آماده شوید
+Go | شروع
+Rest. Next block | استراحت. بخش بعدی
+Rest between blocks | استراحت بین بخش‌ها
+Last round | دور آخر
+Last one | آخری
+Tabata · 8 bodyweight moves | تاباتا · ۸ حرکت با وزن بدن
+Burpee | برپی
+Push-up | شنا
+Crunch | شکم
+Squat | اسکوات
+Mountain climbers | کوهنوردی
+Jumping jack | پروانه
+Lunge | لانج
+Plank | پلانک
+Nothing of your own yet. Open Tabata, AMRAP, EMOM or For time, set it up, and tap | هنوز چیزی از خودتان ندارید. تاباتا، AMRAP، EMOM یا «با زمان» را باز کنید، تنظیمش کنید و بزنید:
+Save this setup | ذخیرهٔ این تنظیم
+Saved timers | تایمرهای ذخیره‌شده
+Suggested | پیشنهادی
+My timers | تایمرهای من
+Timer deleted | تایمر حذف شد
+Less rest | استراحت کمتر
+More rest | استراحت بیشتر
+Name this setup | نام این تنظیم
+Timers one after the other. Tap a block to change it. | تایمرها یکی بعد از دیگری. برای تغییر، روی یک بخش بزنید.
+Rest between | استراحت بین آن‌ها
+Voice: says "Go", "Rest" and "10 seconds" | صدا: شروع، استراحت و ۱۰ ثانیهٔ آخر را (به انگلیسی) می‌گوید
+Your moves for each round, for example "10 squats". They show as a list on the timer. | حرکت‌های هر دور، مثلاً «۱۰ اسکوات». روی تایمر به صورت فهرست دیده می‌شوند.
+One move per minute-round, in order. They repeat if there are fewer moves than rounds. | هر دقیقه یک حرکت، به ترتیب. اگر حرکت‌ها کمتر از دورها باشند، تکرار می‌شوند.
+One move per round, in order. They repeat if there are fewer moves than rounds. | هر دور یک حرکت، به ترتیب. اگر حرکت‌ها کمتر از دورها باشند، تکرار می‌شوند.
+Move name | نام حرکت
++ Add move | + افزودن حرکت
+Pick from list | انتخاب از فهرست
+e.g. Keep your back flat | مثلاً پشت را صاف نگه دارید
+Moves (optional) | حرکت‌ها (اختیاری)
+Note (shown on the timer) | یادداشت (روی تایمر دیده می‌شود)
+Use the 8-move example | استفاده از نمونهٔ ۸ حرکتی
+No time limit | بدون محدودیت زمان
+One round less | یک دور کمتر
++1 round | +۱ دور
+10 seconds | ۱۰ ثانیه
+next | بعدی
+Hold | نگه دارید
+Change position | عوض کردن حالت
+Change position. Next: {} | حالت را عوض کنید. بعدی: {}
+Rest. Next set {n} | استراحت. ست بعدی {}
+First: | اول:
+Stopped | متوقف شد
+· stopped early | · زودتر تمام شد
+Saved · {} | ذخیره شد · {}
+Running | روشن است
+Result: {} | نتیجه: {}
+Start this timer | شروع این تایمر
+Another timer is running. End it first. | یک تایمر دیگر روشن است. اول آن را تمام کنید.
+{} · about {n} min | {} · حدود {} دقیقه
+{n} min timer(s) | تایمر {} دقیقه‌ای
+{} · not done | {} · انجام نشده
+Timer: | تایمر:
+{}: {} | {}: {}
+
+# ---------- Stretching ----------
+Stretching · {n} minutes | کشش · {} دقیقه
+, a towel and a few pillows | ، یک حوله و چند بالش
+How long | چه مدت
+Go slowly, and only until you feel a mild pull. It must not hurt. | آرام بروید و فقط تا جایی که کشش ملایمی حس کنید. نباید درد داشته باشد.
+For after training or before bed, when your muscles are warm. Keep breathing and don't bounce. If you have an injury or a joint problem, ask a doctor or physiotherapist first. | برای بعد از تمرین یا پیش از خواب، وقتی عضله‌ها گرم‌اند. نفس بکشید و بدن را تکان‌تکان ندهید. اگر آسیب یا مشکل مفصلی دارید، اول از پزشک یا فیزیوتراپیست بپرسید.
+{n} seconds each, {n} seconds to change position. You need a wall and a mat. | هر کدام {} ثانیه، {} ثانیه برای عوض کردن حالت. یک دیوار و یک زیرانداز لازم دارید.
+{n} seconds each, {n} seconds to change position. You need a wall and a mat, a towel and a few pillows. | هر کدام {} ثانیه، {} ثانیه برای عوض کردن حالت. یک دیوار، یک زیرانداز، یک حوله و چند بالش لازم دارید.
+{}, first side | {}، طرف اول
+{}, other side | {}، طرف دیگر
+
+# ---------- History ----------
+Finished workouts will show up here. | تمرین‌های تمام‌شده اینجا دیده می‌شوند.
+Log a past workout | ثبت تمرین گذشته
++ Log past workout | + ثبت تمرین گذشته
+This workout may have been deleted. | شاید این تمرین حذف شده باشد.
+Counted: set {n} | حساب شد: ست {}
+Not counted: set {n} | حساب نشد: ست {}
+Do it again | دوباره انجام بده
+Workout name | نام تمرین
+{n} imported workouts removed | {} تمرین واردشده برداشته شد
+Weekly summary | خلاصهٔ هفته
+Earlier week | هفتهٔ قبل
+Later week | هفتهٔ بعد
+This week | این هفته
+Last week | هفتهٔ گذشته
+Week of {} | هفتهٔ {}
+No direct work in the last two weeks: {}. | در دو هفتهٔ گذشته تمرین مستقیم نداشته: {}.
+Show muscles without direct work | نشان دادن عضله‌های بدون تمرین مستقیم
+{n} set(s) · counted {n} | {} ست · {} حساب شد
+Sets per muscle group · estimate | ست‌های هر گروه عضله · برآورد
+A main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. A rough estimate, not a score. | عضلهٔ اصلی ۱ ست، عضلهٔ کمکی نیم ست، و عضله‌های کم‌درگیر حساب نمی‌شوند. یک برآورد کلی است، نه امتیاز.
+See it on the body | دیدن روی بدن
+Most sets | بیشترین ست
+No sets ticked this week. | این هفته ستی تیک نخورده.
+No workouts this week. | این هفته تمرینی نبوده.
+Calendar | تقویم
+Earlier month | ماه قبل
+Later month | ماه بعد
+Black = you trained. Tap a day to open it. | سیاه = تمرین کرده‌اید. برای باز کردن، روی روز بزنید.
+Delete this note | حذف این یادداشت
+How it felt | چطور بود
+
+# ---------- My body and Cycle notes ----------
+My body | بدن من
+Weight and measurements | وزن و اندازه‌ها
+Measurements | اندازه‌ها
+Waist | دور کمر
+Upper arm | دور بازو
+Thigh | دور ران
+{}, in {} | {}، به {}
+Check this number: {}. | این عدد را بررسی کنید: {}.
+Add {} on two days to see a chart. | {} را در دو روز بنویسید تا نمودار را ببینید.
+Dots: each day. Line: the average of each week, in kg | نقطه‌ها: هر روز. خط: میانگین هر هفته، به کیلو
+{}: {n} days, from {n} to {n} {} | {}: {} روز، از {} تا {} {}
+Save the changes | ذخیرهٔ تغییرات
+Delete this day | حذف این روز
+Chart | نمودار
+Days | روزها
+Measure at the same spot each time, with the tape flat on the skin and not tight. | هر بار از همان نقطه اندازه بگیرید، متر صاف روی پوست و نه سفت.
+Weight goes up and down by itself from day to day, mostly water and food. It all stays on this phone and in your backup file. | وزن خودبه‌خود هر روز کمی بالا و پایین می‌رود، بیشتر به خاطر آب و غذا. همه چیز فقط در همین گوشی و فایل پشتیبان شما می‌ماند.
+Type a number first. | اول یک عدد بنویسید.
+Day deleted | روز حذف شد
+cm | سانتی‌متر
+Waist {n} cm | دور کمر {} سانتی‌متر
+Chest {n} cm | دور سینه {} سانتی‌متر
+Upper arm {n} cm | دور بازو {} سانتی‌متر
+Thigh {n} cm | دور ران {} سانتی‌متر
+Cycle notes | یادداشت‌های قاعدگی
+Dates and short notes, only for you. GymPal does not predict anything or change your training from them. | تاریخ‌ها و یادداشت‌های کوتاه، فقط برای خودتان. GymPal از روی آن‌ها چیزی پیش‌بینی نمی‌کند و تمرینتان را عوض نمی‌کند.
+They stay on this phone. They are not in anything you share, and a backup asks you first. | فقط در همین گوشی می‌مانند. در هیچ چیزی که هم‌رسانی می‌کنید نیستند، و پشتیبان‌گیری اول از شما می‌پرسد.
+Period started | شروع قاعدگی
+Period ended | پایان قاعدگی
+Just a note | فقط یادداشت
+What to note | چه چیزی یادداشت شود
+Note, for example: low energy | یادداشت، مثلاً: کم‌انرژی
+Pick a date, today or earlier. | یک تاریخ انتخاب کنید، امروز یا قبل از آن.
+Write a short note first. | اول یک یادداشت کوتاه بنویسید.
+Note deleted | یادداشت حذف شد
+Delete all cycle notes | حذف همهٔ یادداشت‌های قاعدگی
+Delete all cycle notes? | همهٔ یادداشت‌های قاعدگی حذف شود؟
+They are removed from this phone for good. Backup files you made before keep what was in them. | برای همیشه از این گوشی پاک می‌شوند. فایل‌های پشتیبان قبلی همان که بودند می‌مانند.
+Delete all | حذف همه
+Deleted | حذف شد
+
+# ---------- Food tab ----------
+Protein | پروتئین
+Fruit and vegetables | میوه و سبزیجات
+Water | آب
+Today, {} | امروز، {}
+Tick what you feel you had enough of. A new day starts empty. | هر کدام را که حس می‌کنید به اندازه خورده‌اید تیک بزنید. روز تازه از صفر شروع می‌شود.
+Today: about {n} g protein | امروز: حدود {} گرم پروتئین
+Breakfast, lunch, dinner, snacks | صبحانه، ناهار، شام، میان‌وعده
+Food diary | دفتر غذا
+Recipe calculator | ماشین‌حساب دستور غذا
+Protein in one portion of what you cook | پروتئین یک سهم از غذایی که می‌پزید
+My energy need | نیاز انرژی من
+A daily range, and your goal | یک بازهٔ روزانه، و هدف شما
+Before and after training | قبل و بعد از تمرین
+What to eat, simple examples | چه بخورید، نمونه‌های ساده
+Protein today | پروتئین امروز
+Take back the last {n} g | برگرداندن {} گرم آخر
+Common foods | غذاهای رایج
+How much protein? | چقدر پروتئین؟
+Add protein | افزودن پروتئین
+Grams of protein | گرم پروتئین
+About how much protein. Tap to add it. | تقریباً چقدر پروتئین. برای افزودن بزنید.
+My number, grams a day | عدد من، گرم در روز
+For healthy adults who train: 1.4 to 2.0 g for each kg of body weight a day ( | برای بزرگسالان سالمی که تمرین می‌کنند: روزی ۱٫۴ تا ۲٫۰ گرم برای هر کیلو وزن بدن (
+International Society of Sports Nutrition | انجمن بین‌المللی تغذیهٔ ورزشی
+). It is a guide, not a target. | ). این راهنماست، نه هدف.
+Kidney disease or pregnant? Ask a doctor first. | بیماری کلیوی دارید یا باردارید؟ اول از پزشک بپرسید.
+{n} to {n} g | {} تا {} گرم
+{n}–{n} g | {} تا {} گرم
+a day | در روز
+Type your weight to see a range. | وزنتان را بنویسید تا بازه را ببینید.
+Type a number from {n} to {n}. | عددی از {} تا {} بنویسید.
+Type a number up to {n}. | عددی تا {} بنویسید.
+about {n} g protein | حدود {} گرم پروتئین
+, about {n} g | ، حدود {} گرم
+about {n} g | حدود {} گرم
+{n} g protein | {} گرم پروتئین
+of {n} g | از {} گرم
+{n} of {n} g | {} از {} گرم
+about {n} of {n} g | حدود {} از {} گرم
+Measure | اندازه
+Change this food | تغییر این غذا
+
+# ---------- Food diary ----------
+Yesterday | دیروز
+Day before | روز قبل
+Day after | روز بعد
+Breakfast | صبحانه
+Lunch | ناهار
+Dinner | شام
+Snacks | میان‌وعده
+{} added | {} اضافه شد
+With {n} g from the + buttons. | با {} گرم از دکمه‌های +.
+My range: {} kcal a day | بازهٔ من: روزی {} کیلوکالری
+About {n} kcal | حدود {} کیلوکالری
+{} {n} kcal · carbs {n} g · fat {n} g | {} {} کیلوکالری · کربوهیدرات {} گرم · چربی {} گرم
+{n} kcal · carbs {n} g · fat {n} g | {} کیلوکالری · کربوهیدرات {} گرم · چربی {} گرم
+carbs {n} g | کربوهیدرات {} گرم
+fat {n} g | چربی {} گرم
+About | حدود
+Save as a meal | ذخیره به عنوان وعده
+Save {} as a meal | ذخیرهٔ {} به عنوان وعده
+Add food | افزودن غذا
++ Add food | + افزودن غذا
+Add food to {} | افزودن غذا به {}
+The numbers are averages, so real food differs a little. Dishes with a range count as the middle of it. Source: | عددها میانگین‌اند، پس غذای واقعی کمی فرق دارد. غذاهایی که بازه دارند، وسط بازه حساب می‌شوند. منبع:
+Removed | برداشته شد
+This food is no longer in your list. | این غذا دیگر در فهرست شما نیست.
+Remove from this day | برداشتن از این روز
+Next time you add all of it with one tap. | دفعهٔ بعد همه‌اش را با یک بار زدن اضافه می‌کنید.
+e.g. My usual breakfast | مثلاً صبحانهٔ همیشگی من
+Saved. You find it under Add food. | ذخیره شد. در «افزودن غذا» پیدایش می‌کنید.
+Add an ingredient | افزودن مادهٔ غذایی
+Often eaten | بیشتر خورده‌ام
+food | غذا
+foods | غذا
+{n} food(s) | {} غذا
+Options for {} | گزینه‌های {}
+Saved meals | وعده‌های ذخیره‌شده
+My foods | غذاهای من
+Search food | جست‌وجوی غذا
+The number on the right is protein. | عدد کنار هر غذا، پروتئین آن است.
+All foods | همهٔ غذاها
+Add your own food | افزودن غذای خودتان
+Add to the recipe | افزودن به دستور غذا
+Food deleted | غذا حذف شد
+Not in the list. You can add it yourself, with the numbers from the packet. | در فهرست نیست. می‌توانید خودتان با عددهای روی بسته اضافه‌اش کنید.
+Change the name | تغییر نام
+Delete this saved meal | حذف این وعدهٔ ذخیره‌شده
+Your diary stays as it is | دفتر غذایتان همان می‌ماند
+Meal deleted | وعده حذف شد
+Protein, g | پروتئین، گرم
+Calories, kcal | کالری، کیلوکالری
+Carbs, g | کربوهیدرات، گرم
+Fat, g | چربی، گرم
+Delete this food | حذف این غذا
+Your own food | غذای خودتان
+e.g. Protein bar | مثلاً پروتئین بار
+The numbers are for | عددها برای
+1 portion | ۱ سهم
+100 g | ۱۰۰ گرم
+100 ml | ۱۰۰ میلی‌لیتر
+One portion weighs, g | وزن یک سهم، گرم
+Type the protein. It can be 0. | پروتئین را بنویسید. می‌تواند ۰ باشد.
+One of the numbers looks wrong. | یکی از عددها درست به نظر نمی‌رسد.
+In 100 g there cannot be more than 100 g of protein, carbs and fat together. | در ۱۰۰ گرم، پروتئین و کربوهیدرات و چربی روی هم نمی‌تواند بیشتر از ۱۰۰ گرم باشد.
+
+# ---------- Recipe calculator ----------
+One portion: {} | یک سهم: {}
+Portions | تعداد سهم
+Save to my foods | ذخیره در غذاهای من
+Start a new recipe | شروع دستور غذای تازه
+Add what goes in the pot and say how many portions it makes. | آنچه در قابلمه می‌رود اضافه کنید و بگویید چند سهم می‌شود.
+Weigh food the way the list names it: "raw" and "dry" before cooking, "cooked" after. | غذا را همان‌طور که در فهرست نوشته وزن کنید: «خام» و «خشک» پیش از پختن، «پخته» بعد از آن.
+Type a number of portions from 1 to 50. | تعداد سهم را از ۱ تا ۵۰ بنویسید.
+{n} g protein in one portion | {} گرم پروتئین در یک سهم
+{} g protein in one portion | {} گرم پروتئین در یک سهم
+{n} g in the whole recipe | {} گرم در کل غذا
+{} g in the whole recipe | {} گرم در کل غذا
+You can then add one portion of it to your diary. | بعد می‌توانید یک سهم از آن را به دفتر غذا اضافه کنید.
+e.g. Lentil soup | مثلاً سوپ عدس
+Saved. You find it under Add food, My foods. | ذخیره شد. در «افزودن غذا»، زیر «غذاهای من» پیدایش می‌کنید.
+Recipe cleared | دستور غذا پاک شد
+
+# ---------- My energy need ----------
+Mostly sitting | بیشتر نشسته
+Desk work or study, little sport | کار پشت میز یا درس، ورزش کم
+Active | فعال
+On your feet at work, or about an hour of exercise most days | سر کار سرپا هستید، یا بیشتر روزها حدود یک ساعت ورزش می‌کنید
+Very active | خیلی فعال
+Heavy physical work or hours of sport every day | کار بدنی سنگین یا هر روز چند ساعت ورزش
+Keep my weight | حفظ وزن
+Build muscle | عضله‌سازی
+A little more food | کمی غذای بیشتر
+Lose weight slowly | کم کردن آهستهٔ وزن
+A little less food | کمی غذای کمتر
+This page is only for adults. If you have a question about food or your weight, ask a doctor. | این صفحه فقط برای بزرگسالان است. اگر دربارهٔ غذا یا وزنتان سؤالی دارید، از پزشک بپرسید.
+The formula was made with people aged 19 to 78, so there is no number for your age here. A doctor or dietitian can help. | این فرمول با افراد ۱۹ تا ۷۸ ساله ساخته شده، پس برای سن شما اینجا عددی نیست. پزشک یا متخصص تغذیه می‌تواند کمک کند.
+Your weight is already low for your height, and losing more can harm you. Please talk to a doctor. | وزن شما همین حالا هم برای قدتان کم است و کمتر شدنش می‌تواند به شما آسیب بزند. لطفاً با پزشک صحبت کنید.
+Eating less than you need now would be too little food for you. Please talk to a doctor or dietitian before you try to lose weight. | اگر کمتر از نیاز الانتان بخورید، غذایتان خیلی کم می‌شود. لطفاً پیش از کم کردن وزن با پزشک یا متخصص تغذیه صحبت کنید.
+Age | سن
+Height, cm | قد، سانتی‌متر
+Weight, kg | وزن، کیلو
+Sex | جنسیت
+Not for everyone. | برای همه مناسب نیست.
+Don't use this page if you are under 18, pregnant or breastfeeding, or if you have or had an eating disorder. With an illness, or medicine for diabetes, ask your doctor first. | اگر زیر ۱۸ سال دارید، باردارید یا شیر می‌دهید، یا اختلال خوردن دارید یا داشته‌اید، از این صفحه استفاده نکنید. اگر بیماری دارید یا داروی دیابت می‌خورید، اول از پزشکتان بپرسید.
+About you | دربارهٔ شما
+Woman | زن
+Man | مرد
+The formula only has these two versions. | این فرمول فقط همین دو نسخه را دارد.
+A normal day | یک روز معمولی
+My goal | هدف من
+It is an estimate from a formula, so your real need can be higher or lower. Everything here stays on this phone. | این برآوردی از یک فرمول است، پس نیاز واقعی شما می‌تواند بیشتر یا کمتر باشد. همه چیز اینجا فقط در همین گوشی می‌ماند.
+Sources | منابع
+Mifflin and others, 1990: energy need at rest | Mifflin و همکاران، ۱۹۹۰: نیاز انرژی در استراحت
+FAO, WHO and UNU: activity levels | FAO، WHO و UNU: سطح‌های فعالیت
+Slater and others, 2019: 360 to 480 kcal more to build muscle, a careful start and not yet proven | Slater و همکاران، ۲۰۱۹: ۳۶۰ تا ۴۸۰ کیلوکالری بیشتر برای عضله‌سازی، شروعی محتاطانه که هنوز ثابت نشده
+NHS: around 600 kcal less a day to lose weight. GymPal uses 500 | NHS: روزی حدود ۶۰۰ کیلوکالری کمتر برای کم کردن وزن. GymPal از ۵۰۰ استفاده می‌کند
+US guideline for weight loss: not below 1,200 kcal for women and 1,500 for men here | راهنمای آمریکا برای کم کردن وزن: اینجا نه کمتر از ۱٬۲۰۰ کیلوکالری برای زنان و ۱٬۵۰۰ برای مردان
+Fill in the fields to see your range. | خانه‌ها را پر کنید تا بازهٔ خود را ببینید.
+To keep your weight | برای حفظ وزن
+A little more than you need now, together with strength training | کمی بیشتر از نیاز الانتان، همراه با تمرین قدرتی
+About 500 less than you need now. That is slow on purpose | حدود ۵۰۰ تا کمتر از نیاز الانتان. عمداً آهسته است
+About {} kcal a day | روزی حدود {} کیلوکالری
+{n} to {n} kcal | {} تا {} کیلوکالری
+
+# ---------- Food before and after training ----------
+British Heart Foundation: Food for fitness | British Heart Foundation: غذا برای ورزش
+Mayo Clinic: Eating and exercise | Mayo Clinic: خوردن و ورزش
+Morton and others, 2018: protein and strength training, a review of 49 studies | Morton و همکاران، ۲۰۱۸: پروتئین و تمرین قدرتی، مرور ۴۹ پژوهش
+Mayo Clinic: Diabetes and exercise | Mayo Clinic: دیابت و ورزش
+What you eat over the whole day matters more than the exact time. These are examples, not rules. | آنچه در کل روز می‌خورید مهم‌تر از ساعت دقیق آن است. این‌ها نمونه‌اند، نه قانون.
+Before | قبل از تمرین
+2 to 3 hours before: | ۲ تا ۳ ساعت قبل:
+a normal meal, for example chicken and rice. | یک وعدهٔ معمولی، مثلاً مرغ و برنج.
+Less than an hour before: | کمتر از یک ساعت قبل:
+something small and easy, for example a banana or a low-fat yogurt. | چیزی کم و سبک، مثلاً یک موز یا ماست کم‌چرب.
+Short or easy training: | تمرین کوتاه یا آسان:
+it is fine to go without eating first, if you feel good. | اگر حالتان خوب است، نخوردن پیش از آن اشکالی ندارد.
+Fatty or very high-fibre food just before can upset your stomach. | غذای چرب یا خیلی پرفیبر درست پیش از تمرین می‌تواند معده را ناراحت کند.
+After | بعد از تمرین
+Your next normal meal, | وعدهٔ معمولی بعدی‌تان،
+with some protein and some carbs. If you can, within about 2 hours. | با کمی پروتئین و کمی کربوهیدرات. اگر می‌توانید، تا حدود ۲ ساعت بعد.
+For example eggs and bread, lentils and rice, or yogurt and fruit. | مثلاً تخم‌مرغ و نان، عدس و برنج، یا ماست و میوه.
+No need to hurry. For muscle, the protein of the whole day counts more than the minute you eat it. | عجله لازم نیست. برای عضله، پروتئین کل روز مهم‌تر از دقیقهٔ خوردن آن است.
+Drink some before, during and after. More when it is hot or you sweat a lot. | پیش از تمرین، حین آن و بعد از آن آب بنوشید. وقتی هوا گرم است یا زیاد عرق می‌کنید، بیشتر.
+Diabetes? | دیابت دارید؟
+Training can make your blood sugar too low if you take insulin or some other diabetes medicines. Follow your doctor's advice about food and training, not this page. | اگر انسولین یا بعضی داروهای دیگر دیابت را مصرف می‌کنید، تمرین می‌تواند قند خونتان را زیادی پایین بیاورد. دربارهٔ غذا و تمرین، حرف پزشکتان را دنبال کنید، نه این صفحه را.
+
+# ---------- Settings ----------
+Your finished workouts and timers | تمرین‌ها و تایمرهای تمام‌شدهٔ شما
+Gym words | واژه‌های باشگاه
+Set, rep, superset and more, one sentence each | ست، تکرار، سوپرست و بیشتر، هر کدام در یک جمله
+Your name | نام شما
+Shown on the first page ("Hi ..."). It stays on this phone. | در صفحهٔ اول نشان داده می‌شود («سلام …»). فقط در همین گوشی می‌ماند.
+Body weight | وزن بدن
+Your body weight in kilos | وزن بدن شما به کیلو
+Used to estimate calories at the end of a workout. It stays on this phone. Leave it empty to see no calories. | برای برآورد کالری در پایان تمرین. فقط در همین گوشی می‌ماند. اگر نمی‌خواهید کالری ببینید خالی بگذارید.
+Used to estimate calories at the end of a workout, and for the protein range in the Food tab. It stays on this phone. Leave it empty to see no calories. | برای برآورد کالری در پایان تمرین و برای بازهٔ پروتئین در بخش غذا. فقط در همین گوشی می‌ماند. اگر نمی‌خواهید کالری ببینید خالی بگذارید.
+Exercise language | زبان حرکت‌ها
+Exercise names and guides in English, Farsi or Italian. | نام و راهنمای حرکت‌ها به انگلیسی، فارسی یا ایتالیایی.
+Exercise names and guides in English, Farsi or Italian. In Farsi, food names too. | نام و راهنمای حرکت‌ها به انگلیسی، فارسی یا ایتالیایی. در فارسی، نام غذاها هم.
+Menus and buttons in Farsi too | منوها و دکمه‌ها هم فارسی باشد
+Dates in the Persian calendar | تاریخ‌ها به تقویم شمسی
+Tick what your gym has. In Exercises, the "My gym" chip shows those first. The rest stays one tap away. | هر چه باشگاهتان دارد تیک بزنید. در حرکت‌ها، دکمهٔ «باشگاه من» اول آن‌ها را نشان می‌دهد. بقیه با یک بار زدن دیده می‌شود.
+Other (balls, bands, bars…) | سایر (توپ، کش، میله…)
+Beep when rest is over | وقتی استراحت تمام شد بوق بزن
+Say what is next (in English) | بگو بعدی چیست (به انگلیسی)
+Reps in the tank | تکرار ذخیره
+After each set, note how many more reps you could have done. It is hard to guess in the beginning, so leave it off if you are new. | بعد از هر ست یادداشت کنید چند تکرار دیگر می‌توانستید. حدس زدنش در شروع سخت است، پس اگر تازه‌کارید خاموش بگذارید.
+Ask after each set | بعد از هر ست بپرس
+Three simple ticks a day and a food diary. Switched on, it gets its own tab at the bottom. It stays on this phone. | روزی سه تیک ساده و یک دفتر غذا. اگر روشن شود، پایین صفحه بخش خودش را دارد. فقط در همین گوشی می‌ماند.
+Show the Food tab | نشان دادن بخش غذا
+Protein counter in the Food tab | شمارندهٔ پروتئین در بخش غذا
+Amounts in grams, not glasses and spoons | مقدارها به گرم، نه لیوان و قاشق
+Calories, carbs and fat | کالری، کربوهیدرات و چربی
+My energy need and goal | نیاز انرژی و هدف من
+Better leave the last two off if you are under 18, pregnant or breastfeeding, or if you have or had an eating disorder. | اگر زیر ۱۸ سال دارید، باردارید یا شیر می‌دهید، یا اختلال خوردن دارید یا داشته‌اید، بهتر است دو تای آخر خاموش بماند.
+Private notes | یادداشت‌های خصوصی
+Switched on, each gets its own page in History. They stay on this phone. | اگر روشن شوند، هر کدام صفحهٔ خودش را در تاریخچه دارد. فقط در همین گوشی می‌مانند.
+My body: weight and measurements | بدن من: وزن و اندازه‌ها
+Cycle notes: period dates and how you feel | یادداشت‌های قاعدگی: تاریخ‌ها و حالتان
+Better leave "My body" off if weighing yourself makes you feel bad, or if you have or had an eating disorder. Switching a page off hides it; what you wrote is kept. | اگر وزن کردن حالتان را بد می‌کند، یا اختلال خوردن دارید یا داشته‌اید، بهتر است «بدن من» خاموش بماند. خاموش کردن فقط صفحه را پنهان می‌کند؛ نوشته‌هایتان می‌ماند.
+Weights in | واحد وزنه‌ها
+For gyms with pound weights. Weights you saved before are converted on screen. Body weight stays in kilos. | برای باشگاه‌هایی که وزنه‌ها به پوند است. وزنه‌های قبلی روی صفحه تبدیل می‌شوند. وزن بدن به کیلو می‌ماند.
+Kilos (kg) | کیلو (kg)
+Pounds (lb) | پوند (lb)
+Plates your gym has | صفحه‌های وزنهٔ باشگاه شما
+Used for the "each side" line under barbell sets. The bar weight is picked on each exercise during a workout. | برای خط «هر طرف» زیر ست‌های هالتر. وزن میله در هر حرکت، حین تمرین انتخاب می‌شود.
+Backup | پشتیبان
+Your workouts and plans live only on this phone. Save a backup file now and then, and keep it somewhere safe (Drive, email to yourself). You can restore it on this or a new phone. | تمرین‌ها و برنامه‌هایتان فقط در همین گوشی است. گاهی یک فایل پشتیبان بگیرید و جای امنی نگه دارید (گوگل درایو، ایمیل به خودتان). می‌توانید آن را در این گوشی یا گوشی تازه برگردانید.
+No backup yet. | هنوز پشتیبانی نیست.
+Last backup: {} | آخرین پشتیبان: {}
+Back up now | الان پشتیبان بگیر
+Back up with a password | پشتیبان با رمز
+Restore from a backup file | برگرداندن از فایل پشتیبان
+Backup saved. Look in your Downloads (or the share sheet on iPhone). | پشتیبان ذخیره شد. در پوشهٔ دانلودها ببینید (در آیفون، صفحهٔ هم‌رسانی).
+Could not save the backup. {} | پشتیبان ذخیره نشد. {}
+Could not make the file. {} | فایل ساخته نشد. {}
+This file is not a GymPal backup. | این فایل پشتیبان GymPal نیست.
+GymPal backup | پشتیبان GymPal
+Restore this backup? | این پشتیبان برگردانده شود؟
+Workouts, plans and notes from the file are added to what is on this phone. Newer things here are kept; nothing is deleted. | تمرین‌ها، برنامه‌ها و یادداشت‌های فایل به آنچه در این گوشی است اضافه می‌شود. چیزهای تازه‌تر اینجا می‌ماند؛ هیچ چیز حذف نمی‌شود.
+Restore | برگرداندن
+Restored: {n} workouts, {n} plans, {n} notes. Close and reopen the app to see everything. | برگردانده شد: {} تمرین، {} برنامه، {} یادداشت. برای دیدن همه چیز، اپ را ببندید و دوباره باز کنید.
+Restored: {n} workouts, {n} plans, {n} notes ({n} already here and newer, left as they are). Close and reopen the app to see everything. | برگردانده شد: {} تمرین، {} برنامه، {} یادداشت ({} مورد اینجا تازه‌تر بود و همان ماند). برای دیدن همه چیز، اپ را ببندید و دوباره باز کنید.
+Put your cycle notes in the file? | یادداشت‌های قاعدگی در فایل باشد؟
+The file is locked with your password. | فایل با رمز شما قفل می‌شود.
+Anyone who opens the file could read them. Without them, they stay only on this phone. | هر کس فایل را باز کند می‌تواند آن‌ها را بخواند. اگر نباشند، فقط در همین گوشی می‌مانند.
+Include them | باشد
+Leave them out | نباشد
+Backup with a password | پشتیبان با رمز
+This backup has a password | این پشتیبان رمز دارد
+If you lose the password, nobody can open the file, also not GymPal. | اگر رمز را گم کنید، هیچ‌کس نمی‌تواند فایل را باز کند، GymPal هم نه.
+Write it down somewhere safe. A few random words work well. | جای امنی یادداشتش کنید. چند کلمهٔ تصادفی خوب است.
+Type the password you chose when you saved it. | رمزی را بنویسید که موقع ذخیره انتخاب کردید.
+Password | رمز
+The same again | همان رمز دوباره
+Save the backup | ذخیرهٔ پشتیبان
+Use at least 8 characters. | دست‌کم ۸ نویسه.
+The two passwords are not the same. | دو رمز یکی نیستند.
+That password does not open this file. | این رمز فایل را باز نمی‌کند.
+Export to a spreadsheet | خروجی برای صفحه‌گسترده
+All your workouts as a CSV file for Excel or Google Sheets, one row per set. It is for looking at your numbers: to move to a new phone, use Backup. | همهٔ تمرین‌ها در یک فایل CSV برای Excel یا Google Sheets، هر ست یک ردیف. برای دیدن عددهاست: برای رفتن به گوشی تازه از «پشتیبان» استفاده کنید.
+Export workouts | خروجی گرفتن از تمرین‌ها
+Exported {n} workout(s). Look in your Downloads (or where you saved it on iPhone). | از {} تمرین خروجی گرفته شد. در پوشهٔ دانلودها ببینید (در آیفون، جایی که ذخیره کردید).
+No finished workouts yet. | هنوز تمرین تمام‌شده‌ای نیست.
+Import from the old gym-plan app | وارد کردن از اپ قدیمی gym-plan
+Bring your old logs into History. The old app is only read, never changed. You can run this again safely: days you already imported are skipped. | ثبت‌های قدیمی را به تاریخچه بیاورید. اپ قدیمی فقط خوانده می‌شود و تغییر نمی‌کند. با خیال راحت دوباره انجام دهید: روزهایی که وارد شده‌اند رد می‌شوند.
+Choose an old backup file | انتخاب فایل پشتیبان قدیمی
+No old logs found in this browser. | در این مرورگر ثبت قدیمی پیدا نشد.
+No old logs found in that file. | در آن فایل ثبت قدیمی پیدا نشد.
+Found | پیدا شد:
+({n} sets) from {} to {} in this browser. | ({} ست) از {} تا {} در این مرورگر.
+({n} sets) from {} to {} in that file. | ({} ست) از {} تا {} در آن فایل.
+Imported {n} workouts. Open History to see them. | {} تمرین وارد شد. برای دیدن، تاریخچه را باز کنید.
+Imported {n} workouts ({n} were already imported and left as they are). Open History to see them. | {} تمرین وارد شد ({} تا از قبل وارد شده بود و همان ماند). برای دیدن، تاریخچه را باز کنید.
+{n} set(s) used an alternative exercise GymPal does not have. They are saved under the main exercise of that line; you can fix them in History. | {} ست با حرکت جایگزینی بود که GymPal ندارد. زیر حرکت اصلی همان خط ذخیره شد؛ می‌توانید در تاریخچه درستش کنید.
+Import from another app | وارد کردن از اپ دیگر
+Bring your workouts from Strong or Hevy into History. Export a CSV file in that app, then choose it here. You see a preview first, and nothing you have now is changed. | تمرین‌هایتان را از Strong یا Hevy به تاریخچه بیاورید. در آن اپ فایل CSV بگیرید و اینجا انتخاب کنید. اول پیش‌نمایش می‌بینید و چیزی که الان دارید تغییر نمی‌کند.
+Choose a Strong or Hevy file | انتخاب فایل Strong یا Hevy
+This file doesn't look like a Strong or Hevy export. | این فایل شبیه خروجی Strong یا Hevy نیست.
+Last import: {n} workout(s) from {}, {}. | آخرین ورود: {} تمرین از {}، {}.
+Undo import | برگرداندن ورود
+Christmas look | ظاهر کریسمس
+Red and green instead of lime, light snow on every page, and lights and a ribbon on Home, until January 31. | قرمز و سبز به جای سبز لیمویی، برف سبک در همهٔ صفحه‌ها، و چراغ و روبان در صفحهٔ امروز، تا ۳۱ ژانویه.
+Show the Christmas look | نشان دادن ظاهر کریسمس
+Welcome | خوش‌آمد
+The short tour and first questions from the first time you opened GymPal. | معرفی کوتاه و سؤال‌های اول، از اولین باری که GymPal را باز کردید.
+Show welcome again | دوباره نشان بده
+Report a problem | گزارش مشکل
+Something not working? Send a message with technical details (no workout data, plans or names). | چیزی کار نمی‌کند؟ پیامی با جزئیات فنی بفرستید (بدون اطلاعات تمرین، برنامه یا نام).
+This opens WhatsApp or your email with a message already written. You can read and change it before you send. It has no workout data, plans or names. | واتس‌اپ یا ایمیل با یک پیام آماده باز می‌شود. پیش از فرستادن می‌توانید بخوانید و عوضش کنید. اطلاعات تمرین، برنامه یا نام در آن نیست.
+WhatsApp | واتس‌اپ
+Email | ایمیل
+Omid hasn't added his contact details yet, so this can't send anything. (See js/config.js.) | راه تماس هنوز اضافه نشده، پس نمی‌شود چیزی فرستاد. (فایل js/config.js را ببینید.)
+See the message | دیدن پیام
+Credits | منابع و سازندگان
+Exercise text and the remaining photos: | متن حرکت‌ها و عکس‌های باقی‌مانده:
+(text is public domain; where the photos come from is unknown). | (متن آزاد است؛ منبع عکس‌ها معلوم نیست).
+Most pictures are line drawings: | بیشتر تصویرها طرح خطی است:
+by Bryl Lim, based on | از Bryl Lim، بر پایهٔ
+. Licence: | . مجوز:
+. Colours inverted and resized for GymPal. A few simple drawings were made for GymPal under the same licence. | . رنگ‌ها برعکس و اندازه‌ها برای GymPal عوض شده. چند طرح ساده با همین مجوز برای GymPal کشیده شده است.
+Food numbers: | عددهای غذا:
+(public domain). Iranian dishes are estimated from their ingredients. | (آزاد). غذاهای ایرانی از روی مواد اولیه برآورد شده‌اند.
+Exercise guides written for GymPal. | راهنمای حرکت‌ها برای GymPal نوشته شده است.
+Saved for offline: the app, the exercise list and {n} photos you have looked at. | برای استفادهٔ بدون اینترنت ذخیره شده: اپ، فهرست حرکت‌ها و {} تصویری که دیده‌اید.
+GymPal version {n} | GymPal نسخهٔ {}
+GymPal workouts | تمرین‌های GymPal
+GymPal workout | تمرین GymPal
+
+# ---------- Import from another app: preview ----------
+Kept as your own exercise | به عنوان حرکت خودتان می‌ماند
+Pick from library | انتخاب از فهرست
+Keep as my own | حرکت خودم بماند
+Weights in this file | وزنه‌های این فایل
+The file doesn't say. Pick the unit you used in {}. GymPal keeps kilograms. | در فایل نوشته نشده. واحدی را که در {} داشتید انتخاب کنید. GymPal کیلوگرم نگه می‌دارد.
+lb (converted to kg) | پوند (به کیلو تبدیل می‌شود)
+Weights in this file are in lb. They are converted to kg. | وزنه‌های این فایل به پوند است. به کیلو تبدیل می‌شوند.
+None matched by name. | هیچ نامی جور نشد.
+Pick an exercise from the library, or keep it as your own exercise. | یک حرکت از فهرست انتخاب کنید، یا به عنوان حرکت خودتان نگهش دارید.
+Everything matched. | همه جور شد.
+{n} already in History, skipped. | {} تمرین از قبل در تاریخچه بود و رد شد.
+Import from {} | وارد کردن از {}
+Matched exercises ({n}) | حرکت‌های جورشده ({})
+Not matched ({n}) | جور نشده ({})
+Ready to import | آمادهٔ وارد کردن
+{n} workout(s) · {n} set(s) · {} – {} | {} تمرین · {} ست · {} تا {}
+Warm-up sets are kept but not counted. Nothing you have now is changed. | ست‌های گرم‌کردن می‌مانند ولی حساب نمی‌شوند. چیزی که الان دارید تغییر نمی‌کند.
+Import {n} workout(s) | وارد کردن {} تمرین
+Importing… | در حال وارد کردن…
+{n} exercise(s) kept as your own. | {} حرکت به عنوان حرکت خودتان ماند.
+Imported | وارد شد
+from {} were added to History. | از {} به تاریخچه اضافه شد.
+from {} was added to History. | از {} به تاریخچه اضافه شد.
+Changed your mind? Settings → "Undo import" removes them again. | پشیمان شدید؟ در تنظیمات، «برگرداندن ورود» دوباره برشان می‌دارد.
+See History | دیدن تاریخچه
+Back to Settings | برگشت به تنظیمات
+{} matched as {} | {} با {} جور شد
+
+# ---------- Add a plan to the phone's calendar ----------
+10 minutes before | ۱۰ دقیقه قبل
+30 minutes before | ۳۰ دقیقه قبل
+1 hour before | ۱ ساعت قبل
+Reminder | یادآوری
+Day | روز
+Don't add | اضافه نکن
+Length | مدت
+Monday | دوشنبه
+Tuesday | سه‌شنبه
+Wednesday | چهارشنبه
+Thursday | پنجشنبه
+Friday | جمعه
+Saturday | شنبه
+Sunday | یکشنبه
+Mon | دوشنبه
+Tue | سه‌شنبه
+Wed | چهارشنبه
+Thu | پنجشنبه
+Fri | جمعه
+Sat | شنبه
+Sun | یکشنبه
+Share or save the calendar file | هم‌رسانی یا ذخیرهٔ فایل تقویم
+Download the calendar file | دانلود فایل تقویم
+Download it instead | به جایش دانلود کنید
+Pick a weekday, time and length for each day. Every day becomes an event that repeats every week. | برای هر روز برنامه، روز هفته و ساعت و مدت را انتخاب کنید. هر کدام یک رویداد می‌شود که هر هفته تکرار می‌شود.
+Open the file to add the events to Google Calendar or your phone's calendar. | فایل را باز کنید تا رویدادها به تقویم گوگل یا تقویم گوشی اضافه شود.
+Pick a weekday for at least one day. | دست‌کم برای یک روز، روز هفته را انتخاب کنید.
+GymPal training days | روزهای تمرین GymPal
+
+# ---------- Welcome ----------
+Step {n} of {n} | مرحلهٔ {} از {}
+Your guide in the gym. | راهنمای شما در باشگاه.
+Follow a plan, or pick moves on the spot. | یک برنامه را دنبال کنید، یا همان‌جا حرکت انتخاب کنید.
+Both work the same way. | هر دو یک‌جور کار می‌کنند.
+Every exercise has a guide: | هر حرکت راهنما دارد:
+how to do it, safety notes, and similar moves (swipe sideways). | روش انجام، نکته‌های ایمنی، و حرکت‌های مشابه (صفحه را به کنار بکشید).
+Free, no account. | رایگان، بدون حساب کاربری.
+Everything stays on this phone. | همه چیز در همین گوشی می‌ماند.
+GymPal is a guide, not a coach: it never tells you what weight to lift. | GymPal راهنماست، نه مربی: هیچ‌وقت نمی‌گوید چه وزنه‌ای بزنید.
+Heart problems, chest pain, dizziness or pregnant? Talk to a doctor first. | مشکل قلبی، درد قفسهٔ سینه یا سرگیجه دارید، یا باردارید؟ اول با پزشک صحبت کنید.
+Get started | شروع کنیم
+What's your name? | نامتان چیست؟
+Optional. It's only used to say hi on the first page, and it stays on this phone. | اختیاری. فقط برای سلام کردن در صفحهٔ اول است و در همین گوشی می‌ماند.
+Exercise names and guides. The rest of the app stays in English. | نام و راهنمای حرکت‌ها. زبان منوها در تنظیمات است.
+Code | کد
+Got a plan code from a friend? | از دوستتان کد برنامه گرفته‌اید؟
+Use | استفاده
+How do you want to train? | چطور می‌خواهید تمرین کنید؟
+Not sure yet? Tap Next. You can make or pick a plan any time in Plans. | هنوز مطمئن نیستید؟ «بعدی» را بزنید. هر وقت خواستید در بخش برنامه‌ها بسازید یا انتخاب کنید.
+Keep “{}” | «{}» بماند
+Full body A/B | تمام بدن A/B
+2–3 days a week · about 45 min · made for beginners | هفته‌ای ۲ تا ۳ روز · حدود ۴۵ دقیقه · برای تازه‌کارها
+Machines only | فقط دستگاه
+2 days a week · machines and cables only | هفته‌ای ۲ روز · فقط دستگاه و سیم‌کش
+Omid's 3-day plan | برنامهٔ ۳ روزهٔ امید
+3 days a week · longer workouts | هفته‌ای ۳ روز · تمرین‌های طولانی‌تر
+No plan | بدون برنامه
+I'll pick my moves each time | هر بار خودم حرکت انتخاب می‌کنم
+Build my own | خودم می‌سازم
+Make your own plan, day by day | برنامهٔ خودتان را روز به روز بسازید
+The plan that was sent to you | برنامه‌ای که برایتان فرستاده شد
+The plan you use now | برنامهٔ فعلی شما
+Optional. Only used for a rough calorie estimate after a workout. It stays on this phone. Leave it empty to see no calories. | اختیاری. فقط برای برآورد کلی کالری بعد از تمرین. در همین گوشی می‌ماند. اگر نمی‌خواهید کالری ببینید خالی بگذارید.
+Add GymPal to your Home Screen | افزودن GymPal به صفحهٔ اصلی گوشی
+In Safari tap | در سافاری بزنید:
+, and open GymPal from there. Otherwise Safari can delete your data after 7 days without a visit. | ، و GymPal را از آنجا باز کنید. وگرنه سافاری می‌تواند بعد از ۷ روز بی‌استفاده، داده‌هایتان را پاک کند.
+Install GymPal | نصب GymPal
+Opens like an app and works without internet. | مثل اپ باز می‌شود و بدون اینترنت کار می‌کند.
+Install | نصب
+Build my plan | ساختن برنامهٔ من
+Pick my moves | انتخاب حرکت‌ها
+Start a workout | شروع تمرین
+Start my first workout | شروع اولین تمرین
+You're ready | آماده‌اید
+shows your plan's next day and Free workout. On other pages, the round | روز بعدی برنامه و «تمرین آزاد» را نشان می‌دهد. در صفحه‌های دیگر، دکمهٔ گرد
+button at the bottom has the same. | در پایین همین‌ها را دارد.
+Tick a set | یک ست را تیک بزنید
+when it's done: the rest timer starts by itself. | وقتی تمام شد: تایمر استراحت خودش شروع می‌شود.
+Felt pain? | درد داشتید؟
+Tap it on the exercise to note it. Next time you'll see a reminder and similar moves to try. | روی حرکت بزنید تا یادداشت شود. دفعهٔ بعد یادآوری و حرکت‌های مشابه را می‌بینید.
+Back up | پشتیبان بگیرید
+now and then in Settings: your data lives only on this phone. | هر از گاهی در تنظیمات: داده‌هایتان فقط در همین گوشی است.
+Go to Home | رفتن به صفحهٔ امروز
+No plan has that code. Check it and try again. | هیچ برنامه‌ای این کد را ندارد. بررسی کنید و دوباره امتحان کنید.
+
+# ---------- Gym words ----------
+In your plan | در برنامهٔ شما
+Rep | تکرار
+One full movement, for example one squat down and up. | یک حرکت کامل، مثلاً یک اسکوات پایین و بالا.
+A group of reps without a break. After it you rest. | چند تکرار پشت سر هم بدون توقف. بعدش استراحت می‌کنید.
+3 sets of 8 to 12 reps each. | ۳ ست، هر کدام ۸ تا ۱۲ تکرار.
+The break between two sets. | فاصلهٔ بین دو ست.
+Warm-up set | ست گرم‌کردن
+A light set before the real ones. It is not counted. | یک ست سبک پیش از ست‌های اصلی. حساب نمی‌شود.
+Superset | سوپرست
+Two exercises back to back, and only then a rest. GymPal writes them as 2a and 2b. | دو حرکت پشت سر هم، و فقط بعد از آن استراحت. GymPal آن‌ها را 2a و 2b می‌نویسد.
+A few exercises one after the other, for several rounds. | چند حرکت یکی بعد از دیگری، برای چند دور.
+Per side | هر طرف
+Do it with one arm or leg, then the same with the other. | با یک دست یا پا انجام دهید، بعد همان را با دیگری.
+How hard | چقدر سخت
+How many more good reps you could still do when you stop. Also called RIR. | وقتی تمام می‌کنید، چند تکرار خوب دیگر می‌توانستید. به آن RIR هم می‌گویند.
+Failure | ناتوانی
+When you cannot do one more rep with good form. You don't need to get there. | وقتی دیگر نمی‌توانید حتی یک تکرار با فرم خوب انجام دهید. لازم نیست به آنجا برسید.
+Form | فرم
+How well you do the movement. If it gets sloppy, use less weight. | اینکه حرکت را چقدر درست انجام می‌دهید. اگر به هم ریخت، وزنه را کمتر کنید.
+Range of motion | دامنهٔ حرکت
+How far you move, from the start to the end of a rep. | اینکه از اول تا آخر یک تکرار چقدر حرکت می‌کنید.
+Kinds of exercise | نوع حرکت‌ها
+More than one joint moves and several muscles work, like a squat or a row. | بیش از یک مفصل حرکت می‌کند و چند عضله کار می‌کنند، مثل اسکوات یا قایقی.
+One joint moves and mostly one muscle works, like a biceps curl. | یک مفصل حرکت می‌کند و بیشتر یک عضله کار می‌کند، مثل جلو بازو.
+Press | پرس
+You push a weight away from you or over your head. | وزنه را از خودتان دور می‌کنید یا بالای سر می‌برید.
+Row | قایقی
+You pull a weight toward your body. | وزنه را به طرف بدن می‌کشید.
+One foot steps out and you bend both knees. | یک پا را به جلو یا عقب می‌گذارید و هر دو زانو را خم می‌کنید.
+Hinge | لولا
+You bend at the hips and keep your back flat, like in a deadlift. | از لگن خم می‌شوید و پشت را صاف نگه می‌دارید، مثل ددلیفت.
+No weights, only your own body. | بدون وزنه، فقط بدن خودتان.
+In the gym | در باشگاه
+The long bar with plates on both ends. A standard one weighs 20 kg. | میلهٔ بلند با صفحه در دو سر. نوع استاندارد ۲۰ کیلو است.
+EZ bar | میلهٔ EZ
+A shorter, bent bar that is easier on the wrists. | میله‌ای کوتاه‌تر و خمیده که برای مچ راحت‌تر است.
+A short weight for one hand. | وزنهٔ کوتاه برای یک دست.
+Kettlebell | کتل‌بل
+A round weight with a handle on top. | وزنهٔ گرد با دسته‌ای در بالا.
+Plates | صفحه‌ها
+The round weights you put on a bar. | وزنه‌های گردی که روی میله می‌گذارید.
+A machine where you pull a handle on a cable. | دستگاهی که در آن دستهٔ متصل به سیم را می‌کشید.
+Weight stack | وزنه‌های دستگاه
+The pile of blocks in a machine. You choose the weight with a pin. | قطعه‌های روی هم در دستگاه. وزن را با یک پین انتخاب می‌کنید.
+Rack | رک
+The frame that holds the bar. Its safety arms catch the bar if you can't lift it. | قابی که میله را نگه می‌دارد. اگر نتوانید میله را بلند کنید، بازوهای ایمنی‌اش آن را می‌گیرند.
+Spotter | کمکی
+Someone who stands by to help if you can't finish a rep. | کسی که کنارتان می‌ایستد تا اگر نتوانستید تکرار را تمام کنید، کمک کند.
+Timers | تایمرها
+20 seconds of work, 10 seconds of rest, usually 8 times. | ۲۰ ثانیه کار، ۱۰ ثانیه استراحت، معمولاً ۸ بار.
+"Every minute on the minute": start a set each minute, rest for what is left of it. | «هر دقیقه سر دقیقه»: هر دقیقه یک ست شروع کنید و باقی آن را استراحت کنید.
+"As many rounds as possible" in a set time. | «هر چند دور که می‌شود» در یک زمان مشخص.
+Finish the work, and see how long it took. | کار را تمام کنید و ببینید چقدر طول کشید.
+
+# ---------- Print page ----------
+Sets × reps | ست × تکرار
+none, go to the next | ندارد، بروید بعدی
+
+# ---------- Household measures in the food list ----------
+{} ({n} g) | {} ({} گرم)
+{} ({n} ml) | {} ({} میلی‌لیتر)
+{}, about {n} g | {}، حدود {} گرم
+grams | گرم
+ml | میلی‌لیتر
+portion | سهم
+skewer | سیخ
+palm-size piece | تکه به اندازهٔ کف دست
+egg | تخم‌مرغ
+egg white | سفیدهٔ تخم‌مرغ
+glass | لیوان
+cup | فنجان
+small cup | فنجان کوچک
+splash | کمی
+small pot | ظرف کوچک
+tablespoon | قاشق غذاخوری
+teaspoon | قاشق چای‌خوری
+bowl | کاسه
+half a bowl | نصف کاسه
+small bowl of seeds | کاسهٔ کوچک دانه
+slice | برش
+large slice | برش بزرگ
+matchbox piece | تکه به اندازهٔ قوطی کبریت
+handful | مشت
+handful, grated | مشت رنده‌شده
+handful of slices | مشت برش‌خورده
+handful of pieces | مشت تکه‌شده
+half a cup | نصف فنجان
+scoop | پیمانه
+large breast | سینهٔ بزرگ
+half breast | نصف سینه
+thigh | ران
+drumstick | ساق مرغ
+wing | بال
+liver | جگر
+large steak | استیک بزرگ
+sausage | سوسیس
+piece | تکه
+small piece | تکهٔ کوچک
+large piece | تکهٔ بزرگ
+fillet | فیله
+small tin, drained | قوطی کوچک آبکش‌شده
+half a tin | نصف قوطی
+sardine | ساردین
+anchovy | آنچوی
+finger | عدد
+large shrimp | میگوی بزرگ
+patty | عدد
+large pita | نان پیتای بزرگ
+small pita | نان پیتای کوچک
+naan | نان
+bun | نان گرد
+bagel | بیگل
+croissant | کروسان
+tortilla | تورتیا
+rice cake | کیک برنجی
+cracker | کراکر
+bar | عدد
+plate | بشقاب
+potato | سیب‌زمینی
+sweet potato | سیب‌زمینی شیرین
+small serving | پرس کوچک
+medium serving | پرس متوسط
+tomato | گوجه‌فرنگی
+small cucumber | خیار کوچک
+carrot | هویج
+onion | پیاز
+small onion | پیاز کوچک
+spring onion | پیازچه
+clove | حبه
+pepper | فلفل دلمه‌ای
+cob | بلال
+spear | شاخه
+stalk | ساقه
+beetroot | چغندر
+radish | تربچه
+artichoke | کنگر فرنگی
+leek | تره‌فرنگی
+half a bulb | نصف پیاز رازیانه
+pickle | خیارشور
+olive | زیتون
+half an avocado | نصف آووکادو
+avocado | آووکادو
+apple | سیب
+banana | موز
+orange | پرتقال
+mandarin | نارنگی
+half a grapefruit | نصف گریپ‌فروت
+lemon | لیمو
+lime | لیموترش
+strawberry | توت‌فرنگی
+pear | گلابی
+peach | هلو
+nectarine | شلیل
+apricot | زردآلو
+plum | آلو
+kiwi | کیوی
+half a mango | نصف انبه
+half a pomegranate | نصف انار
+persimmon | خرمالو
+fig | انجیر
+date | خرما
+half | نصفه
+prune | آلو خشک
+quince | به
+guava | گواوا
+almond | بادام
+nut | عدد
+cube | حبه
+cookie | کلوچه
+biscuit | بیسکویت
+doughnut | دونات
+small muffin | مافین کوچک
+pancake | پنکیک
+waffle | وافل
+small bag | بستهٔ کوچک
+can | قوطی
+small can | قوطی کوچک
+burger | برگر
+sandwich | ساندویچ
+nugget | ناگت
+burrito | بوریتو
+roll | رول
+
+# ---------- Pieces that stand alone ----------
+· Set {n} of {n} | · ست {} از {}
+Darkest = main. This shows which muscles work, not exact amounts. | پررنگ‌ترین = اصلی. این نشان می‌دهد کدام عضله‌ها کار می‌کنند، نه مقدار دقیق.
+Basic info from the exercise database. Hand-written tips for this one come later. | اطلاعات پایه از پایگاه دادهٔ حرکات. نکته‌های دست‌نویس برای این حرکت بعداً اضافه می‌شود.
+Warm-up, then only the first round: {} reps. The app shows one move at a time. | گرم‌کردن، بعد فقط دور اول: {} تکرار. اپ هر بار یک حرکت را نشان می‌دهد.
+
+# ---------- Groups in the food list ----------
+Iranian dishes | غذاهای ایرانی
+Eggs and dairy | تخم‌مرغ و لبنیات
+Meat and poultry | گوشت و مرغ
+Fish and seafood | ماهی و غذای دریایی
+Beans, lentils and soy | حبوبات و سویا
+Bread and breakfast cereal | نان و غلات صبحانه
+Rice, pasta and potatoes | برنج، پاستا و سیب‌زمینی
+Vegetables | سبزیجات
+Fruit | میوه
+Nuts and seeds | مغزها و دانه‌ها
+Oil, sauces and spreads | روغن، سس و مواد مالیدنی
+Snacks and sweets | تنقلات و شیرینی
+Drinks | نوشیدنی‌ها
+Ready meals and fast food | غذای آماده و فست‌فود

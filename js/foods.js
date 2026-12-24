@@ -29,7 +29,7 @@ export function nameHTML(x) {
   const f = byId.get(x.f || x.id), fa = farsi && f && f.fa;
   return fa ? `<b lang="fa" dir="rtl">${esc(fa)}</b>` : `<b>${esc(x.n)}</b>`;
 }
-export const enUnder = x => { const f = byId.get(x.f || x.id); return farsi && f && f.fa ? esc(x.n) + ' · ' : ''; };
+export const enUnder = x => { const f = byId.get(x.f || x.id); return farsi && f && f.fa ? '<bdi lang="en">' + esc(x.n) + '</bdi> · ' : ''; };
 
 export function search(list, q) {
   const words = norm(q).split(' ').filter(Boolean);

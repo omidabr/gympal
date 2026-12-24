@@ -1,4 +1,5 @@
 // History: finished workouts and timers, newest first. Tap one to look at it or fix it. "+ Log past workout" adds one by hand.
+import { date } from '../persian.js';
 import * as data from '../data.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
@@ -11,7 +12,7 @@ import * as cal from '../calories.js';
 import * as today from './today.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+const when = ts => date(new Date(ts), { weekday: 'short', day: 'numeric', month: 'short' });
 import { mins, hasTime } from '../duration.js';
 import * as pd from '../plans-data.js';
 import * as tb from '../ui/tblock.js';
@@ -34,7 +35,7 @@ export async function render(view, id) {
   const own = [bodyOn ? ['body', 'My body'] : null, cycleOn ? ['cycle', 'Cycle notes'] : null].filter(Boolean);
   let month = '';
   const rows = all.map((w, n) => {
-    const m = new Date(w.startedAt).toLocaleDateString([], { month: 'long', year: 'numeric' });
+    const m = date(new Date(w.startedAt), { month: 'long', year: 'numeric' });
     const head = m !== month ? `${n ? '</div>' : ''}<h2 class="label">${esc(m)}</h2><div class="list">` : ''; month = m;
     const info = w.type === 'timer' ? `${Math.round((w.timer?.seconds || 0) / 60) || '<1'} min timer${w.timer?.rounds != null ? ' · ' + w.timer.rounds + ' rounds' : ''}`
       : `${hasTime(w) ? mins(w) + ' min · ' : ''}${setsDone(w)} sets${kcal(w)}`;
