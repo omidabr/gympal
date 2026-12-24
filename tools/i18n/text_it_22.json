@@ -1,0 +1,248 @@
+{
+ "Leg_Press": {
+  "does": [
+   "Quadricipiti: raddrizzano le ginocchia per spingere via la pedana."
+  ],
+  "feel": [
+   "Devi sentirlo davanti alle cosce e nei glutei. Dolore alle ginocchia o alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Bodyweight_Squat": {
+  "does": [
+   "Quadricipiti: raddrizzano le ginocchia mentre sali.",
+   "Glutei: raddrizzano le anche mentre sali."
+  ],
+  "feel": [
+   "Devi sentirlo davanti alle cosce e nei glutei. Dolore alle ginocchia o alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Goblet_Squat": {
+  "does": [
+   "Quadricipiti: raddrizzano le ginocchia mentre sali.",
+   "Glutei: raddrizzano le anche mentre sali."
+  ],
+  "feel": [
+   "Devi sentirlo davanti alle cosce e nei glutei. Dolore alle ginocchia o alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Bodyweight_Walking_Lunge": {
+  "does": [
+   "Quadricipiti: raddrizzano il ginocchio davanti per farti salire.",
+   "Glutei: raddrizzano l'anca della gamba davanti."
+  ],
+  "feel": [
+   "Devi sentirlo davanti alle cosce e nei glutei. Dolore alle ginocchia? Fermati."
+  ]
+ },
+ "Leg_Extensions": {
+  "does": [
+   "Quadricipiti: raddrizzano le ginocchia per alzare il cuscinetto."
+  ],
+  "feel": [
+   "Devi sentirlo davanti alle cosce. Dolore alle ginocchia? Fermati."
+  ]
+ },
+ "Seated_Leg_Curl": {
+  "does": [
+   "Femorali: piegano le ginocchia per tirare giù il cuscinetto."
+  ],
+  "feel": [
+   "Devi sentirlo dietro le cosce. Dolore alle ginocchia? Fermati."
+  ]
+ },
+ "Stiff-Legged_Dumbbell_Deadlift": {
+  "does": [
+   "Femorali: si allungano mentre scendi, poi aiutano a portare le anche in avanti.",
+   "Glutei: spingono le anche in avanti per tornare in piedi."
+  ],
+  "feel": [
+   "Devi sentirlo dietro le cosce e nei glutei. Dolore alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Butt_Lift_Bridge": {
+  "does": [
+   "Glutei: spingono su il bacino e lo tengono in alto."
+  ],
+  "feel": [
+   "Devi sentirlo nei glutei. Dolore alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Thigh_Abductor": {
+  "does": [
+   "Lato dei glutei: allontana le gambe.",
+   "Esterno delle anche: aiuta ad aprire le gambe e le frena al ritorno."
+  ],
+  "feel": [
+   "Devi sentirlo ai lati delle anche. Dolore alle anche o alle ginocchia? Fermati."
+  ]
+ },
+ "Thigh_Adductor": {
+  "does": [
+   "Interno coscia: avvicina le gambe."
+  ],
+  "feel": [
+   "Devi sentirlo nell'interno coscia. Dolore all'inguine? Fermati."
+  ]
+ },
+ "Standing_Calf_Raises": {
+  "does": [
+   "Polpacci: alzano i talloni e ti frenano mentre scendi."
+  ],
+  "feel": [
+   "Devi sentirlo nei polpacci. Dolore al tallone o alla caviglia? Fermati."
+  ]
+ },
+ "Machine_Bench_Press": {
+  "does": [
+   "Petto: porta le braccia in avanti per spingere via il peso."
+  ],
+  "feel": [
+   "Devi sentirlo nel petto e dietro le braccia. Dolore alle spalle? Fermati."
+  ]
+ },
+ "Dumbbell_Bench_Press": {
+  "does": [
+   "Petto: porta le braccia in avanti per spingere via il peso."
+  ],
+  "feel": [
+   "Devi sentirlo nel petto e dietro le braccia. Dolore alle spalle? Fermati."
+  ]
+ },
+ "Knee_Push-Up": {
+  "does": [
+   "Petto: porta le braccia in avanti per spingere su il corpo."
+  ],
+  "feel": [
+   "Devi sentirlo nel petto e dietro le braccia. Dolore alle spalle o ai polsi? Fermati."
+  ]
+ },
+ "Incline_Push-Up": {
+  "does": [
+   "Petto: porta le braccia in avanti per spingere su il corpo."
+  ],
+  "feel": [
+   "Devi sentirlo nel petto e dietro le braccia. Dolore alle spalle o ai polsi? Fermati."
+  ]
+ },
+ "Butterfly": {
+  "does": [
+   "Petto: avvicina le braccia davanti a te."
+  ],
+  "feel": [
+   "Devi sentirlo nel petto. Dolore alle spalle? Fermati."
+  ]
+ },
+ "Wide-Grip_Lat_Pulldown": {
+  "does": [
+   "Dorsali: tirano le braccia giù verso i fianchi."
+  ],
+  "feel": [
+   "Devi sentirlo ai lati della schiena. Dolore alle spalle? Fermati."
+  ]
+ },
+ "Seated_Cable_Rows": {
+  "does": [
+   "Centro della schiena: avvicina le scapole."
+  ],
+  "feel": [
+   "Devi sentirlo nella schiena, non solo nelle braccia. Dolore alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "One-Arm_Dumbbell_Row": {
+  "does": [
+   "Dorsali: tirano il braccio indietro, verso l'anca.",
+   "Centro della schiena: tira indietro la scapola."
+  ],
+  "feel": [
+   "Devi sentirlo nella schiena, non solo nelle braccia. Dolore alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Machine_Shoulder_Military_Press": {
+  "does": [
+   "Davanti alla spalla: porta le braccia sopra la testa."
+  ],
+  "feel": [
+   "Devi sentirlo nelle spalle e dietro le braccia. Dolore al collo, o una fitta alla spalla? Fermati."
+  ]
+ },
+ "Seated_Dumbbell_Press": {
+  "does": [
+   "Davanti alla spalla: porta le braccia sopra la testa."
+  ],
+  "feel": [
+   "Devi sentirlo nelle spalle e dietro le braccia. Dolore al collo, o una fitta alla spalla? Fermati."
+  ]
+ },
+ "Side_Lateral_Raise": {
+  "does": [
+   "Lato della spalla: alza le braccia di lato."
+  ],
+  "feel": [
+   "Devi sentirlo ai lati delle spalle. Dolore al collo, o una fitta alla spalla? Fermati."
+  ]
+ },
+ "Face_Pull": {
+  "does": [
+   "Dietro la spalla: tira indietro le braccia."
+  ],
+  "feel": [
+   "Devi sentirlo dietro le spalle e nella parte alta della schiena. Dolore alle spalle? Fermati."
+  ]
+ },
+ "Dumbbell_Bicep_Curl": {
+  "does": [
+   "Bicipiti: piega il gomito per alzare il peso e lo frena mentre scende."
+  ],
+  "feel": [
+   "Devi sentirlo davanti alle braccia. Dolore ai gomiti o ai polsi? Fermati."
+  ]
+ },
+ "Hammer_Curls": {
+  "does": [
+   "Bicipiti: piega il gomito per alzare il peso e lo frena mentre scende."
+  ],
+  "feel": [
+   "Devi sentirlo davanti alle braccia e negli avambracci. Dolore ai gomiti o ai polsi? Fermati."
+  ]
+ },
+ "Triceps_Pushdown_-_Rope_Attachment": {
+  "does": [
+   "Tricipiti: raddrizzano i gomiti per spingere giù la corda."
+  ],
+  "feel": [
+   "Devi sentirlo dietro le braccia. Dolore ai gomiti o ai polsi? Fermati."
+  ]
+ },
+ "Plank": {
+  "does": [
+   "Addominali: non lasciano cedere la parte bassa della schiena."
+  ],
+  "feel": [
+   "Devi sentirlo nell'addome. Dolore alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Dead_Bug": {
+  "does": [
+   "Addominali: tengono la parte bassa della schiena a terra mentre muovi braccio e gamba."
+  ],
+  "feel": [
+   "Devi sentirlo nell'addome. Dolore alla parte bassa della schiena? Fermati."
+  ]
+ },
+ "Bird_Dog": {
+  "does": [
+   "Parte bassa della schiena: tiene ferma la colonna mentre allunghi braccio e gamba."
+  ],
+  "feel": [
+   "Devi sentirlo nell'addome, nella schiena e nei glutei, senza sforzo eccessivo. Dolore alla schiena o alla spalla? Fermati."
+  ]
+ },
+ "Crunches": {
+  "does": [
+   "Addominali: arrotolano la parte alta del corpo su da terra."
+  ],
+  "feel": [
+   "Devi sentirlo nell'addome. Dolore al collo o alla parte bassa della schiena? Fermati."
+  ]
+ }
+}

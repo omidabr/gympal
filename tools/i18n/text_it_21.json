@@ -1,0 +1,714 @@
+{
+ "Advanced_Kettlebell_Windmill": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Atlas_Stone_Trainer": {
+  "safety": [
+   "Impara prima con un istruttore e un carico leggero.",
+   "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Atlas_Stones": {
+  "safety": [
+   "Impara prima con un istruttore e un carico leggero.",
+   "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Axle_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Backward_Drag": {
+  "safety": [
+   "Usa un percorso piano e libero e scarpe che non scivolano.",
+   "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
+ "Barbell_Full_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Barbell_Guillotine_Bench_Press": {
+  "safety": [
+   "Il bilanciere scende verso il collo. Non farlo mai da solo; la panca normale è la scelta più sicura.",
+   "Usa i fermi di sicurezza più in alto del collo, qualcuno che ti assiste e un peso leggero."
+  ]
+ },
+ "Barbell_Side_Split_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Barbell_Squat_To_A_Bench": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Bear_Crawl_Sled_Drags": {
+  "safety": [
+   "Usa un percorso piano e libero e scarpe che non scivolano.",
+   "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
+ "Bench_Press_-_Powerlifting": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
+ "Bench_Press_with_Chains": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Bent_Press": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Board_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
+ "Box_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Box_Squat_with_Bands": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Box_Squat_with_Chains": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Car_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Circus_Bell": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Clean": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Clean_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Clean_Pull": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Clean_Shrug": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Clean_and_Jerk": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Clean_from_Blocks": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Conans_Wheel": {
+  "safety": [
+   "Inizia leggero, su un percorso corto, piano e libero.",
+   "Appoggia il peso prima che cedano la presa o la schiena."
+  ]
+ },
+ "Deadlift_with_Bands": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Deadlift_with_Chains": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Deficit_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Double_Kettlebell_Snatch": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Double_Kettlebell_Windmill": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Floor_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
+ "Floor_Press_with_Chains": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Forward_Drag_with_Press": {
+  "safety": [
+   "Usa un percorso piano e libero e scarpe che non scivolano.",
+   "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
+ "Frankenstein_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Front_Barbell_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Front_Barbell_Squat_To_A_Bench": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Front_Squat_Clean_Grip": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Good_Morning": {
+  "safety": [
+   "Inizia con un bastone o il bilanciere vuoto: carica molto la parte bassa della schiena.",
+   "Tieni la schiena piatta. Fermati se fa male o si curva. Salta questo esercizio se hai mal di schiena."
+  ]
+ },
+ "Good_Morning_off_Pins": {
+  "safety": [
+   "Inizia con un bastone o il bilanciere vuoto: carica molto la parte bassa della schiena.",
+   "Tieni la schiena piatta. Fermati se fa male o si curva. Salta questo esercizio se hai mal di schiena."
+  ]
+ },
+ "Handstand_Push-Ups": {
+  "safety": [
+   "Solo se sai già tenere bene la verticale contro un muro. Tieni libero lo spazio e usa un tappetino.",
+   "Glaucoma? Chiedi prima al medico: stare a testa in giù alza la pressione negli occhi."
+  ]
+ },
+ "Hang_Clean": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Hang_Clean_-_Below_the_Knees": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Hang_Snatch": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Hang_Snatch_-_Below_Knees": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Hanging_Bar_Good_Morning": {
+  "safety": [
+   "Inizia con un bastone o il bilanciere vuoto: carica molto la parte bassa della schiena.",
+   "Tieni la schiena piatta. Fermati se fa male o si curva. Salta questo esercizio se hai mal di schiena."
+  ]
+ },
+ "Heaving_Snatch_Balance": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Jerk_Balance": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Jerk_Dip_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Keg_Load": {
+  "safety": [
+   "Impara prima con un istruttore e un carico leggero.",
+   "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Kettlebell_Turkish_Get-Up_Lunge_style": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Kettlebell_Turkish_Get-Up_Squat_style": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Kettlebell_Windmill": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Kneeling_Jump_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Kneeling_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Log_Lift": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "Lying_Face_Down_Plate_Neck_Resistance": {
+  "safety": [
+   "Il collo si fa male facilmente. Fatti mostrare prima da un istruttore e usa pochissimo peso.",
+   "Muoviti lentamente. Fermati subito se senti dolore, vertigini o formicolio alle braccia."
+  ]
+ },
+ "Lying_Face_Up_Plate_Neck_Resistance": {
+  "safety": [
+   "Il collo si fa male facilmente. Fatti mostrare prima da un istruttore e usa pochissimo peso.",
+   "Muoviti lentamente. Fermati subito se senti dolore, vertigini o formicolio alle braccia."
+  ]
+ },
+ "Muscle_Snatch": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Neck_Press": {
+  "safety": [
+   "Il bilanciere scende verso il collo. Non farlo mai da solo; la panca normale è la scelta più sicura.",
+   "Usa i fermi di sicurezza più in alto del collo, qualcuno che ti assiste e un peso leggero."
+  ]
+ },
+ "Olympic_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "One-Arm_Kettlebell_Snatch": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "One-Arm_Kettlebell_Split_Snatch": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "One-Arm_Overhead_Kettlebell_Squats": {
+  "safety": [
+   "Impara prima con un istruttore e un peso leggero.",
+   "Tieni libero lo spazio intorno. Fermati se la spalla pizzica o la schiena si inarca molto."
+  ]
+ },
+ "One-Arm_Side_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "One_Leg_Barbell_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Overhead_Squat": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Pin_Presses": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle."
+  ]
+ },
+ "Power_Clean_from_Blocks": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Power_Jerk": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Power_Snatch": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Power_Snatch_from_Blocks": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Power_Stairs": {
+  "safety": [
+   "Impara prima con un istruttore e un carico leggero.",
+   "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Push_Press": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Push_Press_-_Behind_the_Neck": {
+  "safety": [
+   "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
+   "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
+ "Rack_Delivery": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Rack_Pull_with_Bands": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Rack_Pulls": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Reverse_Band_Bench_Press": {
+  "safety": [
+   "Usa i fermi di sicurezza o qualcuno che ti assiste: un bilanciere pesante può bloccarti sotto.",
+   "Inizia leggero. Fermati se fanno male le spalle.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Reverse_Band_Box_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Reverse_Band_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Reverse_Band_Power_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Reverse_Band_Sumo_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Rickshaw_Carry": {
+  "safety": [
+   "Inizia leggero, su un percorso corto, piano e libero.",
+   "Appoggia il peso prima che cedano la presa o la schiena."
+  ]
+ },
+ "Rickshaw_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Romanian_Deadlift_from_Deficit": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Sandbag_Load": {
+  "safety": [
+   "Impara prima con un istruttore e un carico leggero.",
+   "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Seated_Good_Mornings": {
+  "safety": [
+   "Inizia con un bastone o il bilanciere vuoto: carica molto la parte bassa della schiena.",
+   "Tieni la schiena piatta. Fermati se fa male o si curva. Salta questo esercizio se hai mal di schiena."
+  ]
+ },
+ "Seated_Head_Harness_Neck_Resistance": {
+  "safety": [
+   "Il collo si fa male facilmente. Fatti mostrare prima da un istruttore e usa pochissimo peso.",
+   "Muoviti lentamente. Fermati subito se senti dolore, vertigini o formicolio alle braccia."
+  ]
+ },
+ "Sled_Drag_-_Harness": {
+  "safety": [
+   "Usa un percorso piano e libero e scarpe che non scivolano.",
+   "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
+ "Sled_Push": {
+  "safety": [
+   "Usa un percorso piano e libero e scarpe che non scivolano.",
+   "Inizia leggero. Fermati se fanno male la schiena o le ginocchia."
+  ]
+ },
+ "Snatch": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Snatch_Balance": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Snatch_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Snatch_Shrug": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Snatch_from_Blocks": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Speed_Box_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Speed_Squats": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Split_Clean": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Split_Jerk": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Split_Snatch": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Squat_Jerk": {
+  "safety": [
+   "Impara prima questo esercizio con un istruttore, con un bastone o il bilanciere vuoto.",
+   "Fallo solo dove si può lasciar cadere il bilanciere, con spazio libero intorno. Nessuno deve provare ad afferrarlo per te."
+  ]
+ },
+ "Squat_with_Bands": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Squat_with_Chains": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Standing_Barbell_Press_Behind_Neck": {
+  "safety": [
+   "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
+   "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
+ "Stiff-Legged_Barbell_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Stiff_Leg_Barbell_Good_Morning": {
+  "safety": [
+   "Inizia con un bastone o il bilanciere vuoto: carica molto la parte bassa della schiena.",
+   "Tieni la schiena piatta. Fermati se fa male o si curva. Salta questo esercizio se hai mal di schiena."
+  ]
+ },
+ "Sumo_Deadlift": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Sumo_Deadlift_with_Bands": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Sumo_Deadlift_with_Chains": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena.",
+   "Elastici e catene sono per chi ha molta esperienza. Controlla che siano fissati bene prima di ogni serie: un elastico che scappa può colpirti."
+  ]
+ },
+ "Tire_Flip": {
+  "safety": [
+   "Impara prima con un istruttore e un carico leggero.",
+   "Tieni i piedi lontani dal carico. Fermati se fa male la schiena."
+  ]
+ },
+ "Wide-Grip_Pulldown_Behind_The_Neck": {
+  "safety": [
+   "Mette molto stress sulle spalle. Per la maggior parte delle persone la versione davanti alla testa è più sicura.",
+   "Non farlo con spalle doloranti o rigide, o dopo un infortunio alla spalla."
+  ]
+ },
+ "Wide_Stance_Barbell_Squat": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ },
+ "Wide_Stance_Stiff_Legs": {
+  "safety": [
+   "Impara prima con un peso leggero, meglio se con un istruttore che ti guarda.",
+   "Finisci la serie se la schiena inizia a curvarsi. Fermati se senti un dolore acuto alla schiena."
+  ]
+ },
+ "Yoke_Walk": {
+  "safety": [
+   "Inizia leggero, su un percorso corto, piano e libero.",
+   "Appoggia il peso prima che cedano la presa o la schiena."
+  ]
+ },
+ "Zercher_Squats": {
+  "safety": [
+   "Usa un rack con i fermi di sicurezza appena sotto il tuo punto più basso.",
+   "Impara prima con il bilanciere vuoto. Fermati se fanno male le ginocchia o la parte bassa della schiena."
+  ]
+ }
+}

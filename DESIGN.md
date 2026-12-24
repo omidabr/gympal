@@ -265,6 +265,20 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 - **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language). A plan that wasn't picked means no plan (`myPlan` = null). Next on the plan step with nothing picked also means no plan, and the last step then offers "Pick my moves".
 - **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
 
+## Help for beginners (Dec 24, from Farid's ideas 109, 111 and 113)
+- **"Start with these":** the first chip in Exercises shows 30 good first exercises, legs to core. It works together with the other chips. The list is `START` in `tools/muscle_notes.py` (field `start`).
+- **Gym words:** a page from Settings (second row): about 30 words, one plain sentence each, in English. Code: `js/screens/words.js`.
+- **Compare two exercises:** hold an exercise, "Compare with another", pick a similar one or any other. Side by side: muscles, equipment, level, type. "Easier to learn" only when the hand-made Easier/Harder tags say so. No winner. Code: `js/screens/compare.js`.
+
+## Moving pictures (Dec 24, from Farid's ideas 27, 29 and 42)
+On the exercise page the start and end pictures take turns in one frame (1.3 s each, a short fade), instead of side by side. Tap = pause on the picture showing, tap again = go on; the choice holds for every exercise until the app is closed. Exercises with one picture don't move. With "reduce motion" or data saver on the phone: the two still pictures side by side, as before. No new files. Code: `js/ui/moving.js`.
+
+## Muscle sentences (Dec 24, from Farid's ideas 7 and 35)
+The 30 "Start with these" exercises have one plain sentence per main muscle in "Muscles worked" (field `does`), and a first line in Safety on where to feel it and where pain means stop (field `feel`). In English, Farsi and Italian. The rest come later. Source: `tools/muscle_notes.py`.
+
+## Safety notes by family (Dec 24, from Farid's idea 110)
+725 of the 928 exercises had no safety note. They get short, careful notes in batches, riskiest first. Batch 1 (116 exercises): Olympic lifts, deadlifts, good mornings, barbell squats and presses, strongman, behind the neck, kettlebells overhead, upside down, neck. 609 are left (jumps, dips and upright rows next). The notes are written per family, not per exercise, in English, Farsi and Italian, from the sources named in `tools/safety_notes.py`. Edit them there, run it, then `tools/i18n/build.py`.
+
 ## Swap for today (Dec 24, from Farid's ideas 90 and 97, chosen by Omid)
 Changes only the open workout. The plan stays the same, and the exercise box says "Instead of ...".
 - **Machine is busy** (idea 90): an open exercise box has "Busy? Move or swap" next to Add set. The sheet offers "Do it later" (to the end of the workout; a back-to-back group moves together) and the exercise's own alternatives (the same ones as the sideways swipe). The new exercise gets the same number of sets, the plan's reps when both are counted the same way, and its own numbers from last time. Sets already ticked stay with the old exercise. Undo for 10 s. Not on circuit days, their moves are fixed. Code: `js/ui/swap.js`.

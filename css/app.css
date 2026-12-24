@@ -829,3 +829,28 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 /* "No gym today?" sheet (js/ui/swap.js) */
 .sw-ex{margin:var(--space-4) 0}
 .sw-ex p{margin:0 0 var(--space-1)}
+
+/* the start and end pictures take turns (js/ui/moving.js) */
+.mv{position:relative;display:block;width:100%;max-width:340px;margin:0 auto;padding:0;border:0;aspect-ratio:3/2;border-radius:var(--radius-sm);overflow:hidden;background:var(--surface-tap);color:var(--ink);cursor:pointer}
+.mv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv img+img{animation:mv 3.2s linear infinite}
+@keyframes mv{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.mv.paused img+img{animation:none}
+.mv.only-start img+img,.mv.only-end img:first-child{display:none}
+.mv.only-end img+img{animation:none}
+.mv-i{position:absolute;right:var(--space-2);bottom:var(--space-2);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);opacity:.85}
+.mv-i svg{width:16px;height:16px}
+.mv .mv-play,.mv.paused .mv-pause{display:none}
+.mv.paused .mv-play{display:block}
+
+/* Gym words */
+.gw{margin:var(--space-1) 0 0}
+.gw dt{margin-top:var(--space-3);font-weight:600}
+.gw dd{margin:0;color:var(--muted)}
+
+/* Compare two exercises */
+.cp-r{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.cp-r p{margin:0}
+.cp-x{display:flex;flex-direction:column;gap:var(--space-1);text-decoration:none}
+.cp-x img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-sm);background:var(--surface-tap)}
+.cp-easy{margin:0}

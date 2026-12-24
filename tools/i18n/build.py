@@ -15,7 +15,7 @@ import json, glob, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LANGS = ['fa', 'it']
-FIELDS = ['cues', 'mistakes', 'safety', 'setup', 'steps']
+FIELDS = ['cues', 'mistakes', 'safety', 'setup', 'steps', 'does', 'feel']
 
 ex = json.load(open(os.path.join(ROOT, 'data', 'exercises.json'), encoding='utf-8'))
 by_name = {e['name']: e for e in ex}
