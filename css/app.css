@@ -108,6 +108,7 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .bm-r.on,.bm-r:active{fill:var(--ink)}
 .bm-r:focus{outline:none;stroke:var(--ink);stroke-width:2}
 .check{display:flex;align-items:center;gap:var(--space-3);min-height:var(--target-gym);padding:0 var(--space-4);margin:var(--space-2) 0;border-radius:var(--radius-sm);background:var(--surface-tap);cursor:pointer}
+.check[hidden]{display:none}
 .check input{width:24px;height:24px;accent-color:var(--ink)}
 .gear{float:right;margin-top:var(--space-2);width:var(--target-min);height:var(--target-min);display:grid;place-items:center;border-radius:50%;background:var(--surface-tap);color:var(--ink);text-decoration:none}
 .gear svg{width:24px;height:24px}
@@ -813,3 +814,9 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .fd-more{margin-top:var(--space-6)}
 .fd-h{margin:var(--space-5) 0 0}
 .fd-warn{margin:var(--space-5) 0;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.pr{margin:var(--space-6) 0 0}
+.pr-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
+.pr-bar{height:8px;margin:var(--space-3) 0 0;border-radius:var(--radius-full);background:var(--surface-pressed);overflow:hidden}
+.pr-bar i{display:block;height:100%;border-radius:inherit;background:var(--ink)}
+.pr .grid{margin-top:var(--space-3)}
+.pr-links{display:flex;flex-wrap:wrap;gap:0 var(--space-5)}
