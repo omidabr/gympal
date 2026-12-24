@@ -157,6 +157,15 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .bm-r.l-M{fill:var(--ink);stroke:var(--ink)}
 .bm-r.l-S{fill:var(--muted);stroke:var(--muted)}
 .bm-r.l-m{fill:var(--line);stroke:var(--muted)}
+/* History: month calendar */
+.mc-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:var(--space-2) 0}
+.mc-w{color:var(--muted);font-size:var(--fs-caption);line-height:var(--lh-caption);padding-bottom:var(--space-1)}
+.mc-d{min-height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--muted);font:400 var(--fs-label)/1 var(--font-body)}
+.mc-d i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--radius-full);border:1px solid transparent}
+.mc-d.now i{border-color:var(--control-border)}
+.mc-d.on{cursor:pointer}.mc-d.on i{background:var(--ink);color:var(--on-ink);font-weight:600}
+.mc-d.on.now i{box-shadow:0 0 0 2px var(--surface-tap),0 0 0 3px var(--ink)}
+.mc .icon-btn[disabled]{opacity:.3}
 /* map of the week: more sets = darker grey */
 .bm-heat .bm-r{cursor:default;stroke:var(--muted);fill:none}
 .bm-heat .l-m,.bm-heat .l-S,.bm-heat .l-M{fill:var(--ink)}

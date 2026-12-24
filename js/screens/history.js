@@ -4,6 +4,7 @@ import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as undo from '../ui/undo.js';
 import * as weekly from '../ui/weekly.js';
+import * as monthcal from '../ui/monthcal.js';
 import * as pain from '../ui/pain.js';
 import * as cardio from '../ui/cardio.js';
 import * as cal from '../calories.js';
@@ -32,9 +33,10 @@ export async function render(view, id) {
       : `${hasTime(w) ? mins(w) + ' min · ' : ''}${setsDone(w)} sets${kcal(w)}`;
     return head + `<a class="hrow" href="#/history/${esc(w.id)}" data-hold="workout" data-id="${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
   }).join('') + (all.length ? '</div>' : '');
-  view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>History</h1><div id="wk-card"></div><button class="btn ghost full" id="log-past">Log a past workout</button>
+  view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>History</h1><div id="wk-card"></div><div id="mc"></div><button class="btn ghost full" id="log-past">Log a past workout</button>
     ${rows || '<div class="empty"><p class="muted">Finished workouts will show up here.</p></div>'}`;
   weekly.mount(view.querySelector('#wk-card'), all, d);
+  if (all.length) monthcal.mount(view.querySelector('#mc'), all);
   view.querySelector('#log-past').onclick = async () => {
     const now = Date.now();
     const w = { id: db.uid(), type: 'free', name: 'Workout', startedAt: now - 3600e3, finishedAt: now, lastSetAt: now, items: [] };
