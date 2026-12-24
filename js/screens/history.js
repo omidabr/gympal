@@ -16,6 +16,7 @@ import { mins, hasTime } from '../duration.js';
 import * as pd from '../plans-data.js';
 import * as tb from '../ui/tblock.js';
 import * as cir from '../circuit.js';
+import * as U from '../units.js';
 const dateVal = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => s.done && !s.warmup).length, 0);
 
@@ -53,8 +54,8 @@ async function detail(view, id) {
 
   function setRow(it, x, s, i) {
     const log = x.log || 'wr';
-    const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(s[f] ?? '')}">`;
-    return `<div class="set${s.done ? ' done' : ''}"><span class="n">${s.warmup ? 'W' : it.sets.slice(0, i).filter(t => !t.warmup).length + 1}</span>${log === 'wr' ? inp('kg', 'Weight in kilos', 'decimal', 'kg') : log === 'assist' ? inp('kg', 'Help in kilos', 'decimal', 'Help kg') : ''}${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
+    const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(f === 'kg' ? U.show(s.kg) : s[f] ?? '')}">`;
+    return `<div class="set${s.done ? ' done' : ''}"><span class="n">${s.warmup ? 'W' : it.sets.slice(0, i).filter(t => !t.warmup).length + 1}</span>${log === 'wr' ? inp('kg', 'Weight in ' + U.word(), 'decimal', U.unit()) : log === 'assist' ? inp('kg', 'Help in ' + U.word(), 'decimal', 'Help ' + U.unit()) : ''}${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Counted: set ' : 'Not counted: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button></div>`;
   }
   function draw() {
@@ -99,7 +100,7 @@ async function detail(view, id) {
     view.querySelectorAll('.hx').forEach(box => {
       const it = w.items[+box.dataset.idx];
       if (w.circuit) box.addEventListener('toggle', () => { if (box.open) openLines.add(+box.dataset.idx); else { openLines.delete(+box.dataset.idx); } });
-      box.addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; it.sets[+e.target.dataset.i][f] = e.target.value; save(); const s = box.querySelector('summary'); if (s) { const x = d.byId.get(it.exerciseId); s.textContent = cir.line(it, x.name) || x.name + ' · not done'; } });
+      box.addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; it.sets[+e.target.dataset.i][f] = f === 'kg' ? U.toKg(e.target.value) : e.target.value; save(); const s = box.querySelector('summary'); if (s) { const x = d.byId.get(it.exerciseId); s.textContent = cir.line(it, x.name) || x.name + ' · not done'; } });
       box.addEventListener('click', async e => {
         const tk = e.target.closest('[data-tick]');
         if (tk) { const s = it.sets[+tk.dataset.tick]; s.done = !s.done; await save(); return draw(); }

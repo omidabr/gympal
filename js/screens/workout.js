@@ -19,6 +19,7 @@ import * as cir from '../circuit.js';
 import * as guided from './circuit.js';
 import * as swap from '../ui/swap.js';
 import * as est from '../estimate.js';
+import * as U from '../units.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -155,7 +156,7 @@ async function lastSets(exerciseId, exceptId) {
   }
   return null;
 }
-const lastLine = (sets, log) => sets.map(s => log === 'min' ? (s.min || 0) + ' min' : log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? (log === 'assist' ? 'help ' + s.kg + ' kg × ' : s.kg + ' × ') : '') + (s.reps ?? '')).join(', ');
+const lastLine = (sets, log) => sets.map(s => log === 'min' ? (s.min || 0) + ' min' : log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? (log === 'assist' ? 'help ' + U.text(s.kg) + ' × ' : U.show(s.kg) + ' × ') : '') + (s.reps ?? '')).join(', ');
 
 // "Last: 60 × 8, 60 × 8"; for a barbell the numbers are totals with the bar; other equipment last time is named
 function lastText(last, it, log) {
@@ -186,7 +187,7 @@ export async function render(view, nav) {
   const painOf = id => pain.lastPain(everyWorkout, id, w.id);
 
   const save = () => dropped.has(w.id) ? Promise.resolve() : db.put('workouts', w).catch(e => console.warn('save failed', e));
-  const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
+  const steps = (await db.getSetting(U.stepsKey(), {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
     <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><span class="muted wk-left" id="wk-left"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
@@ -220,7 +221,7 @@ export async function render(view, nav) {
     // one field = big minus, the number (tap it for the number pad), big plus
     const inp = (f, label, mode, ph, val = s[f] ?? '') => `<div class="stepper"><button class="stbtn" type="button" data-step="-1" data-f="${f}" data-i="${i}" aria-label="Less ${label.toLowerCase()}, set ${i + 1}">−</button><input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(val)}"><button class="stbtn" type="button" data-step="1" data-f="${f}" data-i="${i}" aria-label="More ${label.toLowerCase()}, set ${i + 1}">+</button></div>`;
     return `<div class="set${done}" data-set="${i}"><span class="n">${i + 1}</span><div class="fields">
-      ${log === 'wr' ? inp('kg', gear.label(it), 'decimal', gear.placeholder(it), gear.shown(it, s.kg)) : log === 'assist' ? inp('kg', 'Help in kilos', 'decimal', 'Help kg') : ''}
+      ${log === 'wr' ? inp('kg', gear.label(it), 'decimal', gear.placeholder(it), gear.shown(it, s.kg)) : log === 'assist' ? inp('kg', 'Help in ' + U.word(), 'decimal', 'Help ' + U.unit(), gear.shown(it, s.kg)) : ''}
       ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}</div>
       <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && it.equip === 'barbell' ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(gear.totalLine(it, s.kg, plateCfg))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
@@ -315,15 +316,15 @@ export async function render(view, nav) {
     it.sets[i][f] = f === 'kg' ? gear.stored(it, next) : next;
     await save(); paint();
   }
-  const stepFor = (it, x) => steps[x.id] || (it.equip === 'dumbbell' ? 2 : 2.5);
+  const stepFor = (it, x) => steps[x.id] || U.stepDefault(it.equip);
   function stepSheet(it) {
     const x = d.byId.get(it.exerciseId), cur = stepFor(it, x), wrap = document.createElement('div');
     wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Weight step">
       <div class="sheet-head"><h2>Weight step</h2></div><p class="muted small">How much + and − change the weight for ${esc(x.name)}.</p>
-      <div class="chips wrap">${[0.5, 1, 1.25, 2.5, 5, 10].map(n => `<button class="chip${n === cur ? ' on' : ''}" type="button" data-n="${n}" style="min-height:48px">${n} kg</button>`).join('')}</div></section>`;
+      <div class="chips wrap">${U.stepList().map(n => `<button class="chip${n === cur ? ' on' : ''}" type="button" data-n="${n}" style="min-height:48px">${n} ${U.unit()}</button>`).join('')}</div></section>`;
     document.body.appendChild(wrap);
     wrap.querySelector('.scrim').onclick = () => wrap.remove();
-    wrap.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { steps[x.id] = +b.dataset.n; await db.setSetting('weightSteps', steps); wrap.remove(); });
+    wrap.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { steps[x.id] = +b.dataset.n; await db.setSetting(U.stepsKey(), steps); wrap.remove(); });
   }
   // the ... menu on a set: the same things as the tick button and the left swipe
   function setMenu(it, i) {

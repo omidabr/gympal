@@ -16,6 +16,7 @@ import * as food from '../food.js';
 import * as protein from '../ui/protein.js';
 import * as foods from '../foods.js';
 import * as energy from './foodenergy.js';
+import * as U from '../units.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -50,6 +51,8 @@ export async function render(view) {
         <label class="check"><input type="checkbox" id="foodmacros" ${macrosOn ? 'checked' : ''}> Calories, carbs and fat</label>
         <label class="check"><input type="checkbox" id="foodenergy" ${energyOn ? 'checked' : ''}> My energy need and goal</label>
         <p class="muted small">Better leave the last two off if you are under 18, pregnant or breastfeeding, or if you have or had an eating disorder.</p></div></div>
+    <div class="card"><b>Weights in</b><p class="muted small">For gyms with pound weights. Weights you saved before are converted on screen. Body weight stays in kilos.</p>
+      <div class="chips wrap" id="unit">${[['kg', 'Kilos (kg)'], ['lb', 'Pounds (lb)']].map(([u, t]) => `<button class="chip${U.unit() === u ? ' on' : ''}" type="button" data-u="${u}" aria-pressed="${U.unit() === u}">${t}</button>`).join('')}</div></div>
     <div class="card"><b>Plates your gym has</b><p class="muted small">Used for the "each side" line under barbell sets. The bar weight is picked on each exercise during a workout.</p><div id="pl"></div></div>
     <div class="card"><b>Backup</b>
       <p class="muted">Your workouts and plans live only on this phone. Save a backup file now and then, and keep it somewhere safe (Drive, email to yourself). You can restore it on this or a new phone.</p>
@@ -91,6 +94,12 @@ export async function render(view) {
     db.setSetting('bodyKg', e.target.value);
   };
   plates.mount(view.querySelector('#pl'));
+  view.querySelector('#unit').addEventListener('click', async e => {
+    const b = e.target.closest('[data-u]'); if (!b) return;
+    await U.set(b.dataset.u);
+    view.querySelectorAll('#unit .chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); });
+    plates.mount(view.querySelector('#pl'));   // the plates of that unit
+  });
   view.querySelector('#rest').addEventListener('click', async e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     await db.setSetting('restSeconds', +b.dataset.s);

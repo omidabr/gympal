@@ -10,6 +10,7 @@ import * as printplan from './printplan.js';
 import * as undo from './undo.js';
 import { menu, shareOut, on } from './hold.js';
 import * as cir from '../circuit.js';
+import * as U from '../units.js';
 
 const appUrl = () => location.origin + location.pathname;
 const say = m => { if (m) undo.notice(m); };
@@ -125,7 +126,7 @@ async function pickDay(x) {
 /* ---- a finished workout in History ---- */
 const when = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
 function setText(s) {
-  const kg = s.kg !== '' && s.kg != null ? s.kg + ' kg' : '', reps = s.reps !== '' && s.reps != null ? s.reps : '';
+  const kg = s.kg !== '' && s.kg != null ? U.text(s.kg) : '', reps = s.reps !== '' && s.reps != null ? s.reps : '';
   if (s.min) return s.min + ' min';
   if (s.sec) return (kg ? kg + ' · ' : '') + s.sec + ' s';
   return kg && reps ? kg + ' × ' + reps : kg || (reps ? reps + ' reps' : '');

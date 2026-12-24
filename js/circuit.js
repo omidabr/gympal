@@ -4,6 +4,8 @@
 // that reads a day's exercises keeps working; change the circuit, then call sync(day).
 // A workout started from it has `circuit` (a copy, with `at` = the step on screen) and the same items, one set per round.
 
+import * as U from './units.js';
+
 export const MAX = { rounds: 20, reps: 200, moves: 40, note: 60, amount: 30 };
 export const isCircuit = x => !!(x && x.circuit && Array.isArray(x.circuit.moves) && Array.isArray(x.circuit.reps));
 
@@ -116,8 +118,8 @@ export function line(it, name) {
   const kgs = sets.map(z => (z.kg !== '' && z.kg != null ? String(z.kg) : '')), all = [...new Set(kgs)];
   const kg = all.length === 1 ? all[0] : '';
   const amt = z => (z.min ? z.min + ' min' : z.sec ? z.sec + ' s' : String(z.reps ?? ''));
-  const nums = sets.map((z, i) => amt(z) + (!kg && kgs[i] ? ' × ' + kgs[i] + ' kg' : '')).filter(Boolean).join(', ');
-  return [name, kg ? kg + ' kg' : '', it.amount || '', nums].filter(Boolean).join(' · ');
+  const nums = sets.map((z, i) => amt(z) + (!kg && kgs[i] ? ' × ' + U.text(kgs[i]) : '')).filter(Boolean).join(', ');
+  return [name, kg ? U.text(kg) : '', it.amount || '', nums].filter(Boolean).join(' · ');
 }
 
 /* ---------- time guess (js/estimate.js) ---------- */

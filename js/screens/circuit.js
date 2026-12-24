@@ -8,6 +8,7 @@ import * as plates from '../ui/plates.js';
 import * as ht from '../ui/holdtimer.js';
 import * as wu from '../ui/warmup.js';
 import * as cir from '../circuit.js';
+import * as U from '../units.js';
 import { videoLinkHTML } from '../ui/links.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -70,9 +71,9 @@ export function render(view, w, d, ctx) {
 
   function weightHTML(it, x) {
     const log = x.log || 'wr'; if (log !== 'wr' && log !== 'assist') return '';
-    const i = all[at()].si, kg = log === 'wr' ? gear.shown(it, it.sets[i].kg) : it.sets[i].kg ?? '', label = log === 'assist' ? 'Help in kilos' : gear.label(it);
-    const hint = log === 'assist' ? 'Less help = stronger.' : it.equip === 'dumbbell' ? 'Total: two 10 kg dumbbells = 20' : it.equip === 'barbell' ? (gear.totalLine(it, it.sets[i].kg, cfg) || `Plates only. The bar (${it.bar} kg) is added.`) : it.equip === 'body' ? 'Only extra weight.' : '';
-    return `<div class="cg-kg"><div class="cg-kgl"><b>${log === 'assist' ? 'Help' : 'Weight'} <span class="muted">kg · optional</span></b><small class="muted" id="cg-hint">${esc(hint)}</small></div>
+    const i = all[at()].si, kg = gear.shown(it, it.sets[i].kg), label = log === 'assist' ? 'Help in ' + U.word() : gear.label(it);
+    const hint = log === 'assist' ? 'Less help = stronger.' : it.equip === 'dumbbell' ? (U.isLb() ? 'Total: two 20 lb dumbbells = 40' : 'Total: two 10 kg dumbbells = 20') : it.equip === 'barbell' ? (gear.totalLine(it, it.sets[i].kg, cfg) || `Plates only. The bar (${U.text(it.bar)}) is added.`) : it.equip === 'body' ? 'Only extra weight.' : '';
+    return `<div class="cg-kg"><div class="cg-kgl"><b>${log === 'assist' ? 'Help' : 'Weight'} <span class="muted">${U.unit()} · optional</span></b><small class="muted" id="cg-hint">${esc(hint)}</small></div>
       <div class="stepper"><button class="stbtn" type="button" data-kg="-1" aria-label="Less ${esc(label.toLowerCase())}">−</button><input class="in" id="cg-kg" inputmode="decimal" maxlength="6" placeholder="–" aria-label="${esc(label)}, for every round" value="${esc(kg)}"><button class="stbtn" type="button" data-kg="1" aria-label="More ${esc(label.toLowerCase())}">+</button></div></div>`;
   }
   const minHTML = it => `<div class="cg-kg"><div class="cg-kgl"><b>Minutes <span class="muted">· optional</span></b><small class="muted">Your time, for the calorie estimate.</small></div><div class="stepper one"><input class="in" id="cg-min" inputmode="decimal" maxlength="5" placeholder="–" aria-label="Minutes" value="${esc(it.sets[0].min ?? '')}"></div></div>`;
@@ -128,12 +129,12 @@ export function render(view, w, d, ctx) {
     // weight: set once, used for this round and the later ones; earlier rounds only where it was still empty
     if (q('#cg-kg')) {
       const inp = q('#cg-kg'), assist = x.log === 'assist';
-      const put = v => { const kg = assist ? String(v).replace(',', '.') : gear.stored(it, v); it.sets.forEach((z, k) => { if (k >= st.si ? k === st.si || !z.done : z.kg === '' || z.kg == null) z.kg = kg; });
-        if (it.equip === 'barbell') q('#cg-hint').textContent = gear.totalLine(it, kg, cfg) || `Plates only. The bar (${it.bar} kg) is added.`; };
+      const put = v => { const kg = gear.stored(it, v); it.sets.forEach((z, k) => { if (k >= st.si ? k === st.si || !z.done : z.kg === '' || z.kg == null) z.kg = kg; });
+        if (it.equip === 'barbell') q('#cg-hint').textContent = gear.totalLine(it, kg, cfg) || `Plates only. The bar (${U.text(it.bar)}) is added.`; };
       let t = 0;
       inp.oninput = () => { inp.value = inp.value.replace(/[^\d.,]/g, ''); put(inp.value); clearTimeout(t); t = setTimeout(ctx.save, 300); };
       view.querySelectorAll('[data-kg]').forEach(b => b.onclick = async () => {
-        const step = steps[x.id] || (it.equip === 'dumbbell' ? 2 : 2.5), cur = parseFloat(inp.value.replace(',', '.')) || 0;
+        const step = steps[x.id] || U.stepDefault(it.equip), cur = parseFloat(inp.value.replace(',', '.')) || 0;
         inp.value = String(Math.round(Math.max(0, cur + step * +b.dataset.kg) * 100) / 100); put(inp.value); await ctx.save();
       });
     }
@@ -186,7 +187,7 @@ export function render(view, w, d, ctx) {
   for (const id of new Set([...(w.warmup || []).map(x => x.ex), ...w.items.map(it => it.exerciseId)])) {
     const x = id && d.byId.get(id); for (let k = 0; x && k < Math.min(2, x.photos || 0); k++) new Image().src = `./img/ex/${encodeURIComponent(x.id)}/${k}.jpg`;
   }
-  Promise.all([db.getSetting('weightSteps', {}), plates.load()]).then(([a, b]) => { steps = a || {}; cfg = b; draw(); });
+  Promise.all([db.getSetting(U.stepsKey(), {}), plates.load()]).then(([a, b]) => { steps = a || {}; cfg = b; draw(); });
 }
 export function leave() { document.body.classList.remove('cg-on'); }
 
