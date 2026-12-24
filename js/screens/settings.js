@@ -3,6 +3,10 @@ import { EQUIPMENT } from '../data.js';
 import * as data from '../data.js';
 import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
+import * as lock from '../lock.js';
+import * as password from '../ui/password.js';
+import * as body from '../body.js';
+import * as cycle from '../cycle.js';
 import * as exportcsv from '../exportcsv.js';
 import * as old from '../oldimport.js';
 import { APP_VERSION } from '../version.js';
@@ -24,7 +28,7 @@ import * as U from '../units.js';
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
   const set = new Set(saved);
-  const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true), voice = await db.getSetting('restVoice', false), rirOn = await rir.isOn();
+  const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true), voice = await db.getSetting('restVoice', false), rirOn = await rir.isOn(), bodyOn = await body.isOn(), cycleOn = await cycle.isOn();
   const userName = await db.getSetting('userName', '');
   const bodyKg = await db.getSetting('bodyKg', '');
   const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
@@ -57,6 +61,10 @@ export async function render(view) {
         <label class="check"><input type="checkbox" id="foodmacros" ${macrosOn ? 'checked' : ''}> Calories, carbs and fat</label>
         <label class="check"><input type="checkbox" id="foodenergy" ${energyOn ? 'checked' : ''}> My energy need and goal</label>
         <p class="muted small">Better leave the last two off if you are under 18, pregnant or breastfeeding, or if you have or had an eating disorder.</p></div></div>
+    <div class="card"><b>Private notes</b><p class="muted">Switched on, each gets its own page in History. They stay on this phone.</p>
+      <label class="check"><input type="checkbox" id="bodyon" ${bodyOn ? 'checked' : ''}> My body: weight and measurements</label>
+      <label class="check"><input type="checkbox" id="cycleon" ${cycleOn ? 'checked' : ''}> Cycle notes: period dates and how you feel</label>
+      <p class="muted small">Better leave "My body" off if weighing yourself makes you feel bad, or if you have or had an eating disorder. Switching a page off hides it; what you wrote is kept.</p></div>
     <div class="card"><b>Weights in</b><p class="muted small">For gyms with pound weights. Weights you saved before are converted on screen. Body weight stays in kilos.</p>
       <div class="chips wrap" id="unit">${[['kg', 'Kilos (kg)'], ['lb', 'Pounds (lb)']].map(([u, t]) => `<button class="chip${U.unit() === u ? ' on' : ''}" type="button" data-u="${u}" aria-pressed="${U.unit() === u}">${t}</button>`).join('')}</div></div>
     <div class="card"><b>Plates your gym has</b><p class="muted small">Used for the "each side" line under barbell sets. The bar weight is picked on each exercise during a workout.</p><div id="pl"></div></div>
@@ -64,6 +72,7 @@ export async function render(view) {
       <p class="muted">Your workouts and plans live only on this phone. Save a backup file now and then, and keep it somewhere safe (Drive, email to yourself). You can restore it on this or a new phone.</p>
       <p class="muted small" id="bk-last"></p>
       <button class="btn full" id="bk-now">Back up now</button>
+      ${lock.can() ? '<button class="btn-text" id="bk-lock" type="button">Back up with a password</button>' : ''}
       <button class="btn ghost full" id="bk-restore">Restore from a backup file</button>
       <input type="file" id="bk-file" accept=".json,application/json" hidden>
       <p class="small" id="bk-msg" role="status"></p></div>
@@ -116,6 +125,8 @@ export async function render(view) {
     view.querySelectorAll('#rest .chip').forEach(c => c.classList.toggle('on', c === b));
   });
   view.querySelector('#snd').addEventListener('change', e => db.setSetting('restSound', e.target.checked));
+  view.querySelector('#bodyon').addEventListener('change', e => body.setOn(e.target.checked));
+  view.querySelector('#cycleon').addEventListener('change', e => cycle.setOn(e.target.checked));
   view.querySelector('#riron').addEventListener('change', e => rir.setOn(e.target.checked));
   view.querySelector('#rvoice').addEventListener('change', e => { rest.setVoice(e.target.checked); if (e.target.checked) rest.speak('Rest is over. Next: Leg Press, set 2'); });   // an example, so you hear it now
   view.querySelector('#foodtab').addEventListener('change', e => { food.setOn(e.target.checked); view.querySelector('#food-more').hidden = !e.target.checked; });
@@ -128,7 +139,9 @@ export async function render(view) {
   const lastEl = view.querySelector('#bk-last'), msg = view.querySelector('#bk-msg');
   const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + new Date(t).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
   paintLast();
-  view.querySelector('#bk-now').onclick = async () => { msg.textContent = ''; try { if (await backup.download()) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
+  const backUp = async pw => { msg.textContent = ''; try { if (await backup.download(pw)) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
+  view.querySelector('#bk-now').onclick = () => backUp('');
+  if (view.querySelector('#bk-lock')) view.querySelector('#bk-lock').onclick = async () => { const pw = await password.ask({ make: true }); if (pw) backUp(pw); };
   const csvMsg = view.querySelector('#csv-msg');
   view.querySelector('#csv-go').onclick = async () => {
     csvMsg.textContent = '';
@@ -156,7 +169,13 @@ export async function render(view) {
   file.onchange = async () => {
     const f = file.files[0]; file.value = ''; if (!f) return;
     if (!await undo.confirmDialog({ title: 'Restore this backup?', text: 'Workouts, plans and notes from the file are added to what is on this phone. Newer things here are kept; nothing is deleted.', ok: 'Restore' })) return;
-    try { const r = await backup.restore(f); msg.textContent = 'Restored: ' + r.workouts + ' workouts, ' + r.plans + ' plans, ' + r.notes + ' notes' + (r.skipped ? ' (' + r.skipped + ' already here and newer, left as they are)' : '') + '. Close and reopen the app to see everything.'; }
+    try {
+      let { data: got, locked } = await backup.readFile(f);
+      if (locked) {
+        const pw = await password.ask({ check: async p => { try { got = await backup.openLocked(locked, p); return ''; } catch (e) { return 'That password does not open this file.'; } } });
+        if (!pw) return;
+      }
+      const r = await backup.restore(got); msg.textContent = 'Restored: ' + r.workouts + ' workouts, ' + r.plans + ' plans, ' + r.notes + ' notes' + (r.skipped ? ' (' + r.skipped + ' already here and newer, left as they are)' : '') + '. Close and reopen the app to see everything.'; }
     catch (e) { msg.textContent = e.message; }
   };
   const oldFound = view.querySelector('#old-found'), oldMsg = view.querySelector('#old-msg');

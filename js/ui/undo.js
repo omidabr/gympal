@@ -34,12 +34,12 @@ export function show(what, undo) {
 // a message with no action (4 s)
 export const notice = msg => show(msg, null);
 
-export function confirmDialog({ title, text, ok = 'OK' }) {
+export function confirmDialog({ title, text, ok = 'OK', no = 'Cancel' }) {
   return new Promise(resolve => {
     const wrap = document.createElement('div');
     wrap.innerHTML = `<div class="scrim" style="z-index:70"></div><section class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t">
       <h2 id="dlg-t">${title}</h2><p class="muted">${text}</p>
-      <div class="dlg-b"><button class="btn ghost" type="button" id="dlg-no">Cancel</button><button class="btn" type="button" id="dlg-ok">${ok}</button></div></section>`;
+      <div class="dlg-b"><button class="btn ghost" type="button" id="dlg-no">${no}</button><button class="btn" type="button" id="dlg-ok">${ok}</button></div></section>`;
     document.body.appendChild(wrap);
     const done = v => { wrap.remove(); resolve(v); };
     wrap.querySelector('#dlg-no').onclick = () => done(false);

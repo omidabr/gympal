@@ -17,6 +17,8 @@ import * as pd from '../plans-data.js';
 import * as tb from '../ui/tblock.js';
 import * as cir from '../circuit.js';
 import * as rir from '../ui/rir.js';
+import * as body from '../body.js';
+import * as cycle from '../cycle.js';
 import * as U from '../units.js';
 const dateVal = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => s.done && !s.warmup).length, 0);
@@ -27,6 +29,9 @@ export async function render(view, id) {
   const all = every.filter(w => w.finishedAt).sort((a, b) => b.startedAt - a.startedAt);
   const myKg = await cardio.bodyKg();
   const kcal = w => { const e = cal.estimate(w, w.bodyKg || myKg); return e ? ' · ~' + e.kcal + ' kcal' : ''; };
+  // private pages, only for people who turned them on in Settings
+  const [bodyOn, cycleOn] = await Promise.all([body.isOn(), cycle.isOn()]);
+  const own = [bodyOn ? ['body', 'My body'] : null, cycleOn ? ['cycle', 'Cycle notes'] : null].filter(Boolean);
   let month = '';
   const rows = all.map((w, n) => {
     const m = new Date(w.startedAt).toLocaleDateString([], { month: 'long', year: 'numeric' });
@@ -35,7 +40,7 @@ export async function render(view, id) {
       : `${hasTime(w) ? mins(w) + ' min · ' : ''}${setsDone(w)} sets${kcal(w)}`;
     return head + `<a class="hrow" href="#/history/${esc(w.id)}" data-hold="workout" data-id="${esc(w.id)}"><div><b>${esc(w.name)}${(w.items || []).some(i => i.pain) ? '<i class="pdot" role="img" aria-label="Felt pain noted"></i>' : ''}</b><span class="muted small">${esc(when(w.startedAt))} · ${info}</span></div><i class="chev" aria-hidden="true">›</i></a>`;
   }).join('') + (all.length ? '</div>' : '');
-  view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>History</h1><div id="wk-card"></div><div id="mc"></div><button class="btn ghost full" id="log-past">Log a past workout</button>
+  view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>History</h1><div id="wk-card"></div><div id="mc"></div>${own.length ? `<div class="list">${own.map(([h, t]) => `<a class="hm-row" href="#/${h}"><span><b>${t}</b></span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>` : ''}<button class="btn ghost full" id="log-past">Log a past workout</button>
     ${rows || '<div class="empty"><p class="muted">Finished workouts will show up here.</p></div>'}`;
   weekly.mount(view.querySelector('#wk-card'), all, d);
   if (all.length) monthcal.mount(view.querySelector('#mc'), all);

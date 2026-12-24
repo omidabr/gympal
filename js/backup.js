@@ -1,18 +1,23 @@
 // Backup and restore: one JSON file with your workouts, plans, notes and settings. Plain, readable, yours.
 import * as db from './db.js';
 import { DAY as FOOD_DAY } from './food.js';
+import { DAY as BODY_DAY } from './body.js';
+import * as cycle from './cycle.js';
+import * as lock from './lock.js';
+import { confirmDialog } from './ui/undo.js';
 
 const SKIP = new Set(['activeWorkout', 'restTimer', 'intervalRun', 'generalTimer', 'hideSafariBanner', 'lastBackup', 'backupSnooze', 'recipeDraft']);
 // lists of things you made: Restore adds what is missing and keeps what is already here
-const LISTS = new Set(['myFoods', 'savedMeals', 'customExercises']);
+const LISTS = new Set(['myFoods', 'savedMeals', 'customExercises', cycle.LIST]);
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-export async function exportData() {
+// cycle notes are left out unless the person said yes this time
+export async function exportData({ withCycle = false } = {}) {
   const [workouts, plans, notes, settings] = await Promise.all(['workouts', 'plans', 'notes', 'settings'].map(s => db.getAll(s)));
   return {
     app: 'gympal', version: 1, exportedAt: Date.now(),
     workouts: workouts.filter(w => w.finishedAt), plans, notes,
-    settings: settings.filter(s => !SKIP.has(s.id)),
+    settings: settings.filter(s => !SKIP.has(s.id) && (withCycle || (s.id !== cycle.LIST && s.id !== cycle.ON))),
   };
 }
 
@@ -28,19 +33,26 @@ export async function saveFile(file, title) {
 }
 
 // returns true if a file was saved or shared
-export async function download() {
-  const data = await exportData();
-  const name = 'gympal-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-  const file = new File([JSON.stringify(data, null, 1)], name, { type: 'application/json' });
+export async function download(password = '') {
+  let withCycle = false;
+  if (((await db.getSetting(cycle.LIST, [])) || []).length) withCycle = await confirmDialog({ title: 'Put your cycle notes in the file?', text: password ? 'The file is locked with your password.' : 'Anyone who opens the file could read them. Without them, they stay only on this phone.', ok: 'Include them', no: 'Leave them out' });
+  const data = await exportData({ withCycle }), json = JSON.stringify(data, null, 1);
+  const name = 'gympal-backup-' + (password ? 'locked-' : '') + new Date().toISOString().slice(0, 10) + '.json';
+  const file = new File([password ? await lock.lock(json, password) : json], name, { type: 'application/json' });
   if (!await saveFile(file, 'GymPal backup')) return false;
   await db.setSetting('lastBackup', Date.now());
   return true;
 }
 
+// { data } for a file that can be read now, { locked } for one that needs its password first (js/lock.js)
+export async function readFile(file) {
+  let o; try { o = JSON.parse(await file.text()); } catch (e) { throw new Error('This file is not a GymPal backup.'); }
+  return lock.isLocked(o) ? { locked: o } : { data: o };
+}
+export const openLocked = async (o, password) => JSON.parse(await lock.open(o, password));
+
 // merge a backup file into this phone. Newer records win; nothing is deleted.
-export async function restore(file) {
-  let data;
-  try { data = JSON.parse(await file.text()); } catch (e) { throw new Error('This file is not a GymPal backup.'); }
+export async function restore(data) {
   if (!data || data.app !== 'gympal' || !Array.isArray(data.workouts)) throw new Error('This file is not a GymPal backup.');
   const out = { workouts: 0, plans: 0, notes: 0, settings: 0, skipped: 0 };
   for (const [store, key] of [['workouts', 'workouts'], ['plans', 'plans'], ['notes', 'notes']]) {
@@ -54,10 +66,10 @@ export async function restore(file) {
       await db.putRaw(store, r); out[store]++;
     }
   }
-  const myDays = new Map((await db.getAll('settings')).filter(s => s.id.startsWith(FOOD_DAY)).map(s => [s.id, s.updatedAt || 0]));
+  const myDays = new Map((await db.getAll('settings')).filter(s => s.id.startsWith(FOOD_DAY) || s.id.startsWith(BODY_DAY)).map(s => [s.id, s.updatedAt || 0]));
   for (const s of data.settings || []) {
     if (!s || typeof s.id !== 'string' || SKIP.has(s.id)) continue;
-    if (myDays.has(s.id) && myDays.get(s.id) >= (s.updatedAt || 0)) continue;   // a food day changed later on this phone stays
+    if (myDays.has(s.id) && myDays.get(s.id) >= (s.updatedAt || 0)) continue;   // a food or body day changed later on this phone stays
     if (LISTS.has(s.id) && Array.isArray(s.value)) {
       const here = await db.getSetting(s.id, []), mine = Array.isArray(here) ? here : [], ids = new Set(mine.map(x => x.id));
       await db.setSetting(s.id, [...mine, ...s.value.filter(x => x && x.id && !ids.has(x.id))]); out.settings++;
