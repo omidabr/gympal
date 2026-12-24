@@ -396,7 +396,13 @@ export async function render(view, nav) {
     $('#order').hidden = w.items.length < 2; $('#order').textContent = ordering ? 'Done' : 'Change order';
     $('#add').hidden = ordering; $('#finish').hidden = ov || ordering; $('#notnow').hidden = !ov; $('#wk-foot').hidden = ov || ordering;
     $('#cardio').hidden = ordering;
+    rest.next(nextSaid());
     tick();
+  }
+  // for the spoken end of a rest: the open exercise and its next set, else the first one not done. English, like the voice.
+  function nextSaid() {
+    const it = w.items[openIdx] && !itemDone(w.items[openIdx]) ? w.items[openIdx] : w.items.find(z => !itemDone(z)), x = it && d.byId.get(it.exerciseId);
+    return x ? (x.nameEn || x.name) + ', set ' + (it.sets.findIndex(s => !s.done) + 1) : '';
   }
   // leave the overview: with Start (clock on, first exercise open) or by opening one exercise
   async function leaveOverview(idx, clock) {

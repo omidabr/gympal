@@ -7,6 +7,7 @@ import * as exportcsv from '../exportcsv.js';
 import * as old from '../oldimport.js';
 import { APP_VERSION } from '../version.js';
 import * as undo from '../ui/undo.js';
+import * as rest from '../ui/rest.js';
 import * as report from '../ui/report.js';
 import * as importcsv from '../importcsv.js';
 import * as importapp from './importapp.js';
@@ -22,7 +23,7 @@ import * as U from '../units.js';
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
   const set = new Set(saved);
-  const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true);
+  const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true), voice = await db.getSetting('restVoice', false);
   const userName = await db.getSetting('userName', '');
   const bodyKg = await db.getSetting('bodyKg', '');
   const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
@@ -43,7 +44,8 @@ export async function render(view) {
     </div>
     <div class="card"><b>Rest between sets</b>
       <div class="chips wrap" id="rest">${[60, 90, 120, 180].map(n => `<button class="chip${restSec === n ? ' on' : ''}" data-s="${n}">${n < 120 ? n + ' s' : n / 60 + ' min'}</button>`).join('')}</div>
-      <label class="check"><input type="checkbox" id="snd" ${sound ? 'checked' : ''}> Beep when rest is over</label></div>
+      <label class="check"><input type="checkbox" id="snd" ${sound ? 'checked' : ''}> Beep when rest is over</label>
+      <label class="check"><input type="checkbox" id="rvoice" ${voice ? 'checked' : ''}> Say what is next (in English)</label></div>
     <div class="card"><b>Food</b><p class="muted">Three simple ticks a day and a food diary. Switched on, it gets its own tab at the bottom. It stays on this phone.</p>
       <label class="check"><input type="checkbox" id="foodtab" ${foodOn ? 'checked' : ''}> Show the Food tab</label>
       <div id="food-more" ${foodOn ? '' : 'hidden'}>
@@ -111,6 +113,7 @@ export async function render(view) {
     view.querySelectorAll('#rest .chip').forEach(c => c.classList.toggle('on', c === b));
   });
   view.querySelector('#snd').addEventListener('change', e => db.setSetting('restSound', e.target.checked));
+  view.querySelector('#rvoice').addEventListener('change', e => { db.setSetting('restVoice', e.target.checked); if (e.target.checked) rest.speak('Rest is over. Next: Leg Press, set 2'); });   // an example, so you hear it now
   view.querySelector('#foodtab').addEventListener('change', e => { food.setOn(e.target.checked); view.querySelector('#food-more').hidden = !e.target.checked; });
   for (const [id, key] of [['foodgrams', 'foodGrams'], ['foodmacros', 'foodMacros'], ['foodenergy', 'foodEnergy']]) view.querySelector('#' + id).addEventListener('change', e => db.setSetting(key, e.target.checked));
   view.querySelector('#proteinbar').addEventListener('change', e => db.setSetting('proteinBar', e.target.checked));
