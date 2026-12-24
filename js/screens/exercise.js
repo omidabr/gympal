@@ -6,6 +6,7 @@ import * as progress from '../ui/progress.js';
 import * as pain from '../ui/pain.js';
 import * as langSw from '../ui/lang.js';
 import * as undo from '../ui/undo.js';
+import * as moving from '../ui/moving.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TAG = { similar: 'Similar', easier: 'Easier to learn', harder: 'Harder', machine: 'Machine' };
@@ -18,7 +19,7 @@ function musclesBlock(x) {
   }).join('');
   const levels = {};
   for (const [, l, g] of x.muscles) { const rank = { M: 3, S: 2, m: 1 }; if (!levels[g] || rank[l] > rank[levels[g]]) levels[g] = l; }
-  return `<ul class="levels"${data.langAttr()}>${rows}</ul>${bodyMapHTML(null, levels)}
+  return `<ul class="levels"${data.langAttr()}>${rows}</ul>${x.does ? `<div${data.partAttr(x, 'does')}>${list(x.does)}</div>` : ''}${bodyMapHTML(null, levels)}
     <p class="muted small"${data.langAttr()}>${esc(data.ui('Darkest = main. This shows which muscles work, not exact amounts.'))}</p>`;
 }
 
@@ -26,16 +27,13 @@ const list = (arr, ordered) => arr && arr.length ? `<${ordered ? 'ol' : 'ul'} cl
 const sec = (title, body, extra = '', attr = '', inner = '') => body ? `<details class="sec ${extra}"${attr}><summary>${title}</summary><div${inner}>${body}</div></details>` : '';
 
 function pageHTML(x, d) {
-  const id = encodeURIComponent(x.id);
-  const photos = Array.from({ length: Math.min(x.photos, 2) }, (_, i) =>
-    `<img src="./img/ex/${id}/${i}.jpg" alt="${esc(x.name)}, ${i ? 'end' : 'start'} position" loading="lazy">`).join('');
   const type = data.term('type', { compound: 'Compound', isolation: 'Isolation' }[x.mech] || (x.cat ? x.cat[0].toUpperCase() + x.cat.slice(1) : ''));
   const meta = [data.term('eq', x.eq) + (x.gear ? ' + ' + x.gear.map(g => data.term('eq', g)).join(', ') : ''), data.term('level', x.level), type].filter(Boolean).join(' · ');
   const L = data.langAttr();
   const cues = x.cues ? `<div class="cues"${L}><b class="label-b">${esc(data.ui('3 key cues'))}</b><ol${data.partAttr(x, 'cues')}>${x.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>` : '';
   const basic = x.curated ? '' : x.custom ? `<p class="muted small">${x.made ? 'Your own exercise, saved on this phone only. Hold it in the Exercises list to delete it.' : 'Your own exercise, added when you imported workouts.'}</p>` : `<p class="muted small"${L}>${esc(data.ui('Basic info from the exercise database. Hand-written tips for this one come later.'))}</p>`;
   return `<article class="pg" data-id="${esc(x.id)}">
-    <div class="photos">${photos}</div>
+    ${moving.photosHTML(x)}
     <h1 class="ex-name"${L}>${esc(x.name)}</h1>${data.enName(x, 'p')}
     <p class="ex-main"${L}>${esc(data.mainLine(x))}</p>
     <p class="muted small"${L}>${esc(meta)}</p>
@@ -44,7 +42,7 @@ function pageHTML(x, d) {
       <textarea rows="2" data-note="${esc(x.id)}" placeholder="Only you see this"></textarea></label>
     <div class="list secs">${sec(esc(data.ui('Steps')), list(x.steps, true), '', L, data.partAttr(x, 'steps'))}
     ${sec(esc(data.ui('Common mistakes')), list(x.mistakes), '', L, data.partAttr(x, 'mistakes'))}
-    ${sec('<span class="warn-i" aria-hidden="true">⚠</span> ' + esc(data.ui('Safety')), list(x.safety), 'safety', L, data.partAttr(x, 'safety'))}
+    ${sec('<span class="warn-i" aria-hidden="true">⚠</span> ' + esc(data.ui('Safety')), list([...(x.feel || []), ...(x.safety || [])]), 'safety', L, data.partAttr(x, 'safety'))}
     ${sec(esc(data.ui('Setup tips')), list(x.setup), '', L, data.partAttr(x, 'setup'))}
     ${x.muscles.length ? sec(esc(data.ui('Muscles worked')), musclesBlock(x), '', L) : ''}
     ${sec('My history', `<p class="muted" data-hist="${esc(x.id)}">Do this exercise twice to see your progress.</p>`)}</div>
@@ -71,6 +69,7 @@ export async function render(view, id, alt) {
 
   const $ = s => view.querySelector(s);
   const pager = $('#pager');
+  moving.wire(pager);
   const cur = () => pages[Math.max(0, Math.min(pages.length - 1, Math.round(pager.scrollLeft / pager.clientWidth)))];
   function sync() {
     const i = pages.indexOf(cur());
