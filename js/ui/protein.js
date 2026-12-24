@@ -36,6 +36,7 @@ function numberSheet({ title, html = '', label, value = '', max, min = 1, ok, on
     wrap.remove(); onOk(t ? n : null);
   };
   wrap.querySelector('#pr-ok').onclick = done;
+  input.addEventListener('input', () => { wrap.querySelector('#pr-msg').textContent = ''; });
   input.onkeydown = e => { if (e.key === 'Enter') done(); };
   if (wire) wire(wrap);
   return input;
@@ -49,8 +50,8 @@ export async function mount(el, day, key) {
   const sum = total(day), last = day.protein[day.protein.length - 1];
   el.innerHTML = `<div class="pr-top"><h2>Protein</h2><span><b>${sum} g</b>${goal ? ` <span class="muted">of ${goal} g</span>` : ''}</span></div>
     ${goal ? `<div class="pr-bar" role="progressbar" aria-label="Protein today" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(sum, goal)}"><i style="width:${Math.min(100, sum / goal * 100).toFixed(1)}%"></i></div>` : ''}
-    <div class="grid"><button class="tile" type="button" data-g="10">+10 g</button><button class="tile" type="button" data-g="20">+20 g</button><button class="tile" type="button" id="pr-own">Other</button></div>
-    <div class="pr-links"><button class="btn-text" type="button" id="pr-foods">Common foods</button><button class="btn-text" type="button" id="pr-goal">How much protein?</button>${last ? `<button class="btn-text" type="button" id="pr-undo" aria-label="Take back the last ${last.g} g">Take back ${last.g} g</button>` : ''}</div>`;
+    <div class="grid"><button class="btn ghost" type="button" data-g="10">+10 g</button><button class="btn ghost" type="button" data-g="20">+20 g</button><button class="btn ghost" type="button" id="pr-own">Other</button></div>
+    <div class="pr-links"><button class="btn-text" type="button" id="pr-foods">Common foods</button><button class="btn-text" type="button" id="pr-goal">How much protein?</button>${last ? `<button class="btn-text" type="button" id="pr-undo" aria-label="Take back the last ${last.g} g">Undo</button>` : ''}</div>`;
   const $ = s => el.querySelector(s);
   el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => add(+b.dataset.g));
   $('#pr-own').onclick = () => numberSheet({ title: 'Add protein', label: 'Grams of protein', max: 300, ok: 'Add', onOk: n => { if (n) add(n); } }).focus();
