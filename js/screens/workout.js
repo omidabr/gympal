@@ -18,7 +18,9 @@ import * as tb from '../ui/tblock.js';
 import * as cir from '../circuit.js';
 import * as guided from './circuit.js';
 import * as swap from '../ui/swap.js';
+import * as rir from '../ui/rir.js';
 import * as est from '../estimate.js';
+import * as U from '../units.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -155,13 +157,13 @@ async function lastSets(exerciseId, exceptId) {
   }
   return null;
 }
-const lastLine = (sets, log) => sets.map(s => log === 'min' ? (s.min || 0) + ' min' : log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? (log === 'assist' ? 'help ' + s.kg + ' kg × ' : s.kg + ' × ') : '') + (s.reps ?? '')).join(', ');
+const lastLine = (sets, log, left) => sets.map(s => (log === 'min' ? (s.min || 0) + ' min' : log === 'time' ? (s.sec || 0) + ' s' : log === 'reps' ? String(s.reps ?? '') : (s.kg !== '' && s.kg != null ? (log === 'assist' ? 'help ' + U.text(s.kg) + ' × ' : U.show(s.kg) + ' × ') : '') + (s.reps ?? '')) + (left ? rir.short(s) : '')).join(', ');
 
 // "Last: 60 × 8, 60 × 8"; for a barbell the numbers are totals with the bar; other equipment last time is named
-function lastText(last, it, log) {
+function lastText(last, it, log, left) {
   const tag = gear.lastTag(last.it, it);
   const head = tag ? 'Last (' + tag + ')' : log === 'wr' && it.equip === 'barbell' && (!last.it.equip || last.it.equip === 'barbell') ? 'Last (with the bar)' : 'Last';
-  return head + ': ' + esc(lastLine(last.sets, log));
+  return head + ': ' + esc(lastLine(last.sets, log, left));
 }
 
 /* ---------- page ---------- */
@@ -180,13 +182,15 @@ export async function render(view, nav) {
   const irun = await db.getSetting('intervalRun', null);   // the warm-up box starts closed (it is optional)
   let plateCfg = await plates.load();
   if (await gear.resolveAll(w.items, d.byId)) await db.put('workouts', w);
+  const rirOn = await rir.isOn();   // "reps in the tank", off until turned on in Settings
+  let rirAsk = '';                  // the set just ticked, "<exercise>:<set>"
   const lastCache = new Map();
   for (const it of w.items) lastCache.set(it.exerciseId, await lastSets(it.exerciseId, w.id));
   const everyWorkout = await db.getAll('workouts');
   const painOf = id => pain.lastPain(everyWorkout, id, w.id);
 
   const save = () => dropped.has(w.id) ? Promise.resolve() : db.put('workouts', w).catch(e => console.warn('save failed', e));
-  const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
+  const steps = (await db.getSetting(U.stepsKey(), {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
     <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><span class="muted wk-left" id="wk-left"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
@@ -218,13 +222,19 @@ export async function render(view, nav) {
     const log = x.log || 'wr';
     const done = (s.done ? ' done' : '') + (!s.done && it.sets.findIndex(z => !z.done) === i ? ' cur' : '');
     // one field = big minus, the number (tap it for the number pad), big plus
-    const inp = (f, label, mode, ph, val = s[f] ?? '') => `<div class="stepper"><button class="stbtn" type="button" data-step="-1" data-f="${f}" data-i="${i}" aria-label="Less ${label.toLowerCase()}, set ${i + 1}">−</button><input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(val)}"><button class="stbtn" type="button" data-step="1" data-f="${f}" data-i="${i}" aria-label="More ${label.toLowerCase()}, set ${i + 1}">+</button></div>`;
+    const inp = (f, label, mode, ph, val = s[f] ?? '') => `<div class="stepper"><button class="stbtn" type="button" data-step="-1" data-f="${f}" data-i="${i}" aria-label="Less ${label.toLowerCase()}, set ${i + 1}">−</button><input class="in${String(val).length > 3 ? ' lng' : ''}" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(val)}"><button class="stbtn" type="button" data-step="1" data-f="${f}" data-i="${i}" aria-label="More ${label.toLowerCase()}, set ${i + 1}">+</button></div>`;
     return `<div class="set${done}" data-set="${i}"><span class="n">${i + 1}</span><div class="fields">
-      ${log === 'wr' ? inp('kg', gear.label(it), 'decimal', gear.placeholder(it), gear.shown(it, s.kg)) : log === 'assist' ? inp('kg', 'Help in kilos', 'decimal', 'Help kg') : ''}
+      ${log === 'wr' ? inp('kg', gear.label(it), 'decimal', gear.placeholder(it), gear.shown(it, s.kg)) : log === 'assist' ? inp('kg', 'Help in ' + U.word(), 'decimal', 'Help ' + U.unit(), gear.shown(it, s.kg)) : ''}
       ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}</div>
-      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && it.equip === 'barbell' ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(gear.totalLine(it, s.kg, plateCfg))}</button>` : ''}</div>${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
+      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Undo set ' : 'Done: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><button class="morebtn" type="button" data-more="${i}" aria-label="More for set ${i + 1}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>${log === 'wr' && it.equip === 'barbell' ? `<button class="plates" data-pl="${i}" aria-label="Bar and plates">${esc(gear.totalLine(it, s.kg, plateCfg))}</button>` : ''}</div>${rirHTML(w.items.indexOf(it), i)}${log === 'assist' && i === 0 ? '<p class="small muted assist-hint">Less help = stronger.</p>' : ''}`;
   }
 
+  // the question stands right under the set just ticked; if its box has closed (the exercise is done), under the closed box
+  function rirHTML(idx, si = -1) {
+    const [a, b] = rirAsk.split(':').map(Number);
+    if (!rirAsk || a !== idx || (si >= 0 && si !== b)) return '';
+    const s = w.items[a].sets[b]; return s && s.done ? rir.rowHTML(s, b, rirAsk) : '';
+  }
   const wsHTML = it => ws.rowHTML(it, plateCfg, kg => plates.sides(kg, { ...plateCfg, bar: it.bar }));
   function boxesHTML() { return wu.boxHTML(w, d, wuOpen, ht) + exBoxesHTML() + (ordering ? '' : tb.boxesHTML(w, tOpen, irun)); }
   function exBoxesHTML() {
@@ -247,7 +257,7 @@ export async function render(view, nav) {
         const first = !last && dn === 0 && !it.sets.some(s => s.kg || s.reps || s.sec || s.min);
         body = `<div class="box-body">
           <div class="box-photo"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" width="96" height="96"><div>
-            <div class="small muted">${it.insteadOf && d.byId.get(it.insteadOf) ? `Instead of <span${data.langAttr()}>${esc(d.byId.get(it.insteadOf).name)}</span><br>` : ''}${it.target ? 'Plan: ' + esc(it.target) + (it.rest && !(ge > gs && idx < ge) ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? lastText(last, it, log) : 'No history yet'}</div>
+            <div class="small muted">${it.insteadOf && d.byId.get(it.insteadOf) ? `Instead of <span${data.langAttr()}>${esc(d.byId.get(it.insteadOf).name)}</span><br>` : ''}${it.target ? 'Plan: ' + esc(it.target) + (it.rest && !(ge > gs && idx < ge) ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? lastText(last, it, log, rirOn) : 'No history yet'}</div>
             <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a> · ${videoLinkHTML(x)}</div></div>
           ${first ? `<p class="first">First time? Start light – stop with 3–4 reps still in the tank. <button class="link" data-what>What?</button></p><p class="first-what" hidden>"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start.</p>` : ''}
           ${ge > gs ? `<p class="small muted grp-line">${idx < ge ? 'Back to back: then ' + esc(lab[idx + 1]) + ', no rest' : 'Last of the group: rest' + (it.rest ? ' ' + it.rest + ' s' : '') + ' after it, then back to ' + esc(lab[gs])}</p>` : ''}
@@ -261,7 +271,7 @@ export async function render(view, nav) {
         </div>`;
       }
       return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}${grp}" data-idx="${idx}">
-        <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${lab[idx]}</span><span class="nm"${data.langAttr()}>${esc(x.name)}</span>${status}</button>${body}</section>`;
+        <button class="box-head" data-open="${idx}" aria-expanded="${open}"><span class="num">${lab[idx]}</span><span class="nm"${data.langAttr()}>${esc(x.name)}</span>${status}</button>${body}${open ? '' : rirHTML(idx)}</section>`;
     }).join('');
   }
   // ---- countdown for a timed set (plank, yoga pose): the hold timer, set to the set's seconds; "per side" = two holds.
@@ -289,7 +299,8 @@ export async function render(view, nav) {
   let swiped = false, stepPress = false;
   async function toggleTick(it, i) {
     const s = it.sets[i];
-    s.done = !s.done; s.doneAt = s.done ? Date.now() : null;
+    s.done = !s.done; s.doneAt = s.done ? Date.now() : null; if (!s.done) delete s.rir;
+    rirAsk = rirOn && s.done && rir.fits(d.byId.get(it.exerciseId)) ? w.items.indexOf(it) + ':' + i : '';
     // in a group (superset): go straight to the next exercise of the group; rest only after the group's last one
     const idx = w.items.indexOf(it), [gs, ge] = pd.groupOf(w.items, idx);
     let go = -1, rested = true;
@@ -315,15 +326,15 @@ export async function render(view, nav) {
     it.sets[i][f] = f === 'kg' ? gear.stored(it, next) : next;
     await save(); paint();
   }
-  const stepFor = (it, x) => steps[x.id] || (it.equip === 'dumbbell' ? 2 : 2.5);
+  const stepFor = (it, x) => steps[x.id] || U.stepDefault(it.equip);
   function stepSheet(it) {
     const x = d.byId.get(it.exerciseId), cur = stepFor(it, x), wrap = document.createElement('div');
     wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Weight step">
       <div class="sheet-head"><h2>Weight step</h2></div><p class="muted small">How much + and − change the weight for ${esc(x.name)}.</p>
-      <div class="chips wrap">${[0.5, 1, 1.25, 2.5, 5, 10].map(n => `<button class="chip${n === cur ? ' on' : ''}" type="button" data-n="${n}" style="min-height:48px">${n} kg</button>`).join('')}</div></section>`;
+      <div class="chips wrap">${U.stepList().map(n => `<button class="chip${n === cur ? ' on' : ''}" type="button" data-n="${n}" style="min-height:48px">${n} ${U.unit()}</button>`).join('')}</div></section>`;
     document.body.appendChild(wrap);
     wrap.querySelector('.scrim').onclick = () => wrap.remove();
-    wrap.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { steps[x.id] = +b.dataset.n; await db.setSetting('weightSteps', steps); wrap.remove(); });
+    wrap.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { steps[x.id] = +b.dataset.n; await db.setSetting(U.stepsKey(), steps); wrap.remove(); });
   }
   // the ... menu on a set: the same things as the tick button and the left swipe
   function setMenu(it, i) {
@@ -331,14 +342,16 @@ export async function render(view, nav) {
     wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet" style="z-index:41;padding-bottom:24px" role="dialog" aria-modal="true" aria-label="Set ${i + 1}">
       <div class="sheet-head"><h2>Set ${i + 1}</h2></div>
       <button class="row" type="button" data-a="done"><span><b>${s.done ? 'Mark as not done' : 'Mark as done'}</b></span></button>
+      ${rirOn && s.done && rir.fits(d.byId.get(it.exerciseId)) ? `<p class="label">Reps in the tank</p>${rir.chipsHTML(s, '')}` : ''}
       <button class="row" type="button" data-a="del" ${it.sets.length < 2 ? 'disabled' : ''}><span><b>Delete set</b><small>${it.sets.length < 2 ? 'A workout needs at least one set' : 'You can undo this'}</small></span></button></section>`;
     document.body.appendChild(wrap);
     const close = () => wrap.remove();
     wrap.querySelector('.scrim').onclick = close;
+    wrap.querySelectorAll('[data-rir]').forEach(b => b.onclick = async () => { rir.tap(s, +b.dataset.rir); await save(); close(); paint(); });
     wrap.querySelector('[data-a=done]').onclick = () => { close(); toggleTick(it, i); };
     wrap.querySelector('[data-a=del]').onclick = async () => {
       close(); if (it.sets.length < 2) return;
-      const ii = w.items.indexOf(it), [gone] = it.sets.splice(i, 1);
+      const ii = w.items.indexOf(it), [gone] = it.sets.splice(i, 1); rirAsk = '';
       await save(); undo.show('Set deleted', () => undoSet(w.id, ii, i, gone)); paint();
     };
   }
@@ -372,7 +385,7 @@ export async function render(view, nav) {
     const it = itemOf(row), i = +row.dataset.set;
     if (dx > 70 && !it.sets[i].done) return toggleTick(it, i);
     if (dx < -70 && it.sets.length > 1) {
-      const ii = w.items.indexOf(it), [gone] = it.sets.splice(i, 1);
+      const ii = w.items.indexOf(it), [gone] = it.sets.splice(i, 1); rirAsk = '';
       await save(); undo.show('Set deleted', () => undoSet(w.id, ii, i, gone)); paint();
     }
   };
@@ -395,7 +408,13 @@ export async function render(view, nav) {
     $('#order').hidden = w.items.length < 2; $('#order').textContent = ordering ? 'Done' : 'Change order';
     $('#add').hidden = ordering; $('#finish').hidden = ov || ordering; $('#notnow').hidden = !ov; $('#wk-foot').hidden = ov || ordering;
     $('#cardio').hidden = ordering;
+    rest.next(nextSaid());
     tick();
+  }
+  // for the spoken end of a rest: the open exercise and its next set, else the first one not done. English, like the voice.
+  function nextSaid() {
+    const it = w.items[openIdx] && !itemDone(w.items[openIdx]) ? w.items[openIdx] : w.items.find(z => !itemDone(z)), x = it && d.byId.get(it.exerciseId);
+    return x ? (x.nameEn || x.name) + ', set ' + (it.sets.findIndex(s => !s.done) + 1) : '';
   }
   // leave the overview: with Start (clock on, first exercise open) or by opening one exercise
   async function leaveOverview(idx, clock) {
@@ -425,6 +444,8 @@ export async function render(view, nav) {
 
   $('#boxes').addEventListener('click', async e => {
     const t = e.target;
+    const rb = t.closest('[data-rir]');
+    if (rb) { const [a, b] = rb.dataset.rk.split(':').map(Number); rir.tap(w.items[a].sets[b], +rb.dataset.rir); await save(); return paint(); }
     if (t.closest('[data-wuopen]')) { wuOpen = !wuOpen; if (wuOpen) { openIdx = -1; tOpen = -1; } return paint(); }   // one box open at a time
     const to = t.closest('[data-topen]');
     if (to) { const i = +to.dataset.topen; if (w.overview) await leaveOverview(-1, false); tOpen = tOpen === i ? -1 : i; if (tOpen >= 0) { openIdx = -1; wuOpen = false; } return paint(); }
@@ -446,7 +467,7 @@ export async function render(view, nav) {
     if (mv) {
       const i = +mv.closest('.ord-row').dataset.idx, j = i + +mv.dataset.mv;
       if (j < 0 || j >= w.items.length) return;
-      [w.items[i], w.items[j]] = [w.items[j], w.items[i]];
+      [w.items[i], w.items[j]] = [w.items[j], w.items[i]]; rirAsk = '';
       if (w.fullItems) delete w.fullItems;   // the short version can't be undone after a move
       delete w.overview;   // a change of order counts as starting: the workout is kept
       await save(); paint();
@@ -482,7 +503,7 @@ export async function render(view, nav) {
     if (bs) return busy(+bs.closest('.box').dataset.idx);
     const rm = t.closest('[data-rmex]');
     if (rm) {
-      const idx = +rm.closest('.box').dataset.idx, [gone] = w.items.splice(idx, 1);
+      const idx = +rm.closest('.box').dataset.idx, [gone] = w.items.splice(idx, 1); rirAsk = '';
       openIdx = w.items.findIndex(x => !itemDone(x)); await save(); undo.show('Exercise deleted', () => undoItem(w.id, idx, gone)); return paint();
     }
   });
@@ -498,7 +519,7 @@ export async function render(view, nav) {
   };
   async function changeList(what, change) {
     const before = JSON.parse(JSON.stringify(w.items)), full = w.fullItems && JSON.parse(JSON.stringify(w.fullItems)), tShort = w.tShort;
-    await change(); await gear.resolveAll(w.items, d.byId);
+    rirAsk = ''; await change(); await gear.resolveAll(w.items, d.byId);
     await save(); paint(); undo.show(what, undoList(before, full, tShort));
   }
   // no gym today: the moves the person ticked, one by one (also in the full version behind a short one)
@@ -524,7 +545,7 @@ export async function render(view, nav) {
   // typing saves too (so a half-filled set is never lost)
   $('#boxes').addEventListener('input', e => {
     const el = e.target.closest('.in'); if (!el) return;
-    const it = itemOf(el), s = it.sets[+el.dataset.i];
+    const it = itemOf(el), s = it.sets[+el.dataset.i]; el.classList.toggle('lng', el.value.length > 3);
     s[el.dataset.f] = el.dataset.f === 'kg' ? gear.stored(it, el.value) : el.value.replace(',', '.');
     if (el.dataset.f === 'kg') { const wb = el.closest('.box').querySelector('[data-wus-box]'); if (wb) wb.outerHTML = wsHTML(it); }
     if (el.dataset.f === 'kg') { const pl = el.closest('.set').querySelector('.plates'); if (pl) pl.textContent = gear.totalLine(it, s.kg, plateCfg); }

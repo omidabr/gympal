@@ -2,8 +2,10 @@
 // worked out from the weight of set 1. Optional: ticking one is not a set, is never logged, starts no rest
 // timer and no clock. The ticks are kept on the workout item as `it.wu` ([true, false, …], by step).
 // Only a rule of thumb, not a plan: the app never suggests the working weight itself.
+import * as U from '../units.js';
+import { mine } from './plates.js';
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const num = n => String(Math.round(n * 100) / 100);
 
 // the muscle groups an exercise works as Main, and as Main or Secondary
 const groupsOf = (x, lv) => new Set((x && x.muscles || []).filter(m => lv.includes(m[1])).map(m => m[2]));
@@ -19,15 +21,15 @@ export function wanted(items, idx, byId) {
 // the working weight: set 1, or the first set with a weight
 const workKg = it => { for (const s of it.sets) { const v = parseFloat(String(s.kg ?? '').replace(',', '.')); if (v > 0) return v; } return 0; };
 
-// steps for one item: [{ kg, reps, bar? }]. Barbell: the empty bar ×10, ~50% ×5, ~75% ×3 (Omid's bench ramp-up).
+// steps for one item: [{ kg, reps, bar? }], rounded in the unit on screen. Barbell: the empty bar ×10, ~50% ×5, ~75% ×3 (Omid's bench ramp-up).
 // Other equipment: ~50% ×8, ~75% ×3. Rounded down to what is easy to load; a step that is not lighter than the
 // next one, or not lighter than the working weight, is left out.
 export function steps(it, cfg) {
-  const work = workKg(it); if (!work) return [];
-  const bar = it.equip === 'barbell' && it.bar > 0 ? it.bar : 0;
+  const work = U.val(workKg(it)); if (!work) return [];
+  const bar = it.equip === 'barbell' && it.bar > 0 ? U.val(it.bar) : 0;
   if (bar && work <= bar) return [];
-  let unit = it.equip === 'machine' || it.equip === 'cable' ? 5 : it.equip === 'dumbbell' ? 2 : 2.5;
-  if (bar) unit = 2 * Math.min(...((cfg && cfg.plates && cfg.plates.length) ? cfg.plates : [1.25]));
+  let unit = it.equip === 'machine' || it.equip === 'cable' ? (U.isLb() ? 10 : 5) : U.stepDefault(it.equip);
+  if (bar) unit = 2 * Math.min(...(mine(cfg).length ? mine(cfg) : [1.25]));
   // rounded down: a warm-up set is better a little too light than too heavy
   const round = kg => bar ? bar + Math.floor((kg - bar) / unit + 1e-9) * unit : Math.floor(kg / unit + 1e-9) * unit;
   const raw = bar ? [{ kg: bar, reps: 10, bar: true }, { kg: round(work * 0.5), reps: 5 }, { kg: round(work * 0.75), reps: 3 }]
@@ -38,7 +40,7 @@ export function steps(it, cfg) {
     if (out.length && s.kg <= out[out.length - 1].kg + 0.001) continue;
     out.push(s);
   }
-  return out;
+  return out.map(s => ({ ...s, kg: +U.toKg(s.kg) }));
 }
 
 // the row above the sets. sides(total) gives "each side 10" for a barbell (from plates.js).
@@ -48,11 +50,11 @@ export function rowHTML(it, cfg, sides) {
     : '<div class="wus" data-wus-box><p class="wus-cap">Warm-up sets <span>· optional</span></p><p class="small muted">Type the weight for set 1 to see your warm-up sets.</p></div>';
   return `<div class="wus" data-wus-box><p class="wus-cap">Warm-up sets <span>· optional, not logged</span></p>
     <div class="wus-row">${list.map((s, i) => {
-      const on = !!ticks[i], what = (s.bar ? 'Bar' : num(s.kg) + ' kg') + ' × ' + s.reps;
-      const sub = !s.bar && it.equip === 'barbell' ? sides(s.kg) : s.bar ? num(s.kg) + ' kg' : '';
+      const on = !!ticks[i], what = (s.bar ? 'Bar' : U.text(s.kg)) + ' × ' + s.reps;
+      const sub = !s.bar && it.equip === 'barbell' ? sides(s.kg) : s.bar ? U.text(s.kg) : '';
       return `<button class="wus-b${on ? ' on' : ''}" type="button" data-wus="${i}" aria-pressed="${on}" aria-label="${on ? 'Undo' : 'Done'}: warm-up set ${i + 1}, ${esc(what)}"><b>${esc(what)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>`;
     }).join('')}</div>
-    <p class="small muted wus-hint">From set 1 (${esc(num(workKg(it)))} kg). Easy reps, short rest. Skip any you don't need.</p></div>`;
+    <p class="small muted wus-hint">From set 1 (${esc(U.text(workKg(it)))}). Easy reps, short rest. Skip any you don't need.</p></div>`;
 }
 
 export const anyDone = items => (items || []).some(it => (it.wu || []).some(Boolean));

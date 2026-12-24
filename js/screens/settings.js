@@ -3,9 +3,12 @@ import { EQUIPMENT } from '../data.js';
 import * as data from '../data.js';
 import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
+import * as exportcsv from '../exportcsv.js';
 import * as old from '../oldimport.js';
 import { APP_VERSION } from '../version.js';
 import * as undo from '../ui/undo.js';
+import * as rest from '../ui/rest.js';
+import * as rir from '../ui/rir.js';
 import * as report from '../ui/report.js';
 import * as importcsv from '../importcsv.js';
 import * as importapp from './importapp.js';
@@ -16,11 +19,12 @@ import * as food from '../food.js';
 import * as protein from '../ui/protein.js';
 import * as foods from '../foods.js';
 import * as energy from './foodenergy.js';
+import * as U from '../units.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
   const set = new Set(saved);
-  const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true);
+  const restSec = await db.getSetting('restSeconds', 90), sound = await db.getSetting('restSound', true), voice = await db.getSetting('restVoice', false), rirOn = await rir.isOn();
   const userName = await db.getSetting('userName', '');
   const bodyKg = await db.getSetting('bodyKg', '');
   const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
@@ -30,10 +34,10 @@ export async function render(view) {
       <a class="hm-row" href="#/words"><span><b>Gym words</b><small>Set, rep, superset and more, one sentence each</small></span><span class="go" aria-hidden="true">›</span></a></div>
     <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
       <input class="search" id="uname" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${String(userName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"></div>
-    <div class="card"><b>Body weight</b><p class="muted">Used to estimate calories at the end of a workout, and for the protein range in the Food tab. It stays on this phone. Leave it empty to see no calories.</p>
+    <div class="card"><b>Body weight</b><p class="muted">Used to estimate calories at the end of a workout${foodOn ? ', and for the protein range in the Food tab' : ''}. It stays on this phone. Leave it empty to see no calories.</p>
       <input class="search" id="bodykg" inputmode="decimal" maxlength="5" placeholder="kg" aria-label="Your body weight in kilos" value="${bodyKg}"></div>
     <div class="card"><b>Exercise language</b>
-      <p class="muted">Exercise names and guides in English, Farsi or Italian. In Farsi, food names too. The rest of the app stays in English.</p>
+      <p class="muted">Exercise names and guides in English, Farsi or Italian.${foodOn ? ' In Farsi, food names too.' : ''} The rest of the app stays in English.</p>
       ${langSw.switchHTML('big')}</div>
     <div class="card"><b>My gym</b>
       <p class="muted">Tick what your gym has. In Exercises, the "My gym" chip shows those first. The rest stays one tap away.</p>
@@ -41,7 +45,10 @@ export async function render(view) {
     </div>
     <div class="card"><b>Rest between sets</b>
       <div class="chips wrap" id="rest">${[60, 90, 120, 180].map(n => `<button class="chip${restSec === n ? ' on' : ''}" data-s="${n}">${n < 120 ? n + ' s' : n / 60 + ' min'}</button>`).join('')}</div>
-      <label class="check"><input type="checkbox" id="snd" ${sound ? 'checked' : ''}> Beep when rest is over</label></div>
+      <label class="check"><input type="checkbox" id="snd" ${sound ? 'checked' : ''}> Beep when rest is over</label>
+      <label class="check"><input type="checkbox" id="rvoice" ${voice ? 'checked' : ''}> Say what is next (in English)</label></div>
+    <div class="card"><b>Reps in the tank</b><p class="muted">After each set, note how many more reps you could have done. It is hard to guess in the beginning, so leave it off if you are new.</p>
+      <label class="check"><input type="checkbox" id="riron" ${rirOn ? 'checked' : ''}> Ask after each set</label></div>
     <div class="card"><b>Food</b><p class="muted">Three simple ticks a day and a food diary. Switched on, it gets its own tab at the bottom. It stays on this phone.</p>
       <label class="check"><input type="checkbox" id="foodtab" ${foodOn ? 'checked' : ''}> Show the Food tab</label>
       <div id="food-more" ${foodOn ? '' : 'hidden'}>
@@ -50,6 +57,8 @@ export async function render(view) {
         <label class="check"><input type="checkbox" id="foodmacros" ${macrosOn ? 'checked' : ''}> Calories, carbs and fat</label>
         <label class="check"><input type="checkbox" id="foodenergy" ${energyOn ? 'checked' : ''}> My energy need and goal</label>
         <p class="muted small">Better leave the last two off if you are under 18, pregnant or breastfeeding, or if you have or had an eating disorder.</p></div></div>
+    <div class="card"><b>Weights in</b><p class="muted small">For gyms with pound weights. Weights you saved before are converted on screen. Body weight stays in kilos.</p>
+      <div class="chips wrap" id="unit">${[['kg', 'Kilos (kg)'], ['lb', 'Pounds (lb)']].map(([u, t]) => `<button class="chip${U.unit() === u ? ' on' : ''}" type="button" data-u="${u}" aria-pressed="${U.unit() === u}">${t}</button>`).join('')}</div></div>
     <div class="card"><b>Plates your gym has</b><p class="muted small">Used for the "each side" line under barbell sets. The bar weight is picked on each exercise during a workout.</p><div id="pl"></div></div>
     <div class="card"><b>Backup</b>
       <p class="muted">Your workouts and plans live only on this phone. Save a backup file now and then, and keep it somewhere safe (Drive, email to yourself). You can restore it on this or a new phone.</p>
@@ -58,6 +67,10 @@ export async function render(view) {
       <button class="btn ghost full" id="bk-restore">Restore from a backup file</button>
       <input type="file" id="bk-file" accept=".json,application/json" hidden>
       <p class="small" id="bk-msg" role="status"></p></div>
+    <div class="card"><b>Export to a spreadsheet</b>
+      <p class="muted">All your workouts as a CSV file for Excel or Google Sheets, one row per set. It is for looking at your numbers: to move to a new phone, use Backup.</p>
+      <button class="btn ghost full" id="csv-go">Export workouts</button>
+      <p class="small" id="csv-msg" role="status"></p></div>
     <div class="card"><b>Import from the old gym-plan app</b>
       <p class="muted">Bring your old logs into History. The old app is only read, never changed. You can run this again safely: days you already imported are skipped.</p>
       <div id="old-found"></div>
@@ -91,12 +104,20 @@ export async function render(view) {
     db.setSetting('bodyKg', e.target.value);
   };
   plates.mount(view.querySelector('#pl'));
+  view.querySelector('#unit').addEventListener('click', async e => {
+    const b = e.target.closest('[data-u]'); if (!b) return;
+    await U.set(b.dataset.u);
+    view.querySelectorAll('#unit .chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); });
+    plates.mount(view.querySelector('#pl'));   // the plates of that unit
+  });
   view.querySelector('#rest').addEventListener('click', async e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     await db.setSetting('restSeconds', +b.dataset.s);
     view.querySelectorAll('#rest .chip').forEach(c => c.classList.toggle('on', c === b));
   });
   view.querySelector('#snd').addEventListener('change', e => db.setSetting('restSound', e.target.checked));
+  view.querySelector('#riron').addEventListener('change', e => rir.setOn(e.target.checked));
+  view.querySelector('#rvoice').addEventListener('change', e => { rest.setVoice(e.target.checked); if (e.target.checked) rest.speak('Rest is over. Next: Leg Press, set 2'); });   // an example, so you hear it now
   view.querySelector('#foodtab').addEventListener('change', e => { food.setOn(e.target.checked); view.querySelector('#food-more').hidden = !e.target.checked; });
   for (const [id, key] of [['foodgrams', 'foodGrams'], ['foodmacros', 'foodMacros'], ['foodenergy', 'foodEnergy']]) view.querySelector('#' + id).addEventListener('change', e => db.setSetting(key, e.target.checked));
   view.querySelector('#proteinbar').addEventListener('change', e => db.setSetting('proteinBar', e.target.checked));
@@ -108,6 +129,12 @@ export async function render(view) {
   const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + new Date(t).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
   paintLast();
   view.querySelector('#bk-now').onclick = async () => { msg.textContent = ''; try { if (await backup.download()) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
+  const csvMsg = view.querySelector('#csv-msg');
+  view.querySelector('#csv-go').onclick = async () => {
+    csvMsg.textContent = '';
+    try { const n = await exportcsv.download(); if (n !== null) csvMsg.textContent = n ? `Exported ${n} workout${n === 1 ? '' : 's'}. Look in your Downloads (or where you saved it on iPhone).` : 'No finished workouts yet.'; }
+    catch (e) { csvMsg.textContent = 'Could not make the file. ' + e.message; }
+  };
   const appMsg = view.querySelector('#app-msg');
   view.querySelector('#app-file').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;

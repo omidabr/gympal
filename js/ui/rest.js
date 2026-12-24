@@ -7,7 +7,23 @@ export const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.
 let state = null, iv = null, ctx = null, bar = null, flashEl = null, hideT = null;
 
 export async function getPrefs() {
-  return { seconds: await db.getSetting('restSeconds', 90), sound: await db.getSetting('restSound', true) };
+  return { seconds: await db.getSetting('restSeconds', 90), sound: await db.getSetting('restSound', true), voice: await db.getSetting('restVoice', false) };
+}
+
+/* ---------- voice (off until turned on in Settings): "Rest is over. Next: leg press" ---------- */
+let nextUp = '';
+// what comes after this rest, told by the workout page each time it changes; kept with the timer for a reload
+export function next(text) { nextUp = text || ''; if (state && state.next !== nextUp) { state.next = nextUp; persist(); } }
+export function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en'; speechSynthesis.speak(u); } catch (e) {}
+}
+let voiceOk = false, voiceOn = false;
+export async function setVoice(on) { voiceOn = on; await db.setSetting('restVoice', on); }
+// iPhones only speak later if something was spoken on a tap first: an empty, silent sentence
+function unlockVoice() {
+  if (voiceOk || !voiceOn || !isIOS || !('speechSynthesis' in window)) return;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); voiceOk = true; } catch (e) {}
 }
 
 /* ---------- sound (unlocked by the first tap) ---------- */
@@ -16,6 +32,7 @@ export function unlock() {
     if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); }
     if (ctx.state === 'suspended') ctx.resume();
   } catch (e) {}
+  unlockVoice();
 }
 export function beep() {
   try {
@@ -75,10 +92,11 @@ function paint() {
 }
 async function finish(left) {
   clearInterval(iv); iv = null;
-  const late = -left; state = null; await db.setSetting(KEY, null).catch(() => {});
+  const late = -left, after = state.next || ''; state = null; await db.setSetting(KEY, null).catch(() => {});
   if (late < 5000) { // do not beep for a rest that ended long ago (phone was locked)
     const p = await getPrefs();
     if (p.sound) beep();
+    if (p.voice) setTimeout(() => speak('Rest is over.' + (after ? ' Next: ' + after : '')), p.sound ? 600 : 0);   // after the beep
     if (navigator.vibrate) navigator.vibrate([200, 100, 200]); else flash();
     bar.classList.add('over'); bar.querySelector('#rb-time').textContent = 'Go';
     hideT = setTimeout(hide, 2500);
@@ -96,7 +114,7 @@ export async function start(seconds) {
   const p = await getPrefs();
   const sec = seconds || p.seconds;
   els(); unlock();
-  state = { endsAt: Date.now() + sec * 1000, total: sec };
+  state = { endsAt: Date.now() + sec * 1000, total: sec, next: nextUp };
   persist(); show(); paint();
   clearInterval(iv); iv = setInterval(paint, 250);
 }
@@ -106,6 +124,7 @@ export function cancel() {
 }
 export async function init() {
   els();
+  getPrefs().then(p => { voiceOn = p.voice; });
   document.addEventListener('pointerdown', unlock, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state) paint(); });
   const s = await db.getSetting(KEY, null);

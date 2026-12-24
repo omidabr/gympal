@@ -16,20 +16,23 @@ export async function exportData() {
   };
 }
 
+// hand a file to the person: the share sheet on iPhone, a download elsewhere. false = they closed the share sheet
+export async function saveFile(file, title) {
+  if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title }); return true; } catch (e) { if (e && e.name === 'AbortError') return false; }
+  }
+  const url = URL.createObjectURL(file), a = document.createElement('a');
+  a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  return true;
+}
+
 // returns true if a file was saved or shared
 export async function download() {
   const data = await exportData();
   const name = 'gympal-backup-' + new Date().toISOString().slice(0, 10) + '.json';
   const file = new File([JSON.stringify(data, null, 1)], name, { type: 'application/json' });
-  let done = false;
-  if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'GymPal backup' }); done = true; } catch (e) { if (e && e.name === 'AbortError') return false; }
-  }
-  if (!done) {
-    const url = URL.createObjectURL(file), a = document.createElement('a');
-    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  }
+  if (!await saveFile(file, 'GymPal backup')) return false;
   await db.setSetting('lastBackup', Date.now());
   return true;
 }

@@ -157,6 +157,26 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .bm-r.l-M{fill:var(--ink);stroke:var(--ink)}
 .bm-r.l-S{fill:var(--muted);stroke:var(--muted)}
 .bm-r.l-m{fill:var(--line);stroke:var(--muted)}
+/* History: month calendar */
+.mc-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:var(--space-2) 0}
+.mc-w{color:var(--muted);font-size:var(--fs-caption);line-height:var(--lh-caption);padding-bottom:var(--space-1)}
+.mc-d{min-height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--muted);font:400 var(--fs-label)/1 var(--font-body)}
+.mc-d i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--radius-full);border:1px solid transparent}
+.mc-d.now i{border-color:var(--control-border)}
+.mc-d.on{cursor:pointer}.mc-d.on i{background:var(--ink);color:var(--on-ink);font-weight:600}
+.mc-d.on.now i{box-shadow:0 0 0 2px var(--surface-tap),0 0 0 3px var(--ink)}
+.mc .icon-btn[disabled]{opacity:.3}
+/* map of the week: more sets = darker grey */
+.bm-heat .bm-r{cursor:default;stroke:var(--muted);fill:none}
+.bm-heat .l-m,.bm-heat .l-S,.bm-heat .l-M{fill:var(--ink)}
+.bm-heat .bm-r.l-m{fill-opacity:.22}.bm-heat .bm-r.l-S{fill-opacity:.55}
+.bm-leg{display:flex;align-items:center;justify-content:center;gap:var(--space-1);margin:0 0 var(--space-2)}
+.bm-leg i{width:14px;height:14px;border:1px solid var(--muted);border-radius:4px;margin-left:var(--space-2)}
+.bm-leg i+i{margin-left:0}
+.bm-leg .l-m{background:color-mix(in srgb,var(--ink) 22%,transparent)}.bm-leg .l-S{background:color-mix(in srgb,var(--ink) 55%,transparent)}.bm-leg .l-M{background:var(--ink);margin-right:var(--space-1)}
+.ws-map{margin-top:var(--space-2)}
+.ws-forgot{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-3);margin:0}
+.ws-forgot .link{min-height:var(--target-min)}
 .center{text-align:center}
 
 /* workout: exercise rows (ListRow style), SetRow, 56px controls */
@@ -201,6 +221,8 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .assist-hint{margin:calc(var(--space-1) * -1) 0 var(--space-2) var(--space-6)}
 .set .n{font:700 var(--fs-title-md)/var(--lh-title-md) var(--font-display);color:var(--muted);text-align:center}
 .in{width:100%;min-height:var(--target-gym);min-width:0;padding:0 var(--space-2);border:1px solid var(--control-border);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink);font:700 var(--fs-title-md)/var(--lh-title-md) var(--font-display);text-align:center}
+/* 132.3 must fit between − and + on a small phone; not under 16px, or iPhones zoom in */
+@media (max-width:400px){.set .stepper .in{padding:0 2px}.set .stepper .in.lng{font-size:max(16px,var(--fs-body))}}
 .in:focus{outline:2px solid var(--ink);outline-offset:1px}
 .tickbtn{width:var(--target-gym);height:100%;min-height:var(--target-gym);align-self:stretch;border-radius:var(--radius-sm);border:0;background:var(--bg);color:var(--muted);display:grid;place-items:center;cursor:pointer}
 .tickbtn svg{width:26px;height:26px;stroke-width:3}
@@ -881,3 +903,28 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .cp-x{display:flex;flex-direction:column;gap:var(--space-1);text-decoration:none}
 .cp-x img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-sm);background:var(--surface-tap)}
 .cp-easy{margin:0}
+
+/* reps in the tank: the row after a ticked set (js/ui/rir.js) */
+.rir{padding:0 var(--space-2) var(--space-2)}.box>.rir{padding:0 var(--space-4) var(--space-3)}
+.rir p{margin:var(--space-2) 0 0}
+.rir-c{padding:var(--space-2) 0 0}.rir-c .chip{min-width:var(--target-min);min-height:var(--target-min);justify-content:center;padding:0}
+.rir-t{grid-column:2/-1}
+
+/* a plan on paper or as a PDF (js/ui/printplan.js): black on white, nothing else of the app */
+#print{display:none}
+@page{margin:14mm}
+@media print{
+  html,body{background:#fff!important;color:#000!important;height:auto;padding:0;margin:0}
+  body::before,body::after{display:none!important}
+  body:has(>#print)>*:not(#print){display:none!important}
+  #print{display:block;color:#000;font:400 11pt/1.4 var(--font-body)}
+  #print h1{font:700 20pt/1.2 var(--font-display);margin:0 0 6pt}
+  #print h2{font:700 14pt/1.2 var(--font-display);margin:16pt 0 4pt;break-after:avoid}
+  #print p{margin:4pt 0}
+  #print .pp-note{white-space:pre-line}
+  #print table{width:100%;border-collapse:collapse;margin:4pt 0}
+  #print th,#print td{border:1px solid #999;padding:5pt;text-align:start;vertical-align:top}
+  #print tr{break-inside:avoid}
+  #print small{display:block;font-size:9pt}
+  #print .pp-w{width:24%}
+}

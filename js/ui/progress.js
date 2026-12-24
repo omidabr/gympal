@@ -1,6 +1,8 @@
 // Progress on one exercise: the best set of each workout as a plain SVG line, and the last 5 workouts as rows.
 // Best set = heaviest weight (ties: most reps). Reps-only exercises chart reps, timed ones seconds or minutes,
 // assisted ones the help in kg ("lower = stronger"). No estimated 1RM or other calculated number.
+import * as U from '../units.js';
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
 const fmt = n => String(Math.round(n * 100) / 100);
@@ -24,7 +26,7 @@ export function sessionsFor(workouts, id) {
 }
 
 function best(sets, kind) {
-  const val = s => kind === 'kg' || kind === 'assist' ? num(s.kg) : kind === 'reps' ? num(s.reps) : kind === 'sec' ? num(s.sec) : num(s.min);
+  const val = s => kind === 'kg' || kind === 'assist' ? U.val(s.kg || 0) : kind === 'reps' ? num(s.reps) : kind === 'sec' ? num(s.sec) : num(s.min);
   let b = null;
   for (const s of sets) {
     if (!b) { b = s; continue; }
@@ -34,14 +36,14 @@ function best(sets, kind) {
   }
   return b;
 }
-const setText = (s, kind) => kind === 'kg' ? fmt(num(s.kg)) + '×' + fmt(num(s.reps)) : kind === 'assist' ? 'help ' + fmt(num(s.kg)) + '×' + fmt(num(s.reps)) : kind === 'reps' ? fmt(num(s.reps)) : kind === 'sec' ? fmt(num(s.sec)) + ' s' : fmt(num(s.min)) + ' min';
-const pointText = (s, kind) => kind === 'kg' ? fmt(num(s.kg)) + ' kg × ' + fmt(num(s.reps)) + ' reps' : kind === 'assist' ? fmt(num(s.kg)) + ' kg help × ' + fmt(num(s.reps)) + ' reps' : kind === 'reps' ? fmt(num(s.reps)) + ' reps' : kind === 'sec' ? fmt(num(s.sec)) + ' seconds' : fmt(num(s.min)) + ' minutes';
-const UNIT = { kg: 'kg', assist: 'kg of help · lower = stronger', reps: 'reps', sec: 'seconds', min: 'minutes' };
+const setText = (s, kind) => kind === 'kg' ? fmt(U.val(s.kg || 0)) + '×' + fmt(num(s.reps)) : kind === 'assist' ? 'help ' + fmt(U.val(s.kg || 0)) + '×' + fmt(num(s.reps)) : kind === 'reps' ? fmt(num(s.reps)) : kind === 'sec' ? fmt(num(s.sec)) + ' s' : fmt(num(s.min)) + ' min';
+const pointText = (s, kind) => kind === 'kg' ? U.text(s.kg || 0) + ' × ' + fmt(num(s.reps)) + ' reps' : kind === 'assist' ? U.text(s.kg || 0) + ' help × ' + fmt(num(s.reps)) + ' reps' : kind === 'reps' ? fmt(num(s.reps)) + ' reps' : kind === 'sec' ? fmt(num(s.sec)) + ' seconds' : fmt(num(s.min)) + ' minutes';
+const unitOf = kind => ({ kg: U.unit(), assist: U.unit() + ' of help · lower = stronger', reps: 'reps', sec: 'seconds', min: 'minutes' }[kind]);
 
 // "Best so far: 60 kg × 8": the best set of all your workouts (the chart shows only the last 30). '' when there is nothing to say.
 function bestLine(ss, kind) {
   const b = best(ss.flatMap(s => s.sets), kind); if (!b) return '';
-  const kg = fmt(num(b.kg)) + ' kg', reps = num(b.reps);
+  const kg = U.text(b.kg || 0), reps = num(b.reps);
   const t = kind === 'kg' ? kg + (reps ? ' × ' + fmt(reps) : '') : kind === 'assist' ? (b.kg === '' || b.kg == null ? '' : kg + ' help' + (reps ? ' × ' + fmt(reps) : '')) : num(b[kind]) ? pointText(b, kind) : '';
   return t ? `<p class="small pg-best">Best so far: <b>${esc(t)}</b></p>` : '';
 }
@@ -50,7 +52,7 @@ export function progressHTML(x, workouts) {
   const ss = sessionsFor(workouts, x.id);
   if (!ss.length) return '<p class="muted">Do this exercise twice to see your progress.</p>';
   const kind = kindOf(x, ss);
-  const val = s => kind === 'kg' || kind === 'assist' ? num(s.kg) : kind === 'reps' ? num(s.reps) : kind === 'sec' ? num(s.sec) : num(s.min);
+  const val = s => kind === 'kg' || kind === 'assist' ? U.val(s.kg || 0) : kind === 'reps' ? num(s.reps) : kind === 'sec' ? num(s.sec) : num(s.min);
   const pts = ss.slice(-30).map(s => ({ s, b: best(s.sets, kind) })).map(p => ({ ...p, v: val(p.b) }));
   let chart;
   if (pts.length < 2) chart = '<p class="muted">Do this exercise twice to see your progress.</p>';
@@ -67,7 +69,7 @@ export function progressHTML(x, workouts) {
     const dots = pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" class="pg-dot"/>${showAll || i === pts.length - 1 ? `<text x="${X(i)}" y="${Y(p.v) - 9}" text-anchor="middle" class="pg-val">${fmt(p.v)}</text>` : ''}`).join('');
     const hits = pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="22" class="pg-hit" data-pt="${i}" tabindex="0" role="button" aria-label="${esc(day(p.s.w.startedAt) + ': ' + pointText(p.b, kind))}"/>`).join('');
     const last = pts[pts.length - 1];
-    chart = `<div class="pgc" data-kind="${kind}"><p class="small muted pg-cap">Best set of each workout · ${UNIT[kind]}</p>
+    chart = `<div class="pgc" data-kind="${kind}"><p class="small muted pg-cap">Best set of each workout · ${unitOf(kind)}</p>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Progress line, ${pts.length} workouts">${grid}<polyline points="${line}" class="pg-line"/>${dots}
         <text x="${L}" y="${H - 6}" class="pg-ax">${esc(day(pts[0].s.w.startedAt))}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="pg-ax">${esc(day(last.s.w.startedAt))}</text>${hits}</svg>
       <p class="pg-tip" role="status" data-tip>${esc(day(last.s.w.startedAt))} · ${esc(pointText(last.b, kind))}</p></div>`;

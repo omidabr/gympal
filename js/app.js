@@ -25,6 +25,7 @@ import './ui/menus.js';   // hold a plan, an exercise or a workout for options
 import * as timersheet from './ui/timersheet.js';
 import * as update from './ui/update.js';
 import * as season from './ui/season.js';
+import * as units from './units.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
 document.addEventListener('error', e => {
@@ -61,6 +62,7 @@ async function draw() {
     welcomeChecked = true;
     try { if (await welcome.shouldShow()) { window.history.replaceState(null, '', '#/welcome/0'); } } catch (e) {}
   }
+  await units.load();   // kilos or pounds, before anything is drawn
   const keepScroll = markStep();
   const parts = location.hash.replace(/^#\//, '').split('/');
   const name = parts[0] || 'today';
