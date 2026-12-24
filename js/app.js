@@ -42,7 +42,7 @@ document.addEventListener('error', e => {
 import * as rest from './ui/rest.js';
 import * as data from './data.js';
 import * as pd from './plans-data.js';
-import { freeWorkout } from './ui/freestart.js';
+import { freeWorkout, anotherWorkout } from './ui/freestart.js';
 import { menu } from './ui/hold.js';
 
 const view = document.getElementById('view');
@@ -104,12 +104,12 @@ async function draw() {
   document.body.classList.toggle('wl-on', page === 'welcome');   // the welcome is full screen: no bottom bar
   const fin = document.getElementById('fin-at');
   if (fin) fin.onclick = async () => { const a = await workout.getActive(); if (a && a.lastSetAt) { await workout.finishAt(a, a.lastSetAt); route(); } };
-  document.title = (page === 'today') ? 'GymPal' : persian.tr('GymPal · ' + page[0].toUpperCase() + page.slice(1));
+  document.title = (page === 'today') ? 'GymPal' : persian.tr('GymPal · ' + (page === 'plans' ? 'Workouts' : page[0].toUpperCase() + page.slice(1)));
   tabs.forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closeSheet();
   // Start button: "+ Start" on Home, just "+" elsewhere, hidden while a workout is running
   plus.classList.toggle('long', page === 'today');
-  plus.setAttribute('aria-label', page === 'plans' ? 'Add a plan' : page === 'exercises' ? 'Add an exercise' : 'Start now');
+  plus.setAttribute('aria-label', page === 'plans' ? 'Add a workout or plan' : page === 'exercises' ? 'Add an exercise' : 'Start now');
   const active = !!(await workout.getActive());
   // Plans and Exercises: the plus adds a plan or an exercise, also during a workout (Omid, Dec 13: the timer is on the workout page and Home)
   const adds = page === 'plans' || page === 'exercises';
@@ -152,19 +152,19 @@ async function openSheet(mode) {
   const a = await workout.getActive(), tOnly = mode === 'timers';
   document.getElementById('sheet-title').textContent = tOnly ? 'Timer & intervals' : 'Start now';
   document.getElementById('free-start').hidden = tOnly;
-  document.getElementById('free-label').textContent = a ? 'Continue workout' : 'Free workout';
-  document.getElementById('free-sub').textContent = a ? 'Back to what you started' : 'Pick your moves';
   const ti = a ? null : await today.todayInfo(), tr = document.getElementById('today-start');
+  document.getElementById('free-label').textContent = a ? 'Continue workout' : ti ? 'Another workout' : 'Start a workout';
+  document.getElementById('free-sub').textContent = a ? 'Back to what you started' : 'Just for today';
   tr.hidden = tOnly || !(ti && ti.day.items.length);
   if (!tr.hidden) { document.getElementById('today-sub').textContent = (ti.plan.days.length > 1 ? 'Day ' + (ti.idx + 1) + ' · ' : '') + ti.day.name.replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '') + ' · ~' + ti.mins + ' min'; }
   sheet.hidden = scrim.hidden = false; plus.setAttribute('aria-expanded', 'true');
 }
 function closeSheet() { sheet.hidden = scrim.hidden = true; plus.setAttribute('aria-expanded', 'false'); }
-// On Plans the round button is a plus for adding a plan (Omid, Dec 13): by hand or by link. On Exercises it adds your own exercise. Elsewhere it opens Start now.
+// On Workouts (#/plans) the round button is a plus for adding a workout or a plan (Omid, Dec 13 and 24): by hand or by link. On Exercises it adds your own exercise. Elsewhere it opens Start now.
 const onPlans = () => /^#\/plans(\/|$)/.test(location.hash);
 plus.addEventListener('click', () => {
-  if (onPlans()) { menu({ title: 'Add a plan', actions: [
-    { label: 'Make a plan by hand', sub: 'Pick the days and exercises yourself', run: async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; } },
+  if (onPlans()) { menu({ title: 'New', actions: [
+    ...plans.newActions(),
     { label: 'Add by link', sub: 'A GymPal or Hevy link, or a code', run: () => { plans.wantAddBox(); if (location.hash === '#/plans') route(); else location.hash = '#/plans'; } },
   ] }); return; }
   if (/^#\/exercises(\/|$)/.test(location.hash)) { location.hash = '#/newex'; return; }
@@ -173,7 +173,7 @@ plus.addEventListener('click', () => {
 document.addEventListener('gp-timers', () => openSheet('timers'));
 scrim.addEventListener('click', closeSheet);
 document.getElementById('today-start').addEventListener('click', async () => { await today.startToday(false); closeSheet(); if (location.hash === '#/workout') route(); else location.hash = '#/workout'; });
-document.getElementById('free-start').addEventListener('click', () => { closeSheet(); freeWorkout(); });
+document.getElementById('free-start').addEventListener('click', async () => { closeSheet(); if (await workout.getActive()) location.hash = '#/workout'; else anotherWorkout(); });
 // tapping the tab you are on scrolls to the top
 tabs.forEach(a => a.addEventListener('click', () => { if (a.getAttribute('aria-current') === 'page' && (location.hash || '#/today').replace(/\/.*$/, '') === new URL(a.href).hash.replace(/\/.*$/, '')) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
 

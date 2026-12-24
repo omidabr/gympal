@@ -5,7 +5,7 @@ GymPal is a free gym companion app for Omid and his friends, made mostly for beg
 Use it two ways:
 
 - **With a plan:** build your plan in the app, then follow it in the gym and tick off each set.
-- **Without a plan:** tap **+** and start a free workout or a timer (Tabata, AMRAP, EMOM and more), adding exercises as you go.
+- **Without a plan, or just for today:** tap **Another workout** on the first page and pick your moves, a workout you kept, or a day of any plan. There are timers too (Tabata, AMRAP, EMOM and more).
 
 Every exercise has drawings or photos, the muscles it works, key tips, common mistakes, safety notes and easier or harder alternatives.
 

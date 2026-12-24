@@ -4,6 +4,7 @@ import * as data from '../data.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
 import * as undo from '../ui/undo.js';
+import { askName } from '../ui/amount.js';
 import * as weekly from '../ui/weekly.js';
 import * as monthcal from '../ui/monthcal.js';
 import * as pain from '../ui/pain.js';
@@ -71,7 +72,7 @@ async function detail(view, id) {
       <input class="search pe-name" id="h-name" value="${esc(w.name)}" aria-label="Workout name" maxlength="60">
       <div class="hmeta"><label>Date <input class="search" type="date" id="h-date" value="${dateVal(w.startedAt)}" max="${dateVal(Date.now())}"></label>
         <label>Minutes <input class="search" id="h-min" inputmode="numeric" value="${hasTime(w) ? mins(w) : ''}" placeholder="–" aria-label="Minutes"></label></div>
-      ${isTimer && !(w.timer && w.timer.kind) ? '' : '<button class="btn ghost full" id="h-again" type="button">Do it again</button>'}
+      ${isTimer && !(w.timer && w.timer.kind) ? '' : '<button class="btn ghost full" id="h-again" type="button">Do it again</button>'}${isTimer || w.planId || !w.items.length ? '' : '<button class="btn ghost full" id="h-keep" type="button">Keep in My workouts</button>'}
       ${isTimer ? `<div class="card"><b>${esc(w.name)}</b><p class="muted">Time ${Math.floor((t?.seconds || 0) / 60)}:${String((t?.seconds || 0) % 60).padStart(2, '0')}${t?.rounds != null ? ' · ' + t.rounds + ' rounds' : ''}${t && !t.completed ? ' · stopped early' : ''}</p></div>` : `
       ${w.items.map((it, idx) => { const x = d.byId.get(it.exerciseId); if (!x) return '';
         const isC = !!w.circuit, tag = isC ? 'details' : 'section';
@@ -89,6 +90,8 @@ async function detail(view, id) {
   function wire() {
     const $ = s => view.querySelector(s);
     if ($('#h-again')) $('#h-again').onclick = () => today.repeat(w);
+    if ($('#h-keep')) $('#h-keep').onclick = () => askName({ title: 'Keep this workout', text: 'You find it under My workouts.', placeholder: 'e.g. Shoulders and arms',
+      onOk: async n => { await pd.keep(w, n, d); await save(); draw(); undo.notice('Kept in My workouts'); } });
     $('#h-name').oninput = e => { w.name = e.target.value.trim() || 'Workout'; save(); };
     $('#h-date').onchange = e => {
       if (!e.target.value) return;

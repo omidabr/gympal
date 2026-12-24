@@ -7,6 +7,7 @@
 Main | اصلی
 Today | امروز
 Exercises | حرکت‌ها
+Workouts | تمرین‌ها
 Plans | برنامه‌ها
 Food | غذا
 Start | شروع
@@ -27,13 +28,16 @@ Mix | ترکیبی
 combine | چند تایمر با هم
 Saved | ذخیره‌شده‌ها
 favourites | دلخواه‌ها
-Add a plan | افزودن برنامه
+Add a workout or plan | افزودن تمرین یا برنامه
 Add an exercise | افزودن حرکت
 Timer & intervals | تایمر و دوره‌ای‌ها
 Continue workout | ادامهٔ تمرین
 Back to what you started | برگشت به تمرین باز
-Make a plan by hand | ساختن برنامه
-Pick the days and exercises yourself | روزها و حرکت‌ها را خودتان انتخاب کنید
+New | تازه
+One workout | یک تمرین
+Exercises for one day, on its own | حرکت‌های یک روز، جدا از برنامه
+A plan | یک برنامه
+A few workouts, one after the other | چند تمرین، یکی بعد از دیگری
 Add by link | افزودن با لینک
 A GymPal or Hevy link, or a code | لینک GymPal یا Hevy، یا یک کد
 To keep your data safe on iPhone: tap | برای اینکه داده‌هایتان در آیفون بماند، این را بزنید:
@@ -78,7 +82,7 @@ No exercises yet | هنوز حرکتی نیست
 Add | افزودن
 NO PLAN YET | هنوز برنامه‌ای ندارید
 Make your plan | برنامهٔ خودتان را بسازید
-Choose exercises for each day. Or just tap Free workout. | برای هر روز حرکت انتخاب کنید. یا فقط «تمرین آزاد» را بزنید.
+Choose exercises for each day. Or just do a workout today. | برای هر روز حرکت انتخاب کنید. یا فقط امروز یک تمرین انجام دهید.
 or pick a ready-made plan | یا یک برنامهٔ آماده بردارید
 Make | ساختن
 Extra | اضافه
@@ -130,7 +134,7 @@ More {} | {} بیشتر
 Go back | برگشت
 ‹ Settings | ‹ تنظیمات
 ‹ History | ‹ تاریخچه
-‹ Plans | ‹ برنامه‌ها
+‹ Workouts | ‹ تمرین‌ها
 ‹ Exercises | ‹ حرکت‌ها
 ‹ Food | ‹ غذا
 ‹ Food diary | ‹ دفتر غذا
@@ -263,23 +267,23 @@ Expert | پیشرفته
 
 # ---------- Plans ----------
 My plan | برنامهٔ من
-My plans | برنامه‌های من
-Examples | نمونه‌ها
+My usual plan | برنامهٔ همیشگی من
+My workouts | تمرین‌های من
+My workout | تمرین من
+Other plans | برنامه‌های دیگر
+Example | نمونه
 Example plan | برنامهٔ نمونه
 Plan | برنامه
-Create a plan | ساختن برنامه
-No plan yet. Make your own, or open a ready-made plan below and tap “Use as my plan”. | هنوز برنامه‌ای نیست. خودتان بسازید، یا یک برنامهٔ آماده از پایین باز کنید و «برنامهٔ من بشود» را بزنید.
-Make your own plan, or open an example and copy it. | برنامهٔ خودتان را بسازید، یا یک نمونه را باز کنید و از آن کپی بگیرید.
+None. You can train without one, or open a plan below and tap “Use as my usual plan”. | ندارید. بدون برنامه هم می‌توانید تمرین کنید، یا یکی از برنامه‌های پایین را باز کنید و «برنامهٔ همیشگی من بشود» را بزنید.
 Link or code | لینک یا کد
-Plan link or code | لینک یا کد برنامه
-Add a plan by link | افزودن برنامه با لینک
-Paste the link a friend sent you (GymPal or Hevy), or type the plan's code. | لینکی را که دوستتان فرستاده بچسبانید (GymPal یا Hevy)، یا کد برنامه را بنویسید.
+Paste the link a friend sent you (GymPal or Hevy), or type a code. | لینکی را که دوستتان فرستاده بچسبانید (GymPal یا Hevy)، یا یک کد را بنویسید.
 Paste the link or type the code first. | اول لینک را بچسبانید یا کد را بنویسید.
-That is not a GymPal or Hevy plan link, or a code. | این لینک برنامهٔ GymPal یا Hevy نیست، کد هم نیست.
+That is not a GymPal or Hevy link, or a code. | این لینک GymPal یا Hevy نیست، کد هم نیست.
 Stretching | کشش
 5 or 10 minutes, with a timer. | ۵ یا ۱۰ دقیقه، با تایمر.
-Hold a plan for more options: share, copy, delete. | برای گزینه‌های بیشتر، انگشت را روی برنامه نگه دارید: هم‌رسانی، کپی، حذف.
-Hold a day for options: start it now. | برای گزینه‌ها، انگشت را روی روز نگه دارید: همین الان شروعش کنید.
+Hold a workout or plan for more options: share, copy, delete. | برای گزینه‌های بیشتر، انگشت را روی تمرین یا برنامه نگه دارید: هم‌رسانی، کپی، حذف.
+Hold a day for options. | برای گزینه‌ها، انگشت را روی روز نگه دارید.
+You can do any of these today. Your usual plan stays as it is. | هر کدام را می‌توانید همین امروز انجام دهید. برنامهٔ همیشگی‌تان همان می‌ماند.
 Read before you start | پیش از شروع بخوانید
 {n} day(s) · {n} exercise(s) | {} روز · {} حرکت
 · extra day, not in the order | · روز اضافه، بیرون از ترتیب
@@ -290,19 +294,21 @@ Read before you start | پیش از شروع بخوانید
 · warm-up | · گرم‌کردن
 · finisher | · حرکت پایانی
 · timer | · تایمر
-Start this day | شروع این روز
+Do it today | امروز انجامش می‌دهم
 Copy and edit | کپی و ویرایش
 Edit plan | ویرایش برنامه
+Edit workout | ویرایش تمرین
 Edit a copy | ویرایش یک کپی
-Use as my plan | برنامهٔ من بشود
-Stop using as my plan | دیگر برنامهٔ من نباشد
-This is my plan ✓ | این برنامهٔ من است ✓
-This is now your plan | حالا این برنامهٔ شماست
+Use as my usual plan | برنامهٔ همیشگی من بشود
+Stop using as my usual plan | دیگر برنامهٔ همیشگی من نباشد
+This is my usual plan ✓ | این برنامهٔ همیشگی من است ✓
+This is now your usual plan | حالا این برنامهٔ همیشگی شماست
 No plan chosen | برنامه‌ای انتخاب نشده
 Home will not suggest a day | صفحهٔ امروز دیگر روزی پیشنهاد نمی‌کند
 Home suggests your next day from it | صفحهٔ امروز، روز بعدی را از آن پیشنهاد می‌کند
 Add to calendar | افزودن به تقویم
 Share this plan | هم‌رسانی این برنامه
+Share this workout | هم‌رسانی این تمرین
 Your friend gets their own copy | دوستتان کپی خودش را می‌گیرد
 Make a copy | کپی گرفتن
 Try changes without losing this one | بدون از دست دادن این یکی، تغییر بدهید
@@ -311,6 +317,38 @@ Copy made | کپی شد
 {} (my copy) | {} (کپی من)
 Print or save as PDF | چاپ یا ذخیرهٔ PDF
 A clean page, to take along or send to a trainer | یک صفحهٔ مرتب، برای همراه بردن یا فرستادن به مربی
+Your usual plan stays as it is | برنامهٔ همیشگی‌تان همان می‌ماند
+Just for today | فقط برای امروز
+Just for today. | فقط برای امروز.
+Just for today. Your usual plan stays as it is. | فقط برای امروز. برنامهٔ همیشگی‌تان همان می‌ماند.
+Another workout | یک تمرین دیگر
+Pick moves for today | انتخاب حرکت برای امروز
+From other plans | از برنامه‌های دیگر
+From a plan | از یک برنامه
+Which one today? | امروز کدام؟
+As a new day. The plan gets its own copy | به عنوان روز تازه. برنامه کپی خودش را می‌گیرد
+An empty day | یک روز خالی
+A copy of your workout · {} | کپی تمرین شما · {}
+Move to My workouts | بردن به تمرین‌های من
+It has one day: list it as a single workout | یک روز بیشتر ندارد: جزو تمرین‌های تکی بیاید
+Moved to My workouts | به تمرین‌های من رفت
+Copy to My workouts | کپی در تمرین‌های من
+To use it on its own | برای استفادهٔ جدا از برنامه
+Copied to My workouts | در تمرین‌های من کپی شد
+Remove from My workouts | برداشتن از تمرین‌های من
+Workout removed | تمرین برداشته شد
+You can undo this. What you did stays in History | می‌توانید برگردانید. آنچه انجام داده‌اید در تاریخچه می‌ماند
+Added to {} | به {} اضافه شد
+Keep this workout | این تمرین بماند
+Give it a name and do it again any day | نامی به آن بدهید و هر روز خواستید دوباره انجامش دهید
+Keeping it as “{}” | با نام «{}» می‌ماند
+Tap to undo | برای برگرداندن بزنید
+You find it under My workouts. | آن را در «تمرین‌های من» می‌بینید.
+e.g. Shoulders and arms | مثلاً شانه و بازو
+Keep in My workouts | بماند در تمرین‌های من
+Do it again any day | هر روز خواستید دوباره انجامش دهید
+Kept in My workouts | در تمرین‌های من ماند
+Saved, and kept in My workouts | ذخیره شد و در تمرین‌های من ماند
 Remove from my plans | برداشتن از برنامه‌های من
 Opening its link again brings it back. Your workouts stay in History | با باز کردن دوبارهٔ لینک برمی‌گردد. تمرین‌هایتان در تاریخچه می‌ماند
 Plan removed | برنامه برداشته شد
@@ -373,6 +411,8 @@ for example: keep your back flat | مثلاً: پشت را صاف نگه دار�
 Moves, one per line | حرکت‌ها، هر کدام در یک خط
 A timer comes after the exercises of this day, for example a finisher. In the workout, open it and tap "Start this timer". | تایمر بعد از حرکت‌های این روز می‌آید، مثلاً برای حرکت پایانی. در تمرین بازش کنید و «شروع این تایمر» را بزنید.
 Change to a normal day | تبدیل به روز معمولی
+Change to a normal workout | تبدیل به تمرین معمولی
+Make it a circuit | دایره‌ای کن
 Make this day a circuit | این روز را دایره‌ای کن
 This day is a circuit now | این روز حالا دایره‌ای است
 This day is a circuit now{} | این روز حالا دایره‌ای است{}
@@ -381,6 +421,7 @@ Circuit | تمرین دایره‌ای
 ✓ Extra day: not in the order | ✓ روز اضافه: بیرون از ترتیب
 Extra day (not in the order, e.g. yoga) | روز اضافه (بیرون از ترتیب، مثلاً یوگا)
 Notes for this plan | یادداشت برنامه
+Notes (optional) | یادداشت (اختیاری)
 Notes for this plan (optional): rules, tips, which day is which | یادداشت برنامه (اختیاری): قانون‌ها، نکته‌ها، اینکه هر روز چیست
 Sets per muscle each week | ست‌های هر عضله در هفته
 A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week. | یک برآورد کلی: عضلهٔ اصلی ۱ ست، عضلهٔ کمکی نیم ست، و عضله‌های کم‌درگیر حساب نمی‌شوند. فرض می‌کند هر روز برنامه را هفته‌ای یک بار انجام می‌دهید.
@@ -389,6 +430,8 @@ Not in the list? Add your own | در فهرست نیست؟ حرکت خودتان
 Your own exercise | حرکت خودتان
 for example: Kettlebell swing | مثلاً: تاب کتل‌بل
 Add to the plan | افزودن به برنامه
+Add to the workout | افزودن به تمرین
+(tap it to use it, with its guide). Or tap Add to the workout again to add yours. | (بزنید تا همان با راهنمایش اضافه شود). یا دوباره «افزودن به تمرین» را بزنید تا مال خودتان اضافه شود.
 Saved on this phone only. Change it later in the Exercises tab. | فقط در همین گوشی ذخیره می‌شود. بعداً در بخش حرکت‌ها عوضش کنید.
 GymPal already has | این حرکت در GymPal هست:
 (tap it to use it, with its guide). Or tap Add to the plan again to add yours. | (بزنید تا همان با راهنمایش اضافه شود). یا دوباره «افزودن به برنامه» را بزنید تا مال خودتان اضافه شود.
@@ -442,15 +485,18 @@ Rest between sets | استراحت بین ست‌ها
 Shared plan | برنامهٔ فرستاده‌شده
 This link does not look like a GymPal plan. Ask your friend to send it again. | این لینک شبیه برنامهٔ GymPal نیست. از دوستتان بخواهید دوباره بفرستد.
 {n} exercise(s) left out because this version of GymPal does not have {}. | {1} حرکت کنار گذاشته شد، چون این نسخهٔ GymPal آن را ندارد.
+Shared workout | تمرین فرستاده‌شده
+A friend sent you this workout. Adding it makes your own copy: you can change it, and nothing else on your phone is touched. | این تمرین را یک دوست فرستاده. با افزودن، کپی خودتان را دارید: می‌توانید عوضش کنید و چیز دیگری در گوشی تغییر نمی‌کند.
+Add to My workouts | افزودن به تمرین‌های من
 A friend sent you this plan. Adding it makes your own copy: you can change it, and nothing else on your phone is touched. | این برنامه را یک دوست فرستاده. با افزودن، کپی خودتان را دارید: می‌توانید عوضش کنید و چیز دیگری در گوشی تغییر نمی‌کند.
 Add to my plans | افزودن به برنامه‌های من
 No thanks | نه، ممنون
 Plan link | لینک برنامه
 This link does not open a plan in this version of GymPal. Check the link, or ask for it again. | این لینک در این نسخهٔ GymPal برنامه‌ای باز نمی‌کند. لینک را بررسی کنید یا دوباره بخواهید.
-Adding it puts it in Plans, under My plans. The plan you use now stays the same, and nothing else on your phone changes. | با افزودن، در بخش برنامه‌ها زیر «برنامه‌های من» می‌آید. برنامهٔ فعلی شما همان می‌ماند و چیز دیگری در گوشی تغییر نمی‌کند.
+Adding it puts it in Workouts, under My workouts. The plan you use now stays the same, and nothing else on your phone changes. | با افزودن، در بخش تمرین‌ها زیر «تمرین‌های من» می‌آید. برنامهٔ فعلی شما همان می‌ماند و چیز دیگری در گوشی تغییر نمی‌کند.
 Someone sent you this plan. Adding it makes it your plan: Home will show your next day from it. Nothing else on your phone changes. | این برنامه را کسی برایتان فرستاده. با افزودن، برنامهٔ شما می‌شود: صفحهٔ امروز، روز بعدی را از آن نشان می‌دهد. چیز دیگری در گوشی تغییر نمی‌کند.
 On iPhone | در آیفون
-Using GymPal from your Home Screen? Open it there, go to Plans, tap | اگر GymPal را از صفحهٔ اصلی گوشی باز می‌کنید: همان‌جا بازش کنید، به برنامه‌ها بروید و این را بزنید:
+Using GymPal from your Home Screen? Open it there, go to Workouts, tap | اگر GymPal را از صفحهٔ اصلی گوشی باز می‌کنید: همان‌جا بازش کنید، به تمرین‌ها بروید و این را بزنید:
 and type | و این را بنویسید:
 . Safari keeps its own separate copy. | . سافاری یک کپی جدا برای خودش دارد.
 Tap | بزنید:
@@ -459,9 +505,10 @@ Open GymPal from your Home Screen and tap | GymPal را از صفحهٔ اصلی
 Add and use this plan | افزودن و استفاده از این برنامه
 If it opens without this plan: when it asks how you want to train, pick | اگر بدون این برنامه باز شد: وقتی پرسید چطور می‌خواهید تمرین کنید، این را بردارید:
 , or type the code | ، یا این کد را بنویسید:
-Already have GymPal on your Home Screen? Open it, go to Plans, tap | GymPal را از قبل در صفحهٔ اصلی گوشی دارید؟ بازش کنید، به برنامه‌ها بروید و بزنید:
-In my plans ✓ · Open it | در برنامه‌های من ✓ · باز کردن
+Already have GymPal on your Home Screen? Open it, go to Workouts, tap | GymPal را از قبل در صفحهٔ اصلی گوشی دارید؟ بازش کنید، به تمرین‌ها بروید و بزنید:
+In My workouts ✓ · Open it | در تمرین‌های من ✓ · باز کردن
 Use it here in Safari instead | همین‌جا در سافاری استفاده شود
+A workout for you | یک تمرین برای شما
 A plan for you | یک برنامه برای شما
 New version | نسخهٔ تازه
 
@@ -474,7 +521,7 @@ Hevy could not find this routine. It may have been deleted or made private: ask 
 Hevy did not answer. Try again in a minute. If it keeps failing, Hevy may have changed something on their side. | Hevy جواب نداد. یک دقیقهٔ دیگر امتحان کنید. اگر باز هم نشد، شاید Hevy چیزی را عوض کرده است.
 Reading the routine… | در حال خواندن برنامه…
 Try again | دوباره امتحان کنید
-Go to Plans | رفتن به برنامه‌ها
+Go to Workouts | رفتن به تمرین‌ها
 This routine has no exercises. | این برنامه حرکتی ندارد.
 New: added as your own exercise · | تازه: به عنوان حرکت خودتان اضافه می‌شود ·
 {n} exercise(s) not in GymPal: {} will be added as your own (no guide or picture). Tap {} to pick a GymPal exercise instead. | {1} حرکت در GymPal نیست: {2} به عنوان حرکت خودتان اضافه می‌شود (بدون راهنما و تصویر). برای انتخاب حرکت GymPal، روی آن بزنید.
@@ -580,7 +627,8 @@ Needs internet — try again when you're online | اینترنت لازم است
 # ---------- Hold menus ----------
 Added to {} · {}. Change sets in Edit plan. | به {} · {} اضافه شد. ست‌ها را در «ویرایش برنامه» عوض کنید.
 Add to a plan | افزودن به یک برنامه
-Pick a plan and a day | یک برنامه و یک روز انتخاب کنید
+Add to a workout or plan | افزودن به تمرین یا برنامه
+Pick which one | انتخاب کنید کدام
 Add to my workout | افزودن به تمرین من
 It is already in it: this adds it again | از قبل در آن هست: این دوباره اضافه می‌کند
 At the end of the open workout | به آخر تمرین باز
@@ -600,7 +648,8 @@ same main muscles | همان عضله‌های اصلی
 Compare with | مقایسه با
 Another exercise | حرکت دیگر
 Search the whole list | جست‌وجو در کل فهرست
-You have no plan of your own yet | هنوز برنامه‌ای از خودتان ندارید
+You have none of your own yet | هنوز چیزی از خودتان ندارید
+Make a new workout with it | ساختن تمرین تازه با آن
 Make a new plan with it | ساختن برنامهٔ تازه با آن
 You can rename it and add more later | بعداً می‌توانید نامش را عوض کنید و حرکت اضافه کنید
 Already in this day: adds it again | از قبل در این روز هست: دوباره اضافه می‌کند
@@ -1490,7 +1539,7 @@ Code | کد
 Got a plan code from a friend? | از دوستتان کد برنامه گرفته‌اید؟
 Use | استفاده
 How do you want to train? | چطور می‌خواهید تمرین کنید؟
-Not sure yet? Tap Next. You can make or pick a plan any time in Plans. | هنوز مطمئن نیستید؟ «بعدی» را بزنید. هر وقت خواستید در بخش برنامه‌ها بسازید یا انتخاب کنید.
+Not sure yet? Tap Next. You can make or pick a plan any time in Workouts. | هنوز مطمئن نیستید؟ «بعدی» را بزنید. هر وقت خواستید در بخش تمرین‌ها بسازید یا انتخاب کنید.
 Keep “{}” | «{}» بماند
 Full body A/B | تمام بدن A/B
 2–3 days a week · about 45 min · made for beginners | هفته‌ای ۲ تا ۳ روز · حدود ۴۵ دقیقه · برای تازه‌کارها
@@ -1516,7 +1565,7 @@ Pick my moves | انتخاب حرکت‌ها
 Start a workout | شروع تمرین
 Start my first workout | شروع اولین تمرین
 You're ready | آماده‌اید
-shows your plan's next day and Free workout. On other pages, the round | روز بعدی برنامه و «تمرین آزاد» را نشان می‌دهد. در صفحه‌های دیگر، دکمهٔ گرد
+shows your plan's next day. Want something else that day? Tap Another workout. On other pages, the round | روز بعدی برنامه را نشان می‌دهد. آن روز چیز دیگری می‌خواهید؟ «یک تمرین دیگر» را بزنید. در صفحه‌های دیگر، دکمهٔ گرد
 button at the bottom has the same. | در پایین همین‌ها را دارد.
 Tick a set | یک ست را تیک بزنید
 when it's done: the rest timer starts by itself. | وقتی تمام شد: تایمر استراحت خودش شروع می‌شود.
