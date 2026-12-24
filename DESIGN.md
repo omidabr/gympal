@@ -265,6 +265,9 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 - **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language). A plan that wasn't picked means no plan (`myPlan` = null). Next on the plan step with nothing picked also means no plan, and the last step then offers "Pick my moves".
 - **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
 
+## Help for beginners (Dec 24, from Farid's ideas 109, 111 and 113)
+- **"Start with these":** the first chip in Exercises shows 30 good first exercises, legs to core. It works together with the other chips. The list is `START` in `tools/muscle_notes.py` (field `start`).
+
 ## Moving pictures (Dec 24, from Farid's ideas 27, 29 and 42)
 On the exercise page the start and end pictures take turns in one frame (1.3 s each, a short fade), instead of side by side. Tap = pause on the picture showing, tap again = go on; the choice holds for every exercise until the app is closed. Exercises with one picture don't move. With "reduce motion" or data saver on the phone: the two still pictures side by side, as before. No new files. Code: `js/ui/moving.js`.
 

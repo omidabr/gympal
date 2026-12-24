@@ -6,7 +6,7 @@ import * as langSw from '../ui/lang.js';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PAGE = 60;
 const SAVED_TOP = 5; // saved moves shown above the list; the rest are one tap away
-const state = { q: '', group: '', eq: '', mine: false, saved: false, shown: PAGE, showAll: false };
+const state = { q: '', group: '', eq: '', mine: false, saved: false, start: false, shown: PAGE, showAll: false };
 let mineSet = null; // equipment the user has, or null = not set up yet
 
 export async function render(view) {
@@ -30,6 +30,7 @@ export async function render(view) {
 
   function chips() {
     const c = [];
+    c.push(chip('start', 'Start with these', state.start));
     c.push(chip('mine', 'My gym', state.mine));
     c.push(chip('saved', bookmarks.size ? 'Saved · ' + savedList().length : 'Saved', state.saved));
     c.push(chip('muscle', state.group ? data.GROUPS[state.group] + ' ✕' : 'Muscle', !!state.group));
@@ -44,6 +45,8 @@ export async function render(view) {
     if (k === 'mine') {
       if (!mineSet) { location.hash = '#/settings'; return; }
       state.mine = !state.mine;
+    } else if (k === 'start') {
+      state.start = !state.start;
     } else if (k === 'saved') {
       state.saved = !state.saved;
     } else if (k === 'muscle') {
@@ -91,12 +94,14 @@ export async function render(view) {
 
   function update() {
     chips();
-    const filtering = !!(state.q || state.group || state.eq || state.mine || state.saved);
+    const filtering = !!(state.q || state.group || state.eq || state.mine || state.saved || state.start);
     const withSaved = savedSection(filtering);
     const res = data.search(d, { q: state.q, group: state.group, eq: state.eq ? [state.eq] : null, mine: state.mine && mineSet ? mineSet : null });
     if (state.saved) { res.list = res.list.filter(x => bookmarks.has(x.id)); res.rest = res.rest.filter(x => bookmarks.has(x.id)); }
+    // the 30 good first moves, legs to core (tools/muscle_notes.py)
+    if (state.start) for (const k of ['list', 'rest']) res[k] = res[k].filter(x => x.start).sort((a, b) => a.start - b.start);
     const shownList = state.showAll ? res.list.concat(res.rest) : res.list;
-    $('count').textContent = filtering ? shownList.length + ' found' : (withSaved ? '' : 'Common exercises first · ') + d.list.length + ' in total · hold one for options';
+    $('count').textContent = state.start && shownList.length ? shownList.length + ' good first exercises. A few of them are enough.' : filtering ? shownList.length + ' found' : (withSaved ? '' : 'Common exercises first · ') + d.list.length + ' in total · hold one for options';
     const none = state.saved && !bookmarks.size ? 'Nothing saved yet. Tap the bookmark on an exercise, or hold one in this list, to save it.' : 'Nothing found. Try another word, or clear a filter.';
     $('list').innerHTML = shownList.slice(0, state.shown).map(row).join('') || `<li class="empty muted">${none}</li>`;
     let more = '';
