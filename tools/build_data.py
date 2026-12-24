@@ -116,6 +116,8 @@ for x in exercises:
 
 import safety_notes   # short safety notes by family for exercises that are not hand-written yet
 safety_notes.apply(exercises)
+import muscle_notes   # the 30 "Start with these" exercises: a sentence per main muscle, where to feel it
+muscle_notes.apply(exercises)
 json.dump(exercises, open(os.path.join(root, 'data', 'exercises.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 
 plans = []

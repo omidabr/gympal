@@ -79,7 +79,7 @@ export function load() {
         if (TR.names && TR.names[x.id]) x.name = local(TR.names[x.id]);
         const t = text && text[x.id];
         x.trf = new Set();   // which guide parts are in the chosen language (the rest stays English)
-        if (t) for (const k of ['steps', 'cues', 'mistakes', 'safety', 'setup']) if (Array.isArray(t[k]) && t[k].length && x[k]) { x[k] = t[k].map(local); x.trf.add(k); }
+        if (t) for (const k of ['steps', 'cues', 'mistakes', 'safety', 'setup', 'does', 'feel']) if (Array.isArray(t[k]) && t[k].length && x[k]) { x[k] = t[k].map(local); x.trf.add(k); }
         if (t || (TR.names && TR.names[x.id])) x.tr = 1;   // has text in the chosen language
         x.muscles = x.muscles.map(m => [term('muscles', m[0]), m[1], m[2]]);
       }

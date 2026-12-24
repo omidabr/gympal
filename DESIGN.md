@@ -265,6 +265,9 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 - **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language). A plan that wasn't picked means no plan (`myPlan` = null). Next on the plan step with nothing picked also means no plan, and the last step then offers "Pick my moves".
 - **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
 
+## Muscle sentences (Dec 24, from Farid's ideas 7 and 35)
+The 30 "Start with these" exercises have one plain sentence per main muscle in "Muscles worked" (field `does`), and a first line in Safety on where to feel it and where pain means stop (field `feel`). In English, Farsi and Italian. The rest come later. Source: `tools/muscle_notes.py`.
+
 ## Safety notes by family (Dec 24, from Farid's idea 110)
 725 of the 928 exercises had no safety note. They get short, careful notes in batches, riskiest first. Batch 1 (116 exercises): Olympic lifts, deadlifts, good mornings, barbell squats and presses, strongman, behind the neck, kettlebells overhead, upside down, neck. 609 are left (jumps, dips and upright rows next). The notes are written per family, not per exercise, in English, Farsi and Italian, from the sources named in `tools/safety_notes.py`. Edit them there, run it, then `tools/i18n/build.py`.
 
