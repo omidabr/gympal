@@ -48,7 +48,7 @@ function list(view, { own, examples, chosen }) {
       <input class="search" id="get-code" maxlength="20000" placeholder="Link or code" aria-label="Plan link or code" autocapitalize="none" autocomplete="off" spellcheck="false">
       <button class="btn full" type="button" id="get-open">Open</button><p class="muted small" id="get-msg" hidden></p></div>
     ${own.length ? `<h2 class="label">My plans</h2><div class="list">${own.map(row).join('')}</div>` : chosen ? '<p class="muted">Make your own plan, or open an example and copy it.</p>' : ''}
-    <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}</div>
+    <h2 class="label">Examples</h2><div class="list">${examples.map(row).join('')}<a class="plan-row" href="#/stretch"><span><b>Stretching</b><small>5 or 10 minutes, with a timer.</small></span></a></div>
     <p class="muted small center">Hold a plan for more options: share, copy, delete.</p></div>`;
   view.querySelector('#new-plan').onclick = async () => { const p = await pd.create(); location.hash = '#/plan/' + p.id; };
   // iPhone: a link opened from WhatsApp goes to Safari, not to the Home Screen app, so the link (or a short code) can be pasted here

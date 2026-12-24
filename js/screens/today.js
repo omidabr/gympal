@@ -147,7 +147,7 @@ export async function repeat(x) {
     if (irun) { location.hash = '#/interval/' + irun.type; return; }
     const kind = x.timer && x.timer.kind;
     if (!interval.TYPES[kind]) return;
-    await db.setSetting('intervalPending', { type: kind, cfg: x.timer.cfg || {}, speech: await db.getSetting('timerSpeech', true) });
+    await db.setSetting('intervalPending', { type: kind, cfg: x.timer.cfg || {}, ...(x.timer.cfg && x.timer.cfg.ids ? { title: x.name } : {}), speech: await db.getSetting('timerSpeech', true) });
     rest.unlock(); location.hash = '#/interval/' + kind; return;
   }
   rest.unlock();

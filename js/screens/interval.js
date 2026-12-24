@@ -84,8 +84,13 @@ function say(t, m) {
   } catch (e) {}
 }
 const mvName = m => (m ? data.moveName(m) : m);
+// a stretching routine names its rounds by exercise id, so each one has its picture and its name in the chosen language
+let byId = new Map();
+const partOf = (ph, c) => (ph && ph.r && c && c.ids && c.ids[ph.r - 1] || '').split(':');
+const idName = ([id, side], en) => { const x = byId.get(id); return x ? (en ? x.nameEn || x.name : '\u2068' + x.name + '\u2069') + (side ? ', ' + side + ' side' : '') : ''; };
 function cueText(p) {
   const c = p.cfg || st.cfg, ty = p.ty || st.type;
+  if (c.ids) return [p.kind === 'rest' ? 'Change position. Next: ' + idName(partOf({ r: p.r + 1 }, c), true) : p.r === 1 ? idName(partOf(p, c), true) : 'Go'];
   if (p.kind === 'rest') return [p.bb ? 'Rest. Next block' : p.brk ? 'Rest. Next set ' + (p.s + 1) : 'Rest'];
   if (ty === 'tabata') { const m = moveAt(p, c); return p.r === c.rounds && p.s === c.sets ? ['Last round', m] : m ? [p.r === 1 && p.s === 1 ? 'Go' : '', m] : [p.r === 1 && p.s === 1 ? 'Go' : 'Work']; }
   if (ty === 'emom') { const m = moveAt(p, c); return [p.r === c.rounds ? 'Last round' : p.r === 1 ? 'Go' : 'Round ' + p.r, m]; }
@@ -100,11 +105,11 @@ const onVisible = () => { if (document.visibilityState === 'visible') { tick(); 
 /* ---------- entry points ---------- */
 export async function render(view, type) {
   viewEl = view; leaveTimers();
-  await data.load().catch(() => {});   // move names in the exercise language
+  const d = await data.load().catch(() => null); if (d) byId = d.byId;   // move names in the exercise language
   const run = await db.getSetting(RUN, null);
   if (run && TYPES[run.type]) { st = run; begin(); return; }
   const pend = await db.getSetting('intervalPending', null);
-  if (pend && TYPES[pend.type]) { await db.setSetting('intervalPending', null); setup = { type: pend.type, cfg: clean(pend.type, pend.cfg), speech: pend.speech !== false, ...(pend.from ? { from: pend.from, blockName: String(pend.name || ''), trMoves: !!pend.trMoves } : {}) }; await start(); return; }
+  if (pend && TYPES[pend.type]) { await db.setSetting('intervalPending', null); setup = { type: pend.type, cfg: clean(pend.type, pend.cfg), speech: pend.speech !== false, ...(pend.title ? { title: String(pend.title) } : {}), ...(pend.from ? { from: pend.from, blockName: String(pend.name || ''), trMoves: !!pend.trMoves } : {}) }; await start(); return; }
   if (type === 'saved') return drawSaved();
   if (type === 'mix') return drawMix();
   if (!TYPES[type]) { location.hash = '#/today'; return; }
@@ -124,6 +129,7 @@ const clean = (type, c = {}) => {
   }
   const o = {}; TYPES[type].fields.forEach(f => { o[f.k] = Number.isFinite(c[f.k]) ? Math.min(f.max, Math.max(f.min, c[f.k])) : f.d; });
   { o.moves = (Array.isArray(c.moves) ? c.moves : []).map(s => String(s).trim().slice(0, 40)).filter(Boolean).slice(0, 12); o.note = String(c.note || '').slice(0, 200); }
+  if (Array.isArray(c.ids)) o.ids = c.ids.map(String).slice(0, 30);   // a stretching routine: exercise ids, one per round, "<id>:first" and "<id>:other" for the two sides
   return o;
 };
 // which move is on in a Tabata work phase (round by round, in order, repeating)
@@ -291,8 +297,8 @@ function paintSetup() {
 }
 async function start() {
   const { type, speech } = setup, cfg = clean(type, setup.cfg);
-  if (!setup.from) await db.setSetting('intervalCfg-' + type, cfg);   // a workout's timer block doesn't change your own setup
-  st = { id: db.uid(), type, cfg: JSON.parse(JSON.stringify(cfg)), speech, t0: Date.now(), pauseAcc: 0, pausedAt: null, count: 0,
+  if (!setup.from && !setup.title) await db.setSetting('intervalCfg-' + type, cfg);   // a workout's timer block or a stretching routine doesn't change your own setup
+  st = { id: db.uid(), type, cfg: JSON.parse(JSON.stringify(cfg)), speech, t0: Date.now(), pauseAcc: 0, pausedAt: null, count: 0, ...(setup.title ? { title: setup.title } : {}),
     ...(setup.from ? { from: setup.from, blockName: setup.blockName, trMoves: setup.trMoves } : {}) };
   persist(); rest.unlock(); say('Get ready'); begin();
 }
@@ -311,7 +317,7 @@ function drawRun() {
   viewEl.innerHTML = `<div class="irun prep" id="irun">
     <div class="i-top"><span id="i-label"></span><span id="i-sub"></span></div>
     <div class="i-time" id="i-time"></div>
-    <div class="i-move" id="i-move"></div><ol class="i-list" id="i-list"></ol><div class="i-note" id="i-note"></div>
+    ${st.cfg.ids ? '<img class="i-pic" id="i-pic" alt="">' : ''}<div class="i-move" id="i-move"></div><ol class="i-list" id="i-list"></ol><div class="i-note" id="i-note"></div>
     <div class="i-next" id="i-next"></div>
     ${st.type === 'amrap' ? '<div class="i-count"><button class="i-btn" id="i-minus" aria-label="One round less">−</button><div><b id="i-rounds">0</b><span>rounds</span></div><button class="i-btn pri" id="i-plus">+1 round</button></div>' : ''}
     ${st.type === 'fortime' ? '<button class="i-btn pri i-finish" id="i-finish">Finish</button>' : ''}
@@ -356,11 +362,19 @@ function tick() {
   q('#i-label').textContent = st.pausedAt ? 'Paused' : ph.kind === 'prep' ? 'Get ready' : ph.kind === 'rest' ? (ph.bb ? 'Rest between blocks' : ph.brk ? 'Rest between sets' : 'Rest') : (ty === 'tabata' ? 'Work' : TYPES[ty].name);
   q('#i-sub').textContent = ph.kind === 'prep' ? '' : ph.bb ? blk : (blk + (ty === 'tabata' ? 'Round ' + ph.r + ' of ' + c.rounds + (c.sets > 1 ? ' · Set ' + ph.s + ' of ' + c.sets : '') : ty === 'emom' ? 'Round ' + ph.r + ' of ' + c.rounds : ty === 'fortime' && c.cap ? 'Cap ' + mmss(c.cap * 60) : '')).replace(/ · $/, '');
   q('#i-time').textContent = ph.dur == null || (st.type === 'fortime' && ph.kind !== 'prep') ? mmss(Math.floor(within)) : mmss(left);
-  const nx = P[idx + 1];
+  const nx = P[idx + 1], pic = q('#i-pic');
   q('#i-next').textContent = nx ? 'Next: ' + (nx.kind === 'rest' ? 'Rest ' + mmss(nx.dur) : nx.kind === 'work' && (nx.ty || st.type) === 'tabata' ? 'Work ' + mmss(nx.dur) + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + mvName(moveAt(nx, nx.cfg || st.cfg)) : '') : nx.kind === 'work' && (nx.ty || st.type) === 'emom' ? 'Round ' + nx.r + (moveAt(nx, nx.cfg || st.cfg) ? ' · ' + mvName(moveAt(nx, nx.cfg || st.cfg)) : '') : TYPES[nx.ty || st.type].name) : (ph.kind === 'prep' ? '' : 'Last one');
+  if (pic) {   // stretching: the picture of this stretch, or of the next one while you change position
+    const part = partOf(ph.kind === 'work' ? ph : nx, c), src = byId.has(part[0]) ? './img/ex/' + encodeURIComponent(part[0]) + '/0.jpg' : '';
+    if (src && pic.getAttribute('src') !== src) pic.src = src;
+    if (ph.kind === 'work') q('#i-label').textContent = st.pausedAt ? 'Paused' : 'Hold';
+    if (ph.kind === 'rest' && !st.pausedAt) q('#i-label').textContent = 'Change position';
+    if (ph.r) q('#i-sub').textContent = ph.r + ' of ' + c.rounds;
+    q('#i-next').textContent = ph.kind === 'work' && P[idx + 2] ? 'Next: ' + idName(partOf(P[idx + 2], c)) : '';
+  }
   const listy = LISTY.includes(ty) ? (c.moves || []) : [];
   const mvNow = mvName(moveAt(ph, c)), mvNext = ph.kind === 'work' || LISTY.includes(ty) ? '' : mvName(moveAt(nx, nx && nx.cfg || st.cfg));
-  q('#i-move').textContent = mvNow || (mvNext ? (ph.kind === 'prep' ? 'First: ' : 'Next: ') + mvNext : '');
+  q('#i-move').textContent = pic ? idName(partOf(ph.kind === 'work' ? ph : nx, c)) : mvNow || (mvNext ? (ph.kind === 'prep' ? 'First: ' : 'Next: ') + mvNext : '');
   const lst = q('#i-list'), key = listy.join('\n'); if (lst.dataset.k !== key) { lst.dataset.k = key; lst.innerHTML = listy.map(m => `<li>${esc(mvName(m))}</li>`).join(''); }
   q('#i-note').textContent = ph.kind === 'prep' ? (st.cfg.note || '') : (c.note || '');
   const rr = q('#i-rounds'); if (rr) rr.textContent = st.count;
@@ -380,7 +394,7 @@ async function finish(completed, late = 0) {
   const desc = run.type === 'tabata' ? c.rounds + ' × ' + c.work + '/' + c.rest + (c.sets > 1 ? ' × ' + c.sets + ' sets' : '')
     : run.type === 'mix' ? c.blocks.length + ' timers'
     : run.type === 'emom' ? c.rounds + ' × ' + c.every + ' min' : run.type === 'amrap' ? c.minutes + ' min' : (c.cap ? 'cap ' + c.cap + ' min' : '');
-  const name = T.name + (desc ? ' · ' + desc : '');
+  const name = run.title || T.name + (desc ? ' · ' + desc : '');
   const fromW = run.from ? await tb.saveResult(run.from, { seconds: secs, rounds: run.type === 'amrap' ? run.count : null, completed: !!completed, at: Date.now() }).catch(() => false) : false;
   if (secs >= 5 && viewEl && !fromW) {
     const now = Date.now();
@@ -391,5 +405,5 @@ async function finish(completed, late = 0) {
   viewEl.innerHTML = `<div id="idone"><h1>${completed ? 'Done' : 'Stopped'}</h1><div class="card"><b>${esc(run.blockName ? run.blockName + ' · ' + name : name)}</b>
     <p class="muted">Time ${mmss(secs)}${run.type === 'amrap' ? ' · ' + run.count + ' round' + (run.count === 1 ? '' : 's') : ''}</p></div>
     ${fromW ? '<a class="btn full" href="#/workout">Back to the workout</a>' : '<button class="btn full" id="again">Do it again</button><a class="btn ghost full" href="#/today">Back to Today</a>'}</div>`;
-  const ag = viewEl.querySelector('#again'); if (ag) ag.onclick = () => drawSetup(run.type);
+  const ag = viewEl.querySelector('#again'); if (ag) ag.onclick = () => run.title ? (location.hash = '#/stretch') : drawSetup(run.type);
 }

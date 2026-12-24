@@ -910,6 +910,15 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .rir-c{padding:var(--space-2) 0 0}.rir-c .chip{min-width:var(--target-min);min-height:var(--target-min);justify-content:center;padding:0}
 .rir-t{grid-column:2/-1}
 
+/* My body, cycle notes, stretching, picture of a workout */
+.by-date.search{width:auto}
+.by-l .row b,.by-l .row small{display:block}.by-l .row small{color:var(--muted)}
+.by-dot{fill:var(--muted)}
+.cy-l{padding:0;list-style:none}.cy-l li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) var(--space-4)}
+.cy-l li+li{border-top:1px solid var(--line)}.cy-l small{display:block;overflow-wrap:anywhere}
+.i-pic{width:min(62vw,34vh);aspect-ratio:3/2;object-fit:contain;background:#fff;border-radius:var(--radius-md)}
+.pic img{display:block;width:100%;max-height:48vh;object-fit:contain;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff}
+
 /* a plan on paper or as a PDF (js/ui/printplan.js): black on white, nothing else of the app */
 #print{display:none}
 @page{margin:14mm}
