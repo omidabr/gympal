@@ -15,6 +15,9 @@ export const FOODS = [
 ];
 const total = day => day.protein.reduce((n, e) => n + (+e.g || 0), 0);
 
+// 1.4 to 2.0 g of protein per kg of body weight a day, for people who train (ISSN position stand). Rounded to 5 g.
+export const range = kg => kg >= 25 && kg <= 300 ? [1.4, 2].map(f => Math.round(kg * f / 5) * 5) : null;
+
 // a small sheet with one number field; onOk gets the whole number, or null when it is empty
 function numberSheet({ title, html = '', label, value = '', max, min = 1, ok, onOk, wire }) {
   const wrap = document.createElement('div');
@@ -47,7 +50,7 @@ export async function mount(el, day, key) {
   el.innerHTML = `<div class="pr-top"><h2>Protein</h2><span><b>${sum} g</b>${goal ? ` <span class="muted">of ${goal} g</span>` : ''}</span></div>
     ${goal ? `<div class="pr-bar" role="progressbar" aria-label="Protein today" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(sum, goal)}"><i style="width:${Math.min(100, sum / goal * 100).toFixed(1)}%"></i></div>` : ''}
     <div class="grid"><button class="tile" type="button" data-g="10">+10 g</button><button class="tile" type="button" data-g="20">+20 g</button><button class="tile" type="button" id="pr-own">Other</button></div>
-    <div class="pr-links"><button class="btn-text" type="button" id="pr-foods">Common foods</button><button class="btn-text" type="button" id="pr-goal">${goal ? 'Change my number' : 'Set my daily number'}</button>${last ? `<button class="btn-text" type="button" id="pr-undo" aria-label="Take back the last ${last.g} g">Take back ${last.g} g</button>` : ''}</div>`;
+    <div class="pr-links"><button class="btn-text" type="button" id="pr-foods">Common foods</button><button class="btn-text" type="button" id="pr-goal">How much protein?</button>${last ? `<button class="btn-text" type="button" id="pr-undo" aria-label="Take back the last ${last.g} g">Take back ${last.g} g</button>` : ''}</div>`;
   const $ = s => el.querySelector(s);
   el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => add(+b.dataset.g));
   $('#pr-own').onclick = () => numberSheet({ title: 'Add protein', label: 'Grams of protein', max: 300, ok: 'Add', onOk: n => { if (n) add(n); } }).focus();
@@ -56,8 +59,18 @@ export async function mount(el, day, key) {
   if (last) $('#pr-undo').onclick = async () => { day.protein.pop(); await food.saveDay(day, key); again(); };
 }
 
+// "How much protein?": a range from body weight, always a range, and the person still types their own number.
+// The weight comes from Settings; one typed here is used only for this sum (saving it would switch on the calorie estimate).
 async function goalSheet(goal, again) {
-  numberSheet({ title: 'My daily number', label: 'My number, grams a day', value: goal || '', min: 20, max: 400, ok: 'Save',
-    html: '<p class="muted small">You choose it. Leave it empty for no number. Kidney disease or pregnant? Ask a doctor first.</p>',
+  const kg = await db.getSetting('bodyKg', '');
+  numberSheet({ title: 'How much protein?', label: 'My number, grams a day', value: goal || '', min: 20, max: 400, ok: 'Save',
+    html: `<label class="pr-kg"><span>Body weight, kg</span><input class="search" id="pr-kg" inputmode="decimal" maxlength="5" placeholder="kg" autocomplete="off" value="${kg}"></label>
+      <p class="pr-range" id="pr-range" role="status"></p>
+      <p class="muted small">For healthy adults who train: 1.4 to 2.0 g for each kg of body weight a day (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2117006/" target="_blank" rel="noopener">International Society of Sports Nutrition</a>). It is a guide, not a target. <b>Kidney disease or pregnant? Ask a doctor first.</b></p>`,
+    wire: wrap => {
+      const f = wrap.querySelector('#pr-kg'), out = wrap.querySelector('#pr-range');
+      const paint = () => { const r = range(parseFloat(f.value.replace(',', '.'))); out.innerHTML = r ? `About <b>${r[0]} to ${r[1]} g</b> a day` : 'Type your weight to see a range.'; };
+      f.addEventListener('input', paint); paint();
+    },
     onOk: async n => { await db.setSetting('proteinGoal', n || 0); again(); } });
 }

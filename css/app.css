@@ -820,3 +820,6 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .pr-bar i{display:block;height:100%;border-radius:inherit;background:var(--ink)}
 .pr .grid{margin-top:var(--space-3)}
 .pr-links{display:flex;flex-wrap:wrap;gap:0 var(--space-5)}
+.pr-kg{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.pr-kg .search{width:96px;text-align:center}
+.pr-range{margin:var(--space-3) 0;font:400 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
