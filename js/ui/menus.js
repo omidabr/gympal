@@ -6,6 +6,7 @@ import * as share from '../share.js';
 import * as workout from '../screens/workout.js';
 import * as rest from './rest.js';
 import * as calendar from './calendar.js';
+import * as printplan from './printplan.js';
 import * as undo from './undo.js';
 import { menu, shareOut, on } from './hold.js';
 import * as cir from '../circuit.js';
@@ -33,6 +34,7 @@ export async function planMenu(id) {
     { label: 'Make a copy', hidden: !mine, sub: 'Try changes without losing this one',
       run: async () => { const c = await pd.copyOf(orig); c.name = orig.name + ' (copy)'; await pd.save(c); undo.notice('Copy made'); undo.refresh(); } },
     { label: 'Add to calendar', run: () => calendar.openSheet(orig, d) },
+    { label: 'Print or save as PDF', sub: 'A clean page, to take along or send to a trainer', run: () => printplan.print(p, d) },
     { label: 'Remove from my plans', hidden: mine || !orig.code, sub: 'Opening its link again brings it back. Your workouts stay in History',
       run: async () => { await pd.removeLinked(orig.id); undo.notice('Plan removed'); if (location.hash.startsWith('#/plans/')) location.hash = '#/plans'; else undo.refresh(); } },
     { label: 'Delete', hidden: !mine, sub: 'Asks first. Your workouts stay in History',

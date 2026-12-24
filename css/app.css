@@ -901,3 +901,21 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .cp-x{display:flex;flex-direction:column;gap:var(--space-1);text-decoration:none}
 .cp-x img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-sm);background:var(--surface-tap)}
 .cp-easy{margin:0}
+
+/* a plan on paper or as a PDF (js/ui/printplan.js): black on white, nothing else of the app */
+#print{display:none}
+@media print{
+  html,body{background:#fff!important;color:#000!important;height:auto;padding:0;margin:0}
+  body::before,body::after{display:none!important}
+  body:has(>#print)>*:not(#print){display:none!important}
+  #print{display:block;color:#000;font:400 11pt/1.4 var(--font-body)}
+  #print h1{font:700 20pt/1.2 var(--font-display);margin:0 0 6pt}
+  #print h2{font:700 14pt/1.2 var(--font-display);margin:16pt 0 4pt;break-after:avoid}
+  #print p{margin:4pt 0}
+  #print .pp-note{white-space:pre-line}
+  #print table{width:100%;border-collapse:collapse;margin:4pt 0}
+  #print th,#print td{border:1px solid #999;padding:5pt;text-align:start;vertical-align:top}
+  #print tr{break-inside:avoid}
+  #print small{display:block;font-size:9pt}
+  #print .pp-w{width:24%}
+}
