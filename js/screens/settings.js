@@ -3,6 +3,7 @@ import { EQUIPMENT } from '../data.js';
 import * as data from '../data.js';
 import * as plates from '../ui/plates.js';
 import * as backup from '../backup.js';
+import * as exportcsv from '../exportcsv.js';
 import * as old from '../oldimport.js';
 import { APP_VERSION } from '../version.js';
 import * as undo from '../ui/undo.js';
@@ -61,6 +62,10 @@ export async function render(view) {
       <button class="btn ghost full" id="bk-restore">Restore from a backup file</button>
       <input type="file" id="bk-file" accept=".json,application/json" hidden>
       <p class="small" id="bk-msg" role="status"></p></div>
+    <div class="card"><b>Export to a spreadsheet</b>
+      <p class="muted">All your workouts as a CSV file for Excel or Google Sheets, one row per set. It is for looking at your numbers: to move to a new phone, use Backup.</p>
+      <button class="btn ghost full" id="csv-go">Export workouts</button>
+      <p class="small" id="csv-msg" role="status"></p></div>
     <div class="card"><b>Import from the old gym-plan app</b>
       <p class="muted">Bring your old logs into History. The old app is only read, never changed. You can run this again safely: days you already imported are skipped.</p>
       <div id="old-found"></div>
@@ -117,6 +122,12 @@ export async function render(view) {
   const paintLast = async () => { const t = await db.getSetting('lastBackup', 0); lastEl.textContent = t ? 'Last backup: ' + new Date(t).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) : 'No backup yet.'; };
   paintLast();
   view.querySelector('#bk-now').onclick = async () => { msg.textContent = ''; try { if (await backup.download()) { msg.textContent = 'Backup saved. Look in your Downloads (or the share sheet on iPhone).'; paintLast(); } } catch (e) { msg.textContent = 'Could not save the backup. ' + e.message; } };
+  const csvMsg = view.querySelector('#csv-msg');
+  view.querySelector('#csv-go').onclick = async () => {
+    csvMsg.textContent = '';
+    try { const n = await exportcsv.download(); if (n !== null) csvMsg.textContent = n ? `Exported ${n} workout${n === 1 ? '' : 's'}. Look in your Downloads (or where you saved it on iPhone).` : 'No finished workouts yet.'; }
+    catch (e) { csvMsg.textContent = 'Could not make the file. ' + e.message; }
+  };
   const appMsg = view.querySelector('#app-msg');
   view.querySelector('#app-file').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
