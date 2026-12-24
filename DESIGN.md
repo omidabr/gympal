@@ -253,7 +253,7 @@ Home was too crowded: Free workout, Timer and Intervals showed twice (tiles + th
 
 ## Welcome (first time, Dec 10, asked by Omid)
 A short tour plus a few questions, only for things the app already uses. Full screen, one step per page (`#/welcome/0` … `5`, so the phone's Back goes back a step), dots on top, **Skip** on every step, every answer changeable later in Settings. Code: `js/screens/welcome.js`.
-1. **Welcome:** "Your guide in the gym" + three lines (plan or pick on the spot; every exercise has a guide, safety notes and similar moves; free, no account, stays on this phone) + "guide, not a coach" line. "Get started".
+1. **Welcome:** "Your guide in the gym" + three lines (plan or pick on the spot; every exercise has a guide, safety notes and similar moves; free, no account, stays on this phone) + "guide, not a coach" line. "Get started". One health line at the bottom (Dec 24, from Farid's idea 118): "Heart problems, chest pain, dizziness or pregnant? Talk to a doctor first." No questions, nothing saved, it stops nobody.
 2. **Your name** (optional, `userName`).
 3. **Exercise language** English / فارسی / Italiano (`exLang`); pre-picked from the phone's language, else English.
 4. **How do you want to train?** Nothing is pre-picked (changed Dec 11, see "No default plan" below). Full body A/B, Machines only, Omid's 3-day plan, No plan (`myPlan` = null), Build my own (an empty plan is made at the end and the editor opens). Opened again with a plan of their own in use: "Keep “name”" is first and pre-picked.

@@ -86,7 +86,8 @@ export async function render(view, stepArg) {
         <li><b>Follow a plan, or pick moves on the spot.</b> Both work the same way.</li>
         <li><b>Every exercise has a guide:</b> how to do it, safety notes, and similar moves (swipe sideways).</li>
         <li><b>Free, no account.</b> Everything stays on this phone.</li></ul>
-      <p class="muted small">GymPal is a guide, not a coach: it never tells you what weight to lift.</p>`, 'Get started');
+      <p class="muted small">GymPal is a guide, not a coach: it never tells you what weight to lift.</p>
+      <p class="muted small">Heart problems, chest pain, dizziness or pregnant? Talk to a doctor first.</p>`, 'Get started');
   } else if (step === 1) {
     view.innerHTML = frame(1, `<h1 class="wl-h">What's your name?</h1><p class="muted">Optional. It's only used to say hi on the first page, and it stays on this phone.</p>
       <input class="search" id="wl-name" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${esc(name || '')}">`);
