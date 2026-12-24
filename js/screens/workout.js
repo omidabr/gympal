@@ -385,7 +385,8 @@ export async function render(view, nav) {
     const tN = tb.visible(w).length;
     return `<div class="ov"><p class="muted">${wuN ? 'Warm-up + ' : ''}${n} exercise${n === 1 ? '' : 's'}${tN ? ' + ' + (tN === 1 ? 'a timer' : tN + ' timers') : ''}. Tap one to start with it, or Start to go in order.</p>
       <button class="btn full ov-go" type="button" id="ov-go"><svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Start</button>
-      ${canShort ? `<button class="h-link" type="button" id="ov-short">${w.fullItems ? 'Back to the full version' : (own ? 'Short version (' + nShort + ' exercises, fewer sets)' : 'Short version (first ' + nShort + ')')}</button>` : ''}</div>`;
+      ${canShort ? `<button class="h-link" type="button" id="ov-short">${w.fullItems ? 'Back to the full version' : (own ? 'Short version (' + nShort + ' exercises, fewer sets)' : 'Short version (first ' + nShort + ')')}</button>` : ''}
+      ${swap.needsGym(w.items, d) ? '<button class="h-link" type="button" id="ov-home">No gym today?</button>' : ''}</div>`;
   }
   function paint() {
     $('#ov').innerHTML = ovHTML(); $('#boxes').innerHTML = boxesHTML(); $('#cardio').innerHTML = cardio.listHTML(w);
@@ -404,6 +405,7 @@ export async function render(view, nav) {
   }
   $('#ov').addEventListener('click', async e => {
     if (e.target.closest('#ov-go')) { rest.unlock(); await leaveOverview(w.items.findIndex(it => !itemDone(it)), true); paint(); return; }
+    if (e.target.closest('#ov-home')) return swap.openHome(w.items, d, swapHome);
     if (e.target.closest('#ov-short')) {
       if (w.fullItems) { w.items = w.fullItems; delete w.fullItems; delete w.tShort; }
       else { if (w.timers) w.tShort = true; w.fullItems = w.items; w.items = pd.shortItems(w.items, it => it.sets.length, (it, k) => ({ ...it, sets: it.sets.slice(0, k), ...(it.target ? { target: it.target.replace(/^\d+ ×/, k + ' ×') } : {}) })); }
@@ -487,16 +489,29 @@ export async function render(view, nav) {
   // ---- machine is busy: do it later, or something similar, today only (js/ui/swap.js) ----
   // Undo puts the whole list back as it was; not once another set was ticked, so a tick is never lost
   const ticks = items => items.reduce((n, z) => n + doneCount(z), 0);
-  const undoList = before => async () => {
+  const undoList = (before, full, tShort) => async () => {
     const cur = await db.get('workouts', w.id); if (!cur) return;
     if (ticks(cur.items) !== ticks(before)) return undo.notice('You already ticked a set, so this stays');
-    cur.items = before; await db.put('workouts', cur);
+    cur.items = before; if (full) cur.fullItems = full; else delete cur.fullItems;   // short or full version, as it was
+    if (tShort) cur.tShort = true; else delete cur.tShort;
+    await db.put('workouts', cur);
   };
   async function changeList(what, change) {
-    const before = JSON.parse(JSON.stringify(w.items));
+    const before = JSON.parse(JSON.stringify(w.items)), full = w.fullItems && JSON.parse(JSON.stringify(w.fullItems)), tShort = w.tShort;
     await change(); await gear.resolveAll(w.items, d.byId);
-    await save(); paint(); undo.show(what, undoList(before));
+    await save(); paint(); undo.show(what, undoList(before, full, tShort));
   }
+  // no gym today: the moves the person ticked, one by one (also in the full version behind a short one)
+  const swapHome = pick => changeList(pick.size === 1 ? 'Swapped for today' : pick.size + ' exercises swapped for today', async () => {
+    const full = w.fullItems, spots = [...pick].sort((a, b) => b[0] - a[0]);
+    for (const [i, y] of spots) {
+      const it = w.items[i], from = d.byId.get(it.exerciseId), last = await lastSets(y.id, w.id), k = full ? full.findIndex(z => z.exerciseId === it.exerciseId) : -1;
+      lastCache.set(y.id, last);
+      if (k >= 0) full[k] = swap.swapped(full[k], from, y, last && last.sets);
+      swap.replaceAt(w.items, i, from, y, last && last.sets);
+    }
+    if (full) await gear.resolveAll(full, d.byId);
+  });
   function busy(idx) {
     swap.openBusy(w.items, idx, d, {
       onMove: () => changeList('Moved to the end', async () => { swap.toEnd(w.items, idx); openIdx = w.items.findIndex(z => !itemDone(z)); }),

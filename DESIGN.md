@@ -268,6 +268,7 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 ## Swap for today (Dec 24, from Farid's ideas 90 and 97, chosen by Omid)
 Changes only the open workout. The plan stays the same, and the exercise box says "Instead of ...".
 - **Machine is busy** (idea 90): an open exercise box has "Busy? Move or swap" next to Add set. The sheet offers "Do it later" (to the end of the workout; a back-to-back group moves together) and the exercise's own alternatives (the same ones as the sideways swipe). The new exercise gets the same number of sets, the plan's reps when both are counted the same way, and its own numbers from last time. Sets already ticked stay with the old exercise. Undo for 10 s. Not on circuit days, their moves are fixed. Code: `js/ui/swap.js`.
+- **No gym today?** (travel and home, idea 97): a link under Start on the workout overview, only when an exercise needs the gym. Pick "I have nothing" or "I have dumbbells"; each exercise that needs more shows one or two moves for the same main muscle (hamstrings without equipment: glute bridges, the closest). Nothing is ticked beforehand: the person ticks each swap. The moves come from a list chosen by hand (`HOME` in `js/ui/swap.js`), no bench and no bar. No close match (for example lats without equipment) is said plainly. Undo for 10 s.
 
 ## Food tab (Dec 24, from Farid's ideas, chosen by Omid)
 Omid's rules: keep it simple, don't crowd the app, food has its own section and nothing on Home, options go in Settings, English first.

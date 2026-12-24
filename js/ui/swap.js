@@ -51,3 +51,86 @@ export function openBusy(items, idx, d, { onMove, onSwap }) {
     ...alts.map(({ y, tag }) => ({ label: y.name, sub: ['Do this instead', TAG[tag], data.mainLine(y)].filter(Boolean).join(' · '), run: () => onSwap(y) })),
   ] });
 }
+
+/* ---------- no gym today: travel and home ---------- */
+// First main muscle -> [moves that need nothing, moves with a pair of dumbbells], best first. Chosen by hand: no bench, no bar.
+// An empty list means there is no close match, and the sheet says so instead of offering something that trains another muscle.
+const HOME = {
+  'Chest': [['Pushups', 'Knee_Push-Up'], ['Push_Up_On_Dumbbells']],
+  'Back (lats)': [[], ['Bent_Over_Two-Dumbbell_Row']],
+  'Back (mid back)': [[], ['Bent_Over_Two-Dumbbell_Row']],
+  'Back (lower)': [['Superman', 'Bird_Dog'], ['Stiff-Legged_Dumbbell_Deadlift']],
+  'Back (traps)': [[], ['Dumbbell_Shrug']],
+  'Shoulders': [[], ['Standing_Dumbbell_Press']],
+  'Shoulders (side delt)': [[], ['Side_Lateral_Raise']],
+  'Shoulders (rear delt)': [[], ['Reverse_Flyes']],
+  'Shoulders (rotator cuff)': [[], ['External_Rotation']],
+  'Biceps': [[], ['Dumbbell_Bicep_Curl', 'Hammer_Curls']],
+  'Triceps': [['Push-Ups_-_Close_Triceps_Position'], ['Standing_Dumbbell_Triceps_Extension', 'Tricep_Dumbbell_Kickback']],
+  'Forearms': [[], ['Farmers_Walk']],
+  'Quads': [['Bodyweight_Squat', 'Bodyweight_Walking_Lunge'], ['Goblet_Squat', 'Dumbbell_Lunges']],
+  'Hamstrings': [['Single_Leg_Glute_Bridge', 'Butt_Lift_Bridge'], ['Stiff-Legged_Dumbbell_Deadlift']],
+  'Glutes': [['Butt_Lift_Bridge', 'Single_Leg_Glute_Bridge'], ['Dumbbell_Rear_Lunge', 'Dumbbell_Deadlift']],
+  'Glutes (side)': [['Side_Leg_Raises', 'Clamshell'], []],
+  'Hips (outer)': [['Side_Leg_Raises', 'Clamshell'], []],
+  'Inner thigh (adductors)': [['Side_Lunge'], ['Plie_Dumbbell_Squat']],
+  'Calves': [['Single_Leg_Calf_Raise_Step'], []],
+  'Abs': [['Reverse_Crunch', 'Crunches', 'Plank'], []],
+  'Obliques': [['Side_Bridge', 'Russian_Twist'], []],
+  'Hip flexors': [['Reverse_Crunch'], []],
+};
+const CARDIO = [['Jumping_Jacks', 'High_Knees'], []];
+const FITS = [0, 1].map(k => new Set([...Object.values(HOME), CARDIO].flatMap(v => v[k])));
+// bodyweight moves in the library that still need a bar, a bench or parallel bars
+const NEEDS = new Set(['Bench_Dips', 'Chin-Up', 'Decline_Push-Up', 'Dips_-_Triceps_Version', 'Dips_-_Chest_Version', 'Hanging_Leg_Raise', 'Hanging_Knee_Raise', 'Hanging_Pike',
+  'Incline_Push-Up', 'Inverted_Row', 'Pullups', 'Dead_Hang', 'Copenhagen_Plank', 'Bulgarian_Split_Squat', 'Flat_Bench_Lying_Leg_Raise', 'Body_Tricep_Press']);
+const bench = x => (x.gear || []).length > 0;
+// can this exercise stay as it is?
+const fits = (x, db) => FITS[0].has(x.id) || (db && FITS[1].has(x.id)) || (!NEEDS.has(x.id) && !bench(x) && (x.eq === 'Bodyweight' || (db && x.eq === 'Dumbbell')));
+export const needsGym = (items, d) => items.some(it => { const x = d.byId.get(it.exerciseId); return x && isLeft(it) && !fits(x, false); });
+
+// up to 2 moves: its own alternatives that fit come first, then the list above
+function homeMoves(x, db, used) {
+  const row = x.log === 'min' || x.cat === 'cardio' ? CARDIO : HOME[x.mainEn] || HOME[String(x.mainEn).replace(/ \(.*/, '')] || [[], []];
+  const list = db ? [...row[1], ...row[0]] : row[0];
+  const own = (x.alt || []).map(a => a[0]).filter(id => FITS[0].has(id) || (db && FITS[1].has(id)));
+  return [...new Set([...own, ...list])].filter(id => id !== x.id && !used.has(id)).slice(0, 2);
+}
+
+// the sheet: every exercise that needs the gym, with one or two moves to tick. Nothing is ticked beforehand: the person confirms each one.
+// onDone gets Map(item index -> exercise)
+export function openHome(items, d, onDone) {
+  let db = false; const pick = new Map();
+  const wrap = document.createElement('div'), L = data.langAttr();
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  wrap.innerHTML = `<div class="scrim" style="z-index:40"></div><section class="sheet picker" style="z-index:41;padding-bottom:0" role="dialog" aria-modal="true" aria-label="No gym today">
+    <div class="sheet-head"><div class="hold-t"><h2>No gym today?</h2><p class="muted small">Tick what you want to swap. Only for this workout, your plan stays the same.</p></div></div>
+    <div class="chips wrap" id="sw-own"><button class="chip" type="button" data-db="">I have nothing</button><button class="chip" type="button" data-db="1">I have dumbbells</button></div>
+    <div id="sw-list"></div>
+    <div class="mp-foot"><button class="btn full" type="button" id="sw-go"></button></div></section>`;
+  document.body.appendChild(wrap);
+  const $ = s => wrap.querySelector(s), used = new Set(items.map(i => i.exerciseId));
+  const foot = () => { const n = pick.size; $('#sw-go').disabled = !n; $('#sw-go').textContent = n ? `Swap ${n} exercise${n === 1 ? '' : 's'}` : 'Tick a move to swap'; };
+  const paint = () => {
+    wrap.querySelectorAll('[data-db]').forEach(b => { const on = !!b.dataset.db === db; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $('#sw-list').innerHTML = items.map((it, i) => {
+      const x = d.byId.get(it.exerciseId); if (!x || !isLeft(it) || fits(x, db)) return '';
+      const opts = homeMoves(x, db, used).map(id => d.byId.get(id)).filter(Boolean);
+      return `<div class="sw-ex"><p><span class="muted small">Instead of</span> <b${L}>${esc(x.name)}</b></p>${opts.length
+        ? opts.map(y => `<label class="check"><input type="checkbox" data-i="${i}" value="${esc(y.id)}" ${pick.get(i) === y ? 'checked' : ''}><span${L}>${esc(y.name)}</span></label>`).join('')
+        : `<p class="muted small">No close match ${db ? 'with dumbbells' : 'without equipment'}. Keep it, or skip it today.</p>`}</div>`;
+    }).join('') || '<p class="muted">Every exercise already works without a gym.</p>';
+    foot();
+  };
+  wrap.querySelector('.scrim').onclick = () => wrap.remove();
+  $('#sw-own').onclick = e => { const b = e.target.closest('[data-db]'); if (!b) return; db = !!b.dataset.db; pick.clear(); paint(); };
+  $('#sw-list').addEventListener('change', e => {
+    const c = e.target, i = +c.dataset.i;
+    if (c.checked) { pick.set(i, d.byId.get(c.value)); wrap.querySelectorAll(`[data-i="${i}"]`).forEach(o => { if (o !== c) o.checked = false; }); } else pick.delete(i);
+    // the same move for two exercises: the later tick wins
+    if (c.checked) for (const [k, y] of [...pick]) if (k !== i && y.id === c.value) { pick.delete(k); wrap.querySelectorAll(`[data-i="${k}"]`).forEach(o => { o.checked = false; }); }
+    foot();
+  });
+  $('#sw-go').onclick = () => { wrap.remove(); onDone(pick); };
+  paint();
+}

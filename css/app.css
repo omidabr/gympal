@@ -825,3 +825,7 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .pr-kg{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
 .pr-kg .search{width:96px;text-align:center}
 .pr-range{margin:var(--space-3) 0;font:400 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
+
+/* "No gym today?" sheet (js/ui/swap.js) */
+.sw-ex{margin:var(--space-4) 0}
+.sw-ex p{margin:0 0 var(--space-1)}

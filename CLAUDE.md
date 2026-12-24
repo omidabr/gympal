@@ -9,7 +9,7 @@ The full design and every decision are in `DESIGN.md`. **`DESIGN.md` is the sour
 2. **Follow `DESIGN.md`.** If something in it is unclear, or you think a decision is wrong, ask Omid before changing it. When a decision changes, update `DESIGN.md` in the same commit.
 3. **Plain files, no build step.** HTML, CSS and vanilla JavaScript (ES modules are fine). No npm build, no framework, no bundler. Omid sometimes edits files directly on the GitHub website, so everything must work as committed.
 4. **Free forever:** no ads, no paywall, no tracking, no analytics, no accounts.
-5. **Small steps.** One build step (or one part of it) per pull request. GitHub Pages deploys from `main`, so a change goes live only after Omid merges the pull request. Never merge or push to `main` yourself unless Omid says so. With each pull request, tell Omid what to check on his phone after merging.
+5. **Small steps.** One build step (or one part of it) per pull request. For Farid's ideas Omid chose batches of about 10 ideas per pull request, one commit per idea (Dec 24). GitHub Pages deploys from `main`, so a change goes live only after Omid merges the pull request. Never merge or push to `main` yourself unless Omid says so. With each pull request, tell Omid what to check on his phone after merging.
 
 ## Hosting
 - Repo: `omidabr/gympal` → GitHub Pages from branch `main`, folder `/ (root)`.

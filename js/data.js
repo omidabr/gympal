@@ -74,6 +74,7 @@ export function load() {
       x.nameEn = x.name;
       const other = [fa, it].map(t => t && t.names && t.names[x.id]).filter(Boolean);
       const otherSyn = [fa, it].flatMap(t => (t && t.syn && t.syn[x.id]) || []);
+      x.mainEn = (x.muscles.find(m => m[1] === 'M') || x.muscles[0] || [''])[0];   // first main muscle in English, for the swaps without a gym
       if (TR) {
         if (TR.names && TR.names[x.id]) x.name = local(TR.names[x.id]);
         const t = text && text[x.id];
