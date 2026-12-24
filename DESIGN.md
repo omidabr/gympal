@@ -183,6 +183,7 @@ Compared with Hevy, Strong, Boostcamp, JEFIT, Fitbod and smartwod Timer. Kept:
 - Stored set weights (`kg`) stay the **total load including the bar**, so History, the progress line, the weekly summary, "Last" and the imports are unchanged. History's edit screen shows those totals. The "Last" line says "Last (with the bar)" for a barbell and names the equipment when last time was different, e.g. "Last (barbell): 50 × 10".
 - Workouts logged before Dec 8 are not changed: dumbbell weights typed then may be one dumbbell.
 - Code: `js/ui/gear.js`, `js/ui/plates.js`, `js/screens/workout.js`.
+- **Persian digits (Dec 24, from Farid's idea 88):** number fields (weight, reps, seconds, minutes, body weight, bar weight, and reps in the plan editor) also accept Persian and Arabic digits. ۴۰ turns into 40 while you type, so it counts everywhere. Before, such a weight was saved but not counted. Sets saved that way earlier are left alone: type them again in History. Code: `js/ui/digits.js`.
 
 ## Exercise languages (Nov 30, asked by Omid)
 - Exercise names and exercise text come in **English, Farsi (فارسی) or Italian**. Everything else (menus, buttons, settings, the timer screens) stays English.
