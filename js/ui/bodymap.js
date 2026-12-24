@@ -27,6 +27,12 @@ function view(name, regions, selected, levels) {
       : `<g class="bm-r${selected === g ? ' on' : ''}" data-g="${g}" tabindex="0" role="button" aria-label="${g}">${shape}</g>`).join('') +
     `</svg><figcaption>${name}</figcaption></figure>`;
 }
+// how many sets a muscle got, as three steps of grey next to the busiest one: values = {group: sets}
+export function heatHTML(values) {
+  const max = Math.max(0, ...Object.values(values)), lv = {};
+  for (const [g, v] of Object.entries(values)) if (v > 0) lv[g] = v >= max * 2 / 3 ? 'M' : v >= max / 3 ? 'S' : 'm';
+  return `<div class="bm-heat" aria-hidden="true">${bodyMapHTML(null, lv)}<p class="bm-leg small muted"><i class="l-x"></i>None<i class="l-m"></i><i class="l-S"></i><i class="l-M"></i>Most sets</p></div>`;
+}
 // selected = group key to highlight (tappable map); levels = {group: 'M'|'S'|'m'} for a read-only map
 export function bodyMapHTML(selected, levels) {
   return `<div class="bm-wrap">${view('Front', FRONT, selected, levels)}${view('Back', BACK, selected, levels)}</div>`;

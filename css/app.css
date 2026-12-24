@@ -157,6 +157,17 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .bm-r.l-M{fill:var(--ink);stroke:var(--ink)}
 .bm-r.l-S{fill:var(--muted);stroke:var(--muted)}
 .bm-r.l-m{fill:var(--line);stroke:var(--muted)}
+/* map of the week: more sets = darker grey */
+.bm-heat .bm-r{cursor:default;stroke:var(--muted);fill:none}
+.bm-heat .l-m,.bm-heat .l-S,.bm-heat .l-M{fill:var(--ink)}
+.bm-heat .bm-r.l-m{fill-opacity:.22}.bm-heat .bm-r.l-S{fill-opacity:.55}
+.bm-leg{display:flex;align-items:center;justify-content:center;gap:var(--space-1);margin:0 0 var(--space-2)}
+.bm-leg i{width:14px;height:14px;border:1px solid var(--muted);border-radius:4px;margin-left:var(--space-2)}
+.bm-leg i+i{margin-left:0}
+.bm-leg .l-m{background:color-mix(in srgb,var(--ink) 22%,transparent)}.bm-leg .l-S{background:color-mix(in srgb,var(--ink) 55%,transparent)}.bm-leg .l-M{background:var(--ink);margin-right:var(--space-1)}
+.ws-map{margin-top:var(--space-2)}
+.ws-forgot{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-3);margin:0}
+.ws-forgot .link{min-height:var(--target-min)}
 .center{text-align:center}
 
 /* workout: exercise rows (ListRow style), SetRow, 56px controls */
