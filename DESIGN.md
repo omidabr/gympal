@@ -269,6 +269,7 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 Omid's rules: keep it simple, don't crowd the app, food has its own section and nothing on Home, options go in Settings, English first.
 - **Off until switched on** in Settings → Food (`foodTab`). On = a fourth tab, Today · Exercises · Plans · Food. Off = nobody sees it. The "+" button is hidden on it.
 - **First view = three ticks for today** (idea 69): Protein, Fruit and vegetables, Water. No targets, no "eight glasses", no streaks, no reminders. A new day starts empty.
+- **Before and after training** (idea 67): one short page behind a row at the bottom of the tab (`#/food/training`). Examples only, each line from a named source listed on the page (British Heart Foundation, Mayo Clinic, Morton 2018). It does not claim a 30-minute window: the whole day's protein counts more. Diabetes: follow the doctor. Code: `js/screens/foodtraining.js`.
 - **Saved** as one record per day in the settings store (`foodDay:2026-12-24`), so it is in the backup. Restore keeps the newer copy of a day. Code: `js/food.js`, `js/screens/food.js`.
 
 ## Plans sent by link (Dec 13, asked by Omid)
