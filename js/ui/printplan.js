@@ -6,6 +6,7 @@ import * as wu from './warmup.js';
 import * as cir from '../circuit.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ltr = s => `<bdi dir="ltr">${esc(s)}</bdi>`;   // "3 × 6–10" and "90 s" read the same way in Farsi
 const auto = s => `<bdi>${esc(s)}</bdi>`;
 
 function dayHTML(day, d) {
@@ -20,7 +21,7 @@ function dayHTML(day, d) {
   } else {
     const lab = pd.labels(day.items);
     table = day.items.length ? `<table><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Rest</th><th class="pp-w">Weight</th></tr></thead><tbody>${day.items.map((it, i) =>
-      `<tr><td>${esc(lab[i])}. ${auto(name(it.id))}${it.note ? `<small>${auto(it.note)}</small>` : ''}</td><td>${it.sets} × ${auto(String(it.reps).replace('-', '–'))}</td><td>${it.ss ? 'none, go to the next' : it.rest ? it.rest + ' s' : '–'}</td><td></td></tr>`).join('')}</tbody></table>` : '<p>No exercises yet.</p>';
+      `<tr><td>${esc(lab[i])}. ${auto(name(it.id))}${it.note ? `<small>${auto(it.note)}</small>` : ''}</td><td>${ltr(it.sets + ' × ' + String(it.reps).replace('-', '–'))}</td><td>${it.ss ? 'none, go to the next' : it.rest ? ltr(it.rest + ' s') : '–'}</td><td></td></tr>`).join('')}</tbody></table>` : '<p>No exercises yet.</p>';
   }
   return `<section><h2>${auto(day.name)}</h2>${warm}${table}${timers}</section>`;
 }

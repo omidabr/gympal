@@ -222,7 +222,7 @@ export async function render(view, nav) {
     const log = x.log || 'wr';
     const done = (s.done ? ' done' : '') + (!s.done && it.sets.findIndex(z => !z.done) === i ? ' cur' : '');
     // one field = big minus, the number (tap it for the number pad), big plus
-    const inp = (f, label, mode, ph, val = s[f] ?? '') => `<div class="stepper"><button class="stbtn" type="button" data-step="-1" data-f="${f}" data-i="${i}" aria-label="Less ${label.toLowerCase()}, set ${i + 1}">−</button><input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(val)}"><button class="stbtn" type="button" data-step="1" data-f="${f}" data-i="${i}" aria-label="More ${label.toLowerCase()}, set ${i + 1}">+</button></div>`;
+    const inp = (f, label, mode, ph, val = s[f] ?? '') => `<div class="stepper"><button class="stbtn" type="button" data-step="-1" data-f="${f}" data-i="${i}" aria-label="Less ${label.toLowerCase()}, set ${i + 1}">−</button><input class="in${String(val).length > 3 ? ' lng' : ''}" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(val)}"><button class="stbtn" type="button" data-step="1" data-f="${f}" data-i="${i}" aria-label="More ${label.toLowerCase()}, set ${i + 1}">+</button></div>`;
     return `<div class="set${done}" data-set="${i}"><span class="n">${i + 1}</span><div class="fields">
       ${log === 'wr' ? inp('kg', gear.label(it), 'decimal', gear.placeholder(it), gear.shown(it, s.kg)) : log === 'assist' ? inp('kg', 'Help in ' + U.word(), 'decimal', 'Help ' + U.unit(), gear.shown(it, s.kg)) : ''}
       ${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}</div>
@@ -545,7 +545,7 @@ export async function render(view, nav) {
   // typing saves too (so a half-filled set is never lost)
   $('#boxes').addEventListener('input', e => {
     const el = e.target.closest('.in'); if (!el) return;
-    const it = itemOf(el), s = it.sets[+el.dataset.i];
+    const it = itemOf(el), s = it.sets[+el.dataset.i]; el.classList.toggle('lng', el.value.length > 3);
     s[el.dataset.f] = el.dataset.f === 'kg' ? gear.stored(it, el.value) : el.value.replace(',', '.');
     if (el.dataset.f === 'kg') { const wb = el.closest('.box').querySelector('[data-wus-box]'); if (wb) wb.outerHTML = wsHTML(it); }
     if (el.dataset.f === 'kg') { const pl = el.closest('.set').querySelector('.plates'); if (pl) pl.textContent = gear.totalLine(it, s.kg, plateCfg); }
