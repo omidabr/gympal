@@ -57,6 +57,7 @@ After finishing (workouts and interval timers): saved to History; option "Save a
 ## Workout page (revised Nov 29 — replaces the step-by-step flow)
 One page showing the whole day, nothing blocked:
 - Top: day name, elapsed timer, "X of 8 done".
+- **Time left (Dec 24, from Farid's idea 91):** after it, "about 25 min left", rounded to 5 minutes. It is the same guess as "~50 min" on Home (your own pace once there are 2 timed workouts), only for the sets, exercises and timer blocks not done yet. Nothing when all is done. Circuit days don't show it: they have the round and a progress bar. Code: `leftMinutes` in `js/estimate.js`.
 - Warm-up box first, marked "optional", collapsed; tap to open the checklist and tick items. Skipping it blocks nothing.
 - Then one box per exercise, in plan order. Closed box = number, exercise name, target (sets × reps · rest) or "2 of 3 sets" while in progress; done = green check.
 - Supersets: two separate boxes joined by a small bracket on the left (labels 2a/2b since Dec 12, built; see "Supersets and groups" under Pegah's home plan); after ticking a set in one, the other opens so the user alternates; rest timer runs after the pair.

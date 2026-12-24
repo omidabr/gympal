@@ -17,6 +17,7 @@ import * as ht from '../ui/holdtimer.js';
 import * as tb from '../ui/tblock.js';
 import * as cir from '../circuit.js';
 import * as guided from './circuit.js';
+import * as est from '../estimate.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ACTIVE = 'activeWorkout';
@@ -187,7 +188,7 @@ export async function render(view, nav) {
   const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
-    <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
+    <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><span class="muted" id="wk-left"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
     <div id="ov"></div>
     <div id="boxes"></div>
     <div class="wk-tools"><button class="h-link" type="button" id="order" hidden>Change order</button></div>
@@ -200,12 +201,14 @@ export async function render(view, nav) {
   </div>`;
   const $ = s => view.querySelector(s);
 
+  const pace = est.pace(everyWorkout);
   const tick = () => {
     if (!document.body.contains($('#wk-time') || document.body)) { clearInterval(timer); return; }
     const t = $('#wk-time'); if (!t) { clearInterval(timer); return; }
     t.textContent = elapsed(w); $('#wk-timewrap').hidden = !!w.waiting; $('#wk-stop').hidden = !stopped(w);
     if (stopped(w)) releaseWake();
     const s = summary(w); $('#wk-done').textContent = s.exercises + ' of ' + s.total + ' done';
+    const left = est.leftMinutes(w, pace); $('#wk-left').textContent = left ? ' · about ' + left + ' min left' : '';
   };
   timer = setInterval(tick, 1000); tick();
   keepAwake();
