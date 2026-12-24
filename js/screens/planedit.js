@@ -9,6 +9,8 @@ import * as wu from '../ui/warmup.js';
 import * as cir from '../circuit.js';
 import { TYPES } from './interval.js';
 import { LOGS, saveOwn } from './newex.js';
+import { planGroups } from '../ui/weekly.js';
+import { heatHTML } from '../ui/bodymap.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function undoPlan(id, fn) {
@@ -58,6 +60,7 @@ export async function render(view, id) {
     };
     document.body.appendChild(wrap); paint(false);
   }
+  let muscles = false;   // the "Sets per muscle" part stays open while you change the plan
   function draw() {
     const wk = pd.weekly(plan, d);
     view.innerHTML = `<div id="pe"><a href="#/plans" class="back">‹ Plans</a>
@@ -81,13 +84,14 @@ export async function render(view, id) {
       <button class="btn ghost full" id="pe-addday">Add day</button>
       <button class="btn ghost full" id="pe-share">Share this plan</button><p class="muted small" id="pe-share-msg" role="status"></p>
       <button class="btn full" id="pe-use">${chosen === plan.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
-      <div class="list secs"><details class="sec"><summary>Sets per muscle each week</summary><div>${wk.length ? `<ul class="wk-list">${wk.map(([n, v]) => `<li><span>${esc(n)}</span><b>${Math.round(v * 10) / 10}</b></li>`).join('')}</ul>
+      <div class="list secs"><details class="sec" id="pe-mus"${muscles ? ' open' : ''}><summary>Sets per muscle each week</summary><div>${wk.length ? `${heatHTML(planGroups(plan, d))}<ul class="wk-list">${wk.map(([n, v]) => `<li><span>${esc(n)}</span><b>${Math.round(v * 10) / 10}</b></li>`).join('')}</ul>
         <p class="muted small">A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week.</p>` : '<p class="muted small">Add exercises to see this.</p>'}</div></details></div>
       <button class="btn-text pe-del" id="pe-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this plan</button></div>`;
     wire();
   }
   function wire() {
     const $ = s => view.querySelector(s), all$ = s => view.querySelectorAll(s);
+    $('#pe-mus').addEventListener('toggle', e => { muscles = e.target.open; });
     $('#pe-name').oninput = e => { plan.name = e.target.value.trim() || 'My plan'; save(); };
     $('#pe-note').oninput = e => { plan.note = e.target.value.replace(/\s+$/, ''); save(); };
     all$('[data-dname]').forEach(i => i.oninput = () => { plan.days[+i.dataset.dname].name = i.value.trim() || 'Day ' + (+i.dataset.dname + 1); save(); });
