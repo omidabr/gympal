@@ -29,6 +29,7 @@ import * as timersheet from './ui/timersheet.js';
 import * as update from './ui/update.js';
 import * as season from './ui/season.js';
 import * as units from './units.js';
+import * as persian from './persian.js';
 
 // Exercises I wrote by hand have no photo yet: show an empty grey square instead of a broken picture.
 document.addEventListener('error', e => {
@@ -103,7 +104,7 @@ async function draw() {
   document.body.classList.toggle('wl-on', page === 'welcome');   // the welcome is full screen: no bottom bar
   const fin = document.getElementById('fin-at');
   if (fin) fin.onclick = async () => { const a = await workout.getActive(); if (a && a.lastSetAt) { await workout.finishAt(a, a.lastSetAt); route(); } };
-  document.title = (page === 'today') ? 'GymPal' : 'GymPal · ' + page[0].toUpperCase() + page.slice(1);
+  document.title = (page === 'today') ? 'GymPal' : persian.tr('GymPal · ' + page[0].toUpperCase() + page.slice(1));
   tabs.forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closeSheet();
   // Start button: "+ Start" on Home, just "+" elsewhere, hidden while a workout is running
@@ -216,6 +217,6 @@ async function shortcut() {
   }
 }
 
-shortcut().then(route, route);
+persian.load().then(shortcut).then(route, route);   // the menu language, before anything is drawn
 setupStorage().then(() => season.apply()).catch(() => {});
 rest.init();

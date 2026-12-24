@@ -1,4 +1,5 @@
 // The food diary (#/food/diary, one day at a time) and "Add food" (#/food/add/<day>/<meal>). DESIGN.md "Food diary".
+import { date as dateText } from '../persian.js';
 import * as db from '../db.js';
 import * as food from '../food.js';
 import * as foods from '../foods.js';
@@ -12,7 +13,7 @@ import { menu } from '../ui/hold.js';
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
 const asDate = key => new Date(key + 'T12:00');
 const move = (key, n) => { const d = asDate(key); d.setDate(d.getDate() + n); return food.today(d); };
-const dayName = key => key === food.today() ? 'Today' : key === move(food.today(), -1) ? 'Yesterday' : asDate(key).toLocaleDateString('en-GB', { weekday: 'long' });
+const dayName = key => key === food.today() ? 'Today' : key === move(food.today(), -1) ? 'Yesterday' : dateText(asDate(key), { weekday: 'long' }, 'en-GB');
 
 // one line of a list: name, small text under it, protein on the right
 export const row = (attr, name, sub, right) => `<button class="hm-row" type="button" ${attr}><span>${name}${sub ? `<small>${sub}</small>` : ''}</span>${right ? `<span class="go">${right}</span>` : ''}</button>`;
@@ -24,7 +25,7 @@ export async function render(view, date) {
   const items = foods.dayItems(day), total = Math.round(foods.dayProtein(day)), quick = foods.quick(day);
   view.innerHTML = `<p><a href="#/food" class="back" data-back>‹ Back</a></p><h1>Food diary</h1>
     <div class="fd-day"><button class="btn ghost" type="button" id="fd-prev" aria-label="Day before">‹</button>
-      <p><b>${dayName(key)}</b><small>${asDate(key).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</small></p>
+      <p><b>${dayName(key)}</b><small>${dateText(asDate(key), { day: 'numeric', month: 'long' }, 'en-GB')}</small></p>
       <button class="btn ghost" type="button" id="fd-next" aria-label="Day after" ${key === today ? 'disabled' : ''}>›</button></div>
     <div class="fd-total"><p class="pr-top"><span>Protein</span><span><b>about ${total} g</b>${+goal ? ` <span class="muted">of ${+goal} g</span>` : ''}</span></p>
       ${quick && items.length ? `<p class="muted small">With ${quick} g from the + buttons.</p>` : ''}

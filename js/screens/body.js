@@ -1,10 +1,11 @@
 // The "My body" page, opened from History once it is on in Settings. A chart and a list: no targets, no praise, no advice.
+import { date as dateText } from '../persian.js';
 import * as body from '../body.js';
 import * as undo from '../ui/undo.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const day = d => d.toLocaleDateString([], { day: 'numeric', month: 'short' });
-const long = k => body.dateOf(k).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+const day = d => dateText(d, { day: 'numeric', month: 'short' });
+const long = k => dateText(body.dateOf(k), { day: 'numeric', month: 'short', year: 'numeric' });
 let field = 'kg';   // the chart on screen
 
 // dots = the days, line = the weekly average (weight) or the days themselves (measurements)

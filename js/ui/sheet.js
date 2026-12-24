@@ -26,7 +26,7 @@ function enhance(sheet) {
   const head = sheet.querySelector('.sheet-head');
   if (head && !head.querySelector('.sheet-x')) {
     // a plain "Close" button is replaced by the round x
-    head.querySelectorAll('button').forEach(b => { if (/^close$/i.test(b.textContent.trim())) b.remove(); });
+    head.querySelectorAll('button').forEach(b => { if (/^(close|بستن)$/i.test(b.textContent.trim())) b.remove(); });
     const x = document.createElement('button');
     x.type = 'button'; x.className = 'sheet-x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = X;
     head.appendChild(x);

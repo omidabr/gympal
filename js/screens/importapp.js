@@ -1,5 +1,6 @@
 // Import from Strong or Hevy: review how exercise names match, preview, then add the workouts to History.
 // Nothing existing is overwritten. Imported workouts are tagged (imported.batch) so "Undo import" in Settings can remove them again.
+import { date } from '../persian.js';
 import * as data from '../data.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
@@ -8,7 +9,7 @@ import * as undo from '../ui/undo.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = { strong: 'Strong', hevy: 'Hevy' };
-const day = t => new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+const day = t => date(new Date(t), { day: 'numeric', month: 'short', year: 'numeric' });
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'exercise';
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
 

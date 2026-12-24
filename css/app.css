@@ -482,7 +482,7 @@ svg.fill{fill:currentColor;stroke:none}
 /* Progress line on the exercise page */
 .pg-cap{margin:4px 0 0}
 .pgc svg{width:100%;height:auto;display:block;overflow:visible}
-.pgc text{stroke:none}
+.pgc text,.pg-ax,.pg-val{stroke:none}
 .pg-grid{stroke:var(--line);stroke-width:1}
 .pg-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .pg-dot{fill:var(--bg);stroke:var(--ink);stroke-width:2}
@@ -567,7 +567,7 @@ button:active:not(:disabled),.btn:active,.pill:active{transform:scale(.97)}
 .en-name{display:block;color:var(--muted);font:400 var(--fs-caption)/var(--lh-caption) var(--font-body);text-align:start}
 p.en-name{margin:2px 0 var(--space-1);font-size:var(--fs-label)}
 [lang="fa"]{font-family:var(--font-body),system-ui,Tahoma,sans-serif}
-[lang="fa"] ol{list-style-type:persian}
+:not(html)[lang="fa"] ol{list-style-type:persian}
 [dir="rtl"] .en-name{text-align:right}
 .exrow .t[dir="rtl"]{text-align:right}
 [dir="rtl"] .cues ol{padding-left:0;padding-right:var(--space-5)}

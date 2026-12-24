@@ -67,7 +67,7 @@ export function render(view, w, d, ctx) {
   const top = (i, st) => `<div class="cg-top"><div class="cg-bar"><a class="cg-out" href="#/today" aria-label="Leave the workout. It is saved, you can continue later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
       <b>${esc(cir.where(w, st))}</b><span class="cg-time" id="wk-time"></span></div>
     <div class="cg-prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${i}"><i style="width:${(i / all.length * 100).toFixed(1)}%"></i></div></div>`;
-  const small = i => `<div class="cg-small"><button class="h-link" type="button" id="cg-back" ${i ? '' : 'disabled'}>Back</button><button class="h-link" type="button" id="cg-all">All steps</button></div>`;
+  const small = i => `<div class="cg-small"><button class="h-link" type="button" id="cg-back" ${i ? '' : 'disabled'} data-tr="Go back">Back</button><button class="h-link" type="button" id="cg-all">All steps</button></div>`;
 
   function weightHTML(it, x) {
     const log = x.log || 'wr'; if (log !== 'wr' && log !== 'assist') return '';

@@ -1,5 +1,6 @@
 // Home (Today): "Your plan" (the suggested day big, the other days below) and two tiles. Nothing else.
 // Design: DESIGN.md "Home (simplified Dec 10)" and "Home, second cut". Exercises is in the bottom bar; History is the clock button next to Settings.
+import { time } from '../persian.js';
 import { notice } from '../ui/undo.js';
 import * as db from '../db.js';
 import * as workout from './workout.js';
@@ -13,7 +14,7 @@ import { freeWorkout } from '../ui/freestart.js';
 import * as season from '../ui/season.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const hm = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const hm = ts => time(new Date(ts));
 const DAY = 24 * 3600 * 1000;
 const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 import * as est from '../estimate.js';

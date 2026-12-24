@@ -1,12 +1,13 @@
 // Progress on one exercise: the best set of each workout as a plain SVG line, and the last 5 workouts as rows.
 // Best set = heaviest weight (ties: most reps). Reps-only exercises chart reps, timed ones seconds or minutes,
 // assisted ones the help in kg ("lower = stronger"). No estimated 1RM or other calculated number.
+import { date } from '../persian.js';
 import * as U from '../units.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
 const fmt = n => String(Math.round(n * 100) / 100);
-const day = t => new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short' });
+const day = t => date(new Date(t), { day: 'numeric', month: 'short' });
 
 // what is charted for this exercise: [unit label, field]
 function kindOf(x, sessions) {

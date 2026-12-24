@@ -1,0 +1,84 @@
+/* Right-to-left layout for Persian menus. Only loaded when they are switched on (js/persian.js), so app.css stays as it is.
+   Every rule here mirrors a left/right rule of app.css: when you change one there, change it here too. */
+html[dir=rtl] .startbtn{left:var(--space-4);right:auto}
+html[dir=rtl] .startbtn.long{padding:0 var(--space-4) 0 var(--space-5)}
+html[dir=rtl] .row{text-align:right}
+html[dir=rtl] .exlist li+li::before{right:var(--space-4);left:0}
+html[dir=rtl] .exrow::after{margin-right:auto;margin-left:0;padding-right:var(--space-2);padding-left:0}
+html[dir=rtl] .gear{float:left}
+html[dir=rtl] .ex-count{margin-right:var(--space-2);margin-left:0}
+html[dir=rtl] .tag{margin-right:var(--space-2);margin-left:0}
+html[dir=rtl] .cues ol{padding-right:var(--space-5);padding-left:0}
+html[dir=rtl] .sec+.sec::before{right:var(--space-4);left:0}
+html[dir=rtl] .sec summary::after{margin-right:auto;margin-left:0}
+html[dir=rtl] .plain{padding-right:var(--space-5);padding-left:0}
+html[dir=rtl] .bm-leg i{margin-right:var(--space-2);margin-left:0}
+html[dir=rtl] .bm-leg i+i{margin-right:0;margin-left:0}
+html[dir=rtl] .bm-leg .l-M{margin-left:var(--space-1);margin-right:0}
+html[dir=rtl] .wk-tbtn{padding:0 var(--space-3) 0 var(--space-4)}
+html[dir=rtl] .box-head{text-align:right}
+html[dir=rtl] .assist-hint{margin:calc(var(--space-1) * -1) var(--space-6) var(--space-2) 0}
+html[dir=rtl] .pk-list .pick{text-align:right}
+html[dir=rtl] .plates{text-align:right}
+html[dir=rtl] .in-mini{margin-right:var(--space-2);margin-left:0}
+html[dir=rtl] .plan-row+.plan-row::before{right:var(--space-4);left:0}
+html[dir=rtl] .plan-items a{padding-right:var(--space-6);padding-left:0}
+html[dir=rtl] .plan-items a::before{right:0;left:auto}
+html[dir=rtl] .pe-items li+li::before{right:var(--space-4);left:0}
+html[dir=rtl] .pe-row{text-align:right}
+html[dir=rtl] .pe-row::after{left:var(--space-4);right:auto}
+html[dir=rtl] .hrow+.hrow::before{right:var(--space-4);left:0}
+html[dir=rtl] .pi{padding-right:30px;padding-left:0}
+html[dir=rtl] .pi::before{right:0;left:auto}
+html[dir=rtl] .mv-row .n{text-align:left}
+html[dir=rtl] .i-list{text-align:right;padding:0 1.4em 0 0}
+html[dir=rtl] .hm-dot{left:8px;right:auto}
+html[dir=rtl] .hm-tile{text-align:right}
+html[dir=rtl] .hm-tile .chev{left:var(--space-3);right:auto}
+html[dir=rtl] .hm-row{text-align:right}
+html[dir=rtl] .hm-row+.hm-row::before{right:var(--space-4);left:0}
+html[dir=rtl] .hm-row .go{padding-right:var(--space-3);padding-left:0}
+html[dir=rtl] .sheet-list .row+.row::before{right:var(--space-4);left:0}
+html[dir=rtl] .tile{text-align:right}
+html[dir=rtl] .tile .chev{left:var(--space-3);right:auto}
+html[dir=rtl] .upd{text-align:right}
+html[dir=rtl] .utoast{padding:var(--space-1) var(--space-4) var(--space-1) var(--space-2)}
+html[dir=rtl] .ws-list>li+li::before{right:var(--space-4);left:0}
+html[dir=rtl] .ws-row{text-align:right}
+html[dir=rtl] .ws-row b{text-align:left}
+html[dir=rtl] .ws-ex{padding:0 var(--space-3) 0 0;border-right:2px solid var(--line);border-left:0}
+html[dir=rtl] .pdot{margin-right:8px;margin-left:0}
+html[dir=rtl] .lang-b + .lang-b{border-right:1px solid var(--line);border-left:0}
+html[dir=rtl] .ex-top .lang-sw{margin-right:auto;margin-left:var(--space-2)}
+html[dir=rtl] .cal-how ul{padding-right:var(--space-5);padding-left:0}
+html[dir=rtl] .wu-plan summary::after{margin-right:auto;margin-left:0}
+html[dir=rtl] .wu-nolink{padding-right:var(--space-6);padding-left:0}
+html[dir=rtl] .wu-nolink::before{right:0;left:auto}
+html[dir=rtl] .wu-bhead .wu-bgo{margin-right:auto;margin-left:0}
+html[dir=rtl] .wu-block .wu-list{padding-right:var(--space-3);padding-left:0;border-right:3px solid var(--line);border-left:0}
+html[dir=rtl] .mp-check{margin-right:auto;margin-left:0}
+html[dir=rtl] .wl-top>:last-child{text-align:left}
+html[dir=rtl] .wl-opt{text-align:right}
+html[dir=rtl] .ord-row{padding:0 var(--space-4) 0 var(--space-2)}
+html[dir=rtl] .hold-menu .sheet-list .row{text-align:right}
+html[dir=rtl] .box.grp{margin-right:14px;margin-left:0}
+html[dir=rtl] .box.grp::before{right:-12px;left:auto;border-right:2px solid var(--ink);border-left:0}
+html[dir=rtl] .get-ios ol{padding-right:1.2em;padding-left:0}
+html[dir=rtl] .wus-b{padding:var(--space-2) var(--space-2) var(--space-2) 28px;text-align:right}
+html[dir=rtl] .wus-b svg{left:8px;right:auto}
+html[dir=rtl] .cg-out{margin-right:calc(-1 * var(--space-3));margin-left:0}
+html[dir=rtl] .cg-kg{text-align:right}
+html[dir=rtl] .fd-saved+.fd-saved::before{right:var(--space-4);left:0}
+html[dir=rtl] .mv-i{left:var(--space-2);right:auto}
+/* numbers in lists */
+html[dir=rtl] .cues ol,html[dir=rtl] ol.plain,html[dir=rtl] .i-list,html[dir=rtl] .get-ios ol{list-style-type:persian}
+html[dir=rtl] .plan-items a::before,html[dir=rtl] .pi::before,html[dir=rtl] .wu-nolink::before{content:counter(pi,persian)}
+html[dir=rtl] .xm-ribbon{right:auto;left:40px}
+/* arrows drawn as pictures point the other way; charts and drawings stay as they are */
+html[dir=rtl] path[d^="M15 5l-7"],html[dir=rtl] path[d^="M9 5l7"],html[dir=rtl] path[d^="M9 6l6 6"]{transform:scaleX(-1);transform-origin:12px 12px}
+html[dir=rtl] svg{direction:ltr}
+html[dir=rtl] svg text{unicode-bidi:plaintext}
+/* Persian letters are joined: no extra space between them */
+html[dir=rtl] *{letter-spacing:0}
+/* the English labels wait until they are Persian, so they don't flash */
+.fa-wait .tabbar span,.fa-wait .startbtn .sb-t{visibility:hidden}

@@ -1,4 +1,5 @@
 // "Share as a picture": a clean card of one workout, drawn on the phone. The person sees it first; weights only when they tick them.
+import { date, on, tr } from '../persian.js';
 import * as data from '../data.js';
 import * as cir from '../circuit.js';
 import * as U from '../units.js';
@@ -22,6 +23,8 @@ export async function draw(w, d, weights) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), rtl = data.lang() === 'fa';
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  // with Persian menus the whole card is right to left
+  const P = on(), side = x => (P ? W - x : x), al = P ? 'right' : 'left', dr = P ? 'rtl' : 'ltr';
   // one line that never runs off the card: long names end in "…"
   const text = (s, x, y, font, color, max = W - 2 * PAD, align = 'left', dir = 'ltr') => {
     g.font = font; g.fillStyle = color; g.textAlign = align; g.direction = dir; let t = String(s);
@@ -29,21 +32,21 @@ export async function draw(w, d, weights) {
     g.fillText(t, x, y);
   };
   const D = '"Space Grotesk",system-ui,sans-serif', B = 'Inter,system-ui,sans-serif', ink = '#111', grey = '#5e5e5e';
-  text(new Date(w.startedAt).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' }), PAD, 130, '400 34px ' + B, grey);
-  const planName = data.planDayName(w.name), title = planName || w.name, tr = rtl && !!planName;
-  text(title, tr ? W - PAD : PAD, 215, '700 68px ' + D, ink, undefined, tr ? 'right' : 'left', tr ? 'rtl' : 'ltr');
+  text(date(new Date(w.startedAt), { weekday: 'long', day: 'numeric', month: 'long' }), side(PAD), 130, '400 34px ' + B, grey, undefined, al, dr);
+  const planName = data.planDayName(w.name), far = P || (rtl && !!planName);
+  text(planName || tr(w.name), far ? W - PAD : PAD, 215, '700 68px ' + D, ink, undefined, far ? 'right' : 'left', far ? 'rtl' : 'ltr');
   const sets = items.reduce((n, it) => n + done(it).length, 0);
   const stats = [hasTime(w) ? [mins(w), 'minutes'] : null, [sets, sets === 1 ? 'set' : 'sets'], [items.length, items.length === 1 ? 'exercise' : 'exercises']].filter(Boolean);
-  stats.forEach(([n, l], i) => { const x = PAD + i * 300; text(n, x, 340, '700 84px ' + D, ink, 280); text(l, x, 390, '400 32px ' + B, grey, 280); });
+  stats.forEach(([n, l], i) => { const x = side(PAD + i * 300); text(tr(n), x, 340, '700 84px ' + D, ink, 280, al, dr); text(tr(l), x, 390, '400 32px ' + B, grey, 280, al, dr); });
   g.fillStyle = '#e3e3e3'; g.fillRect(PAD, 440, W - 2 * PAD, 2);
   list.forEach((it, i) => {
-    const x = d.byId.get(it.exerciseId), s = done(it), y = 520 + i * row, name = x ? x.name : it.exerciseId, n = s.length + (s.length === 1 ? ' set' : ' sets');
+    const x = d.byId.get(it.exerciseId), s = done(it), y = 520 + i * row, name = x ? x.name : it.exerciseId, n = tr(s.length + (s.length === 1 ? ' set' : ' sets'));
     text(name, rtl ? W - PAD : PAD, y, '600 40px ' + B, ink, W - 2 * PAD - 170, rtl ? 'right' : 'left', rtl ? 'rtl' : 'ltr');
-    text(n, rtl ? PAD : W - PAD, y, '400 34px ' + B, grey, 160, rtl ? 'left' : 'right');
-    if (weights) text(s.map(z => setText(z, x && x.log)).filter(Boolean).join('   ') + (s.some(z => z.kg && x && x.log !== 'assist') ? '  ' + U.unit() + ' × reps' : ''), rtl ? W - PAD : PAD, y + 46, '400 32px ' + B, grey, undefined, rtl ? 'right' : 'left');
+    text(n, rtl ? PAD : W - PAD, y, '400 34px ' + B, grey, 160, rtl ? 'left' : 'right', dr);
+    if (weights) text(s.map(z => tr(setText(z, x && x.log))).filter(Boolean).join('   ') + (s.some(z => z.kg && x && x.log !== 'assist') ? '  ' + tr(U.unit()) + ' × ' + tr('reps') : ''), rtl ? W - PAD : PAD, y + 46, '400 32px ' + B, grey, undefined, rtl ? 'right' : 'left', dr);
   });
-  if (items.length > MAX) text('+ ' + (items.length - MAX) + ' more', PAD, 520 + MAX * row, '400 34px ' + B, grey);
-  text('GymPal', PAD, H - 70, '700 38px ' + D, ink);
+  if (items.length > MAX) text(tr('+ ' + (items.length - MAX) + ' more'), side(PAD), 520 + MAX * row, '400 34px ' + B, grey, undefined, al, dr);
+  text('GymPal', side(PAD), H - 70, '700 38px ' + D, ink, undefined, al);
   return c;
 }
 
