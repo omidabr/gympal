@@ -18,10 +18,11 @@ export function speak(text) {
   if (!('speechSynthesis' in window)) return;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en'; speechSynthesis.speak(u); } catch (e) {}
 }
-let voiceOk = false;
+let voiceOk = false, voiceOn = false;
+export async function setVoice(on) { voiceOn = on; await db.setSetting('restVoice', on); }
 // iPhones only speak later if something was spoken on a tap first: an empty, silent sentence
 function unlockVoice() {
-  if (voiceOk || !isIOS || !('speechSynthesis' in window)) return;
+  if (voiceOk || !voiceOn || !isIOS || !('speechSynthesis' in window)) return;
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); voiceOk = true; } catch (e) {}
 }
 
@@ -31,6 +32,7 @@ export function unlock() {
     if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); }
     if (ctx.state === 'suspended') ctx.resume();
   } catch (e) {}
+  unlockVoice();
 }
 export function beep() {
   try {
@@ -111,7 +113,7 @@ export function signal(sound = true) {
 export async function start(seconds) {
   const p = await getPrefs();
   const sec = seconds || p.seconds;
-  els(); unlock(); if (p.voice) unlockVoice();
+  els(); unlock();
   state = { endsAt: Date.now() + sec * 1000, total: sec, next: nextUp };
   persist(); show(); paint();
   clearInterval(iv); iv = setInterval(paint, 250);
@@ -122,6 +124,7 @@ export function cancel() {
 }
 export async function init() {
   els();
+  getPrefs().then(p => { voiceOn = p.voice; });
   document.addEventListener('pointerdown', unlock, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state) paint(); });
   const s = await db.getSetting(KEY, null);

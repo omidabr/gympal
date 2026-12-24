@@ -113,7 +113,7 @@ export async function render(view) {
     view.querySelectorAll('#rest .chip').forEach(c => c.classList.toggle('on', c === b));
   });
   view.querySelector('#snd').addEventListener('change', e => db.setSetting('restSound', e.target.checked));
-  view.querySelector('#rvoice').addEventListener('change', e => { db.setSetting('restVoice', e.target.checked); if (e.target.checked) rest.speak('Rest is over. Next: Leg Press, set 2'); });   // an example, so you hear it now
+  view.querySelector('#rvoice').addEventListener('change', e => { rest.setVoice(e.target.checked); if (e.target.checked) rest.speak('Rest is over. Next: Leg Press, set 2'); });   // an example, so you hear it now
   view.querySelector('#foodtab').addEventListener('change', e => { food.setOn(e.target.checked); view.querySelector('#food-more').hidden = !e.target.checked; });
   for (const [id, key] of [['foodgrams', 'foodGrams'], ['foodmacros', 'foodMacros'], ['foodenergy', 'foodEnergy']]) view.querySelector('#' + id).addEventListener('change', e => db.setSetting(key, e.target.checked));
   view.querySelector('#proteinbar').addEventListener('change', e => db.setSetting('proteinBar', e.target.checked));
