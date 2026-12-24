@@ -10,7 +10,7 @@ import * as pd from '../plans-data.js';
 import * as data from '../data.js';
 import * as backup from '../backup.js';
 import * as update from '../ui/update.js';
-import { freeWorkout } from '../ui/freestart.js';
+import { anotherWorkout } from '../ui/freestart.js';
 import * as season from '../ui/season.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -38,11 +38,7 @@ function pickDay(plan, fin) {
   const k = lastDone ? rot.findIndex(i => nameOf(i) === lastDone.name) : -1;
   return rot[(k + 1) % rot.length];
 }
-// "Day 1 · Monday · Upper" -> "Upper"
-function dayTitle(name) {
-  const t = String(name).replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '').replace(/^(mon|tues|wednes|thurs|fri|satur|sun)day\s*[·\-–:]?\s*/i, '').trim();
-  return t || name;
-}
+const dayTitle = pd.dayTitle;
 
 export async function todayInfo() {
   const [pl, myPlan, all] = await Promise.all([pd.loadAll(), pd.myPlanId(), db.getAll('workouts'), data.load()]);
@@ -88,7 +84,7 @@ export async function render(view) {
     }
     yourPlan = true;
   } else {
-    hero = { label: 'NO PLAN YET', title: 'Make your plan', meta: 'Choose exercises for each day. Or just tap Free workout.', link: '<a class="h-link" href="#/plans">or pick a ready-made plan</a>', pill: pill('Make', I.plus, { id: 'h-build' }), go: 'build' };
+    hero = { label: 'NO PLAN YET', title: 'Make your plan', meta: 'Choose exercises for each day. Or just do a workout today.', link: '<a class="h-link" href="#/plans">or pick a ready-made plan</a>', pill: pill('Make', I.plus, { id: 'h-build' }), go: 'build' };
   }
 
   // the other days of your plan: smaller rows under the suggested one, any of them can be started
@@ -116,7 +112,7 @@ export async function render(view) {
       <div class="h-foot"><span>${hero.link}</span>${hero.pill}</div></section>
     ${others ? `<div class="list hm-days">${others}</div>` : ''}
     <div class="hm-tiles">
-      <button class="hm-tile" type="button" id="t-free">${svg(I.plus)}${chev}<span><b>Free workout</b><small>Pick your moves</small></span></button>
+      <button class="hm-tile" type="button" id="t-free">${svg(I.plus)}${chev}<span><b>${yourPlan || w ? 'Another workout' : 'Start a workout'}</b><small>Just for today</small></span></button>
       <button class="hm-tile" type="button" id="t-int">${svg(I.timer)}${chev}<span><b>Timer & intervals</b><small>Stopwatch · Tabata · EMOM</small></span></button>
     </div>`;
   if (flash) notice(flash);
@@ -135,7 +131,7 @@ export async function render(view) {
   if (q('#h-go')) q('#h-go').onclick = () => go(() => startToday(false));
   if (q('#h-build')) q('#h-build').onclick = async () => { const p = await pd.create('My plan'); await db.setSetting('myPlan', p.id); location.hash = '#/plan/' + encodeURIComponent(p.id); };
   if (q('#fin-at')) q('#fin-at').onclick = async () => { await workout.finishAt(w, w.lastSetAt); location.hash = '#/history/' + w.id; };
-  q('#t-free').onclick = () => freeWorkout();
+  q('#t-free').onclick = () => anotherWorkout();
   q('#t-int').onclick = () => document.dispatchEvent(new CustomEvent('gp-timers'));
   view.querySelectorAll('[data-day]').forEach(b => b.onclick = () => go(() => workout.startFromPlan(info.plan, info.plan.days[+b.dataset.day])));
 }

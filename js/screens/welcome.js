@@ -97,7 +97,7 @@ export async function render(view, stepArg) {
       <div class="wl-opts" role="radiogroup" aria-label="Exercise language">${data.LANGS.map(([k, , full]) =>
         `<button type="button" class="wl-opt${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-v="${k}" lang="${k}"><b>${full}</b></button>`).join('')}</div>`);
   } else if (step === 3) {
-    view.innerHTML = frame(3, `<h1 class="wl-h">How do you want to train?</h1><p class="muted">Not sure yet? Tap Next. You can make or pick a plan any time in Plans.</p>
+    view.innerHTML = frame(3, `<h1 class="wl-h">How do you want to train?</h1><p class="muted">Not sure yet? Tap Next. You can make or pick a plan any time in Workouts.</p>
       <div class="wl-opts" role="radiogroup" aria-label="Plan">${plans.map(([k, t, s]) =>
         `<button type="button" class="wl-opt${pick === k ? ' on' : ''}" role="radio" aria-checked="${pick === k}" data-v="${k}"><b>${esc(t)}</b><small>${s}</small></button>`).join('')}</div>
       ${sent.length ? '' : `<div class="wl-code"><label class="muted small" for="wl-code">Got a plan code from a friend?</label>
@@ -113,7 +113,7 @@ export async function render(view, stepArg) {
     const first = pick === 'build' ? 'Build my plan' : !pick || pick === 'none' ? 'Pick my moves' : seen ? 'Start a workout' : 'Start my first workout';
     view.innerHTML = frame(5, `<h1 class="wl-h">You're ready</h1>
       <ul class="wl-list">
-        <li><b>Home</b> shows your plan's next day and Free workout. On other pages, the round <b>Start</b> button at the bottom has the same.</li>
+        <li><b>Home</b> shows your plan's next day. Want something else that day? Tap Another workout. On other pages, the round <b>Start</b> button at the bottom has the same.</li>
         <li><b>Tick a set</b> when it's done: the rest timer starts by itself.</li>
         <li><b>Felt pain?</b> Tap it on the exercise to note it. Next time you'll see a reminder and similar moves to try.</li>
         <li><b>Back up</b> now and then in Settings: your data lives only on this phone.</li></ul>${how}`,

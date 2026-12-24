@@ -1,4 +1,5 @@
 // Plans: the ones you make (IndexedDB store "plans") plus the read-only examples (data/example-plans.json).
+// A single workout (Dec 24, "Workouts beside the plan" in DESIGN.md) is kept in the same place: a plan with single: true and one day.
 // A plan is { id, name, note, days: [{ name, items: [{ id, sets, reps, rest?, note? }] }], createdAt, updatedAt }.
 import * as db from './db.js';
 import * as cir from './circuit.js';
@@ -11,11 +12,21 @@ export async function loadAll() {
   mine.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
   const all = ex.map(p => ({ ...p, example: true }));
   const inUse = chosen === 'pegah-yoga' ? 'pegah-home' : chosen;
-  const linked = all.filter(p => p.code && ((added || []).includes(p.id) || inUse === p.id));
+  const linkedAll = all.filter(p => p.code && ((added || []).includes(p.id) || inUse === p.id));
+  // single workouts: your own, and ones added from a link (the board workout). One that is the plan in use stays with the plans.
+  const alone = p => isSingle(p) && p.id !== inUse;
+  const linked = linkedAll.filter(p => !alone(p));
   // a phone already using it (picked from Examples before Dec 13) keeps it listed even after choosing another plan
-  if (linked.some(p => p.id === inUse) && !(added || []).includes(inUse)) db.setSetting('linkPlans', [...(added || []), inUse]).catch(() => {});
+  if (linkedAll.some(p => p.id === inUse) && !(added || []).includes(inUse)) db.setSetting('linkPlans', [...(added || []), inUse]).catch(() => {});
   const examples = all.filter(p => !p.code);
-  return { mine, linked, examples, all: [...mine, ...all] };
+  return { mine: mine.filter(p => !alone(p)), singles: [...linkedAll.filter(alone), ...mine.filter(alone)], linked, examples, all: [...mine, ...all] };
+}
+// one workout on its own, not a plan
+export const isSingle = p => !!p && (p.days || []).length === 1 && (!!p.single || p.add === 'list');
+// "Day 1 · Monday · Upper" -> "Upper"
+export function dayTitle(name) {
+  const t = String(name).replace(/^day\s*\d+\s*[·\-–:]?\s*/i, '').replace(/^(mon|tues|wednes|thurs|fri|satur|sun)day\s*[·\-–:]?\s*/i, '').trim();
+  return t || name;
 }
 // the plan a link code stands for ("pegah" or its id), or null
 export async function byCode(code) {
@@ -39,10 +50,53 @@ export async function create(name = 'My plan') {
   const p = { id: db.uid(), name, note: '', days: [{ name: 'Day 1', items: [] }], createdAt: Date.now() };
   await db.put('plans', p); return p;
 }
+// what a new line of a plan or workout starts with: timed moves get seconds, cardio minutes, the rest 3 × 8-12
+export const newItem = x => x.log === 'time' ? { id: x.id, sets: 3, reps: '30 s', rest: 60 } : x.log === 'min' ? { id: x.id, sets: 1, reps: '10 min', rest: 0 } : { id: x.id, sets: 3, reps: '8-12', rest: 90 };
+// a new single workout. day = its exercises, warm-up, timers or circuit
+export async function createSingle(name, day = {}, more = {}) {
+  const n = String(name || '').trim().slice(0, 60) || 'My workout';
+  const { nameEn, title, extra, ...rest } = JSON.parse(JSON.stringify(day));
+  const p = { id: db.uid(), name: n, note: '', single: true, ...more, days: [{ items: [], ...rest, name: n }], createdAt: Date.now() };
+  await db.put('plans', p); return p;
+}
+// a workout added to a plan is a copy: changing one never changes the other
+export function addDay(plan, single) {
+  const day = JSON.parse(JSON.stringify(single.days[0])); delete day.nameEn; delete day.title;
+  day.name = single.name; plan.days.push(day); return day;
+}
+// a workout you did (or are doing) as a day: the same exercises, sets and reps. The weights stay in History.
+export function dayFrom(w, d) {
+  const copy = o => JSON.parse(JSON.stringify(o)), day = { items: [] };
+  const c = cir.isCircuit(w) ? cir.clean(w.circuit, id => d.byId.has(id)).circuit : null;
+  if (c) { day.circuit = c; cir.sync(day); }
+  else day.items = (w.items || []).filter(it => d.byId.has(it.exerciseId)).map(it => {
+    const x = d.byId.get(it.exerciseId), real = it.sets.filter(s => !s.warmup), done = real.filter(s => s.done);
+    const o = { ...newItem(x), sets: Math.min(12, Math.max(1, real.length)) };
+    const planned = /^\d+ × (.+?)(?: · (.*))?$/.exec(it.target || '');   // it came from a plan: "3 × 8–12 · per arm"
+    if (planned) { o.reps = planned[1].replace('–', '-'); if (planned[2]) o.note = planned[2]; }
+    else {
+      const key = x.log === 'time' ? 'sec' : x.log === 'min' ? 'min' : 'reps', n = done.map(s => Math.round(parseFloat(s[key]))).filter(v => v > 0);
+      if (n.length) { const lo = Math.min(...n), hi = Math.max(...n); o.reps = key === 'reps' ? (lo === hi ? String(lo) : lo + '-' + hi) : hi + (key === 'sec' ? ' s' : ' min'); }
+    }
+    if (it.rest) o.rest = it.rest;
+    if (it.ss) o.ss = true;
+    if (it.side) o.side = 1;
+    return o;
+  });
+  if ((w.warmup || []).length) day.warmup = w.warmup.map(({ done, ...x }) => copy(x));
+  if (!c && (w.timers || []).length) day.timers = w.timers.map(({ result, ...t }) => copy(t));
+  return day;
+}
+// "Keep this workout": it is listed under My workouts. A workout made on the spot then belongs to it.
+export async function keep(w, name, d) {
+  const p = await createSingle(name, dayFrom(w, d), w.home ? { home: true } : {});
+  if (!w.planId) { w.planId = p.id; w.name = p.name; }
+  return p;
+}
 export async function copyOf(example) {
-  const p = JSON.parse(JSON.stringify(example)); delete p.example; delete p.tr;
+  const p = JSON.parse(JSON.stringify(example)); if (isSingle(p)) p.single = true; delete p.example; delete p.tr; delete p.code; delete p.add;
   for (const d of p.days) { delete d.nameEn; delete d.title; }   // a copy keeps the language it was copied in
-  p.id = db.uid(); p.name = example.name + ' (my copy)'; p.note = example.note || ''; p.createdAt = Date.now();   // the note (rules, tips) comes along
+  p.id = db.uid(); p.name = example.name + ' (my copy)'; if (p.single) p.days[0].name = p.name; p.note = example.note || ''; p.createdAt = Date.now();   // the note (rules, tips) comes along
   await db.put('plans', p); return p;
 }
 export const save = p => db.put('plans', p);

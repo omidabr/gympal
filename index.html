@@ -14,10 +14,10 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./css/tokens.css?v=64">
-<link rel="stylesheet" href="./css/app.css?v=64">
+<link rel="stylesheet" href="./css/tokens.css?v=65">
+<link rel="stylesheet" href="./css/app.css?v=65">
 <script src="./js/errlog.js"></script>
-<script>/* Persian menus (js/persian.js): right to left from the first moment */try{if(localStorage.getItem('gympalFa')){var h=document.documentElement;h.dir='rtl';h.lang='fa';h.className='fa-wait';document.write('<link id="rtl-css" rel="stylesheet" href="./css/rtl.css?v=64">')}}catch(e){}</script>
+<script>/* Persian menus (js/persian.js): right to left from the first moment */try{if(localStorage.getItem('gympalFa')){var h=document.documentElement;h.dir='rtl';h.lang='fa';h.className='fa-wait';document.write('<link id="rtl-css" rel="stylesheet" href="./css/rtl.css?v=65">')}}catch(e){}</script>
 </head>
 <body>
 <div id="banner" class="banner" hidden></div>
@@ -26,7 +26,7 @@
 <nav class="tabbar" aria-label="Main">
   <a href="#/today" data-tab="today"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>Today</span></a>
   <a href="#/exercises" data-tab="exercises"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6M5 6v12M19 6v12M22 9v6M5 12h14"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="8" width="3" height="8" rx="1.5"/><rect x="5" y="5" width="3.5" height="14" rx="1.75"/><rect x="15.5" y="5" width="3.5" height="14" rx="1.75"/><rect x="19.5" y="8" width="3" height="8" rx="1.5"/><rect x="8" y="11" width="8" height="2"/></svg></i><span>Exercises</span></a>
-  <a href="#/plans" data-tab="plans"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path class="cut" d="M9 8h6M9 12h6M9 16h4"/></svg></i><span>Plans</span></a>
+  <a href="#/plans" data-tab="plans"><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path class="cut" d="M9 8h6M9 12h6M9 16h4"/></svg></i><span>Workouts</span></a>
   <a href="#/food" data-tab="food" hidden><i class="tb-pill"><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5c-1.8-1.4-4.3-1.5-5.9 0-2 1.9-1.8 5.7-.3 8.8 1.2 2.5 3 4.7 4.7 4.7.7 0 1-.3 1.5-.3s.8.3 1.5.3c1.7 0 3.5-2.2 4.7-4.7 1.5-3.1 1.7-6.9-.3-8.8-1.6-1.5-4.1-1.4-5.9 0zM12 7.5c0-2 .9-3.6 2.8-4.5"/></svg><svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5c-1.8-1.4-4.3-1.5-5.9 0-2 1.9-1.8 5.7-.3 8.8 1.2 2.5 3 4.7 4.7 4.7.7 0 1-.3 1.5-.3s.8.3 1.5.3c1.7 0 3.5-2.2 4.7-4.7 1.5-3.1 1.7-6.9-.3-8.8-1.6-1.5-4.1-1.4-5.9 0z"/><path fill="none" d="M12 7.5c0-2 .9-3.6 2.8-4.5"/></svg></i><span>Food</span></a>
 </nav>
 
@@ -42,7 +42,7 @@
   </div>
   <button class="row sheet-today" id="today-start" type="button" hidden><span><b id="today-title">Today's plan</b><small id="today-sub"></small></span><i aria-hidden="true">›</i></button>
   <div class="list sheet-list">
-    <button class="row" id="free-start" type="button"><span><b id="free-label">Free workout</b><small id="free-sub">Pick your moves</small></span><i aria-hidden="true">›</i></button>
+    <button class="row" id="free-start" type="button"><span><b id="free-label">Another workout</b><small id="free-sub">Just for today</small></span><i aria-hidden="true">›</i></button>
     <a class="row" id="open-timer" href="#/timer"><span><b>Timer</b><small>Stopwatch and countdown</small></span><i aria-hidden="true">›</i></a>
   </div>
   <p class="label">Interval timers</p>

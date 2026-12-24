@@ -7,6 +7,8 @@ import * as share from '../share.js';
 import * as undo from '../ui/undo.js';
 import * as wu from '../ui/warmup.js';
 import * as cir from '../circuit.js';
+import { menu } from '../ui/hold.js';
+import { startDay } from '../ui/freestart.js';
 import { TYPES } from './interval.js';
 import { LOGS, saveOwn } from './newex.js';
 import { planGroups } from '../ui/weekly.js';
@@ -22,11 +24,11 @@ const move = (arr, i, dir) => { const j = i + dir; if (j < 0 || j >= arr.length)
 export async function render(view, id) {
   let [d, all, chosen] = await Promise.all([data.load(), db.getAll('plans'), pd.myPlanId()]);
   const plan = all.find(p => p.id === id);
-  if (!plan) { view.innerHTML = '<a href="#/plans" class="back">‹ Plans</a><h1>Plan not found</h1><p class="muted">It may have been deleted.</p>'; return; }
-  const save = () => { plan.days.forEach(cir.sync); return pd.save(plan); };   // a circuit day's exercises always follow its circuit
+  if (!plan) { view.innerHTML = '<a href="#/plans" class="back">‹ Workouts</a><h1>Not found</h1><p class="muted">It may have been deleted.</p>'; return; }
+  const single = pd.isSingle(plan) && chosen !== plan.id;   // one workout on its own: one list, no days
+  const save = () => { if (single) plan.days[0].name = plan.name; plan.days.forEach(cir.sync); return pd.save(plan); };   // a circuit day's exercises always follow its circuit
 
-  // what a new plan line starts with: timed moves get seconds, cardio minutes, the rest 3 × 8-12
-  const newItem = x => x.log === 'time' ? { id: x.id, sets: 3, reps: '30 s', rest: 60 } : x.log === 'min' ? { id: x.id, sets: 1, reps: '10 min', rest: 0 } : { id: x.id, sets: 3, reps: '8-12', rest: 90 };
+  const newItem = pd.newItem;
   // add to a day: a normal exercise, or one more move of its circuit
   const addTo = (day, x) => { if (cir.isCircuit(day)) { if (day.circuit.moves.length < cir.MAX.moves) day.circuit.moves.push({ id: x.id }); } else day.items.push(newItem(x)); };
   // a move the list doesn't have: name + how it is logged; saved like the Exercises tab's "Add an exercise" (this phone only)
@@ -41,7 +43,7 @@ export async function render(view, id) {
         <p class="label">How do you log it?</p><div class="wl-opts nx-log" role="radiogroup">${LOGS.map(([k, t, sub]) =>
           `<button type="button" class="wl-opt${log === k ? ' on' : ''}" role="radio" aria-checked="${log === k}" data-log="${k}"><b>${t}</b><small>${sub}</small></button>`).join('')}</div>
         <p class="muted small" id="ow-msg"${warned ? '' : ' hidden'}>${warned}</p>
-        <button class="btn full" id="ow-add" type="button">Add to the plan</button>
+        <button class="btn full" id="ow-add" type="button">${single ? 'Add to the workout' : 'Add to the plan'}</button>
         <p class="muted small">Saved on this phone only. Change it later in the Exercises tab.</p></section>`;
       const q = sel => wrap.querySelector(sel), close = () => wrap.remove();
       q('.scrim').onclick = close; q('#ow-close').onclick = close;
@@ -51,7 +53,7 @@ export async function render(view, id) {
         const n = q('#ow-name').value.trim().replace(/\s+/g, ' ');
         if (!n) { warned = 'Give it a name first.'; paint(true); q('#ow-name').focus(); return; }
         const same = d.list.find(x => data.norm(x.nameEn) === data.norm(n) || data.norm(x.name) === data.norm(n));
-        if (same && !warned.includes('data-use')) { warned = `GymPal already has <button class="link" type="button" data-use="${esc(same.id)}">${esc(same.name)}</button> (tap it to use it, with its guide). Or tap Add to the plan again to add yours.`; paint(true); return; }
+        if (same && !warned.includes('data-use')) { warned = `GymPal already has <button class="link" type="button" data-use="${esc(same.id)}">${esc(same.name)}</button> (tap it to use it, with its guide). Or tap ${single ? 'Add to the workout' : 'Add to the plan'} again to add yours.`; paint(true); return; }
         const ex = await saveOwn({ name: n, log });
         d = await data.load();
         addTo(plan.days[di], ex); save(); close(); draw();
@@ -63,12 +65,12 @@ export async function render(view, id) {
   let muscles = false;   // the "Sets per muscle" part stays open while you change the plan
   function draw() {
     const wk = pd.weekly(plan, d);
-    view.innerHTML = `<div id="pe"><a href="#/plans" class="back">‹ Plans</a>
-      <input class="search pe-name" id="pe-name" value="${esc(plan.name)}" aria-label="Plan name" maxlength="60">
-      <textarea class="search pe-note" id="pe-note" rows="3" maxlength="3000" aria-label="Notes for this plan" placeholder="Notes for this plan (optional): rules, tips, which day is which">${esc(plan.note || '')}</textarea>
+    view.innerHTML = `<div id="pe"><a href="#/plans" class="back">‹ Workouts</a>
+      <input class="search pe-name" id="pe-name" value="${esc(plan.name)}" aria-label="${single ? 'Workout name' : 'Plan name'}" maxlength="60">
+      <textarea class="search pe-note" id="pe-note" rows="3" maxlength="3000" aria-label="${single ? 'Notes' : 'Notes for this plan'}" placeholder="${single ? 'Notes (optional)' : 'Notes for this plan (optional): rules, tips, which day is which'}">${esc(plan.note || '')}</textarea>
       ${plan.days.map((day, di) => `<section class="card pe-day" data-d="${di}">
-        <div class="pe-dayhead"><input class="search" data-dname="${di}" value="${esc(day.name)}" aria-label="Day name" maxlength="60">
-          <button class="ic" data-dup="${di}" aria-label="Move day up" ${di === 0 ? 'disabled' : ''}>↑</button><button class="ic" data-ddown="${di}" aria-label="Move day down" ${di === plan.days.length - 1 ? 'disabled' : ''}>↓</button></div>
+        ${single ? '' : `<div class="pe-dayhead"><input class="search" data-dname="${di}" value="${esc(day.name)}" aria-label="Day name" maxlength="60">
+          <button class="ic" data-dup="${di}" aria-label="Move day up" ${di === 0 ? 'disabled' : ''}>↑</button><button class="ic" data-ddown="${di}" aria-label="Move day down" ${di === plan.days.length - 1 ? 'disabled' : ''}>↓</button></div>`}
         ${(day.warmup || []).length ? `<p class="label pe-wulabel">Warm-up · optional</p><ol class="pe-items list pe-wu">${day.warmup.map((w, wi) => `<li><button class="pe-row" data-wedit="${di}:${wi}"><b>${esc(wu.nameOf(w, d))}</b><small>${esc(wu.amountOf(w))}${wu.amountOf(w) && w.cue ? ' · ' : ''}${esc(w.cue || '')}</small></button></li>`).join('')}</ol>${cir.isCircuit(day) ? '' : '<p class="label pe-wulabel">Exercises</p>'}` : ''}
         ${cir.isCircuit(day) ? circuitHTML(day, di) : `<ol class="pe-items list">${day.items.map((it, ii) => {
           const x = d.byId.get(it.id);
@@ -78,21 +80,21 @@ export async function render(view, id) {
         <button class="btn ghost full" data-add="${di}">${cir.isCircuit(day) ? 'Add moves' : 'Add exercise'}</button>
         <button class="btn ghost full" data-wadd="${di}">Add warm-up item</button>
         ${cir.isCircuit(day) ? '' : `<button class="btn ghost full" data-tadd="${di}">Add timer (Tabata, EMOM, AMRAP)</button>`}
-        <button class="btn ghost full" data-circ="${di}">${cir.isCircuit(day) ? 'Change to a normal day' : 'Make this day a circuit'}</button>
+        <button class="btn ghost full" data-circ="${di}">${cir.isCircuit(day) ? single ? 'Change to a normal workout' : 'Change to a normal day' : single ? 'Make it a circuit' : 'Make this day a circuit'}</button>
         ${plan.days.length > 1 ? `<button class="btn ghost full${day.extra ? ' on' : ''}" data-extra="${di}" aria-pressed="${!!day.extra}">${day.extra ? '✓ Extra day: not in the order' : 'Extra day (not in the order, e.g. yoga)'}</button>` : ''}
         ${plan.days.length > 1 ? `<button class="btn-text" data-ddel="${di}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this day</button>` : ''}</section>`).join('')}
-      <button class="btn ghost full" id="pe-addday">Add day</button>
-      <button class="btn ghost full" id="pe-share">Share this plan</button><p class="muted small" id="pe-share-msg" role="status"></p>
-      <button class="btn full" id="pe-use">${chosen === plan.id ? 'This is my plan ✓' : 'Use as my plan'}</button>
+      ${single ? '' : '<button class="btn ghost full" id="pe-addday">Add day</button>'}
+      <button class="btn ghost full" id="pe-share">${single ? 'Share this workout' : 'Share this plan'}</button><p class="muted small" id="pe-share-msg" role="status"></p>
+      ${single ? `<button class="btn full" id="pe-go"${plan.days[0].items.length ? '' : ' disabled'}>Do it today</button>` : `<button class="btn full" id="pe-use">${chosen === plan.id ? 'This is my usual plan ✓' : 'Use as my usual plan'}</button>
       <div class="list secs"><details class="sec" id="pe-mus"${muscles ? ' open' : ''}><summary>Sets per muscle each week</summary><div>${wk.length ? `${heatHTML(planGroups(plan, d))}<ul class="wk-list">${wk.map(([n, v]) => `<li><span>${esc(n)}</span><b>${Math.round(v * 10) / 10}</b></li>`).join('')}</ul>
-        <p class="muted small">A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week.</p>` : '<p class="muted small">Add exercises to see this.</p>'}</div></details></div>
-      <button class="btn-text pe-del" id="pe-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete this plan</button></div>`;
+        <p class="muted small">A rough estimate: a main muscle counts 1 set, a secondary muscle half a set, minor muscles are not counted. It assumes you do every day once a week.</p>` : '<p class="muted small">Add exercises to see this.</p>'}</div></details></div>`}
+      <button class="btn-text pe-del" id="pe-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${single ? 'Delete this workout' : 'Delete this plan'}</button></div>`;
     wire();
   }
   function wire() {
     const $ = s => view.querySelector(s), all$ = s => view.querySelectorAll(s);
-    $('#pe-mus').addEventListener('toggle', e => { muscles = e.target.open; });
-    $('#pe-name').oninput = e => { plan.name = e.target.value.trim() || 'My plan'; save(); };
+    if ($('#pe-mus')) $('#pe-mus').addEventListener('toggle', e => { muscles = e.target.open; });
+    $('#pe-name').oninput = e => { plan.name = e.target.value.trim() || (single ? 'My workout' : 'My plan'); save(); };
     $('#pe-note').oninput = e => { plan.note = e.target.value.replace(/\s+$/, ''); save(); };
     all$('[data-dname]').forEach(i => i.oninput = () => { plan.days[+i.dataset.dname].name = i.value.trim() || 'Day ' + (+i.dataset.dname + 1); save(); });
     all$('[data-dup]').forEach(b => b.onclick = () => { move(plan.days, +b.dataset.dup, -1); save(); draw(); });
@@ -124,15 +126,24 @@ export async function render(view, id) {
     all$('[data-cmove]').forEach(b => b.onclick = () => { const [di, mi] = b.dataset.cmove.split(':').map(Number); editMove(di, mi); });
     all$('[data-wedit]').forEach(b => b.onclick = () => { const [di, wi] = b.dataset.wedit.split(':').map(Number); editWarm(di, wi); });
     all$('[data-edit]').forEach(b => b.onclick = () => { const [di, ii] = b.dataset.edit.split(':').map(Number); editItem(di, ii); });
-    $('#pe-addday').onclick = () => { plan.days.push({ name: 'Day ' + (plan.days.length + 1), items: [] }); save(); draw(); };
+    // a new empty day, or a copy of one of your single workouts
+    if ($('#pe-addday')) $('#pe-addday').onclick = async () => {
+      const empty = () => { plan.days.push({ name: 'Day ' + (plan.days.length + 1), items: [] }); save(); draw(); };
+      const singles = (await pd.loadAll()).singles.map(data.trPlan).filter(p => p.days[0].items.length);
+      if (!singles.length) return empty();
+      menu({ title: 'Add day', actions: [{ label: 'An empty day', run: empty },
+        ...singles.map(p => ({ label: p.name, sub: 'A copy of your workout · ' + cir.countText(p.days[0]), run: () => { pd.addDay(plan, p); save(); draw(); } }))] });
+    };
+    if ($('#pe-go')) $('#pe-go').onclick = async () => { await save(); startDay(plan, plan.days[0]); };
     $('#pe-share').onclick = async () => {
       const link = share.makeLink(plan), msg = $('#pe-share-msg');
-      try { if (navigator.share) { await navigator.share({ title: plan.name, text: 'My plan in GymPal: ' + plan.name, url: link }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      try { if (navigator.share) { await navigator.share({ title: plan.name, text: (single ? 'My workout in GymPal: ' : 'My plan in GymPal: ') + plan.name, url: link }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
       try { await navigator.clipboard.writeText(link); msg.textContent = 'Link copied. Send it to your friend: they get their own copy.'; }
       catch (e) { msg.innerHTML = 'Copy this link and send it to your friend:<br><input class="search" readonly value="' + esc(link) + '" onfocus="this.select()">'; }
     };
-    $('#pe-use').onclick = async () => { await db.setSetting('myPlan', plan.id); render(view, id); };
+    if ($('#pe-use')) $('#pe-use').onclick = async () => { await db.setSetting('myPlan', plan.id); render(view, id); };
     $('#pe-del').onclick = async () => {
+      if (single) { const snap = JSON.parse(JSON.stringify(plan)); await pd.remove(plan.id); location.hash = '#/plans'; undo.show('Workout deleted', () => pd.save(snap)); return; }
       if (!await undo.confirmDialog({ title: 'Delete this plan?', text: 'The whole plan, with all its days and exercises, will be deleted. Your finished workouts stay in History.', ok: 'Delete plan' })) return;
       await pd.remove(plan.id); location.hash = '#/plans';
     };

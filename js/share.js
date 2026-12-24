@@ -10,7 +10,7 @@ const unb64 = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/
 export function makeLink(plan) {
   // a plan sent by link (Pegah's): the short link opens the plan as it is in GymPal, translations and later changes included
   if (plan.example && plan.code) return location.origin + location.pathname + '#/get/' + plan.code;
-  const pack = { v: 2, n: plan.name, t: plan.note || '', ...(plan.home ? { h: 1 } : {}), d: plan.days.map(d => [d.name,
+  const pack = { v: 2, n: plan.name, t: plan.note || '', ...(plan.home ? { h: 1 } : {}), ...(plan.single ? { o: 1 } : {}), d: plan.days.map(d => [d.name,
     (cir.isCircuit(d) ? [] : d.items).map(i => [i.id, i.sets, String(i.reps), i.rest || 0, i.note || '', typeof i.short === 'number' ? i.short : -1, i.ss ? 1 : 0]),
     d.extra ? 1 : 0,
     (d.warmup || []).map(w => [w.ex || '', w.name || '', w.amount || '', w.cue || '', ...(w.rounds > 1 ? [w.rounds] : [])]),
@@ -67,5 +67,5 @@ export function readLink(token, byId) {
     }
     return day;
   });
-  return { plan: { name: str(p.n, 60).trim() || 'Shared plan', note: str(p.t, 3000).replace(/\s+$/, ''), ...(p.h === 1 ? { home: true } : {}), days }, dropped };
+  return { plan: { name: str(p.n, 60).trim() || 'Shared plan', note: str(p.t, 3000).replace(/\s+$/, ''), ...(p.h === 1 ? { home: true } : {}), ...(p.o === 1 && days.length === 1 ? { single: true } : {}), days }, dropped };
 }

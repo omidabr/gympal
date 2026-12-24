@@ -12,6 +12,7 @@ import * as cardio from '../ui/cardio.js';
 import * as cal from '../calories.js';
 import * as wu from '../ui/warmup.js';
 import * as ws from '../ui/warmsets.js';
+import { askName } from '../ui/amount.js';
 import * as pd from '../plans-data.js';
 import * as ht from '../ui/holdtimer.js';
 import * as tb from '../ui/tblock.js';
@@ -85,6 +86,7 @@ export async function finishAt(w, ts) {
   // timer never started = no time; a clock that was running never counts past 3 hours
   if (w.waiting) { w.noTimer = true; delete w.waiting; } else ts = Math.min(ts, w.startedAt + MAX_MS);
   delete w.fullCircuit;
+  if (w.keepAs) { const n = w.keepAs; delete w.keepAs; try { await pd.keep(w, n, await data.load()); } catch (e) { console.warn('workout not kept', e); } }   // "Keep this workout" on the finish screen
   w.finishedAt = ts; await db.put('workouts', w); await db.setSetting(ACTIVE, null); rest.cancel(); releaseWake();
 }
 // start a workout from one day of a plan (sets pre-filled from last time, target and rest kept per exercise)
@@ -595,6 +597,7 @@ async function finishScreen(view, w, save, d) {
     <div id="fin-cardio">${cardio.listHTML(w)}</div>
     <p class="muted small">How did it feel? (optional)</p>
     <div class="chips" id="feel">${['Easy', 'Good', 'Hard'].map(f => `<button class="chip${feel === f ? ' on' : ''}" data-f="${f}">${f}</button>`).join('')}</div>
+    ${w.planId || !s.sets ? '' : '<button class="row fin-keep" type="button" id="keep"></button>'}
     <button class="btn full" id="save">Save workout</button>
     <button class="btn ghost full" id="back">Back to workout</button>
     <button class="btn-text" id="discard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Discard workout</button>`;
@@ -602,6 +605,16 @@ async function finishScreen(view, w, save, d) {
   const redraw = async () => { view.querySelector('#fin-cal').innerHTML = await cardio.cardHTML(w); view.querySelector('#fin-cardio').innerHTML = cardio.listHTML(w); cardio.wireKg(view.querySelector('#fin-cal'), redraw); };
   cardio.wireCard(view.querySelector('#fin-cal'), w, save, redraw);
   cardio.wire(view.querySelector('#fin-cardio'), w, save, redraw);
+  // a workout put together on the spot can be kept under My workouts. It is made when you save, so it has the final list.
+  const kb = view.querySelector('#keep');
+  if (kb) {
+    const paint = () => { kb.innerHTML = w.keepAs ? `<span><b>Keeping it as “${esc(w.keepAs)}”</b><small>Tap to undo</small></span><i class="on" aria-hidden="true">✓</i>` : '<span><b>Keep this workout</b><small>Give it a name and do it again any day</small></span><i aria-hidden="true">›</i>'; };
+    paint();
+    kb.onclick = () => {
+      if (w.keepAs) { delete w.keepAs; save(); paint(); return; }
+      askName({ title: 'Keep this workout', text: 'You find it under My workouts.', placeholder: 'e.g. Shoulders and arms', onOk: n => { w.keepAs = n; save(); paint(); } });
+    };
+  }
   view.querySelector('#back').onclick = () => {
     if (w.circuit) { const n = cir.steps(w).length; if ((w.circuit.at || 0) >= n) w.circuit.at = n - 1; save(); }   // back to the last step
     render(view);
@@ -610,8 +623,9 @@ async function finishScreen(view, w, save, d) {
   view.querySelector('#save').onclick = async () => {
     w.feel = feel;
     const kg = await cardio.bodyKg(); if (kg) w.bodyKg = +kg;  // kept with the workout, so History shows the same estimate later
+    const kept = !!w.keepAs;
     await finishAt(w, w.lastSetAt || Date.now());
-    sessionStorageFlash('Workout saved');
+    sessionStorageFlash(kept ? 'Saved, and kept in My workouts' : 'Workout saved');
     location.hash = '#/today';
   };
   view.querySelector('#discard').onclick = async () => {

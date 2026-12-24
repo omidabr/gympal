@@ -35,7 +35,7 @@ export async function load() {
   const h = document.documentElement;
   if (menus) h.dir = 'rtl'; else h.removeAttribute('dir'); h.lang = menus ? 'fa' : 'en';
   const css = document.getElementById('rtl-css');
-  if (menus && !css) document.head.insertAdjacentHTML('beforeend', '<link id="rtl-css" rel="stylesheet" href="./css/rtl.css?v=64">');
+  if (menus && !css) document.head.insertAdjacentHTML('beforeend', '<link id="rtl-css" rel="stylesheet" href="./css/rtl.css?v=65">');
   if (!menus && css) css.remove();
   if (menus) {
     apply(document.body);
