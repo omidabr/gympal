@@ -265,6 +265,9 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 - **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language). A plan that wasn't picked means no plan (`myPlan` = null). Next on the plan step with nothing picked also means no plan, and the last step then offers "Pick my moves".
 - **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
 
+## Safety notes by family (Dec 24, from Farid's idea 110)
+725 of the 928 exercises had no safety note. They get short, careful notes in batches, riskiest first. Batch 1 (116 exercises): Olympic lifts, deadlifts, good mornings, barbell squats and presses, strongman, behind the neck, kettlebells overhead, upside down, neck. 609 are left (jumps, dips and upright rows next). The notes are written per family, not per exercise, in English, Farsi and Italian, from the sources named in `tools/safety_notes.py`. Edit them there, run it, then `tools/i18n/build.py`.
+
 ## Swap for today (Dec 24, from Farid's ideas 90 and 97, chosen by Omid)
 Changes only the open workout. The plan stays the same, and the exercise box says "Instead of ...".
 - **Machine is busy** (idea 90): an open exercise box has "Busy? Move or swap" next to Add set. The sheet offers "Do it later" (to the end of the workout; a back-to-back group moves together) and the exercise's own alternatives (the same ones as the sideways swipe). The new exercise gets the same number of sets, the plan's reps when both are counted the same way, and its own numbers from last time. Sets already ticked stay with the old exercise. Undo for 10 s. Not on circuit days, their moves are fixed. Code: `js/ui/swap.js`.

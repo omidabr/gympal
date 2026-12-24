@@ -114,6 +114,8 @@ for x in exercises:
     cand.sort(key=lambda y: (y['equipment'] == e['equipment'], y['id']))
     x['alt'] = [[y['id'], ''] for y in cand[:3]]
 
+import safety_notes   # short safety notes by family for exercises that are not hand-written yet
+safety_notes.apply(exercises)
 json.dump(exercises, open(os.path.join(root, 'data', 'exercises.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 
 plans = []
