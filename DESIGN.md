@@ -405,6 +405,9 @@ A plan day can be a **circuit**: a few moves done one after the other, round aft
 ### Omid's board workout (private plan)
 "Board workout 12-9-6-3" (`omid-board`, code `board`): opened with `#/get/board`, not listed under Examples. `add: 'list'` = the page offers "Add to my plans", which only lists it: the plan in use, other plans and workouts stay as they are, and it doesn't set the cookie that offers a plan in the welcome.
 
+## Extra features stay out of the way (Dec 24, Omid)
+The app in its simplest form must work for everyone. An extra that needs something (a watch or strap, a pound gym) or that only some people want is **off until turned on in Settings**. Until then it does not exist anywhere else: no icon, no button, no hint, no empty card. An extra the phone cannot do is not offered in Settings either. This goes for every new feature.
+
 ## History, plans and workout options (Dec 24, from Farid's ideas, chosen by Omid)
 Nothing new on Home. The first three are collapsed or behind a hold; the last three are off until turned on in Settings.
 - **The week on the body:** "See it on the body" in the weekly card opens the front and back outline. Same counting as the bars (Main 1, Secondary ½, Minor 0), in **grey, never red**: empty = none, then three steps compared with the busiest muscle. Bars and numbers stay above it, so nothing depends on shade alone. The plan editor shows the same map in "Sets per muscle each week"; no "good" or "bad" plan.

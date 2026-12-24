@@ -34,10 +34,10 @@ export async function render(view) {
       <a class="hm-row" href="#/words"><span><b>Gym words</b><small>Set, rep, superset and more, one sentence each</small></span><span class="go" aria-hidden="true">›</span></a></div>
     <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
       <input class="search" id="uname" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${String(userName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"></div>
-    <div class="card"><b>Body weight</b><p class="muted">Used to estimate calories at the end of a workout, and for the protein range in the Food tab. It stays on this phone. Leave it empty to see no calories.</p>
+    <div class="card"><b>Body weight</b><p class="muted">Used to estimate calories at the end of a workout${foodOn ? ', and for the protein range in the Food tab' : ''}. It stays on this phone. Leave it empty to see no calories.</p>
       <input class="search" id="bodykg" inputmode="decimal" maxlength="5" placeholder="kg" aria-label="Your body weight in kilos" value="${bodyKg}"></div>
     <div class="card"><b>Exercise language</b>
-      <p class="muted">Exercise names and guides in English, Farsi or Italian. In Farsi, food names too. The rest of the app stays in English.</p>
+      <p class="muted">Exercise names and guides in English, Farsi or Italian.${foodOn ? ' In Farsi, food names too.' : ''} The rest of the app stays in English.</p>
       ${langSw.switchHTML('big')}</div>
     <div class="card"><b>My gym</b>
       <p class="muted">Tick what your gym has. In Exercises, the "My gym" chip shows those first. The rest stays one tap away.</p>
