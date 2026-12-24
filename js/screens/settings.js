@@ -24,7 +24,8 @@ export async function render(view) {
   const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
   const [foodOn, proteinOn] = await Promise.all([food.isOn(), protein.isOn()]);
   view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>Settings</h1>
-    <div class="list"><a class="hm-row" href="#/history"><span><b>History</b><small>Your finished workouts and timers</small></span><span class="go" aria-hidden="true">›</span></a></div>
+    <div class="list"><a class="hm-row" href="#/history"><span><b>History</b><small>Your finished workouts and timers</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="hm-row" href="#/words"><span><b>Gym words</b><small>Set, rep, superset and more, one sentence each</small></span><span class="go" aria-hidden="true">›</span></a></div>
     <div class="card"><b>Your name</b><p class="muted">Shown on the first page ("Hi ..."). It stays on this phone.</p>
       <input class="search" id="uname" maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="${String(userName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}"></div>
     <div class="card"><b>Body weight</b><p class="muted">Used to estimate calories at the end of a workout, and for the protein range in the Food tab. It stays on this phone. Leave it empty to see no calories.</p>
