@@ -87,7 +87,7 @@ async function draw() {
   else if (page === 'hevy') await hevyScreen.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'words') words.render(view);
   else if (page === 'compare') await compare.render(view, decodeURIComponent(parts[1] || ''), decodeURIComponent(parts[2] || ''));
-  else if (page === 'food') await foodScreen.render(view, parts[1]);
+  else if (page === 'food') await foodScreen.render(view, ...parts.slice(1));
   else if (page === 'importapp') await importapp.render(view);
   else if (page === 'history') await history.render(view, decodeURIComponent(parts[1] || ''));
   else if (page === 'welcome') await welcome.render(view, parts[1]);

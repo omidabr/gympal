@@ -2,7 +2,9 @@
 import * as db from './db.js';
 import { DAY as FOOD_DAY } from './food.js';
 
-const SKIP = new Set(['activeWorkout', 'restTimer', 'intervalRun', 'generalTimer', 'hideSafariBanner', 'lastBackup', 'backupSnooze']);
+const SKIP = new Set(['activeWorkout', 'restTimer', 'intervalRun', 'generalTimer', 'hideSafariBanner', 'lastBackup', 'backupSnooze', 'recipeDraft']);
+// lists of things you made: Restore adds what is missing and keeps what is already here
+const LISTS = new Set(['myFoods', 'savedMeals', 'customExercises']);
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 export async function exportData() {
@@ -53,6 +55,11 @@ export async function restore(file) {
   for (const s of data.settings || []) {
     if (!s || typeof s.id !== 'string' || SKIP.has(s.id)) continue;
     if (myDays.has(s.id) && myDays.get(s.id) >= (s.updatedAt || 0)) continue;   // a food day changed later on this phone stays
+    if (LISTS.has(s.id) && Array.isArray(s.value)) {
+      const here = await db.getSetting(s.id, []), mine = Array.isArray(here) ? here : [], ids = new Set(mine.map(x => x.id));
+      await db.setSetting(s.id, [...mine, ...s.value.filter(x => x && x.id && !ids.has(x.id))]); out.settings++;
+      continue;
+    }
     await db.putRaw('settings', s); out.settings++;
   }
   return out;

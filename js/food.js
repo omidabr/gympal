@@ -1,5 +1,6 @@
 // Food data, kept apart from the screens. One small record per day in the settings store, so it is part of the backup:
-// id 'foodDay:2026-12-24', value { ticks: { protein: true, … }, protein: [{ g, name? }] }. Local time, a new day starts empty.
+// id 'foodDay:2026-12-24', value { ticks: { protein: true, … }, protein: [{ g, name? }], meals: { lunch: [entries, see js/foods.js], … } }.
+// Local time, a new day starts empty.
 import * as db from './db.js';
 
 export const DAY = 'foodDay:';   // js/backup.js keeps the newer copy of these on Restore
@@ -7,7 +8,7 @@ export const today = (d = new Date()) => d.getFullYear() + '-' + String(d.getMon
 
 export async function getDay(key = today()) {
   const v = (await db.getSetting(DAY + key, null)) || {};
-  return { ticks: v.ticks || {}, protein: Array.isArray(v.protein) ? v.protein : [] };
+  return { ticks: v.ticks || {}, protein: Array.isArray(v.protein) ? v.protein : [], meals: v.meals || {} };
 }
 export const saveDay = (v, key = today()) => db.setSetting(DAY + key, v);
 

@@ -12,7 +12,7 @@ Copied from the claude.ai "Exercise" project doc (`claude/app-for-friends.md`, N
 - Rules for working in the repo: see `CLAUDE.md`
 
 ## Purpose
-Not a suggestion/coach app (one exception, chosen by Omid Dec 24: the protein range in the Food tab). A gym companion that works two ways, equally well:
+Not a suggestion/coach app (two exceptions, chosen by Omid Dec 24, both in the Food tab: the protein range, and the daily energy range with a goal, which is off until switched on). A gym companion that works two ways, equally well:
 1. For people who have a plan: build it in the app and follow it in the gym.
 2. For people who decide on the spot: open the app, pick what to do right now (free workout or a timer like Tabata), add exercises, start. No plan needed.
 Mostly for beginners. Every exercise comes with a guide, muscles worked, alternatives, safety notes and other useful info.
@@ -260,7 +260,7 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 4. **How do you want to train?** Nothing is pre-picked (changed Dec 11, see "No default plan" below). Full body A/B, Machines only, Omid's 3-day plan, No plan (`myPlan` = null), Build my own (an empty plan is made at the end and the editor opens). Opened again with a plan of their own in use: "Keep “name”" is first and pre-picked.
 5. **Body weight** (optional, kg, `bodyKg`, only for the calorie estimate). **Height is not asked** (Omid: "maybe also height"): the calorie method (MET × weight × hours) doesn't use it, so it would change nothing.
 6. **You're ready:** 4 tips (Home / Start button, tick a set = rest timer, Felt pain?, back up). iPhone in Safari: how to Add to Home Screen; Android with Chrome's install offer: an Install button. Buttons: "Start my first workout" (day 1 of the plan; "Pick my moves" for No plan, "Build my plan" for Build my own) and "Go to Home".
-- **Not asked:** kg/lb (the app is kg only), experience level (nothing uses it), days per week (the plan sets it; Add to calendar asks weekdays), age/sex/height (the calorie method doesn't use them).
+- **Not asked:** kg/lb (the app is kg only), experience level (nothing uses it), days per week (the plan sets it; Add to calendar asks weekdays), age/sex/height (the calorie method doesn't use them; only "My energy need" in the Food tab asks them, see "Calories, energy need and goal").
 - **Who sees it:** only when Home opens on a phone with nothing in it (no workouts, no own plans, no name, no language or plan chosen, no old gym-plan `omid…` keys — key names only are looked at). Anyone else is marked as seen (`welcomeSeen`) and never sees it on its own. A shared-plan link or a phone shortcut opens normally; the welcome comes the next time Home opens.
 - **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language). A plan that wasn't picked means no plan (`myPlan` = null). Next on the plan step with nothing picked also means no plan, and the last step then offers "Pick my moves".
 - **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
@@ -288,10 +288,29 @@ Changes only the open workout. The plan stays the same, and the exercise box say
 Omid's rules: keep it simple, don't crowd the app, food has its own section and nothing on Home, options go in Settings, English first.
 - **Off until switched on** in Settings → Food (`foodTab`). On = a fourth tab, Today · Exercises · Plans · Food. Off = nobody sees it. The "+" button is hidden on it.
 - **First view = three ticks for today** (idea 69): Protein, Fruit and vegetables, Water. No targets, no "eight glasses", no streaks, no reminders. A new day starts empty.
-- **Protein counter** (idea 48), off until switched on in Settings → Food (`proteinBar`). Under the ticks: today's grams, a thin bar when the person has typed their own daily number (`proteinGoal`), +10 g, +20 g, Other, a short list of common foods (British Nutrition Foundation values per 100 g times the portion shown, rounded, "about"), and "Undo" for the last one. The app never fills in a number. Code: `js/ui/protein.js`.
+- **Protein counter** (idea 48), off until switched on in Settings → Food (`proteinBar`). Under the ticks: today's grams, a thin bar when the person has typed their own daily number (`proteinGoal`), +10 g, +20 g, Other, a short list of common foods (numbers from the food list, see "Food diary"; until version 99 they came from the British Nutrition Foundation), and "Undo" for the last one. The app never fills in a number. Code: `js/ui/protein.js`.
 - **"How much protein?"** (idea 49): a link on the counter. From body weight it shows a range, 1.4 to 2.0 g per kg a day (75 kg = 105 to 150 g), always a range, with the source (ISSN position stand; Morton 2018 found the gain levels off around 1.6). The person still types their own number. For healthy adults; kidney disease or pregnant: ask a doctor first. **Omid chose this as the one exception to "guide, not a coach"**: GymPal still never suggests weights or makes plans. A weight typed here is not saved, because a saved body weight switches on the calorie estimate.
 - **Before and after training** (idea 67): one short page behind a row at the bottom of the tab (`#/food/training`). Examples only, each line from a named source listed on the page (British Heart Foundation, Mayo Clinic, Morton 2018). It does not claim a 30-minute window: the whole day's protein counts more. Diabetes: follow the doctor. Code: `js/screens/foodtraining.js`.
 - **Saved** as one record per day in the settings store (`foodDay:2026-12-24`), so it is in the backup. Restore keeps the newer copy of a day. Code: `js/food.js`, `js/screens/food.js`.
+
+## Food diary (Dec 24, from Farid's ideas, chosen by Omid)
+- **Where** (ideas 43, 44, 46): one row in the Food tab opens `#/food/diary`. The Food tab itself stays as it was: ticks, protein counter, then rows. One day at a time, with ‹ and › for other days (not the future). Breakfast, lunch, dinner and snacks; each food shows its amount and protein. Tap a food to change or remove it; everything can be undone.
+- **One protein number:** the diary and the + buttons of the protein counter add up to the same total on both pages.
+- **Food list:** `data/foods.json`, 344 everyday foods, made by `tools/food_data.py` from `tools/food_list.txt` and USDA FoodData Central (public domain). English names first; Farsi names show when the exercise language is Farsi, and search always finds both. A person can add their own foods (`myFoods`), with the numbers from the packet, per 100 g or per portion.
+- **Amounts** are eggs, glasses, spoons and bowls. Settings → Food → "Amounts in grams" puts grams first. Bowls, plates and handfuls are our own round numbers. The recipe calculator always offers grams.
+- **Often eaten** (idea 53): the six foods used most in the last 60 days, first on "Add food", with the amount used last time. **Saved meals** (idea 54): "Save as a meal" under any meal, then one tap adds all of it (`savedMeals`). "Copy from yesterday" was dropped.
+- **Iranian dishes** (idea 45): 22 to start, always a range, because every kitchen cooks differently. Worked out in `tools/food_data.py` from the ingredients of one portion, a small and a large amount; those amounts are our own estimate, for Omid or Farid to check. Stews are without rice. A range counts as its middle in the day's total.
+- **Recipe calculator** (idea 63): its own page (`#/food/recipe`). Ingredients and the number of portions give the protein in one portion; "Save to my foods" makes it a food for the diary.
+- **Saved** in the day's record (`foodDay:…`, `meals`). Each entry keeps its own numbers, so changing a food never changes old days. Restore adds own foods, saved meals and own exercises that are missing, and keeps the ones already on the phone.
+- Code: `js/foods.js`, `js/screens/diary.js`, `js/screens/foodcalc.js`, `js/ui/amount.js`, `js/ui/ownfood.js`.
+
+## Calories, energy need and goal (Dec 24, from Farid's ideas, chosen by Omid)
+- **Off until switched on**, two switches in Settings → Food, with a caution under them: under 18, pregnant or breastfeeding, or an eating disorder now or before.
+- **Calories, carbs and fat** (idea 50, `foodMacros`): one grey line in the diary, the amount sheet and the recipe calculator. Protein stays the main number.
+- **My energy need** (idea 51, `foodEnergy`): `#/food/energy` asks sex, age, height, weight and a normal day, only here. Always a range: resting energy (Mifflin 1990) times the low and high activity level of the group (FAO/WHO/UNU). No number under 18, and none outside ages 19 to 78, because the formula was made with people of those ages.
+- **Goal** (idea 52): the person picks. Keep; build muscle = 360 to 480 kcal more (Slater 2019, a careful start, not proven); lose slowly = 500 less, under the NHS's "around 600". Never below 1,200 kcal (women) or 1,500 (men); no number for losing weight with a BMI under 18.5 or when almost nothing would be left. No fast weight loss, no deadline, no red, no praise.
+- With both switched on, the diary shows the range as one grey line, never as a bar to fill or a limit.
+- Code: `js/screens/foodenergy.js`.
 
 ## Plans sent by link (Dec 13, asked by Omid)
 A plan made for one person (Pegah's) stays in GymPal's own plan file but is not shown under Examples. It has a short `code` and a link: **https://omidabr.github.io/gympal/#/get/pegah**.
