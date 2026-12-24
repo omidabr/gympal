@@ -14,6 +14,8 @@ import * as welcome from './welcome.js';
 import * as season from '../ui/season.js';
 import * as food from '../food.js';
 import * as protein from '../ui/protein.js';
+import * as foods from '../foods.js';
+import * as energy from './foodenergy.js';
 
 export async function render(view) {
   const saved = (await db.getSetting('myGym', [])) || [];
@@ -22,7 +24,7 @@ export async function render(view) {
   const userName = await db.getSetting('userName', '');
   const bodyKg = await db.getSetting('bodyKg', '');
   const xmas = season.inSeason() ? await db.getSetting('seasonLook', true) !== false : null;
-  const [foodOn, proteinOn] = await Promise.all([food.isOn(), protein.isOn()]);
+  const [foodOn, proteinOn, gramsOn, macrosOn, energyOn] = await Promise.all([food.isOn(), protein.isOn(), foods.inGrams(), foods.showMacros(), energy.isOn()]);
   view.innerHTML = `<p><a href="#/today" class="back" data-back>‹ Back</a></p><h1>Settings</h1>
     <div class="list"><a class="hm-row" href="#/history"><span><b>History</b><small>Your finished workouts and timers</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="hm-row" href="#/words"><span><b>Gym words</b><small>Set, rep, superset and more, one sentence each</small></span><span class="go" aria-hidden="true">›</span></a></div>
@@ -31,7 +33,7 @@ export async function render(view) {
     <div class="card"><b>Body weight</b><p class="muted">Used to estimate calories at the end of a workout, and for the protein range in the Food tab. It stays on this phone. Leave it empty to see no calories.</p>
       <input class="search" id="bodykg" inputmode="decimal" maxlength="5" placeholder="kg" aria-label="Your body weight in kilos" value="${bodyKg}"></div>
     <div class="card"><b>Exercise language</b>
-      <p class="muted">Exercise names and guides in English, Farsi or Italian. The rest of the app stays in English. Search finds exercises in all three.</p>
+      <p class="muted">Exercise names and guides in English, Farsi or Italian. In Farsi, food names too. The rest of the app stays in English.</p>
       ${langSw.switchHTML('big')}</div>
     <div class="card"><b>My gym</b>
       <p class="muted">Tick what your gym has. In Exercises, the "My gym" chip shows those first. The rest stays one tap away.</p>
@@ -40,9 +42,14 @@ export async function render(view) {
     <div class="card"><b>Rest between sets</b>
       <div class="chips wrap" id="rest">${[60, 90, 120, 180].map(n => `<button class="chip${restSec === n ? ' on' : ''}" data-s="${n}">${n < 120 ? n + ' s' : n / 60 + ' min'}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" id="snd" ${sound ? 'checked' : ''}> Beep when rest is over</label></div>
-    <div class="card"><b>Food</b><p class="muted">Three simple ticks a day: protein, fruit and vegetables, water. Switched on, it gets its own tab at the bottom. It stays on this phone.</p>
+    <div class="card"><b>Food</b><p class="muted">Three simple ticks a day and a food diary. Switched on, it gets its own tab at the bottom. It stays on this phone.</p>
       <label class="check"><input type="checkbox" id="foodtab" ${foodOn ? 'checked' : ''}> Show the Food tab</label>
-      <label class="check" id="protein-row" ${foodOn ? '' : 'hidden'}><input type="checkbox" id="proteinbar" ${proteinOn ? 'checked' : ''}> Count protein too, in grams</label></div>
+      <div id="food-more" ${foodOn ? '' : 'hidden'}>
+        <label class="check"><input type="checkbox" id="proteinbar" ${proteinOn ? 'checked' : ''}> Protein counter in the Food tab</label>
+        <label class="check"><input type="checkbox" id="foodgrams" ${gramsOn ? 'checked' : ''}> Amounts in grams, not glasses and spoons</label>
+        <label class="check"><input type="checkbox" id="foodmacros" ${macrosOn ? 'checked' : ''}> Calories, carbs and fat</label>
+        <label class="check"><input type="checkbox" id="foodenergy" ${energyOn ? 'checked' : ''}> My energy need and goal</label>
+        <p class="muted small">Better leave the last two off if you are under 18, pregnant or breastfeeding, or if you have or had an eating disorder.</p></div></div>
     <div class="card"><b>Plates your gym has</b><p class="muted small">Used for the "each side" line under barbell sets. The bar weight is picked on each exercise during a workout.</p><div id="pl"></div></div>
     <div class="card"><b>Backup</b>
       <p class="muted">Your workouts and plans live only on this phone. Save a backup file now and then, and keep it somewhere safe (Drive, email to yourself). You can restore it on this or a new phone.</p>
@@ -72,6 +79,7 @@ export async function render(view) {
     <details class="card sec credits"><summary>Credits</summary><div class="small muted">
       <p>Exercise text and the remaining photos: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (text is public domain; where the photos come from is unknown).</p>
       <p>Most pictures are line drawings: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener">Workout Guide</a> by Bryl Lim, based on <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours inverted and resized for GymPal. A few simple drawings were made for GymPal under the same licence.</p>
+      <p>Food numbers: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> (public domain). Iranian dishes are estimated from their ingredients.</p>
       <p>Exercise guides written for GymPal.</p></div></details>
     <p class="muted small" id="off"></p>
     <p class="muted small">GymPal version ${APP_VERSION}</p>`;
@@ -89,7 +97,8 @@ export async function render(view) {
     view.querySelectorAll('#rest .chip').forEach(c => c.classList.toggle('on', c === b));
   });
   view.querySelector('#snd').addEventListener('change', e => db.setSetting('restSound', e.target.checked));
-  view.querySelector('#foodtab').addEventListener('change', e => { food.setOn(e.target.checked); view.querySelector('#protein-row').hidden = !e.target.checked; });
+  view.querySelector('#foodtab').addEventListener('change', e => { food.setOn(e.target.checked); view.querySelector('#food-more').hidden = !e.target.checked; });
+  for (const [id, key] of [['foodgrams', 'foodGrams'], ['foodmacros', 'foodMacros'], ['foodenergy', 'foodEnergy']]) view.querySelector('#' + id).addEventListener('change', e => db.setSetting(key, e.target.checked));
   view.querySelector('#proteinbar').addEventListener('change', e => db.setSetting('proteinBar', e.target.checked));
   view.querySelector('#eq').addEventListener('change', async () => {
     const v = [...view.querySelectorAll('#eq input:checked')].map(i => i.value);

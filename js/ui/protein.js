@@ -2,18 +2,14 @@
 // The person types their own daily number (`proteinGoal`); the app never sets one. Each tap adds one entry to the day.
 import * as db from '../db.js';
 import * as food from '../food.js';
+import * as foods from '../foods.js';
 import { menu } from './hold.js';
 
 export const isOn = async () => !!(await db.getSetting('proteinBar', false));
 
-// Protein per portion: per 100 g from the British Nutrition Foundation, times the portion written here, rounded.
-// Real food differs a little, so the list says "about".
-export const FOODS = [
-  ['1 egg', 6], ['Chicken breast, grilled, 100 g', 32], ['Lean beef steak, grilled, 100 g', 31], ['Salmon, grilled, 100 g', 25],
-  ['Tuna, small tin, drained, 100 g', 25], ['Milk, 1 glass, 200 ml', 7], ['Plain yogurt, small pot, 150 g', 7], ['Cheddar cheese, 30 g', 8],
-  ['Cooked red lentils, 1 bowl, 200 g', 15], ['Chickpeas or beans, half a tin, 120 g', 8], ['Tofu, 100 g', 8], ['Almonds, a handful, 30 g', 6], ['Bread, 2 slices, 80 g', 6],
-];
-const total = day => day.protein.reduce((n, e) => n + (+e.g || 0), 0);
+const COMMON = [['egg', 'egg'], ['chicken-breast', 'portion (100 g)'], ['beef-steak', 'portion (100 g)'], ['salmon', 'portion (100 g)'],
+  ['tuna-water', 'small tin, drained (100 g)'], ['milk-whole', 'glass (200 ml)'], ['yogurt-whole', 'small pot (150 g)'], ['feta', 'matchbox piece (30 g)'],
+  ['lentils', 'bowl (200 g)'], ['chickpeas-can', 'half a tin (120 g)'], ['tofu-firm', 'portion (100 g)'], ['almonds', 'handful (30 g)'], ['bread-whole', 'slice']];
 
 // 1.4 to 2.0 g of protein per kg of body weight a day, for people who train (ISSN position stand). Rounded to 5 g.
 export const range = kg => kg >= 25 && kg <= 300 ? [1.4, 2].map(f => Math.round(kg * f / 5) * 5) : null;
@@ -47,7 +43,7 @@ export async function mount(el, day, key) {
   const goal = +(await db.getSetting('proteinGoal', 0)) || 0;
   const again = () => mount(el, day, key);
   const add = async (g, name) => { day.protein.push(name ? { g, name } : { g }); await food.saveDay(day, key); again(); };
-  const sum = total(day), last = day.protein[day.protein.length - 1];
+  const sum = Math.round(foods.dayProtein(day)), last = day.protein[day.protein.length - 1];
   el.innerHTML = `<div class="pr-top"><h2>Protein</h2><span><b>${sum} g</b>${goal ? ` <span class="muted">of ${goal} g</span>` : ''}</span></div>
     ${goal ? `<div class="pr-bar" role="progressbar" aria-label="Protein today" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(sum, goal)}"><i style="width:${Math.min(100, sum / goal * 100).toFixed(1)}%"></i></div>` : ''}
     <div class="grid"><button class="btn ghost" type="button" data-g="10">+10 g</button><button class="btn ghost" type="button" data-g="20">+20 g</button><button class="btn ghost" type="button" id="pr-own">Other</button></div>
@@ -55,9 +51,18 @@ export async function mount(el, day, key) {
   const $ = s => el.querySelector(s);
   el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => add(+b.dataset.g));
   $('#pr-own').onclick = () => numberSheet({ title: 'Add protein', label: 'Grams of protein', max: 300, ok: 'Add', onOk: n => { if (n) add(n); } }).focus();
-  $('#pr-foods').onclick = () => menu({ title: 'Common foods', sub: 'About how much protein. Tap to add it.', actions: FOODS.map(([name, g]) => ({ label: name, sub: 'about ' + g + ' g protein', run: () => add(g, name) })) });
+  $('#pr-foods').onclick = () => common(add);
   $('#pr-goal').onclick = () => goalSheet(goal, again);
   if (last) $('#pr-undo').onclick = async () => { day.protein.pop(); await food.saveDay(day, key); again(); };
+}
+
+// a short list for the quick counter; the numbers come from the food list (js/foods.js), so they match the diary
+async function common(add) {
+  await foods.load();
+  menu({ title: 'Common foods', sub: 'About how much protein. Tap to add it.', actions: COMMON.map(([id, u]) => {
+    const f = foods.get(id), g = Math.round(foods.entry(f, 1, u).lo[foods.PROTEIN]), name = f.n + ', ' + foods.amount(1, u);
+    return { label: name, sub: 'about ' + g + ' g protein', run: () => add(g, name) };
+  }) });
 }
 
 // "How much protein?": a range from body weight, always a range, and the person still types their own number.

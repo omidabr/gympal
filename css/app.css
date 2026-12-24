@@ -826,6 +826,33 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .pr-kg .search{width:96px;text-align:center}
 .pr-range{margin:var(--space-3) 0;font:400 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
 
+/* food diary, Add food, recipe calculator, energy need */
+.fd-day{display:flex;align-items:center;justify-content:space-between;margin:var(--space-3) 0}
+.fd-day p{margin:0;text-align:center}
+.fd-day small{display:block;color:var(--muted)}
+.fd-day .btn{width:var(--target-min);padding:0;font-size:var(--fs-title-md)}
+.fd-day .btn:disabled{opacity:.3}
+.fd-total p{margin:0 0 var(--space-1)}
+.fd-total .pr-top{font:400 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
+.fd-meal{margin-top:var(--space-5)}
+.fd-meal h2{margin:0 0 var(--space-2)}
+.fd-saved{display:flex;position:relative}
+.fd-saved+.fd-saved::before{content:"";position:absolute;top:0;left:var(--space-4);right:0;height:1px;background:var(--line)}
+.fd-saved .hm-row{flex:1;min-width:0}
+.fd-dots{flex:none;width:var(--target-min);border:0;background:none;color:var(--ink);font-size:var(--fs-title-md);cursor:pointer}
+.sec>.fd-in{padding:0 0 var(--space-2)}
+#fd-found{margin-top:var(--space-3)}
+.fd-step{width:220px;margin:var(--space-4) auto}
+.fd-step .btn{padding:0;font-size:var(--fs-title-md)}
+.fd-step .search,.fd-f .fd-step .search{width:100%;text-align:center;padding:0}
+.fd-sum{margin:var(--space-4) 0;text-align:center}
+.fd-sum b{display:block;font:400 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
+.fd-sum small{color:var(--muted);font-size:var(--fs-label)}
+.fd-mid{justify-content:center;margin-top:var(--space-2)}
+.fd-f{margin:var(--space-2) 0}
+.fd-f[hidden]{display:none}
+.fd-f .fd-step{width:180px;margin:0}
+
 /* "No gym today?" sheet (js/ui/swap.js) */
 .sw-ex{margin:var(--space-4) 0}
 .sw-ex p{margin:0 0 var(--space-1)}
