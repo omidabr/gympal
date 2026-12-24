@@ -1,0 +1,360 @@
+# Everyday foods for the food diary. Read by tools/food_data.py, which looks up the numbers in USDA FoodData Central.
+# id | English name | Farsi name | USDA food id (fdcId) | household measures, "name=grams", the first is the usual one | extra search words
+# Lines that start with "=" begin a group. Portions like "bowl" and "plate" are our own round numbers.
+= Eggs and dairy
+egg | Egg, boiled | تخم‌مرغ آب‌پز | 173424 | egg=50 | hard boiled
+egg-fried | Egg, fried | نیمرو | 173423 | egg=46 | omelette nimroo
+egg-scrambled | Eggs, scrambled | تخم‌مرغ هم‌زده | 172187 | egg=61
+omelette | Omelette, plain | املت ساده | 172185 | egg=61 | omelet
+egg-white | Egg white | سفیده تخم‌مرغ | 172183 | egg white=33
+milk-whole | Milk, whole | شیر پرچرب | 171265 | glass (200 ml)=206;cup (250 ml)=257;splash (30 ml)=31 | full fat
+milk-semi | Milk, semi-skimmed (2%) | شیر نیم‌چرب | 171267 | glass (200 ml)=206;cup (250 ml)=257;splash (30 ml)=31 | low fat
+milk-skim | Milk, skimmed | شیر بدون چربی | 171269 | glass (200 ml)=207;cup (250 ml)=259 | fat free
+milk-choc | Hot cocoa with milk | شیرکاکائو | 171277 | cup (250 ml)=250;glass (200 ml)=200 | chocolate milk
+milk-goat | Milk, goat | شیر بز | 171278 | glass (200 ml)=206
+yogurt-whole | Yogurt, plain, whole milk | ماست پرچرب | 171284 | small pot (150 g)=150;tablespoon=15;bowl (200 g)=200 | mast
+yogurt-low | Yogurt, plain, low fat | ماست کم‌چرب | 170886 | small pot (150 g)=150;tablespoon=15;bowl (200 g)=200 | mast
+yogurt-fruit | Yogurt, fruit, low fat | ماست میوه‌ای | 171286 | small pot (125 g)=125
+yogurt-greek | Greek yogurt, plain, low fat | ماست یونانی کم‌چرب | 170903 | small pot (150 g)=150;tablespoon=15;bowl (200 g)=200 | strained mast chekide
+yogurt-greek0 | Greek yogurt, plain, fat free | ماست یونانی بدون چربی | 330137 | small pot (150 g)=150;tablespoon=15;bowl (200 g)=200 | strained
+kefir | Kefir, plain, low fat | کفیر | 170904 | glass (200 ml)=205
+cheddar | Cheddar cheese | پنیر چدار | 170899 | slice=28;matchbox piece (30 g)=30
+mozzarella | Mozzarella, firm | پنیر موتزارلا | 170845 | slice=28;handful, grated (30 g)=30
+feta | Feta cheese | پنیر فتا | 173420 | matchbox piece (30 g)=30 | white cheese panir
+parmesan | Parmesan, grated | پنیر پارمزان | 171247 | tablespoon=5 | parmigiano grana
+cottage | Cottage cheese, low fat | پنیر کاتیج | 172182 | half a cup (113 g)=113;tablespoon=15
+gouda | Gouda cheese | پنیر گودا | 171241 | slice=28
+swiss | Swiss cheese (Emmental) | پنیر سوئیسی | 171251 | slice=28
+ricotta | Ricotta | پنیر ریکوتا | 170851 | half a cup (124 g)=124;tablespoon=15
+cream-cheese | Cream cheese | پنیر خامه‌ای | 173418 | tablespoon=15 | philadelphia
+goat-cheese | Goat cheese, soft | پنیر بز | 173435 | matchbox piece (30 g)=30
+brie | Brie or Camembert | پنیر بری | 172177 | matchbox piece (30 g)=30 | camembert
+provolone | Provolone | پنیر پروولونه | 170850 | slice=28
+cream | Cream, heavy | خامه | 170859 | tablespoon=15 | whipping
+sour-cream | Sour cream | خامه ترش | 171257 | tablespoon=12
+butter | Butter | کره | 173410 | teaspoon=5;tablespoon=14
+soymilk | Soy milk, plain | شیر سویا | 175218 | glass (200 ml)=206 | soya
+almond-milk | Almond milk, unsweetened | شیر بادام | 174832 | glass (200 ml)=206
+rice-milk | Rice milk, unsweetened | شیر برنج (نوشیدنی) | 171942 | glass (200 ml)=206
+coconut-milk | Coconut milk, canned | شیر نارگیل | 170173 | tablespoon=15;half a cup (113 g)=113
+condensed-milk | Condensed milk, sweetened | شیر عسلی | 171275 | tablespoon=19
+whey | Whey protein powder | پودر پروتئین وی | 173180 | scoop (30 g)=30 | shake supplement
+= Meat and poultry
+chicken-breast | Chicken breast, cooked, no skin | سینه مرغ پخته، بدون پوست | 171477 | portion (100 g)=100;large breast (170 g)=170 | grilled roasted
+chicken-breast-raw | Chicken breast, raw, no skin | سینه مرغ خام، بدون پوست | 171077 | portion (100 g)=100;large breast (230 g)=230
+chicken-fried | Chicken breast, fried, floured | سینه مرغ سوخاری | 171476 | half breast=98;portion (100 g)=100
+chicken-thigh | Chicken thigh, cooked, no skin | ران مرغ پخته، بدون پوست | 172388 | thigh=52;portion (100 g)=100
+chicken-leg | Chicken drumstick, cooked, no skin | ساق مرغ پخته، بدون پوست | 172376 | drumstick=44;portion (100 g)=100
+chicken-wing | Chicken wing, cooked, with skin | بال مرغ پخته | 173630 | wing=34;portion (100 g)=100
+chicken-stewed | Chicken, boiled or stewed, no skin | مرغ آب‌پز، بدون پوست | 171451 | portion (100 g)=100
+chicken-skin | Chicken, roasted, with skin | مرغ بریان، با پوست | 171450 | portion (100 g)=100 | rotisserie
+chicken-mince | Chicken mince, cooked | گوشت چرخ‌کرده مرغ، پخته | 171117 | portion (100 g)=100 | ground
+chicken-liver | Chicken liver, cooked | جگر مرغ پخته | 171061 | liver=44;portion (100 g)=100
+turkey-breast | Turkey breast, cooked | سینه بوقلمون پخته | 171496 | portion (100 g)=100
+turkey-mince | Turkey mince, cooked | گوشت چرخ‌کرده بوقلمون، پخته | 171506 | portion (100 g)=100 | ground
+turkey-slices | Turkey breast slices | ورقه سینه بوقلمون | 174572 | slice=28 | deli ham
+chicken-slices | Chicken breast slices | ورقه سینه مرغ | 173874 | slice=12 | deli ham
+duck | Duck, roasted, no skin | اردک پخته | 172411 | portion (100 g)=100
+beef-steak | Beef steak, sirloin, grilled | استیک گوساله (راسته) | 173118 | portion (100 g)=100;large steak (200 g)=200
+beef-fillet | Beef fillet, grilled | فیله گوساله کبابی | 173117 | portion (100 g)=100 | tenderloin
+beef-stew | Beef, stewed | گوشت گوساله خورشتی، پخته | 171205 | portion (100 g)=100 | chuck
+beef-mince | Beef mince, 10% fat, cooked | گوشت چرخ‌کرده کم‌چرب، پخته | 171793 | portion (100 g)=100 | ground lean patty
+beef-mince20 | Beef mince, 20% fat, cooked | گوشت چرخ‌کرده پرچرب، پخته | 171798 | portion (100 g)=100 | ground patty
+beef-mince-raw | Beef mince, 20% fat, raw | گوشت چرخ‌کرده پرچرب، خام | 174036 | portion (100 g)=100 | ground
+beef-liver | Beef liver, fried | جگر گوساله سرخ‌شده | 168627 | slice=81;portion (100 g)=100
+veal | Veal, cooked | گوشت گوساله جوان، پخته | 173830 | portion (100 g)=100
+lamb-leg | Lamb leg, roasted | ران گوسفند پخته | 174314 | portion (100 g)=100
+lamb-stew | Lamb, stewed | گوشت گوسفند خورشتی، پخته | 172509 | portion (100 g)=100
+lamb-shank | Lamb shank, cooked, without bone | ماهیچه گوسفند پخته، بدون استخوان | 174341 | portion (100 g)=100 | mahicheh
+lamb-mince | Lamb mince, cooked | گوشت چرخ‌کرده گوسفند، پخته | 172544 | portion (100 g)=100 | ground
+pork-loin | Pork loin, cooked | گوشت خوک (راسته)، پخته | 168233 | portion (100 g)=100
+pork-fillet | Pork fillet, cooked | فیله خوک، پخته | 168250 | portion (100 g)=100 | tenderloin
+bacon | Bacon, cooked | بیکن | 167914 | slice=8
+ham | Ham, sliced | ژامبون | 173864 | slice=28 | prosciutto cotto
+sausage | Sausage, beef, cooked | سوسیس گوشت | 170606 | sausage=43
+hotdog | Frankfurter, beef | سوسیس هات‌داگ | 174614 | sausage=48 | hot dog
+bologna | Mortadella or bologna, beef | کالباس | 172012 | slice=30 | kalbas
+salami | Salami, beef | سالامی | 172935 | slice=26
+jerky | Beef jerky | گوشت خشک (جرکی) | 167536 | piece=20
+= Fish and seafood
+salmon | Salmon, cooked | ماهی سالمون پخته | 171999 | portion (100 g)=100;fillet (150 g)=150
+salmon-smoked | Salmon, smoked | سالمون دودی | 173687 | slice (30 g)=30
+tuna-water | Tuna, canned in water, drained | تن ماهی در آب، آبکش‌شده | 171986 | small tin, drained (100 g)=100
+tuna-oil | Tuna, canned in oil, drained | تن ماهی در روغن، آبکش‌شده | 173708 | small tin, drained (100 g)=100
+tuna-steak | Tuna steak, cooked | استیک ماهی تن | 172006 | portion (100 g)=100
+trout | Trout, cooked | ماهی قزل‌آلا پخته | 173718 | fillet=71;portion (100 g)=100 | ghezel ala
+cod | Cod, cooked | ماهی کاد پخته | 171956 | portion (100 g)=100;fillet=180 | white fish
+tilapia | Tilapia, cooked | ماهی تیلاپیا پخته | 175177 | fillet=87;portion (100 g)=100
+sea-bass | Sea bass, cooked | ماهی سی‌باس پخته | 173694 | fillet=101
+mackerel | Mackerel, cooked | ماهی خال‌مخالی پخته | 173674 | portion (100 g)=100
+carp | Carp, cooked | ماهی کپور پخته | 174185 | portion (100 g)=100
+sardines | Sardines, canned in oil, drained | ساردین در روغن | 175139 | small tin, drained=92;sardine=12
+anchovies | Anchovies, canned in oil | ماهی آنچوی | 174183 | anchovy=4
+fish-fingers | Fish fingers | فیش فینگر | 174195 | finger=28 | sticks
+shrimp | Shrimp, cooked | میگو پخته | 171971 | portion (100 g)=100;large shrimp=5.5 | prawns
+squid | Squid, fried | ماهی مرکب سرخ‌شده | 171982 | portion (100 g)=100 | calamari
+mussels | Mussels, cooked, without shell | صدف پخته | 174217 | portion (100 g)=100
+crab | Crab, cooked | خرچنگ پخته | 174205 | portion (100 g)=100
+octopus | Octopus, cooked | اختاپوس پخته | 174249 | portion (100 g)=100
+= Beans, lentils and soy
+lentils | Lentils, cooked | عدس پخته | 175254 | bowl (200 g)=200;tablespoon=15 | adas
+lentils-raw | Lentils, dry | عدس خام | 172420 | tablespoon=12;handful (40 g)=40 | uncooked
+chickpeas | Chickpeas, cooked | نخود پخته | 173757 | bowl (165 g)=165;tablespoon=15 | garbanzo
+chickpeas-can | Chickpeas, canned, drained | کنسرو نخود | 173800 | half a tin (120 g)=120;tablespoon=15 | garbanzo
+hummus | Hummus | حمص | 174289 | tablespoon=15
+kidney-beans | Kidney beans, cooked | لوبیا قرمز پخته | 175194 | bowl (175 g)=175;tablespoon=15 | red
+kidney-can | Kidney beans, canned, drained | کنسرو لوبیا قرمز | 174285 | half a tin (120 g)=120 | red
+black-beans | Black beans, cooked | لوبیا سیاه پخته | 173735 | bowl (170 g)=170
+white-beans | White beans, cooked | لوبیا سفید پخته | 175203 | bowl (180 g)=180 | cannellini
+pinto-beans | Pinto beans, cooked | لوبیا چیتی پخته | 175200 | bowl (170 g)=170 | borlotti chiti
+lima-beans | Lima (butter) beans, cooked | لوبیا لیما پخته | 174253 | bowl (190 g)=190
+fava | Broad beans, dried, cooked | باقالی خشک پخته | 173798 | bowl (170 g)=170 | fava baghali
+fava-green | Broad beans, green, cooked | باقالی سبز پخته | 169328 | bowl (170 g)=170 | fava baghali
+black-eyed | Black-eyed peas, green, cooked | لوبیا چشم‌بلبلی سبز، پخته | 168402 | bowl (165 g)=165 | cowpeas
+mung | Mung beans, cooked | ماش پخته | 175255 | bowl (200 g)=200 | mash
+split-peas | Split peas, cooked | لپه (نخودفرنگی خشک) پخته | 172429 | bowl (195 g)=195;tablespoon=12 | lapeh
+baked-beans | Baked beans with pork, canned | لوبیا پخته کنسروی | 175185 | half a tin (200 g)=200
+edamame | Edamame, cooked | ادامامه (سویای سبز) | 168411 | bowl (155 g)=155 | soy
+soybeans | Soybeans, cooked | سویا پخته | 174271 | bowl (170 g)=170 | soya
+tofu-firm | Tofu, firm | توفو سفت | 173788 | portion (100 g)=100 | soya
+tofu-soft | Tofu, soft | توفو نرم | 173787 | portion (100 g)=100 | soya silken
+tempeh | Tempeh | تمپه | 174272 | portion (100 g)=100 | soya
+falafel | Falafel | فلافل | 172455 | piece=17
+veggie-burger | Veggie burger patty | برگر گیاهی | 174287 | patty=70 | soy
+= Bread and breakfast cereal
+bread-white | White bread | نان سفید (تست) | 325871 | slice=27 | toast
+bread-toast | White bread, toasted | نان تست برشته | 174925 | slice=24
+bread-whole | Whole-wheat bread | نان سبوس‌دار | 172688 | slice=32 | wholemeal brown
+bread-multi | Multigrain bread | نان چندغله | 168013 | slice=26;large slice=41
+bread-rye | Rye bread | نان چاودار | 172684 | slice=32
+bread-french | French bread or baguette | نان باگت | 172675 | piece (50 g)=50 | sourdough
+bread-italian | Italian bread | نان ایتالیایی | 174913 | slice=29
+focaccia | Focaccia | نان فوکاچا | 167945 | piece=57
+pita | Pita bread | نان پیتا | 174915 | large pita=60;small pita=28
+pita-whole | Pita bread, whole-wheat | نان پیتای سبوس‌دار | 174916 | large pita=64;small pita=28
+naan | Naan | نان هندی | 171845 | naan=90 | indian
+burger-bun | Burger or hot dog bun | نان همبرگر | 172796 | bun=44 | roll
+bagel | Bagel | بیگل | 174899 | bagel=105
+croissant | Croissant | کروسان | 174987 | croissant=57
+tortilla | Flour tortilla | نان تورتیلا (گندم) | 175037 | tortilla=48 | wrap
+tortilla-corn | Corn tortilla | نان تورتیلا (ذرت) | 175036 | tortilla=24
+rice-cake | Rice cake | کیک برنجی | 169679 | rice cake=9 | gallette
+crackers | Crackers, salted | کراکر | 172746 | cracker=3
+crispbread | Rye crispbread | نان خشک چاودار | 172739 | piece=10 | wasa
+oats | Oats, dry | جو دوسر خام | 173904 | bowl (40 g)=40;tablespoon=8 | porridge oatmeal
+oatmeal | Oatmeal, cooked with water | جو دوسر پخته با آب | 173905 | bowl (235 g)=235 | porridge
+granola | Granola | گرانولا | 171646 | bowl (50 g)=50;tablespoon=8 | muesli
+granola-bar | Granola bar | گرانولا بار | 167542 | bar=25 | cereal
+cornflakes | Corn flakes | کورن‌فلکس | 174648 | bowl (30 g)=30 | cereal
+bran-flakes | Bran flakes | غلات صبحانه سبوس‌دار | 173888 | bowl (30 g)=30 | cereal
+flour | Wheat flour, white | آرد سفید | 169761 | tablespoon=8;cup=125
+flour-whole | Wheat flour, whole-grain | آرد کامل گندم | 168893 | tablespoon=8;cup=120 | wholemeal
+semolina | Semolina, dry | سمولینا خام | 169715 | tablespoon=10
+= Rice, pasta and potatoes
+rice | White rice, cooked | برنج سفید پخته | 168878 | plate (200 g)=200;tablespoon=12;cup=158 | chelo kateh polo
+rice-raw | White rice, dry | برنج سفید خام | 169756 | handful (50 g)=50;cup=185 | uncooked
+rice-brown | Brown rice, cooked | برنج قهوه‌ای پخته | 169704 | plate (200 g)=200;tablespoon=12
+pasta | Pasta, cooked | پاستا (ماکارونی) پخته | 169737 | plate (200 g)=200 | spaghetti macaroni
+pasta-whole | Pasta, whole-wheat, cooked | پاستای سبوس‌دار پخته | 168910 | plate (200 g)=200 | spaghetti
+noodles-egg | Egg noodles, cooked | نودل تخم‌مرغی پخته | 169732 | bowl (160 g)=160
+noodles-rice | Rice noodles, cooked | نودل برنجی پخته | 168914 | bowl (175 g)=175
+couscous | Couscous, cooked | کوسکوس پخته | 169700 | bowl (160 g)=160
+bulgur | Bulgur, cooked | بلغور پخته | 170287 | bowl (180 g)=180
+quinoa | Quinoa, cooked | کینوا پخته | 168917 | bowl (185 g)=185
+buckwheat | Buckwheat, cooked | گندم سیاه پخته | 170686 | bowl (170 g)=170
+barley | Barley, cooked | جو پخته | 170285 | bowl (160 g)=160
+potato | Potato, boiled | سیب‌زمینی آب‌پز | 170438 | potato=136
+potato-baked | Potato, baked, with skin | سیب‌زمینی تنوری، با پوست | 170434 | potato=173
+potato-mash | Mashed potato | پوره سیب‌زمینی | 169768 | bowl (200 g)=200;tablespoon=15
+fries | French fries | سیب‌زمینی سرخ‌کرده | 170698 | small serving=71;medium serving=117 | chips
+fries-oven | Oven fries | سیب‌زمینی تنوری (خلالی) | 170118 | portion (100 g)=100 | chips
+sweet-potato | Sweet potato, baked | سیب‌زمینی شیرین تنوری | 168483 | sweet potato=114
+= Vegetables
+tomato | Tomato | گوجه‌فرنگی | 170457 | tomato=123;slice=20
+cucumber | Cucumber | خیار | 168409 | small cucumber (100 g)=100;handful of slices (50 g)=50
+lettuce | Lettuce, romaine | کاهو | 169247 | bowl (50 g)=50 | salad
+arugula | Rocket (arugula) | راکت (روکولا) | 169387 | handful (20 g)=20 | rucola
+spinach-raw | Spinach, raw | اسفناج خام | 168462 | handful (30 g)=30
+spinach | Spinach, cooked | اسفناج پخته | 168463 | half a bowl (90 g)=90
+kale | Kale, raw | کلم کیل | 168421 | handful (20 g)=20
+herbs | Fresh parsley | جعفری تازه | 170416 | handful (15 g)=15;tablespoon=4 | sabzi herbs
+coriander | Fresh coriander | گشنیز تازه | 169997 | handful (15 g)=15 | cilantro sabzi
+basil | Fresh basil | ریحان تازه | 172232 | handful (10 g)=10 | reyhan sabzi
+mint | Fresh mint | نعناع تازه | 173475 | handful (10 g)=10 | spearmint sabzi
+carrot | Carrot | هویج | 170393 | carrot=61
+carrot-cooked | Carrots, cooked | هویج پخته | 170394 | half a bowl (80 g)=80
+onion | Onion | پیاز | 170000 | onion=110;slice=14
+onion-cooked | Onion, cooked | پیاز پخته | 170001 | small onion=60
+spring-onion | Spring onion | پیازچه | 170005 | spring onion=15 | scallion
+garlic | Garlic | سیر | 169230 | clove=3
+pepper-red | Bell pepper, red | فلفل دلمه‌ای قرمز | 170108 | pepper=119
+pepper-green | Bell pepper, green | فلفل دلمه‌ای سبز | 170427 | pepper=119
+broccoli | Broccoli, cooked | بروکلی پخته | 169967 | half a bowl (80 g)=80
+cauliflower | Cauliflower, cooked | گل‌کلم پخته | 170397 | half a bowl (80 g)=80
+cabbage | Cabbage, raw | کلم خام | 169975 | bowl (90 g)=90
+sprouts | Brussels sprouts, cooked | کلم بروکسل پخته | 169971 | half a bowl (80 g)=80
+eggplant | Aubergine (eggplant), boiled | بادمجان آب‌پز | 169229 | bowl (100 g)=100 | bademjan
+zucchini | Courgette (zucchini), cooked | کدو سبز پخته | 169292 | bowl (180 g)=180;half a bowl (90 g)=90
+squash | Winter squash, baked | کدو حلوایی تنوری | 169293 | bowl (200 g)=200 | pumpkin
+pumpkin | Pumpkin, boiled | کدو تنبل پخته | 170526 | bowl (245 g)=245
+mushrooms | Mushrooms, raw | قارچ خام | 169251 | handful (70 g)=70
+mushrooms-cooked | Mushrooms, cooked | قارچ پخته | 169252 | half a bowl (80 g)=80
+green-beans | Green beans, cooked | لوبیا سبز پخته | 169141 | bowl (125 g)=125
+peas | Green peas, cooked | نخودفرنگی پخته | 170420 | half a bowl (80 g)=80;tablespoon=10
+corn | Sweetcorn, cooked | ذرت پخته | 169999 | cob=89;half a bowl (75 g)=75 | maize
+corn-can | Sweetcorn, canned, drained | کنسرو ذرت | 169214 | half a bowl (80 g)=80;tablespoon=10
+mixed-veg | Mixed vegetables, frozen, cooked | سبزیجات مخلوط پخته | 170472 | half a bowl (90 g)=90
+asparagus | Asparagus, cooked | مارچوبه پخته | 168390 | spear=15;half a bowl (90 g)=90
+celery | Celery | کرفس | 169988 | stalk=40
+beetroot | Beetroot, cooked | لبو (چغندر پخته) | 169146 | beetroot=50;half a bowl (85 g)=85 | beets
+radish | Radish | تربچه | 169276 | radish=4.5
+okra | Okra, cooked | بامیه پخته | 169261 | half a bowl (80 g)=80 | bamieh
+artichoke | Artichoke, cooked | کنگر فرنگی پخته | 168386 | artichoke=120
+leek | Leek | تره‌فرنگی | 169246 | leek=89
+turnip | Turnip, cooked | شلغم پخته | 170058 | bowl (155 g)=155
+fennel | Fennel, raw | رازیانه (فنل) خام | 169385 | half a bulb=117
+pickles | Pickled cucumber, sour | خیارشور | 169379 | pickle=65 | gherkin
+sauerkraut | Sauerkraut | کلم ترش | 169279 | half a bowl (70 g)=70
+olives-green | Olives, green | زیتون سبز | 169096 | olive=2.7
+olives | Olives, black | زیتون سیاه | 169094 | olive=4
+avocado | Avocado | آووکادو | 171706 | half an avocado=68;avocado=136
+= Fruit
+apple | Apple | سیب | 171688 | apple=182
+banana | Banana | موز | 173944 | banana=118
+orange | Orange | پرتقال | 746771 | orange=140
+mandarin | Mandarin | نارنگی | 169105 | mandarin=88 | tangerine clementine
+grapefruit | Grapefruit | گریپ‌فروت | 174673 | half a grapefruit=123
+lemon | Lemon | لیموترش | 167746 | lemon=58
+lime | Lime | لیمو سبز | 168155 | lime=67
+grapes | Grapes | انگور | 174683 | handful (80 g)=80;bowl (150 g)=150
+strawberries | Strawberries | توت‌فرنگی | 167762 | handful (80 g)=80;strawberry=12
+blueberries | Blueberries | بلوبری | 171711 | handful (70 g)=70
+raspberries | Raspberries | تمشک | 167755 | handful (60 g)=60
+blackberries | Blackberries | شاه‌توت (بلک‌بری) | 173946 | handful (70 g)=70
+mulberries | Mulberries | توت | 169913 | handful (70 g)=70
+cherries | Cherries, sweet | گیلاس | 171719 | handful (80 g)=80
+sour-cherries | Cherries, sour | آلبالو | 173954 | handful (80 g)=80 | albaloo
+pear | Pear | گلابی | 169118 | pear=178
+peach | Peach | هلو | 169928 | peach=150
+nectarine | Nectarine | شلیل | 169914 | nectarine=142
+apricot | Apricot | زردآلو | 171697 | apricot=35
+plum | Plum | آلو | 169949 | plum=66
+kiwi | Kiwi | کیوی | 168153 | kiwi=69
+mango | Mango | انبه | 169910 | half a mango=168;handful of pieces (80 g)=80
+pineapple | Pineapple | آناناس | 169124 | slice=84
+cantaloupe | Melon, cantaloupe | طالبی | 169092 | slice=69;bowl (160 g)=160
+honeydew | Melon, honeydew | خربزه | 169911 | bowl (170 g)=170;slice=125 | kharboze
+watermelon | Watermelon | هندوانه | 167765 | slice (280 g)=280;bowl (150 g)=150
+pomegranate | Pomegranate | انار | 169134 | half a pomegranate (140 g)=141;small bowl of seeds (87 g)=87 | anar
+persimmon | Persimmon | خرمالو | 169941 | persimmon=168 | kaki
+fig | Fig, fresh | انجیر تازه | 173021 | fig=50
+fig-dried | Fig, dried | انجیر خشک | 174665 | fig=8.4
+date | Dates | خرما | 171726 | date=7
+date-medjool | Dates, medjool | خرمای مجول (درشت) | 168191 | date=24
+raisins | Raisins | کشمش | 168164 | tablespoon=9;handful (30 g)=30
+apricot-dried | Apricots, dried | برگه زردآلو | 173941 | half=3.5;handful (30 g)=30
+prunes | Prunes | آلو خشک | 168162 | prune=9.5
+cranberries | Cranberries, dried, sweetened | کرن‌بری خشک | 171723 | tablespoon=10
+quince | Quince | بِه | 168163 | quince=92 | beh
+papaya | Papaya | پاپایا | 169926 | bowl (150 g)=150
+guava | Guava | گواوا | 173044 | guava=55
+= Nuts and seeds
+almonds | Almonds | بادام | 170567 | handful (30 g)=30;almond=1.2
+walnuts | Walnuts | گردو | 170187 | handful (30 g)=30;half=2
+pistachios | Pistachios | پسته | 170184 | handful (30 g)=30
+cashews | Cashews | بادام هندی | 170162 | handful (30 g)=30
+hazelnuts | Hazelnuts | فندق | 170581 | handful (30 g)=30
+peanuts | Peanuts, roasted | بادام زمینی بوداده | 174262 | handful (30 g)=30
+pecans | Pecans | پکان | 170182 | handful (30 g)=30
+brazil-nuts | Brazil nuts | بادام برزیلی | 170569 | nut=5
+macadamia | Macadamia nuts | ماکادمیا | 170178 | handful (30 g)=30
+pine-nuts | Pine nuts | دانه کاج | 170591 | tablespoon=9
+mixed-nuts | Mixed nuts, roasted | آجیل مخلوط بوداده | 168599 | handful (30 g)=30 | ajil
+trail-mix | Trail mix | آجیل و میوه خشک | 167561 | handful (30 g)=30
+coconut | Coconut, fresh | نارگیل تازه | 170169 | piece=45
+peanut-butter | Peanut butter | کره بادام زمینی | 172470 | tablespoon=16
+almond-butter | Almond butter | کره بادام | 168603 | tablespoon=16
+tahini | Tahini | ارده | 168604 | tablespoon=15 | sesame ardeh
+sesame | Sesame seeds | کنجد | 170150 | tablespoon=9
+sunflower | Sunflower seeds, shelled | مغز تخمه آفتابگردان | 170562 | handful (30 g)=30;tablespoon=9 | tokhme
+pumpkin-seeds | Pumpkin seeds, shelled | مغز تخمه کدو | 170556 | handful (30 g)=30;tablespoon=9 | tokhme
+chia | Chia seeds | دانه چیا | 170554 | tablespoon=12
+flax | Flaxseed, ground | بذر کتان آسیاب‌شده | 169414 | tablespoon=7 | linseed
+= Oil, sauces and spreads
+olive-oil | Olive oil | روغن زیتون | 171413 | tablespoon=13.5;teaspoon=4.5
+sunflower-oil | Sunflower oil | روغن آفتابگردان | 171017 | tablespoon=13.6;teaspoon=4.5 | cooking
+canola-oil | Canola (rapeseed) oil | روغن کانولا | 172336 | tablespoon=14;teaspoon=4.5 | cooking
+ghee | Ghee | روغن حیوانی (کره شفاف) | 171314 | tablespoon=13;teaspoon=4.5
+mayonnaise | Mayonnaise | سس مایونز | 171009 | tablespoon=14
+ketchup | Ketchup | سس کچاپ | 168556 | tablespoon=17
+mustard | Mustard | سس خردل | 172234 | teaspoon=5
+soy-sauce | Soy sauce | سس سویا | 174277 | tablespoon=16
+pesto | Pesto | سس پستو | 171579 | tablespoon=16
+tomato-sauce | Tomato sauce for pasta | سس گوجه پاستا | 171192 | half a cup (130 g)=132 | marinara
+tomato-paste | Tomato paste | رب گوجه‌فرنگی | 170459 | tablespoon=16 | rob
+tomato-crushed | Tomatoes, crushed, canned | کنسرو گوجه خردشده | 170501 | half a tin (200 g)=200
+dressing-italian | Salad dressing, light Italian | سس سالاد ایتالیایی کم‌کالری | 168096 | tablespoon=14
+vinegar-balsamic | Balsamic vinegar | سرکه بالزامیک | 172241 | tablespoon=16
+lemon-juice | Lemon juice | آب‌لیمو | 167747 | tablespoon=15
+honey | Honey | عسل | 169640 | tablespoon=21;teaspoon=7
+jam | Jam | مربا | 169641 | tablespoon=20;teaspoon=7
+sugar | Sugar | شکر | 169655 | teaspoon=4;cube=2.3 | ghand
+maple | Maple syrup | شربت افرا | 169661 | tablespoon=20
+hazelnut-spread | Chocolate hazelnut spread | شکلات صبحانه فندقی | 168000 | tablespoon=18 | nutella
+= Snacks and sweets
+choc-dark | Dark chocolate, 70% or more | شکلات تلخ ۷۰٪ به بالا | 170273 | small piece (10 g)=10;large piece (30 g)=30
+choc-milk | Milk chocolate | شکلات شیری | 167587 | small piece (10 g)=10;bar=44
+cookie | Chocolate chip cookie | کوکی شکلاتی | 172717 | cookie=15 | biscuit
+shortbread | Shortbread biscuit | بیسکویت کره‌ای | 174967 | biscuit=12 | cookie
+cake-choc | Chocolate cake with frosting | کیک شکلاتی | 174934 | slice=64
+cake-sponge | Sponge cake | کیک اسفنجی | 172706 | slice=38
+cheesecake | Cheesecake | چیزکیک | 172711 | slice=80
+doughnut | Doughnut | دونات | 174992 | doughnut=45 | donut
+muffin | Blueberry muffin | مافین بلوبری | 172765 | small muffin=66
+pancake | Pancake | پنکیک | 175009 | pancake=38
+waffle | Waffle | وافل | 175039 | waffle=75
+halva-sesame | Sesame halva | حلوا ارده | 167996 | piece (30 g)=30 | halvah
+ice-cream | Ice cream, vanilla | بستنی وانیلی | 167575 | scoop=66 | bastani
+ice-cream-choc | Ice cream, chocolate | بستنی شکلاتی | 168809 | scoop=66 | bastani
+sorbet | Sherbet, orange | شربت یخی (سوربه) پرتقال | 167577 | scoop=74 | sorbet
+frozen-yogurt | Frozen yogurt | ماست بستنی | 168815 | scoop=72
+rice-pudding | Rice pudding | پودینگ برنج (شیربرنج) | 168782 | half a cup (92 g)=92 | shir berenj
+choc-pudding | Chocolate pudding | پودینگ شکلاتی | 168780 | half a cup (128 g)=128
+jelly | Jelly (gelatin dessert) | ژله | 169596 | half a cup (135 g)=135
+crisps | Potato crisps | چیپس سیب‌زمینی | 169677 | small bag (28 g)=28 | chips
+tortilla-chips | Tortilla chips, nacho cheese | چیپس ذرت پنیری | 167559 | handful (28 g)=28 | doritos
+popcorn | Popcorn, plain | پاپ‌کورن ساده | 167959 | cup=8 | chos fil
+pretzels | Pretzels | چوب‌شور (پرتزل) | 167555 | handful (30 g)=30
+candy | Hard candy | آب‌نبات | 167990 | piece=6 | sweets
+= Drinks
+tea | Tea, no sugar | چای بدون شکر | 173227 | cup (240 ml)=237 | chai black
+tea-green | Green tea, no sugar | چای سبز بدون شکر | 171917 | cup (240 ml)=245
+coffee | Coffee, black | قهوه سیاه | 171890 | cup (240 ml)=237;small cup (100 ml)=100 | espresso
+orange-juice | Orange juice | آب پرتقال | 169098 | glass (200 ml)=207
+apple-juice | Apple juice | آب سیب | 167771 | glass (200 ml)=207
+pomegranate-juice | Pomegranate juice | آب انار | 167787 | glass (200 ml)=207
+tomato-juice | Tomato juice | آب گوجه‌فرنگی | 170458 | glass (200 ml)=203
+cola | Cola | نوشابه کولا | 174852 | can (330 ml)=340;glass (200 ml)=206 | coke soda
+cola-diet | Cola, sugar free | نوشابه بدون قند | 175099 | can (330 ml)=330;glass (200 ml)=200 | coke zero diet soda
+energy-drink | Energy drink | نوشیدنی انرژی‌زا | 174108 | small can (250 ml)=250
+beer | Beer | آبجو | 168746 | can (330 ml)=330
+wine-red | Wine, red | شراب قرمز | 173190 | glass (150 ml)=147
+wine-white | Wine, white | شراب سفید | 174837 | glass (150 ml)=147
+= Ready meals and fast food
+pizza | Pizza, cheese | پیتزا پنیری | 173292 | slice=107 | margherita
+pizza-pepperoni | Pizza, pepperoni | پیتزا پپرونی | 172053 | slice=113
+hamburger | Hamburger, small, with sauce | همبرگر کوچک | 170694 | burger=97
+hamburger-large | Hamburger, large, with sauce | همبرگر بزرگ | 170710 | burger=171
+cheeseburger | Cheeseburger, large, with sauce | چیزبرگر بزرگ | 172082 | burger=199
+chicken-sandwich | Grilled chicken sandwich | ساندویچ مرغ گریل | 170368 | sandwich=230
+nuggets | Chicken nuggets | ناگت مرغ | 173297 | nugget=16
+fried-chicken | Fried chicken thigh, fast food | ران مرغ سوخاری | 170359 | portion (100 g)=100 | kfc
+burrito | Burrito, beans and beef | بوریتو گوشت و لوبیا | 173277 | burrito=241
+lasagne | Lasagne with meat | لازانیا با گوشت | 172114 | piece (250 g)=250 | lasagna
+mac-cheese | Macaroni and cheese | ماکارونی و پنیر | 173342 | bowl (200 g)=200
+fried-rice | Fried rice | برنج سرخ‌شده چینی | 167668 | plate (200 g)=200 | chinese
+spring-roll | Egg roll, pork | اگ‌رول خوک | 172103 | roll=85 | spring roll
+soup-chicken | Chicken noodle soup, canned | سوپ مرغ و رشته (کنسروی) | 172909 | bowl (250 g)=248
+soup-lentil | Lentil soup with ham, canned | سوپ عدس (کنسروی) | 171549 | bowl (250 g)=248
+soup-tomato | Tomato soup, from a packet | سوپ گوجه (پودری) | 174569 | bowl (250 g)=250
+potato-salad | Potato salad | سالاد سیب‌زمینی | 169269 | half a cup (125 g)=125
