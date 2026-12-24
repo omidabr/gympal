@@ -16,6 +16,7 @@ import { mins, hasTime } from '../duration.js';
 import * as pd from '../plans-data.js';
 import * as tb from '../ui/tblock.js';
 import * as cir from '../circuit.js';
+import * as rir from '../ui/rir.js';
 import * as U from '../units.js';
 const dateVal = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const setsDone = w => (w.items || []).reduce((n, it) => n + it.sets.filter(s => s.done && !s.warmup).length, 0);
@@ -56,7 +57,7 @@ async function detail(view, id) {
     const log = x.log || 'wr';
     const inp = (f, label, mode, ph) => `<input class="in" inputmode="${mode}" aria-label="${label} for set ${i + 1}" data-f="${f}" data-i="${i}" placeholder="${ph}" value="${esc(f === 'kg' ? U.show(s.kg) : s[f] ?? '')}">`;
     return `<div class="set${s.done ? ' done' : ''}"><span class="n">${s.warmup ? 'W' : it.sets.slice(0, i).filter(t => !t.warmup).length + 1}</span>${log === 'wr' ? inp('kg', 'Weight in ' + U.word(), 'decimal', U.unit()) : log === 'assist' ? inp('kg', 'Help in ' + U.word(), 'decimal', 'Help ' + U.unit()) : ''}${log === 'min' ? inp('min', 'Minutes', 'decimal', 'min') : log === 'time' ? inp('sec', 'Seconds', 'numeric', 'sec') : inp('reps', 'Reps', 'numeric', 'reps')}
-      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Counted: set ' : 'Not counted: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button></div>`;
+      <button class="tickbtn${s.done ? ' on' : ''}" data-tick="${i}" aria-label="${s.done ? 'Counted: set ' : 'Not counted: set '}${i + 1}" aria-pressed="${!!s.done}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>${rir.text(s) ? `<small class="muted rir-t">${rir.text(s)}</small>` : ''}</div>`;
   }
   function draw() {
     const t = w.timer;
