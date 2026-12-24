@@ -166,6 +166,7 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .wk-tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wk-tbtn:active{background:var(--surface-pressed)}
 .wk-top .muted{font:400 var(--fs-label)/var(--lh-label) var(--font-body)}
+.wk-left{display:block}
 #boxes{margin-top:var(--space-3)}
 .box{margin:var(--space-2) 0}
 .box-head{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--target-gym);padding:0 var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface-tap);color:var(--ink);font:inherit;text-align:left;cursor:pointer}

@@ -17,6 +17,7 @@ import * as ht from '../ui/holdtimer.js';
 import * as tb from '../ui/tblock.js';
 import * as cir from '../circuit.js';
 import * as guided from './circuit.js';
+import * as swap from '../ui/swap.js';
 import * as est from '../estimate.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -188,7 +189,7 @@ export async function render(view, nav) {
   const steps = (await db.getSetting('weightSteps', {})) || {};  // weight step per exercise id (long-press + or −)
 
   view.innerHTML = `<div class="wk">
-    <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><span class="muted" id="wk-left"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
+    <div class="wk-top"><div>${w.type === 'plan' && data.planDayName(w.name) ? `<h1${data.langAttr()}>${esc(data.planDayName(w.name))}</h1>` : `<h1>${esc(w.name)}</h1>`}<span id="wk-timewrap"><span class="muted" id="wk-time"></span> · </span><span class="muted" id="wk-done"></span><span class="muted wk-left" id="wk-left"></span><p class="muted small" id="wk-stop" hidden>The timer stopped after 3 hours.</p></div><button class="wk-tbtn" type="button" data-open-timer aria-label="Open the timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg><span>Timer</span></button></div>
     <div id="ov"></div>
     <div id="boxes"></div>
     <div class="wk-tools"><button class="h-link" type="button" id="order" hidden>Change order</button></div>
@@ -208,7 +209,7 @@ export async function render(view, nav) {
     t.textContent = elapsed(w); $('#wk-timewrap').hidden = !!w.waiting; $('#wk-stop').hidden = !stopped(w);
     if (stopped(w)) releaseWake();
     const s = summary(w); $('#wk-done').textContent = s.exercises + ' of ' + s.total + ' done';
-    const left = est.leftMinutes(w, pace); $('#wk-left').textContent = left ? ' · about ' + left + ' min left' : '';
+    const left = est.leftMinutes(w, pace); $('#wk-left').textContent = left ? 'about ' + left + ' min left' : '';
   };
   timer = setInterval(tick, 1000); tick();
   keepAwake();
@@ -246,7 +247,7 @@ export async function render(view, nav) {
         const first = !last && dn === 0 && !it.sets.some(s => s.kg || s.reps || s.sec || s.min);
         body = `<div class="box-body">
           <div class="box-photo"><img src="./img/ex/${encodeURIComponent(x.id)}/0.jpg" alt="" width="96" height="96"><div>
-            <div class="small muted">${it.target ? 'Plan: ' + esc(it.target) + (it.rest && !(ge > gs && idx < ge) ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? lastText(last, it, log) : 'No history yet'}</div>
+            <div class="small muted">${it.insteadOf && d.byId.get(it.insteadOf) ? `Instead of <span${data.langAttr()}>${esc(d.byId.get(it.insteadOf).name)}</span><br>` : ''}${it.target ? 'Plan: ' + esc(it.target) + (it.rest && !(ge > gs && idx < ge) ? ' · rest ' + it.rest + ' s' : '') + '<br>' : ''}${last ? lastText(last, it, log) : 'No history yet'}</div>
             <a class="small" href="#/ex/${encodeURIComponent(x.id)}">Guide ›</a> · ${videoLinkHTML(x)}</div></div>
           ${first ? `<p class="first">First time? Start light – stop with 3–4 reps still in the tank. <button class="link" data-what>What?</button></p><p class="first-what" hidden>"Reps in the tank" means how many more reps you could still do. If you could do 3–4 more with good form, the weight is right to start.</p>` : ''}
           ${ge > gs ? `<p class="small muted grp-line">${idx < ge ? 'Back to back: then ' + esc(lab[idx + 1]) + ', no rest' : 'Last of the group: rest' + (it.rest ? ' ' + it.rest + ' s' : '') + ' after it, then back to ' + esc(lab[gs])}</p>` : ''}
@@ -256,7 +257,7 @@ export async function render(view, nav) {
           <div class="sets">${it.sets.map((s, i) => rowHTML(it, x, s, i)).join('')}</div>
           ${log === 'time' ? holdBtnHTML(it) : ''}
           ${pain.buttonHTML(it)}
-          <div class="box-actions"><button class="btn ghost" data-addset>Add set</button></div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div>
+          <div class="box-actions"><button class="btn ghost" data-addset>Add set</button>${w.items.length > 1 || (x.alt || []).length ? swap.buttonHTML(it) : ''}</div><div class="box-danger"><button class="btn-text" data-rmset ${it.sets.length < 2 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete last set</button><button class="btn-text" data-rmex><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete exercise</button></div>
         </div>`;
       }
       return `<section class="box${open ? ' open' : ''}${itemDone(it) ? ' isdone' : ''}${grp}" data-idx="${idx}">
@@ -475,12 +476,36 @@ export async function render(view, nav) {
       if (it.sets.length > 1) { const si = it.sets.length - 1, [gone] = it.sets.splice(si, 1); await save(); undo.show('Set deleted', () => undoSet(w.id, ii, si, gone)); }
       return paint();
     }
+    const bs = t.closest('[data-busy]');
+    if (bs) return busy(+bs.closest('.box').dataset.idx);
     const rm = t.closest('[data-rmex]');
     if (rm) {
       const idx = +rm.closest('.box').dataset.idx, [gone] = w.items.splice(idx, 1);
       openIdx = w.items.findIndex(x => !itemDone(x)); await save(); undo.show('Exercise deleted', () => undoItem(w.id, idx, gone)); return paint();
     }
   });
+  // ---- machine is busy: do it later, or something similar, today only (js/ui/swap.js) ----
+  // Undo puts the whole list back as it was; not once another set was ticked, so a tick is never lost
+  const ticks = items => items.reduce((n, z) => n + doneCount(z), 0);
+  const undoList = before => async () => {
+    const cur = await db.get('workouts', w.id); if (!cur) return;
+    if (ticks(cur.items) !== ticks(before)) return undo.notice('You already ticked a set, so this stays');
+    cur.items = before; await db.put('workouts', cur);
+  };
+  async function changeList(what, change) {
+    const before = JSON.parse(JSON.stringify(w.items));
+    await change(); await gear.resolveAll(w.items, d.byId);
+    await save(); paint(); undo.show(what, undoList(before));
+  }
+  function busy(idx) {
+    swap.openBusy(w.items, idx, d, {
+      onMove: () => changeList('Moved to the end', async () => { swap.toEnd(w.items, idx); openIdx = w.items.findIndex(z => !itemDone(z)); }),
+      onSwap: y => changeList('Swapped for today', async () => {
+        const last = await lastSets(y.id, w.id); lastCache.set(y.id, last);
+        openIdx = swap.replaceAt(w.items, idx, d.byId.get(w.items[idx].exerciseId), y, last && last.sets);
+      }),
+    });
+  }
   // typing saves too (so a half-filled set is never lost)
   $('#boxes').addEventListener('input', e => {
     const el = e.target.closest('.in'); if (!el) return;

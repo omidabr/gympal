@@ -58,7 +58,7 @@ After finishing (workouts and interval timers): saved to History; option "Save a
 ## Workout page (revised Nov 29 — replaces the step-by-step flow)
 One page showing the whole day, nothing blocked:
 - Top: day name, elapsed timer, "X of 8 done".
-- **Time left (Dec 24, from Farid's idea 91):** after it, "about 25 min left", rounded to 5 minutes. It is the same guess as "~50 min" on Home (your own pace once there are 2 timed workouts), only for the sets, exercises and timer blocks not done yet. Nothing when all is done. Circuit days don't show it: they have the round and a progress bar. Code: `leftMinutes` in `js/estimate.js`.
+- **Time left (Dec 24, from Farid's idea 91):** under it, "about 25 min left", rounded to 5 minutes. It is the same guess as "~50 min" on Home (your own pace once there are 2 timed workouts), only for the sets, exercises and timer blocks not done yet. Nothing when all is done. Circuit days don't show it: they have the round and a progress bar. Code: `leftMinutes` in `js/estimate.js`.
 - Warm-up box first, marked "optional", collapsed; tap to open the checklist and tick items. Skipping it blocks nothing.
 - Then one box per exercise, in plan order. Closed box = number, exercise name, target (sets × reps · rest) or "2 of 3 sets" while in progress; done = green check.
 - Supersets: two separate boxes joined by a small bracket on the left (labels 2a/2b since Dec 12, built; see "Supersets and groups" under Pegah's home plan); after ticking a set in one, the other opens so the user alternates; rest timer runs after the pair.
@@ -264,6 +264,10 @@ A short tour plus a few questions, only for things the app already uses. Full sc
 - **Who sees it:** only when Home opens on a phone with nothing in it (no workouts, no own plans, no name, no language or plan chosen, no old gym-plan `omid…` keys — key names only are looked at). Anyone else is marked as seen (`welcomeSeen`) and never sees it on its own. A shared-plan link or a phone shortcut opens normally; the welcome comes the next time Home opens.
 - **Skip** keeps what was answered and uses the pre-picked choices for the rest (phone language). A plan that wasn't picked means no plan (`myPlan` = null). Next on the plan step with nothing picked also means no plan, and the last step then offers "Pick my moves".
 - **Settings → "Show welcome again"** opens it with the current answers pre-picked; Skip then changes nothing more.
+
+## Swap for today (Dec 24, from Farid's ideas 90 and 97, chosen by Omid)
+Changes only the open workout. The plan stays the same, and the exercise box says "Instead of ...".
+- **Machine is busy** (idea 90): an open exercise box has "Busy? Move or swap" next to Add set. The sheet offers "Do it later" (to the end of the workout; a back-to-back group moves together) and the exercise's own alternatives (the same ones as the sideways swipe). The new exercise gets the same number of sets, the plan's reps when both are counted the same way, and its own numbers from last time. Sets already ticked stay with the old exercise. Undo for 10 s. Not on circuit days, their moves are fixed. Code: `js/ui/swap.js`.
 
 ## Food tab (Dec 24, from Farid's ideas, chosen by Omid)
 Omid's rules: keep it simple, don't crowd the app, food has its own section and nothing on Home, options go in Settings, English first.
