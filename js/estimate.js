@@ -46,6 +46,23 @@ function workoutSeconds(w) {
   }), w.home) + (w.timers || []).filter(t => t.result).reduce((n, t) => n + 60 + (t.result.seconds || 0), 0);
 }
 
+// minutes still to go in an open workout ("about 25 min left"), rounded to 5: the same guess, only for what isn't ticked yet.
+// 0 = nothing left. Not for circuits: their screen shows the round and a progress bar. An exercise you already started needs no setup time any more; a timer block counts until it has a result.
+export function leftMinutes(w, p = 1) {
+  const any = (w.items || []).some(it => (it.sets || []).some(s => s.done));
+  let s = 0;
+  for (const it of w.items || []) {
+    const sets = it.sets || [], left = sets.filter(z => !z.done); if (!left.length) continue;
+    const x2 = it.side || twoSided(it.target) ? 2 : 1, rest = (it.ss ? 0 : it.rest || DEF_REST) + LATE, fresh = left.length === sets.length;
+    s += left.reduce((n, z) => n + (+z.min > 0 ? +z.min * 60 : +z.sec > 0 ? Math.max(SET, +z.sec + 30) : SET) * x2, 0) + (left.length - (fresh ? 1 : 0)) * rest;
+    if (fresh) s += it.rest != null && it.rest <= 15 ? QUICK : w.home ? HOME : SETUP;
+  }
+  if (s && !any) s += START;
+  s *= w.home ? 1 : BUSY;
+  s += (w.timers || []).filter(t => !t.result && (!w.tShort || t.short)).reduce((n, t) => n + 60 + timerSecs(t), 0);
+  return s <= 0 ? 0 : Math.max(5, Math.round(s * p / 300) * 5);
+}
+
 // your own pace: actual time / guessed time over your last timed workouts; 1 until there are 2 of them
 export function pace(workouts) {
   const r = workouts

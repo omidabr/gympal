@@ -18,8 +18,9 @@ a{color:inherit}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* bottom bar: 4 tabs, active = filled icon on a lime pill (design system: TabBar) */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;height:calc(var(--tabbar-height) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--bg);border-top:1px solid var(--line)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;height:calc(var(--tabbar-height) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--bg);border-top:1px solid var(--line)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);min-height:var(--target-min);text-decoration:none;color:var(--muted);font:600 var(--fs-caption)/var(--lh-caption) var(--font-body)}
+.tabbar a[hidden]{display:none}
 .tb-pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full);font-style:normal}
 .tabbar svg{width:24px;height:24px;stroke-width:1.8}
 .tabbar .i-fill{display:none;fill:currentColor;stroke:currentColor}
@@ -107,6 +108,7 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .bm-r.on,.bm-r:active{fill:var(--ink)}
 .bm-r:focus{outline:none;stroke:var(--ink);stroke-width:2}
 .check{display:flex;align-items:center;gap:var(--space-3);min-height:var(--target-gym);padding:0 var(--space-4);margin:var(--space-2) 0;border-radius:var(--radius-sm);background:var(--surface-tap);cursor:pointer}
+.check[hidden]{display:none}
 .check input{width:24px;height:24px;accent-color:var(--ink)}
 .gear{float:right;margin-top:var(--space-2);width:var(--target-min);height:var(--target-min);display:grid;place-items:center;border-radius:50%;background:var(--surface-tap);color:var(--ink);text-decoration:none}
 .gear svg{width:24px;height:24px}
@@ -164,6 +166,7 @@ body:has(#tsheet:not([hidden])) .tfab{display:none}
 .wk-tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wk-tbtn:active{background:var(--surface-pressed)}
 .wk-top .muted{font:400 var(--fs-label)/var(--lh-label) var(--font-body)}
+.wk-left{display:block}
 #boxes{margin-top:var(--space-3)}
 .box{margin:var(--space-2) 0}
 .box-head{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--target-gym);padding:0 var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface-tap);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -805,3 +808,24 @@ body.cg-on main{padding-top:var(--space-2);padding-bottom:0}
 .hx-line summary::-webkit-details-marker{display:none}
 .hx-line{padding-top:0;padding-bottom:0;margin:0;border-radius:0;border-top:1px solid var(--line)}
 .hx-line[open]{padding-bottom:var(--space-3)}
+
+/* Food tab */
+.fd-ticks{margin:var(--space-4) 0 var(--space-3)}
+.fd-ticks input{accent-color:var(--success)}
+.fd-more{margin-top:var(--space-6)}
+.fd-h{margin:var(--space-5) 0 0}
+.fd-warn{margin:var(--space-5) 0;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.pr{margin:var(--space-6) 0 0}
+.pr-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
+.pr-bar{height:8px;margin:var(--space-3) 0 0;border-radius:var(--radius-full);background:var(--surface-pressed);overflow:hidden}
+.pr-bar i{display:block;height:100%;border-radius:inherit;background:var(--ink)}
+.pr .grid{margin-top:var(--space-3)}
+.pr-links{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}
+.sheet label.label{display:block}
+.pr-kg{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.pr-kg .search{width:96px;text-align:center}
+.pr-range{margin:var(--space-3) 0;font:400 var(--fs-title-md)/var(--lh-title-md) var(--font-display)}
+
+/* "No gym today?" sheet (js/ui/swap.js) */
+.sw-ex{margin:var(--space-4) 0}
+.sw-ex p{margin:0 0 var(--space-1)}
