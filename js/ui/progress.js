@@ -38,6 +38,14 @@ const setText = (s, kind) => kind === 'kg' ? fmt(num(s.kg)) + '×' + fmt(num(s.r
 const pointText = (s, kind) => kind === 'kg' ? fmt(num(s.kg)) + ' kg × ' + fmt(num(s.reps)) + ' reps' : kind === 'assist' ? fmt(num(s.kg)) + ' kg help × ' + fmt(num(s.reps)) + ' reps' : kind === 'reps' ? fmt(num(s.reps)) + ' reps' : kind === 'sec' ? fmt(num(s.sec)) + ' seconds' : fmt(num(s.min)) + ' minutes';
 const UNIT = { kg: 'kg', assist: 'kg of help · lower = stronger', reps: 'reps', sec: 'seconds', min: 'minutes' };
 
+// "Best so far: 60 kg × 8": the best set of all your workouts (the chart shows only the last 30). '' when there is nothing to say.
+function bestLine(ss, kind) {
+  const b = best(ss.flatMap(s => s.sets), kind); if (!b) return '';
+  const kg = fmt(num(b.kg)) + ' kg', reps = num(b.reps);
+  const t = kind === 'kg' ? kg + (reps ? ' × ' + fmt(reps) : '') : kind === 'assist' ? (b.kg === '' || b.kg == null ? '' : kg + ' help' + (reps ? ' × ' + fmt(reps) : '')) : num(b[kind]) ? pointText(b, kind) : '';
+  return t ? `<p class="small pg-best">Best so far: <b>${esc(t)}</b></p>` : '';
+}
+
 export function progressHTML(x, workouts) {
   const ss = sessionsFor(workouts, x.id);
   if (!ss.length) return '<p class="muted">Do this exercise twice to see your progress.</p>';
@@ -66,7 +74,7 @@ export function progressHTML(x, workouts) {
     chart = chart.replace('<div class="pgc"', `<div class="pgc" data-tips='${esc(JSON.stringify(pts.map(p => day(p.s.w.startedAt) + ' · ' + pointText(p.b, kind))))}'`);
   }
   const rows = ss.slice(-5).reverse().map(s => `<li><a class="pg-row" href="#/history/${esc(s.w.id)}"><span class="muted small">${esc(day(s.w.startedAt))}</span><span>${esc(s.sets.map(st => setText(st, kind)).join(', '))}</span><i aria-hidden="true">›</i></a></li>`).join('');
-  return `${chart}<ul class="plain pg-rows">${rows}</ul>`;
+  return `${bestLine(ss, kind)}${chart}<ul class="plain pg-rows">${rows}</ul>`;
 }
 
 export function wire(root) {
