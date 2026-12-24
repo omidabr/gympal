@@ -1,7 +1,7 @@
 """Short safety notes for exercises that are not hand-written yet, by family, riskiest first (Farid's idea 110).
 Batch 1 (Dec 24): Olympic lifts, deadlifts, good mornings, barbell squats, barbell presses, strongman, behind the neck,
 kettlebells overhead, upside down and neck work.
-Batch 2 (Dec 24): jumps, throws and slams, dips and muscle-ups, upright rows, kettlebell swings and cleans, barbell lunges,
+Batch 2 (Dec 24): jumps, throws and slams, dips and muscle-ups, upright rows, kettlebell swings and cleans,
 bars over the face, decline benches, the last barbell lifts. Next: sit-ups with weight or a twist, Smith machine, pulls and rows, the rest.
 
 Written from: American Family Physician "Weight Training" (aafp.org, 2003;67:371: learn from a trained person, spotters for the
@@ -11,7 +11,7 @@ Batch 2: Human Kinetics "Fundamentals of plyometric training" (soft ground, stab
 HSS beginner plyometrics (quiet landing, 8 to 12 inch box for depth drops), Mayo Clinic osteoporosis page (no jumping), ACE (kettlebell
 swing: hinge first, straight back; medicine balls: light ball, room for the rebound), PMC9603242 on dips (deep shoulder position,
 bar before rings), Schoenfeld et al. on the upright row (elbows just below shoulder height), Healthline on muscle-ups, skull crushers
-and decline bench. Plain common sense, without a source: plyo push-ups, rope climbing, sledgehammer, barbell lunges, hand-on-head neck work.
+and decline bench. No source, so held back (HELD): plyo push-ups, rope climbing, sledgehammer, barbell lunges, hand-on-head neck work.
 General and careful on purpose. Nothing here replaces a trainer.
 
 FAMILIES: key -> [(English, Farsi, Italian), ...]. IDS: exercise id -> list of family keys.
@@ -157,18 +157,15 @@ IDS = {
    Single_Leg_Push-off'''),
  **_f('depth jump', 'Depth_Jump_Leap Linear_Depth_Jump'),
  **_f('jumpload jump', 'Lunge_Sprint Dumbbell_Seated_Box_Jump Weighted_Jump_Squat'),
- **_f('plyopush', 'Drop_Push Incline_Push-Up_Depth_Jump Plyo_Kettlebell_Pushups Plyo_Push-up'),
  **_f('throw', '''Backward_Medicine_Ball_Throw Catch_and_Overhead_Throw Chest_Push_from_3_point_stance Chest_Push_multiple_response
    Chest_Push_single_response Chest_Push_with_Run_Release Medicine_Ball_Chest_Pass Medicine_Ball_Scoop_Throw Return_Push_from_Stance
    Standing_Two-Arm_Overhead_Throw Supine_One-Arm_Overhead_Throw Supine_Two-Arm_Overhead_Throw'''),
  **_f('throwup', 'Supine_Chest_Throw'),
  **_f('slam', 'One-Arm_Medicine_Ball_Slam Overhead_Slam'),
- **_f('hammer', 'Sledgehammer_Swings'),
  **_f('dip', 'Dips_-_Chest_Version Parallel_Bar_Dip'),
  **_f('rings dip', 'Ring_Dips'),
  **_f('benchdip', 'Weighted_Bench_Dip'),
  **_f('muscleup', 'Kipping_Muscle_Up Muscle_Up'),
- **_f('climb', 'London_Bridges Rope_Climb'),
  **_f('upright', '''Dumbbell_One-Arm_Upright_Row Kettlebell_Sumo_High_Pull Smith_Machine_One-Arm_Upright_Row Smith_Machine_Upright_Row
    Standing_Dumbbell_Upright_Row Upright_Barbell_Row Upright_Cable_Row Upright_Row_-_With_Bands'''),
  **_f('swing', 'Kettlebell_Pirate_Ships One-Arm_Kettlebell_Swings Vertical_Swing'),
@@ -176,19 +173,25 @@ IDS = {
    Double_Kettlebell_Push_Press Dumbbell_Clean Kettlebell_Dead_Clean Kettlebell_Hang_Clean Kettlebell_Thruster One-Arm_Kettlebell_Clean
    One-Arm_Kettlebell_Clean_and_Jerk One-Arm_Kettlebell_Jerk One-Arm_Kettlebell_Push_Press One-Arm_Kettlebell_Split_Jerk
    One-Arm_Open_Palm_Kettlebell_Clean Open_Palm_Kettlebell_Clean Two-Arm_Kettlebell_Clean Two-Arm_Kettlebell_Jerk'''),
- **_f('lunge', 'Barbell_Lunge Barbell_Step_Ups Barbell_Walking_Lunge Elevated_Back_Lunge'),
  **_f('overface', '''Bent-Arm_Barbell_Pullover Front_Raise_And_Pullover JM_Press Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head
    Lying_Close-Grip_Barbell_Triceps_Press_To_Chin Lying_Triceps_Press Straight-Arm_Dumbbell_Pullover Tate_Press'''),
  **_f('decline', 'Decline_Barbell_Bench_Press Decline_Dumbbell_Bench_Press Decline_Dumbbell_Flyes Decline_Smith_Press Press_Sit-Up Smith_Machine_Decline_Press Wide-Grip_Decline_Barbell_Bench_Press'),
  **_f('decline overface', '''Decline_Close-Grip_Bench_To_Skull_Crusher Decline_Dumbbell_Triceps_Extension Decline_EZ_Bar_Triceps_Extension
    Wide-Grip_Decline_Barbell_Pullover'''),
- **_f('neckhold', 'Isometric_Neck_Exercise_-_Front_And_Back Isometric_Neck_Exercise_-_Sides'),
  **_f('drop', 'Clean_and_Press Power_Clean'),
  **_f('pull', 'Barbell_Hack_Squat Jefferson_Squats Smith_Machine_Hang_Power_Clean Smith_Machine_Stiff-Legged_Deadlift Snatch_Pull'),
  **_f('squat', 'Narrow_Stance_Squats Squat_with_Plate_Movers'),
  **_f('press', 'Barbell_Shoulder_Press Close-Grip_EZ-Bar_Press Reverse_Triceps_Bench_Press Seated_Barbell_Military_Press Wide-Grip_Barbell_Bench_Press'),
  **_f('sled', 'Prowler_Sprint'),
  **_f('behind', 'Bradford_Rocky_Presses Rocky_Pull-Ups_Pulldowns Standing_Bradford_Press Wide-Grip_Rear_Pull-Up'),
+}
+# Written, but no source found: not in the app until a trainer has read them (Omid, Dec 24). Then move the lines to IDS.
+HELD = {
+ **_f('plyopush', 'Drop_Push Incline_Push-Up_Depth_Jump Plyo_Kettlebell_Pushups Plyo_Push-up'),
+ **_f('climb', 'London_Bridges Rope_Climb'),
+ **_f('hammer', 'Sledgehammer_Swings'),
+ **_f('lunge', 'Barbell_Lunge Barbell_Step_Ups Barbell_Walking_Lunge Elevated_Back_Lunge'),
+ **_f('neckhold', 'Isometric_Neck_Exercise_-_Front_And_Back Isometric_Neck_Exercise_-_Sides'),
 }
 lines = lambda i, k: [t[k] for f in IDS[i] for t in FAMILIES[f]]
 
